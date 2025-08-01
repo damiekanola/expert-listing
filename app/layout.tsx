@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 
 import './globals.css';
-import {euclidCircularB, neueHaas} from '@/app/style/fonts';
+import {sfPro, manrope} from '@/app/style/fonts';
 import {Providers} from '@/app/providers';
 
 export const metadata: Metadata = {
@@ -20,11 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${neueHaas.variable}
-       ${euclidCircularB.variable}
-       `}
-      >
+      <body className={`${sfPro.variable} ${manrope.variable} ${sfPro.className}`}>
         <Providers>{children}</Providers>
       </body>
     </html>

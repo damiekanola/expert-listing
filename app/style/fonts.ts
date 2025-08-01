@@ -1,87 +1,103 @@
-import localFont from "next/font/local";
+import {Manrope} from 'next/font/google';
+import localFont from 'next/font/local';
 
-const neueHaas = localFont({
-  src: [
-    {
-      path: "../../public/fonts/NeueHaasDisplayBlack.woff2",
-      weight: "900",
-      style: "normal",
-    },
-
-    {
-      path: "../../public/fonts/NeueHaasDisplayBold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/NeueHaasDisplayMediu.woff2",
-      weight: "500",
-      style: "normal",
-    },
-
-    {
-      path: "../../public/fonts/NeueHaasDisplayRoman.woff2",
-      weight: "400",
-      style: "normal",
-    },
-
-    {
-      path: "../../public/fonts/NeueHaasDisplayLight.woff2",
-      weight: "300",
-      style: "normal",
-    },
-
-    {
-      path: "../../public/fonts/NeueHaasDisplayThin.woff2",
-      weight: "100",
-      style: "normal",
-    },
-
-    {
-      path: "../../public/fonts/NeueHaasDisplayXThin.woff2",
-      weight: "100",
-      style: "normal",
-    },
-
-    {
-      path: "../../public/fonts/NeueHaasDisplayXXThin.ttf",
-      weight: "100",
-      style: "normal",
-    },
-  ],
-  variable: "--font-neue-haas",
+export const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font_manrope',
 });
 
-const euclidCircularB = localFont({
+export const sfPro = localFont({
   src: [
     {
-      path: "../../public/fonts/Euclid Circular B Bold.woff2",
-      weight: "700",
-      style: "normal",
+      path: '../../public/fonts/SF-Pro-Text-Light.woff',
+      weight: '100',
+      style: 'normal',
     },
     {
-      path: "../../public/fonts/Euclid Circular B SemiBold.woff2",
-      weight: "600",
-      style: "normal",
+      path: '../../public/fonts/SF-Pro-Text-LightItalic.woff',
+      weight: '100',
+      style: 'italic',
     },
     {
-      path: "../../public/fonts/Euclid Circular B Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-
-    {
-      path: "../../public/fonts/Euclid Circular B Regular.woff2",
-      weight: "400",
-      style: "normal",
+      path: '../../public/fonts/SF-Pro-Text-Light.woff',
+      weight: '200',
+      style: 'normal',
     },
     {
-      path: "../../public/fonts/Euclid Circular B Light.woff2",
-      weight: "300",
-      style: "normal",
+      path: '../../public/fonts/SF-Pro-Text-LightItalic.woff',
+      weight: '200',
+      style: 'italic',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-Light.woff',
+      weight: '300',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-LightItalic.woff',
+      weight: '300',
+      style: 'italic',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-Regular.woff',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-Regular.woff',
+      weight: '400',
+      style: 'italic',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-Medium.woff',
+      weight: '500',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-MediumItalic.woff',
+      weight: '500',
+      style: 'italic',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-Semibold.woff',
+      weight: '600',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-SemiboldItalic.woff',
+      weight: '600',
+      style: 'italic',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-Bold.woff',
+      weight: '700',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-BoldItalic.woff',
+      weight: '700',
+      style: 'italic',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-Bold.woff',
+      weight: '800',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-BoldItalic.woff',
+      weight: '800',
+      style: 'italic',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-Bold.woff',
+      weight: '900',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Text-BoldItalic.woff',
+      weight: '900',
+      style: 'italic',
     },
   ],
-  variable: "--font-euclid-circular-b",
+  variable: '--font-sfpro',
 });
-
-export { neueHaas, euclidCircularB };
