@@ -22,6 +22,16 @@ const nextConfig = {
         hostname: 'd2vsjtdgssmjnu.cloudfront.net',
         pathname: '**',
       },
+      {
+        protocol: 'http',
+        hostname: '*',
+        pathname: '**',
+      },
+      {
+        protocol: 'https',
+        hostname: '*',
+        pathname: '**',
+      },
     ],
   },
 };

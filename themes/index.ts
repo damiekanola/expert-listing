@@ -18,7 +18,7 @@ export const theme = extendTheme({
   initialColorMode: 'light',
   useSystemColorMode: false,
 
-  colors: {...constant_colors, ...colors},
+  colors: {...constant_colors, ...colors.light},
   textStyles,
   components,
 });

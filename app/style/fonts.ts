@@ -101,3 +101,54 @@ export const sfPro = localFont({
   ],
   variable: '--font-sfpro',
 });
+
+export const sfProRounded = localFont({
+  src: [
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-UltraLight.ttf',
+      weight: '100',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-Light.ttf',
+      weight: '200',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-Thin.ttf',
+      weight: '300',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-Regular.ttf',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-Medium.ttf',
+      weight: '500',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-Semibold.ttf',
+      weight: '600',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-Bold.ttf',
+      weight: '700',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-Bold.ttf',
+      weight: '800',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/SF-Pro-Rounded-Heavy.ttf',
+      weight: '900',
+      style: 'normal',
+    },
+  ],
+  variable: '--font-sfpro-rounded',
+});
