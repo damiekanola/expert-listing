@@ -1,6 +1,16 @@
 'use client';
 
-import {Box, Flex, Heading, HStack, SimpleGrid, Stack, StackDivider, Text} from '@chakra-ui/react';
+import {
+  Box,
+  Center,
+  Flex,
+  Heading,
+  HStack,
+  SimpleGrid,
+  Stack,
+  StackDivider,
+  Text,
+} from '@chakra-ui/react';
 import {ExpertListingLogo} from '../assets';
 import {NavbarMenu} from '../layout/Navbar/NavbarMenu';
 import {PropertyType} from '@/utils/types/property';
@@ -14,9 +24,22 @@ import {formatToCurrency} from '@/utils/formatting/amount';
 import {LocationIcon} from '../assets/home/filter';
 import {AmenityIcon} from './AmenityIcon';
 import {ExpandableMap} from '../map';
+import Image from 'next/image';
+import {PhoneCallIcon, WhatsappIcon} from '../assets/property';
+import {SharePropertyComponent} from './share';
+import {AvailableUnits} from './AvailableUnits';
+import {IoChevronForward} from 'react-icons/io5';
 
 export const PropertyPageComponent = ({property}: {property: PropertyType}) => {
   const otherProperties = dummy_properties?.filter(item => item?.id !== property?.id);
+
+  const property_stats = [
+    {title: `Property Type`, value: property?.property_type},
+    {title: `Year Built`, value: property?.year_built},
+    {title: `Size`, value: property?.property_size},
+    {title: `Bedrooms`, value: property?.bedrooms},
+    {title: `Bathrooms`, value: property?.bathrooms},
+  ];
 
   return (
     <Box color={`text.1`} background={`background.2`}>
@@ -28,6 +51,11 @@ export const PropertyPageComponent = ({property}: {property: PropertyType}) => {
           <Box flex={`1`}></Box>
           <NavbarMenu />
         </HStack>
+        <HStack fontSize={`16px`} color={`Green.1`} fontWeight={`500`} mb={`20px`}>
+          <Text>Buy</Text>
+          <IoChevronForward />
+          <Text color={`text.2`}>{property?.property_name}</Text>
+        </HStack>
         <Gallery images={[...property.images, property.featured_image]} />
         <Flex gap={`20px`} my={`40px`}>
           <Stack
@@ -35,7 +63,7 @@ export const PropertyPageComponent = ({property}: {property: PropertyType}) => {
             gap={`24px`}
             divider={<StackDivider borderColor={`border_color.1 !important`} margin={`0px`} />}
           >
-            <HStack align={`flex-start`}>
+            <HStack align={`flex-start`} justify={`space-between`}>
               <Stack gap={`8px`}>
                 <Text fontWeight={`500`} fontSize={`40px`} lineHeight={`130%`} letterSpacing={`0%`}>
                   {formatToCurrency({amount: property.price})}
@@ -52,6 +80,7 @@ export const PropertyPageComponent = ({property}: {property: PropertyType}) => {
                   <Text>{property?.address}</Text>
                 </HStack>
               </Stack>
+              <SharePropertyComponent property={property} />
             </HStack>
             {property?.location && (
               <Stack gap={`20px`}>
@@ -70,69 +99,138 @@ export const PropertyPageComponent = ({property}: {property: PropertyType}) => {
               </Text>
             </Stack>
             <SimpleGrid columns={3} gap={`40px 20px`} w={`80%`} lineHeight={`100%`}>
-              <Stack gap={`16px`}>
-                <Text color={`text.3`} fontWeight={`400`} fontSize={`13px`} letterSpacing={`2%`}>
-                  Property Type
-                </Text>
-                <Text fontWeight={`500`} fontSize={`23px`} letterSpacing={`0%`}>
-                  {property?.property_type}
-                </Text>
-              </Stack>
-              <Stack gap={`16px`}>
-                <Text color={`text.3`} fontWeight={`400`} fontSize={`13px`} letterSpacing={`2%`}>
-                  Year Built
-                </Text>
-                <Text fontWeight={`500`} fontSize={`23px`} letterSpacing={`0%`}>
-                  {property?.year_built}
-                </Text>
-              </Stack>
-              <Stack gap={`16px`}>
-                <Text color={`text.3`} fontWeight={`400`} fontSize={`13px`} letterSpacing={`2%`}>
-                  Size
-                </Text>
-                <Text fontWeight={`500`} fontSize={`23px`} letterSpacing={`0%`}>
-                  {property?.property_size}
-                </Text>
-              </Stack>
-              <Stack gap={`16px`}>
-                <Text color={`text.3`} fontWeight={`400`} fontSize={`13px`} letterSpacing={`2%`}>
-                  Bedrooms
-                </Text>
-                <Text fontWeight={`500`} fontSize={`23px`} letterSpacing={`0%`}>
-                  {property?.bedrooms}
-                </Text>
-              </Stack>
-              <Stack gap={`16px`}>
-                <Text color={`text.3`} fontWeight={`400`} fontSize={`13px`} letterSpacing={`2%`}>
-                  Bathrooms
-                </Text>
-                <Text fontWeight={`500`} fontSize={`23px`} letterSpacing={`0%`}>
-                  {property?.bathrooms}
-                </Text>
-              </Stack>
-            </SimpleGrid>
-            <Stack gap={`20px`}>
-              <Text fontWeight={`500`} fontSize={`23px`} lineHeight={`130%`} letterSpacing={`0%`}>
-                Property Features
-              </Text>
-              <SimpleGrid columns={2} gap={`16px 20px`} w={`80%`}>
-                {property?.amenities?.map(el => (
-                  <HStack key={el.value} gap={`8px`}>
-                    <AmenityIcon type={el.type} />
+              {property_stats?.map((stat, i) =>
+                !stat.value ? null : (
+                  <Stack key={i} gap={`16px`}>
                     <Text
+                      color={`text.3`}
                       fontWeight={`400`}
-                      fontSize={`16px`}
-                      lineHeight={`140%`}
-                      letterSpacing={`1%`}
+                      fontSize={`13px`}
+                      letterSpacing={`2%`}
                     >
-                      {el.value}
+                      {stat.title}
                     </Text>
-                  </HStack>
-                ))}
-              </SimpleGrid>
-            </Stack>
+                    <Text fontWeight={`500`} fontSize={`23px`} letterSpacing={`0%`}>
+                      {stat.value}
+                    </Text>
+                  </Stack>
+                )
+              )}
+            </SimpleGrid>
+            {property?.amenities?.length && (
+              <Stack gap={`20px`}>
+                <Text fontWeight={`500`} fontSize={`23px`} lineHeight={`130%`} letterSpacing={`0%`}>
+                  Property Features
+                </Text>
+                <SimpleGrid columns={2} gap={`16px 20px`} w={`80%`}>
+                  {property?.amenities?.map(el => (
+                    <HStack key={el.value} gap={`8px`}>
+                      <AmenityIcon type={el.type} />
+                      <Text
+                        fontWeight={`400`}
+                        fontSize={`16px`}
+                        lineHeight={`140%`}
+                        letterSpacing={`1%`}
+                      >
+                        {el.value}
+                      </Text>
+                    </HStack>
+                  ))}
+                </SimpleGrid>
+              </Stack>
+            )}
+            {property?.has_units && (
+              <Stack gap={`20px`}>
+                <Text fontWeight={`500`} fontSize={`23px`} lineHeight={`130%`} letterSpacing={`0%`}>
+                  Available Units
+                </Text>
+                <AvailableUnits property={property} />
+              </Stack>
+            )}
           </Stack>
-          <Stack flex={`2`}></Stack>
+          <Stack flex={`2`}>
+            {property?.developer && (
+              <Flex
+                padding={`24px`}
+                gap={`20px`}
+                borderRadius={`24px`}
+                border={`1px solid`}
+                borderColor={`border_color.1`}
+                cursor={`pointer`}
+              >
+                <HStack
+                  flex={`1`}
+                  gap={`8px`}
+                  w={`100%`}
+                  as={`a`}
+                  href={property.developer.website ? property.developer.website : ``}
+                  target="_blank"
+                  rel="norefferer noopener"
+                >
+                  {property?.developer?.company_logo && (
+                    <Center
+                      boxSize={`60px`}
+                      minW={`60px`}
+                      borderRadius={`50%`}
+                      position={`relative`}
+                      overflow={`hidden`}
+                      border={`1px solid`}
+                      borderColor={`border_color.1`}
+                    >
+                      <Image
+                        src={property.developer.company_logo}
+                        alt={property.developer.name}
+                        fill
+                        style={{objectFit: `cover`}}
+                      />
+                    </Center>
+                  )}
+                  <Stack lineHeight={`100%`} gap={`12px`} flex={`1`}>
+                    <Text fontWeight={`500`} fontSize={`19px`} letterSpacing={`0%`}>
+                      {property?.developer?.name}
+                    </Text>
+                    <Text fontWeight={`400`} fontSize={`13px`} letterSpacing={`2%`}>
+                      {property?.developer?.email}
+                    </Text>
+                  </Stack>
+                </HStack>
+                <HStack gap={`8px`}>
+                  {property.developer.phone && (
+                    <Center
+                      as={`a`}
+                      href={`tel:${property.developer.phone}`}
+                      target="_blank"
+                      rel="norefferer noopener"
+                      boxSize={`52px`}
+                      minW={`52px`}
+                      borderRadius={`50%`}
+                      border={`1px solid`}
+                      borderColor={`border_color.1`}
+                      cursor={`pointer`}
+                    >
+                      <PhoneCallIcon />
+                    </Center>
+                  )}
+                  {property.developer.whatsapp_url && (
+                    <Center
+                      as={`a`}
+                      href={property.developer.whatsapp_url}
+                      target="_blank"
+                      rel="norefferer noopener"
+                      boxSize={`52px`}
+                      minW={`52px`}
+                      borderRadius={`50%`}
+                      border={`1px solid`}
+                      borderColor={`border_color.1`}
+                      cursor={`pointer`}
+                    >
+                      <WhatsappIcon />
+                    </Center>
+                  )}
+                </HStack>
+              </Flex>
+            )}
+          </Stack>
         </Flex>
         <Stack py={{base: `20px`, md: `32px`}} gap={`40px`}>
           <Heading

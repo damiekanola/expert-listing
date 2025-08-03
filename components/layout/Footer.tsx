@@ -31,12 +31,17 @@ export const Footer = ({}) => {
             gap={{base: `22px`, md: `80px`}}
           >
             <VStack align={{base: `center`, md: `stretch`}} gap={`22px`}>
-              <Text>Rent</Text>s<Text>Buy</Text>
-              <Text>Shortlet</Text>
+              <Link href={`/`}>Rent</Link>
+              <Link href={`/`}>Buy</Link>
+              <Link href={`/`}>Shortlet</Link>
             </VStack>
             <VStack align={{base: `center`, md: `stretch`}} gap={`22px`}>
-              <Text>Privacy Policy</Text>
-              <Text>Terms & Conditions</Text>
+              <Link href={`/`} target="_blank" rel="norefferer noopener">
+                Privacy Policy
+              </Link>
+              <Link href={`/`} target="_blank" rel="norefferer noopener">
+                Terms & Conditions
+              </Link>
             </VStack>
           </HStack>
         </Flex>
@@ -63,6 +68,9 @@ export const Footer = ({}) => {
               minW={`48px`}
               p={`10px`}
               cursor={`pointer`}
+              transition={`.3s`}
+              transform={`translate(0px)`}
+              _hover={{transform: `translate(5px, -5px) scale(1.1)`}}
             >
               <InstagramOutlineIcon />
             </Center>
@@ -79,6 +87,9 @@ export const Footer = ({}) => {
               minW={`48px`}
               p={`10px`}
               cursor={`pointer`}
+              transition={`.3s`}
+              transform={`translate(0px)`}
+              _hover={{transform: `translate(5px, -5px) scale(1.1)`}}
             >
               <LinkedInOutlineIcon />
             </Center>{' '}
@@ -95,6 +106,9 @@ export const Footer = ({}) => {
               minW={`48px`}
               p={`10px`}
               cursor={`pointer`}
+              transition={`.3s`}
+              transform={`translate(0px)`}
+              _hover={{transform: `translate(5px, -5px) scale(1.1)`}}
             >
               <FacebookOutlineIcon />
             </Center>{' '}
@@ -111,6 +125,9 @@ export const Footer = ({}) => {
               minW={`48px`}
               p={`10px`}
               cursor={`pointer`}
+              transition={`.3s`}
+              transform={`translate(0px)`}
+              _hover={{transform: `translate(5px, -5px) scale(1.1)`}}
             >
               <TwitterOutlineIcon />
             </Center>

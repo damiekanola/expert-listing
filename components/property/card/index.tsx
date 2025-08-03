@@ -2,7 +2,6 @@
 
 import {VerifiedIcon} from '@/components/assets';
 import {LocationIcon} from '@/components/assets/home/filter';
-import {BathsIcon, BedsIcon, PropertySizeIcon} from '@/components/assets/property/amenities';
 import {formatToCurrency} from '@/utils/formatting/amount';
 import {dateOrTimeAgo} from '@/utils/formatting/date';
 import {PropertyType} from '@/utils/types/property';
@@ -10,6 +9,7 @@ import {Box, Center, Flex, HStack, Stack, Text, VStack} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
 import Image from 'next/image';
 import {useRouter} from 'next/navigation';
+import {FeaturedAmenities} from './FeaturedAmenities';
 
 const MotionBox = motion(Stack);
 
@@ -92,71 +92,7 @@ export const PropertyCard = ({
             </Text>
           </HStack>
         </Stack>
-        <Flex
-          align={`center`}
-          color={`text.3`}
-          fontWeight={`400`}
-          fontSize={`13px`}
-          lineHeight={`100%`}
-          letterSpacing={`2%`}
-          gap={`8px`}
-        >
-          {data?.bedrooms && (
-            <HStack
-              p={`9px 12px`}
-              gap={`8px`}
-              borderRadius={`8px`}
-              border={`1px solid`}
-              borderColor={`#E7E7E7`}
-            >
-              <BedsIcon baseColor={`text.3`} />
-              <Text>
-                {data?.bedrooms} Bed{data?.bedrooms == 1 ? '' : 's'}
-              </Text>
-            </HStack>
-          )}
-          {data?.bathrooms && (
-            <HStack
-              p={`9px 12px`}
-              gap={`8px`}
-              borderRadius={`8px`}
-              border={`1px solid`}
-              borderColor={`#E7E7E7`}
-            >
-              <BathsIcon baseColor={`text.3`} />
-              <Text>
-                {data?.bathrooms} Bath{data?.bathrooms == 1 ? '' : 's'}
-              </Text>
-            </HStack>
-          )}
-          {data?.property_size && (
-            <HStack
-              p={`9px 12px`}
-              gap={`8px`}
-              borderRadius={`8px`}
-              border={`1px solid`}
-              borderColor={`#E7E7E7`}
-            >
-              <PropertySizeIcon baseColor={`text.3`} />
-              <Text>{data?.property_size}</Text>
-            </HStack>
-          )}
-          {data?.amenities?.map(item =>
-            !item?.featured ? null : (
-              <HStack
-                key={item.value}
-                p={`9px 12px`}
-                gap={`8px`}
-                borderRadius={`8px`}
-                border={`1px solid`}
-                borderColor={`#E7E7E7`}
-              >
-                {item.icon}
-                <Text>{item.value}</Text>
-              </HStack>
-            )
-          )}
-        </Flex>
+        <FeaturedAmenities property={data} />
         {data?.developer && (
           <HStack gap={`6px`}>
             <VStack

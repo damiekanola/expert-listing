@@ -1,5 +1,10 @@
-import {Manrope} from 'next/font/google';
+import {Manrope, Outfit} from 'next/font/google';
 import localFont from 'next/font/local';
+
+export const outfit = Outfit({
+  subsets: ['latin'],
+  variable: '--font_outfit',
+});
 
 export const manrope = Manrope({
   subsets: ['latin'],

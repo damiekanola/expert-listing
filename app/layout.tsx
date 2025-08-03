@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 
 import './globals.css';
-import {sfPro, sfProRounded, manrope} from '@/app/style/fonts';
+import {sfPro, sfProRounded, manrope, outfit} from '@/app/style/fonts';
 import {Providers} from '@/app/providers';
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${sfPro.variable} ${sfProRounded.variable} ${manrope.variable} ${sfProRounded.className}`}
+        className={`${sfPro.variable} ${sfProRounded.variable} ${manrope.variable} ${outfit.variable} ${sfProRounded.className}`}
         style={{maxWidth: `2000px`, margin: `0 auto`, overflowX: `clip`}}
       >
         <Providers>{children}</Providers>

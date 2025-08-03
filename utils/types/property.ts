@@ -25,15 +25,16 @@ export interface PropertyType {
   bedrooms?: number;
   bathrooms?: number;
   amenities: AmenityType[];
+  has_units?: boolean;
   stay_duration?: DurationType | DurationType[];
   property_occupation_type: PropertyOccupationType | PropertyOccupationType[];
   developer?: {
     name: string;
-    company_logo?: string | null;
-    website?: string | null;
-    email?: string | null;
-    phone?: string | null;
-    whatsapp_url?: string | null;
+    company_logo: string | null;
+    website: string | null;
+    email: string | null;
+    phone: string | null;
+    whatsapp_url: string | null;
   };
   social_media?: {
     instagram?: string | null;

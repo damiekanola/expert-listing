@@ -75,12 +75,12 @@ export const dummy_properties: PropertyType[] = [
     stay_duration: `month`,
     property_occupation_type: [`rent`],
     developer: {
-      name: `Rivian`,
-      company_logo: `/images/expert_listing_icon.svg`,
-      website: null,
-      email: null,
-      phone: null,
-      whatsapp_url: null,
+      name: `Royal Palm Properties`,
+      company_logo: '/images/expert_listing_icon.svg',
+      website: `https://google.com`,
+      email: `royal@palm.com`,
+      phone: `+2349077558286`,
+      whatsapp_url: `https://wa.me/2349077558286`,
     },
     social_media: {
       instagram: null,
@@ -105,6 +105,7 @@ export const dummy_properties: PropertyType[] = [
     bedrooms: 2,
     bathrooms: 2,
     amenities: shuffleArray(dummy_amenities)?.slice(0, 4),
+    has_units: true,
     stay_duration: `year`,
     property_occupation_type: [`rent`, 'buy', `shortlet`],
     social_media: {
@@ -130,6 +131,8 @@ export const dummy_properties: PropertyType[] = [
     bedrooms: 8,
     bathrooms: 12,
     amenities: shuffleArray(dummy_amenities)?.slice(0, 8),
+    has_units: true,
+
     stay_duration: 'night',
     property_occupation_type: [`rent`, 'shortlet'],
     social_media: {
@@ -155,6 +158,7 @@ export const dummy_properties: PropertyType[] = [
     bedrooms: 2,
     bathrooms: 2,
     amenities: shuffleArray(dummy_amenities)?.slice(0, 7),
+    has_units: true,
     stay_duration: `year`,
     property_occupation_type: [`rent`, `buy`],
     social_media: {
@@ -216,12 +220,12 @@ export const dummy_properties: PropertyType[] = [
     stay_duration: `month`,
     property_occupation_type: [`buy`],
     developer: {
-      name: `Rivian`,
+      name: `Royal Palm Properties`,
       company_logo: '/images/expert_listing_icon.svg',
-      website: null,
-      email: null,
-      phone: null,
-      whatsapp_url: null,
+      website: `https://google.com`,
+      email: `royal@palm.com`,
+      phone: `+2349077558286`,
+      whatsapp_url: `https://wa.me/2349077558286`,
     },
     social_media: {
       instagram: null,
