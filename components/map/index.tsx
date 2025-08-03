@@ -29,6 +29,7 @@ interface ExpandableMapProps extends BoxProps {
   setExpand?: any;
   expand?: any;
   isLoaded?: any;
+  hideTabsHeader?: boolean;
 }
 interface ExpandedMapViewProps extends ExpandableMapProps {
   onDismiss: () => void;
@@ -44,6 +45,7 @@ function MapComponent({
   setExpand,
   expand,
   isLoaded,
+  hideTabsHeader,
   ...rest
 }: ExpandableMapProps) {
   const activeButton: CSSProperties = {
@@ -71,29 +73,31 @@ function MapComponent({
 
   return (
     <MotionBox gap={expand ? `24px` : `20px`}>
-      <HStack gap={`16px`}>
-        <Center
-          {...tabButtonStyle}
-          sx={locationFocus === `map` ? {...activeButton} : {}}
-          onClick={() => setLocationFocus(`map`)}
-        >
-          <Text>Map</Text>
-        </Center>
-        <Center
-          {...tabButtonStyle}
-          sx={locationFocus === `schools` ? {...activeButton} : {}}
-          onClick={() => setLocationFocus(`schools`)}
-        >
-          <Text>Schools</Text>
-        </Center>
-        <Center
-          {...tabButtonStyle}
-          sx={locationFocus === `commerce` ? {...activeButton} : {}}
-          onClick={() => setLocationFocus(`commerce`)}
-        >
-          <Text>Shop & Eat</Text>
-        </Center>
-      </HStack>
+      {!hideTabsHeader && (
+        <HStack gap={`16px`}>
+          <Center
+            {...tabButtonStyle}
+            sx={locationFocus === `map` ? {...activeButton} : {}}
+            onClick={() => setLocationFocus(`map`)}
+          >
+            <Text>Map</Text>
+          </Center>
+          <Center
+            {...tabButtonStyle}
+            sx={locationFocus === `schools` ? {...activeButton} : {}}
+            onClick={() => setLocationFocus(`schools`)}
+          >
+            <Text>Schools</Text>
+          </Center>
+          <Center
+            {...tabButtonStyle}
+            sx={locationFocus === `commerce` ? {...activeButton} : {}}
+            onClick={() => setLocationFocus(`commerce`)}
+          >
+            <Text>Shop & Eat</Text>
+          </Center>
+        </HStack>
+      )}
       <Box
         position={`relative`}
         border={`1px solid`}
@@ -267,6 +271,7 @@ export const ExpandableMap = memo(function ExpandableMap({
     lat: -3.745,
     lng: -38.523,
   },
+  hideTabsHeader = false,
   ...rest
 }: ExpandableMapProps) {
   const {isLoaded} = useJsApiLoader({
@@ -296,7 +301,6 @@ export const ExpandableMap = memo(function ExpandableMap({
         <MapComponent
           containerStyle={containerStyle}
           location={location}
-          {...rest}
           // onLoad={onLoad}
           // onUnmount={onUnmount}
           setZoom={setZoom}
@@ -306,6 +310,8 @@ export const ExpandableMap = memo(function ExpandableMap({
           isLoaded={isLoaded}
           width={`738px`}
           height={`324px`}
+          hideTabsHeader={hideTabsHeader}
+          {...rest}
         />
       </MotionBox>
       {/* AnimatePresence handles the mounting and unmounting of the ExpandedView */}
@@ -315,7 +321,6 @@ export const ExpandableMap = memo(function ExpandableMap({
             onDismiss={() => setExpand(false)}
             containerStyle={containerStyle}
             location={location}
-            {...rest}
             // onLoad={onLoad}
             // onUnmount={onUnmount}
             setZoom={setZoom}

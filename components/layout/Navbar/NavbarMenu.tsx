@@ -1,10 +1,10 @@
 'use client';
 
-import {HStack, Text, TextProps} from '@chakra-ui/react';
+import {ChakraProps, HStack, Text, TextProps} from '@chakra-ui/react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 
-export const NavbarMenu = ({}) => {
+export const NavbarMenu = ({...rest}:ChakraProps) => {
   const pathname = usePathname();
   console.log(pathname);
 
@@ -50,6 +50,7 @@ export const NavbarMenu = ({}) => {
       letterSpacing={`1%`}
       textAlign={`center`}
       color={`inherit`}
+      {...rest}
     >
       <Text
         as={Link}

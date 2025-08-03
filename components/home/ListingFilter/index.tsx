@@ -6,6 +6,7 @@ import {Dispatch, useEffect, useState} from 'react';
 import {FilterInput} from './FilterInput';
 import {FiChevronDown, FiSearch} from 'react-icons/fi';
 import {BedsIcon} from '@/components/assets/property/amenities';
+import {useRouter} from 'next/navigation';
 
 export const ListingFilter = ({
   stickyNav,
@@ -18,6 +19,7 @@ export const ListingFilter = ({
 
   setExpandNavbar: Dispatch<boolean>;
 }) => {
+  const router = useRouter();
   const [isExpanded, setIsExpanded] = useState(true);
 
   const filterStackStyle: BoxProps = {
@@ -179,7 +181,10 @@ export const ListingFilter = ({
           minW={isExpanded ? `55px` : `35px`}
           bg={`brand_color`}
           borderRadius={`50%`}
-          onClick={handleClick}
+          onClick={() => {
+            handleClick();
+            router.push(`/search`);
+          }}
         >
           <FiSearch fontSize={isExpanded ? `24px` : `18px`} />
         </Center>

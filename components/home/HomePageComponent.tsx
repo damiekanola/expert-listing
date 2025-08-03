@@ -16,7 +16,7 @@ import {SnaggingServiceCard} from './SnaggingServiceCard';
 export function HomePageComponent() {
   const [listingsType, setListingsType] = useState<PropertyOccupationType>('buy');
   const [stickyNav, setStickyNav] = useState(false);
-  const [expandNavbar, setExpandNavbar] = useState(false);
+  const [expandNavbar, setExpandNavbar] = useState(true);
 
   useEffect(() => {
     // Get a reference to the element (replace 'myElement' with your element's ID or selector)

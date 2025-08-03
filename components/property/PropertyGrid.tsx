@@ -8,13 +8,13 @@ import {PropertyOccupationType, PropertyType} from '@/utils/types/property';
 
 const MotionGrid = motion(SimpleGrid);
 
-export const PropertyGrid = ({
-  properties,
-  listingsType,
-}: {
+interface PropertyGridProps {
   properties: PropertyType[];
   listingsType?: PropertyOccupationType;
-}) => {
+  columns?: {base: number; md: number; lg: number};
+}
+
+export const PropertyGrid = ({properties, listingsType, columns}: PropertyGridProps) => {
   // Animation variants for the enter/exit transition
   const itemVariants = {
     initial: {
@@ -48,7 +48,7 @@ export const PropertyGrid = ({
 
   return (
     <AnimatePresence>
-      <MotionGrid columns={{base: 1, md: 2, lg: 3}} gap={`40px 24px`}>
+      <MotionGrid columns={columns || {base: 1, md: 2, lg: 3}} gap={`40px 24px`}>
         {filteredItems.map(data => (
           <PropertyCard key={data.id} data={data} animationVariants={itemVariants} />
         ))}
