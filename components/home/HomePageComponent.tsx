@@ -148,7 +148,7 @@ export function HomePageComponent() {
       <Box p={{base: `20px`, md: `24px 80px`}} minH={`700px`} transition={`.5s`}>
         <PropertyGrid listingsType={listingsType} properties={dummy_properties} />
       </Box>
-      <Box p={{base: `20px`, md: `80px`}} minH={`700px`} transition={`.5s`}>
+      <Box p={{base: `20px`, md: `80px`}} transition={`.5s`}>
         <SnaggingServiceCard />
       </Box>
       <Footer />

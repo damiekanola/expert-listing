@@ -9,6 +9,7 @@ import {PropertyType} from '@/utils/types/property';
 import {Box, Center, Flex, HStack, Stack, Text, VStack} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
 import Image from 'next/image';
+import {useRouter} from 'next/navigation';
 
 const MotionBox = motion(Stack);
 
@@ -19,8 +20,13 @@ export const PropertyCard = ({
   data: PropertyType;
   animationVariants: any;
 }) => {
+  const router = useRouter();
+  const handleClick = () => {
+    router.push(`/property/${data.id}`);
+  };
   return (
     <MotionBox
+      onClick={handleClick}
       w={`100%`}
       gap={`16px`}
       cursor={`pointer`}

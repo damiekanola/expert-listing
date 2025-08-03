@@ -95,7 +95,7 @@ export const SnaggingServiceCard = ({}) => {
             boxShadow={`1px 4px 15px 0px #00000014`}
             transition={`.6s`}
             transform={`translate(-60px)`}
-            _hover={{transform: `translate(0px, 20px)`}}
+            _hover={{transform: `translate(-50px, 10px) scale(1.1)`}}
           >
             <PropertyInspectionIcon />
             <Text>Detailed property inspection reports</Text>
@@ -111,7 +111,7 @@ export const SnaggingServiceCard = ({}) => {
             boxShadow={`1px 4px 15px 0px #00000014`}
             transition={`.6s`}
             transform={`translate(0px)`}
-            _hover={{transform: `translate(-40px, 20px)`}}
+            _hover={{transform: `translate(-10px, 10px) scale(1.1)`}}
           >
             <TransparentPricingIcon />
             <Text>Transparent pricing with no hidden fees</Text>
@@ -127,7 +127,7 @@ export const SnaggingServiceCard = ({}) => {
             boxShadow={`1px 4px 15px 0px #00000014`}
             transition={`.6s`}
             transform={`translate(0px)`}
-            _hover={{transform: `translate(-40px, -20px)`}}
+            _hover={{transform: `translate(-10px, -10px) scale(1.1)`}}
           >
             <CertifiedInspectorsIcon />
             <Text>Expert engineers and certified inspectors</Text>
@@ -143,7 +143,7 @@ export const SnaggingServiceCard = ({}) => {
             boxShadow={`1px 4px 15px 0px #00000014`}
             transition={`.6s`}
             transform={`translate(-60px)`}
-            _hover={{transform: `translate(0px, -20px)`}}
+            _hover={{transform: `translate(-50px, -10px) scale(1.1)`}}
           >
             <EasyBookingIcon />
             <Text>Easy booking and fast turnaround</Text>

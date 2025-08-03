@@ -2,6 +2,13 @@ import {ReactNode} from 'react';
 
 export type DurationType = 'month' | 'year' | 'quarter' | 'night' | 'week';
 export type PropertyOccupationType = 'rent' | 'buy' | 'shortlet';
+export type AmenityType = {
+  type: string;
+  value: string;
+  icon?: ReactNode;
+  image?: string;
+  featured?: boolean;
+};
 
 export interface PropertyType {
   id: number | string;
@@ -11,16 +18,13 @@ export interface PropertyType {
   price: number | string;
   description: string;
   address: string;
-  location?: {
-    longitude: string;
-    latitude: string;
-  };
+  location?: {lng: number; lat: number};
   year_built?: string;
   property_size?: string | number;
   property_type?: string;
   bedrooms?: number;
   bathrooms?: number;
-  amenities: {type: string; value: string; icon?: ReactNode; image?: string; featured?: boolean}[];
+  amenities: AmenityType[];
   stay_duration?: DurationType | DurationType[];
   property_occupation_type: PropertyOccupationType | PropertyOccupationType[];
   developer?: {

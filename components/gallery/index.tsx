@@ -9,7 +9,7 @@ import {FiCamera} from 'react-icons/fi';
 type Image = {
   layoutId?: number;
   src: string;
-  alt: string;
+  alt?: string;
 };
 
 // Define the props for the ExpandedView component
@@ -33,10 +33,10 @@ interface ExpandedBoxProps extends BoxProps {
 
 // Create a motion-enabled Chakra components for the backdrop
 const ExpandedBox: React.FC<ExpandedBoxProps> = Box;
-const MotionBox = motion(ExpandedBox);
-const MotionGrid = motion(SimpleGrid);
-const MotionGridItem = motion(GridItem);
-const MotionButton = motion(Button);
+const MotionBox = motion.create(ExpandedBox);
+const MotionGrid = motion.create(SimpleGrid);
+const MotionGridItem = motion.create(GridItem);
+const MotionButton = motion.create(Button);
 
 const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, images}) => {
   const image = images.find(img => img.layoutId === selectedImageId);

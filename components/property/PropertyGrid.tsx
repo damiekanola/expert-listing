@@ -13,7 +13,7 @@ export const PropertyGrid = ({
   listingsType,
 }: {
   properties: PropertyType[];
-  listingsType: PropertyOccupationType;
+  listingsType?: PropertyOccupationType;
 }) => {
   // Animation variants for the enter/exit transition
   const itemVariants = {

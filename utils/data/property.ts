@@ -1,5 +1,16 @@
-import {PropertyType} from '../types/property';
+import {AmenityType, PropertyType} from '../types/property';
 import {shuffleArray} from '../utility_functions';
+
+export const dummy_amenities: AmenityType[] = [
+  {type: `kitchen`, value: `Fully equipped kitchen`},
+  {type: `pool`, value: `Private swimming pool`},
+  {type: `garden`, value: `Garden & patio`},
+  {type: `garage`, value: `2-car garage`},
+  {type: `smart_home`, value: `Smart home system`},
+  {type: `home_office`, value: `Home office space`},
+  {type: `security`, value: `24/7 security`},
+  {type: `view`, value: `Ocean view`},
+];
 
 export const dummy_property_images = [
   {
@@ -54,16 +65,13 @@ export const dummy_properties: PropertyType[] = [
     description: `Discover luxury and comfort in this beautifully designed 4-bedroom villa, nestled in a quiet and secure neighborhood of Victoria Island. With high ceilings, floor-to-ceiling windows, and a seamless indoor-outdoor flow, this home offers the perfect blend of elegance and functionality.
     The villa features a spacious living area, modern kitchen with island, ensuite bedrooms, private garden, and smart home integration. Ideal for families or professionals looking for upscale coastal living.`,
     address: `Lekki, Lagos`,
-    location: {
-      longitude: `023443`,
-      latitude: `672763`,
-    },
+    location: {lat: -3.745, lng: -38.523},
     year_built: `2023`,
     property_size: `300sqm`,
     property_type: `Villa`,
     bedrooms: 5,
     bathrooms: 3,
-    amenities: [],
+    amenities: shuffleArray(dummy_amenities)?.slice(0, 6),
     stay_duration: `month`,
     property_occupation_type: [`rent`],
     developer: {
@@ -90,16 +98,13 @@ export const dummy_properties: PropertyType[] = [
     description: `Discover luxury and comfort in this beautifully designed 4-bedroom villa, nestled in a quiet and secure neighborhood of Victoria Island. With high ceilings, floor-to-ceiling windows, and a seamless indoor-outdoor flow, this home offers the perfect blend of elegance and functionality.
     The villa features a spacious living area, modern kitchen with island, ensuite bedrooms, private garden, and smart home integration. Ideal for families or professionals looking for upscale coastal living.`,
     address: `Maryland, USA`,
-    location: {
-      longitude: `020382`,
-      latitude: `112345`,
-    },
+    location: {lat: -3.745, lng: -38.523},
     year_built: `2020`,
     property_size: `500sqm`,
     property_type: `Condo`,
     bedrooms: 2,
     bathrooms: 2,
-    amenities: [],
+    amenities: shuffleArray(dummy_amenities)?.slice(0, 4),
     stay_duration: `year`,
     property_occupation_type: [`rent`, 'buy', `shortlet`],
     social_media: {
@@ -118,16 +123,13 @@ export const dummy_properties: PropertyType[] = [
     description: `Discover luxury and comfort in this beautifully designed 4-bedroom villa, nestled in a quiet and secure neighborhood of Victoria Island. With high ceilings, floor-to-ceiling windows, and a seamless indoor-outdoor flow, this home offers the perfect blend of elegance and functionality.
     The villa features a spacious living area, modern kitchen with island, ensuite bedrooms, private garden, and smart home integration. Ideal for families or professionals looking for upscale coastal living.`,
     address: `Cabo`,
-    location: {
-      longitude: `376412`,
-      latitude: `384773`,
-    },
+    location: {lat: -3.745, lng: -38.523},
     year_built: `2017`,
     property_size: `1000sqm`,
     property_type: `Resort`,
     bedrooms: 8,
     bathrooms: 12,
-    amenities: [],
+    amenities: shuffleArray(dummy_amenities)?.slice(0, 8),
     stay_duration: 'night',
     property_occupation_type: [`rent`, 'shortlet'],
     social_media: {
@@ -146,16 +148,13 @@ export const dummy_properties: PropertyType[] = [
     description: `Discover luxury and comfort in this beautifully designed 4-bedroom villa, nestled in a quiet and secure neighborhood of Victoria Island. With high ceilings, floor-to-ceiling windows, and a seamless indoor-outdoor flow, this home offers the perfect blend of elegance and functionality.
     The villa features a spacious living area, modern kitchen with island, ensuite bedrooms, private garden, and smart home integration. Ideal for families or professionals looking for upscale coastal living.`,
     address: `Maldives`,
-    location: {
-      longitude: `837432`,
-      latitude: `003247`,
-    },
+    location: {lat: -3.745, lng: -38.523},
     year_built: `2024`,
     property_size: `250sqm`,
     property_type: `Loft`,
     bedrooms: 2,
     bathrooms: 2,
-    amenities: [],
+    amenities: shuffleArray(dummy_amenities)?.slice(0, 7),
     stay_duration: `year`,
     property_occupation_type: [`rent`, `buy`],
     social_media: {
@@ -174,10 +173,7 @@ export const dummy_properties: PropertyType[] = [
     description: `Discover luxury and comfort in this beautifully designed 4-bedroom villa, nestled in a quiet and secure neighborhood of Victoria Island. With high ceilings, floor-to-ceiling windows, and a seamless indoor-outdoor flow, this home offers the perfect blend of elegance and functionality.
     The villa features a spacious living area, modern kitchen with island, ensuite bedrooms, private garden, and smart home integration. Ideal for families or professionals looking for upscale coastal living.`,
     address: `Lekki, Lagos`,
-    location: {
-      longitude: `111122`,
-      latitude: `432347`,
-    },
+    location: {lat: -3.745, lng: -38.523},
     year_built: `2027`,
     property_size: `325sqm`,
     property_type: `Villa`,
@@ -210,16 +206,13 @@ export const dummy_properties: PropertyType[] = [
     description: `Discover luxury and comfort in this beautifully designed 4-bedroom villa, nestled in a quiet and secure neighborhood of Victoria Island. With high ceilings, floor-to-ceiling windows, and a seamless indoor-outdoor flow, this home offers the perfect blend of elegance and functionality.
     The villa features a spacious living area, modern kitchen with island, ensuite bedrooms, private garden, and smart home integration. Ideal for families or professionals looking for upscale coastal living.`,
     address: `Wuse, Abuja`,
-    location: {
-      longitude: `012832`,
-      latitude: `012321`,
-    },
+    location: {lat: -3.745, lng: -38.523},
     year_built: `2022`,
     property_size: `300sqm`,
     property_type: `Apartment`,
     bedrooms: 1,
     bathrooms: 1,
-    amenities: [],
+    amenities: shuffleArray(dummy_amenities)?.slice(0, 5),
     stay_duration: `month`,
     property_occupation_type: [`buy`],
     developer: {
