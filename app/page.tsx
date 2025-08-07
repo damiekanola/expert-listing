@@ -1,9 +1,5 @@
-import {Center, Text} from '@chakra-ui/react';
+import {HomePageComponent} from '@/components/home/HomePageComponent';
 
 export default function HomePage() {
-  return (
-    <Center minHeight={`100vh`}>
-      <Text>Hi</Text>
-    </Center>
-  );
+  return <HomePageComponent />;
 }

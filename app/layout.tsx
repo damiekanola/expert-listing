@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 
 import './globals.css';
-import {euclidCircularB, neueHaas} from '@/app/style/fonts';
+import {sfPro, sfProRounded, manrope, outfit} from '@/app/style/fonts';
 import {Providers} from '@/app/providers';
 
 export const metadata: Metadata = {
@@ -20,10 +20,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/images/home_hero.png"
+          as="image"
+          type="image/png"
+          fetchPriority="high"
+        />
+      </head>
       <body
-        className={`${neueHaas.variable}
-       ${euclidCircularB.variable}
-       `}
+        className={`${sfPro.variable} ${sfProRounded.variable} ${manrope.variable} ${outfit.variable} ${sfProRounded.className}`}
+        style={{maxWidth: `2000px`, margin: `0 auto`, overflowX: `clip`}}
       >
         <Providers>{children}</Providers>
       </body>
