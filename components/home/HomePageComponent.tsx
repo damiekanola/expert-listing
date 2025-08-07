@@ -124,7 +124,13 @@ export function HomePageComponent() {
             <ListingTypeToggle type={listingsType} setType={setListingsType} />
           </VStack>
         </Center>
-        <Image src={`/images/home_hero.png`} alt="Hero" fill style={{objectFit: `cover`}} />
+        <Image
+          src={`/images/home_hero.png`}
+          alt="Hero"
+          fill
+          style={{objectFit: `cover`}}
+          priority={true}
+        />
         <Center
           flexDir={`column`}
           h={`300px`}
