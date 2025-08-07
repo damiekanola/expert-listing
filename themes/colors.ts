@@ -1,5 +1,5 @@
 export const constant_colors = {
-  company_color: '#A8DC66',
+  brand_color: '#A8DC66',
   Grey: {
     0: '#101828',
     1: '#5A5461',
@@ -42,8 +42,8 @@ export const constant_colors = {
   },
   Green: {
     0: '#18230F',
-    1: '#0C5D56',
-    2: '#22AD1F',
+    1: '#105B48',
+    2: '#176D58',
     3: '#116932',
     4: '#12D8A0',
     5: '#06D001',
