@@ -126,7 +126,7 @@ export const SearchPageComponent = ({}) => {
             <PropertyGrid properties={dummy_properties} columns={{base: 1, md: 2, lg: 2}} showAll />
             <Pagination />
           </Stack>
-          <Stack flex={`2`} position={`sticky`} top={`100px`}>
+          <Stack flex={`2`} position={`sticky`} top={`100px`} zIndex={`3`}>
             <ExpandableMap width={`434px`} height={`660px`} hideTabsHeader />
           </Stack>
         </Flex>

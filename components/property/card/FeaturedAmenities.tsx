@@ -13,7 +13,7 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
       letterSpacing={`2%`}
       gap={`8px`}
     >
-      {property?.bedrooms && (
+      {property?.bedrooms ? (
         <HStack
           p={`9px 12px`}
           gap={`8px`}
@@ -26,8 +26,8 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
             {property?.bedrooms} Bed{property?.bedrooms == 1 ? '' : 's'}
           </Text>
         </HStack>
-      )}
-      {property?.bathrooms && (
+      ) : null}
+      {property?.bathrooms ? (
         <HStack
           p={`9px 12px`}
           gap={`8px`}
@@ -40,8 +40,8 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
             {property?.bathrooms} Bath{property?.bathrooms == 1 ? '' : 's'}
           </Text>
         </HStack>
-      )}
-      {property?.property_size && (
+      ) : null}
+      {property?.property_size ? (
         <HStack
           p={`9px 12px`}
           gap={`8px`}
@@ -52,7 +52,7 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
           <PropertySizeIcon baseColor={`text.3`} />
           <Text>{property?.property_size}</Text>
         </HStack>
-      )}
+      ) : null}
       {property?.amenities?.map(item =>
         !item?.featured ? null : (
           <HStack

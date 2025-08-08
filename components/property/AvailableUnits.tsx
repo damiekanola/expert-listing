@@ -16,7 +16,7 @@ export const AvailableUnits = ({property}: {property: PropertyType}) => {
           key={unit.id}
           gap={`16px`}
           direction={{base: `column`, md: `row`}}
-          align={`center`}
+          align={`stretch`}
           borderRadius={`24px`}
           minH={`240px`}
           border={`1px solid`}
@@ -24,7 +24,7 @@ export const AvailableUnits = ({property}: {property: PropertyType}) => {
         >
           <Center
             position={`relative`}
-            aspectRatio={{base: `4 / 3`, md: `auto`}}
+            aspectRatio={{base: `4 / 3`}}
             w={{base: `100%`, md: `320px`}}
             borderRadius={`16px 0px 0px 16px`}
             overflow={`hidden`}
@@ -43,7 +43,7 @@ export const AvailableUnits = ({property}: {property: PropertyType}) => {
               />
             )}
           </Center>
-          <Stack flex={`1`} gap={`12px`}>
+          <Stack justify={`center`} flex={`1`} gap={`12px`}>
             <Text fontWeight={`700`} fontSize={`24px`} lineHeight={`100%`} letterSpacing={`0%`}>
               {formatToCurrency({amount: unit?.price || 0})}
               {unit?.stay_duration && (
