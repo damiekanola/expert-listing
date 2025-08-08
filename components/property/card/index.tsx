@@ -72,7 +72,7 @@ export const PropertyCard = ({
           <Center w={`100%`} h={`100%`}>
             <ImageSlider
               images={data?.featured_image}
-              height={{base: `480px`, md: `300px`}}
+              height={{base: `480px`, md: `350px`}}
               property_id={data.id}
             />
           </Center>
