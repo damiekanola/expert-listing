@@ -49,12 +49,12 @@ export const SnaggingServiceCard = ({}) => {
           </Heading>
           <Text
             flex={`1`}
-            font-weight={`400`}
-            font-size={`19px`}
-            line-height={`130%`}
-            letter-spacing={`0%`}
+            fontWeight={`400`}
+            fontSize={`19px`}
+            lineHeight={`130%`}
+            letterSpacing={`0%`}
           >
-            For a small fee, our snagging service gives you a detailed inspection of your new home
+            For a small fee, our snagging service gives you a detailed inspection of your new home,
             helping you save time, money, and stress.
           </Text>
           <Button

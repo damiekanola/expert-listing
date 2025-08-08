@@ -32,6 +32,8 @@ export const Navbar = ({
           color={color}
           background={background}
           pb={{base: `20px`, md: `32px`}}
+          borderBottom={`1px solid`}
+          borderColor={`border_color.1`}
         >
           <Box as={Link} href={`/`}>
             <ExpertListingLogo height={`17px`} />
@@ -40,7 +42,7 @@ export const Navbar = ({
           <NavbarMenu />
         </HStack>
       </Flex>
-      {stickyNav && <Box h={`90px`} w={`100%`} />}
+      {stickyNav && <Box h={`100px`} w={`100%`} />}
     </>
   );
 };

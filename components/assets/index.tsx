@@ -258,6 +258,7 @@ export const FacebookOutlineIcon = ({
     </Box>
   );
 };
+
 export const TwitterOutlineIcon = ({
   boxSize = `24px`,
   baseColor = `Grey.15`,
@@ -279,6 +280,39 @@ export const TwitterOutlineIcon = ({
         <path
           d="M13.9418 10.392L21.5363 1.5H19.7363L13.1438 9.2205L7.87578 1.5H1.80078L9.76578 13.176L1.80078 22.5H3.60078L10.5638 14.346L16.1273 22.5H22.2023L13.9418 10.392ZM11.4773 13.278L10.6703 12.1155L4.24878 2.865H7.01328L12.1943 10.3305L13.0013 11.493L19.7378 21.198H16.9733L11.4773 13.278Z"
           fill={firstColor}
+        />
+      </svg>
+    </Box>
+  );
+};
+
+export const CopyIcon = ({
+  boxSize = `20px`,
+  baseColor = `text.2`,
+  color = `text.2`,
+  ...rest
+}: AssetProps) => {
+  const theme = useTheme();
+  const firstColor = get(theme.colors, baseColor, color);
+
+  return (
+    <Box boxSize={boxSize} {...rest}>
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M5 9.16797C5 6.8113 5 5.63214 5.7325 4.90047C6.46417 4.16797 7.64333 4.16797 10 4.16797H12.5C14.8567 4.16797 16.0358 4.16797 16.7675 4.90047C17.5 5.63214 17.5 6.8113 17.5 9.16797V13.3346C17.5 15.6913 17.5 16.8705 16.7675 17.6021C16.0358 18.3346 14.8567 18.3346 12.5 18.3346H10C7.64333 18.3346 6.46417 18.3346 5.7325 17.6021C5 16.8705 5 15.6913 5 13.3346V9.16797Z"
+          stroke={firstColor}
+          strokeWidth="1.125"
+        />
+        <path
+          d="M5 15.8346C4.33696 15.8346 3.70107 15.5712 3.23223 15.1024C2.76339 14.6336 2.5 13.9977 2.5 13.3346V8.33464C2.5 5.19214 2.5 3.62047 3.47667 2.64464C4.45333 1.6688 6.02417 1.66797 9.16667 1.66797H12.5C13.163 1.66797 13.7989 1.93136 14.2678 2.4002C14.7366 2.86904 15 3.50493 15 4.16797"
+          stroke={firstColor}
+          strokeWidth="1.125"
         />
       </svg>
     </Box>

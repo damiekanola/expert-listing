@@ -1,4 +1,4 @@
-import {ShareIcon, WhatsappIcon} from '@/components/assets/property';
+import {ShareIcon} from '@/components/assets/property';
 //prettier-ignore
 import {
   Box, Button, Center, Divider, Flex,
@@ -7,14 +7,14 @@ import {
 import {CloseIcon} from '@chakra-ui/icons';
 import {AnimatePresence, motion} from 'framer-motion';
 import {Dispatch, useState} from 'react';
-import {FacebookOutlineIcon, TwitterOutlineIcon} from '@/components/assets';
+import {CopyIcon, TwitterOutlineIcon} from '@/components/assets';
 import Image from 'next/image';
 import {PropertyType} from '@/utils/types/property';
 import {FeaturedAmenities} from '../card/FeaturedAmenities';
 import {formatToCurrency} from '@/utils/formatting/amount';
 import {LocationIcon} from '@/components/assets/home/filter';
-import {IoMailOutline} from 'react-icons/io5';
-import {FaFacebookMessenger} from 'react-icons/fa6';
+import {IoLogoWhatsapp, IoMailOutline} from 'react-icons/io5';
+import {FaFacebook, FaFacebookMessenger} from 'react-icons/fa6';
 import {PiDotsThreeCircleLight} from 'react-icons/pi';
 import {ImageSlider} from '@/components/gallery/ImageSlider';
 
@@ -29,12 +29,12 @@ const ExpandedShareView = ({
   property: PropertyType;
 }) => {
   const share_methods = [
-    {icon: <TwitterOutlineIcon boxSize={`20px`} baseColor={`text.2`} />, text: `Copy Link`},
+    {icon: <CopyIcon />, text: `Copy Link`},
     {icon: <IoMailOutline fontSize={`20px`} />, text: `Email`},
     {icon: <TwitterOutlineIcon boxSize={`20px`} baseColor={`text.2`} />, text: `Twitter/X`},
-    {icon: <FacebookOutlineIcon boxSize={`20px`} baseColor={`text.2`} />, text: `Facebook`},
-    {icon: <WhatsappIcon boxSize={`20px`} baseColor={`Green.2`} />, text: `WhatsApp`},
-    {icon: <FaFacebookMessenger fontSize={`20px`} />, text: `Messenger`},
+    {icon: <FaFacebook fontSize={`20px`} color="#1877F2" />, text: `Facebook`},
+    {icon: <IoLogoWhatsapp fontSize={`20px`} color="#25D366" />, text: `WhatsApp`},
+    {icon: <FaFacebookMessenger fontSize={`20px`} color="#168AFF" />, text: `Messenger`},
     {icon: <PiDotsThreeCircleLight fontSize={`20px`} />, text: `More Variants`},
   ];
   return (
