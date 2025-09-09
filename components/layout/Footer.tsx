@@ -59,7 +59,7 @@ export const Footer = ({}) => {
         >
           <Text fontSize="16px" fontWeight="400" color="#798070">
             <Text as="span">By using this site you agree to our <Text as={Link} textDecoration="underline" href="/" _hover={{ color: "#FFFFFF" }}>Terms of service</Text>, <Text as={Link} href="/" textDecoration="underline" _hover={{ color: "#FFFFFF" }}>Privacy policy</Text> and <Text as={Link} textDecoration="underline" href="/" _hover={{ color: "#FFFFFF" }}>Cookies.</Text></Text><Box as="br" />
-            <Text as="span">Recommendations may use your activity to personalize results. Listings, availability and prices may change; restrictions may apply. Verification and inspections are informational only and not guarantees. Expert Listing is not a broker or party to transactions. External links are third-party; we're not responsible for their content. Payments are processed by third-party providers; review their terms/fees.</Text>
+            <Text as="span">{`Recommendations may use your activity to personalize results. Listings, availability and prices may change; restrictions may apply. Verification and inspections are informational only and not guarantees. Expert Listing is not a broker or party to transactions. External links are third-party; we're not responsible for their content. Payments are processed by third-party providers; review their terms/fees.`}</Text>
           </Text>
           <Flex
             width="100%"

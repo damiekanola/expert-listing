@@ -57,6 +57,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
                 setResults(transformedResults);
                 setIsSugOpen(true);
             } catch (error) {
+                console.log((error as Error).message);
                 setResults([]);
                 setIsSugOpen(false);
             }

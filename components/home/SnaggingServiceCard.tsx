@@ -77,7 +77,7 @@ export const SnaggingServiceCard = ({}) => {
               letterSpacing={`0%`}
             >
               <Text>Professional property snagging that catches defects developers hope</Text>
-              <Text>you'll miss, ensuring your dream home meets the highest quality</Text>
+              <Text>{`you'll miss, ensuring your dream home meets the highest quality`}</Text>
               <Text>standards.</Text>
             </Text>
           </VStack>
@@ -102,7 +102,7 @@ export const SnaggingServiceCard = ({}) => {
           <Box position="relative" width="100%" height="100%">
             {
               SNAGS.map(({ title, image, styling }) => (
-                <HStack padding="5px 15px" bg="#E8FECB" borderRadius="8px" gap="6px" height="44px" position="absolute" {...styling}>
+                <HStack key={title} padding="5px 15px" bg="#E8FECB" borderRadius="8px" gap="6px" height="44px" position="absolute" {...styling}>
                   <ChakraImage src={image} width="30px" height="30px" objectFit="contain" />
                   <Text color="Green.2" fontSize="22.31px" fontWeight="600" whiteSpace="nowrap">{title}</Text>
                 </HStack>

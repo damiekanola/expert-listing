@@ -41,7 +41,7 @@ const BASE_URL = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1"
 export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
   const [isReadingMore, setIsReadingMore] = useState(false);
 
-  const { isLoading, isError, data: property } = useQuery<PropertyMoreType>({
+  const { isLoading, data: property } = useQuery<PropertyMoreType>({
     queryKey: ["listing_details"],
     queryFn: async function () {
       try {
@@ -54,7 +54,7 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
     }
   });
 
-  const { isLoading: isLoadingSimilarPropertiesLoading, isError: isFetchingSimilarPropertiesError, data: similarPropertiesData } = useQuery<{results: PropertyType[]}>({
+  const { isLoading: isLoadingSimilarPropertiesLoading, data: similarPropertiesData } = useQuery<{results: PropertyType[]}>({
     queryKey: ["similar_listing_details"],
     queryFn: async function () {
       try {

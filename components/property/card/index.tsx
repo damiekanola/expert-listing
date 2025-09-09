@@ -1,11 +1,10 @@
 'use client';
 
-import {VerifiedIcon} from '@/components/assets';
 import {LocationIcon} from '@/components/assets/home/filter';
 import {formatToCurrency} from '@/utils/formatting/amount';
 import {dateOrTimeAgo} from '@/utils/formatting/date';
 import {PropertyType} from '@/utils/types/property';
-import {Box, Center, Flex, HStack, Stack, Text, VStack} from '@chakra-ui/react';
+import {Box, Center, Flex, HStack, Stack, Text} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
 import Image from 'next/image';
 import {useRouter} from 'next/navigation';

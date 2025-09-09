@@ -7,7 +7,7 @@ export const customerContext = createContext<{
     changeCustomerType: (value: PropertyOccupationType) => void;
 }>({
     type: "buy",
-    changeCustomerType: (value: string) => null
+    changeCustomerType: () => null
 });
 
 export function CustomerContextProvider ({ children }: { children: React.ReactNode }) {

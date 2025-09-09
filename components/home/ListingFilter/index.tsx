@@ -97,7 +97,7 @@ export const ListingsFilterWithoutSuspense = () => {
 
     const query = Object
       .entries(values)
-      .filter(([_, value]) => Boolean(value))
+      .filter(([key, value]) => Boolean(key) && Boolean(value))
       .map(formatObjectEntriesToQuery)
       .join("&");
     router.push(`/search?${query}`);

@@ -1,6 +1,4 @@
-import {dummy_properties} from '@/utils/data/property';
 import {PropertyType} from '@/utils/types/property';
-import {shuffleArray} from '@/utils/utility_functions';
 import {Box, Button,  Heading, HStack, Stack} from '@chakra-ui/react';
 import { ListingsCarousel } from '../home/TrendingProperties';
 import { HiArrowLeft, HiArrowRight } from 'react-icons/hi';

@@ -7,7 +7,14 @@ import Link from "next/link";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { LiaAngleLeftSolid, LiaAngleRightSolid } from "react-icons/lia";
 
-const FILTERS_1 = [
+type FilterType = {
+    title: string;
+    isFullRow: boolean;
+    image: string;
+    filter: string;
+};
+
+const FILTERS_1: FilterType[][][] = [
     [
         [
             {
@@ -218,19 +225,17 @@ export function ListingsYoullLove() {
 
 const MotionBox = motion(Grid)
 
-function FiltersGrid({ translateX, filterItems }: { filterItems: any[], translateX: number }) {
+function FiltersGrid({ translateX, filterItems }: { filterItems: FilterType[][][], translateX: number }) {
     
     return (
         <Box as="div" width="100%" overflow="hidden" display="flex" gap="12px">
             {
-                filterItems.map((filters) => (
-                    <MotionBox animate={{ translateX }} minWidth="100%" height="480px" gridTemplateColumns="repeat(4, 1fr)" gap="12px">
+                filterItems.map((filters, index) => (
+                    <MotionBox key={index} animate={{ translateX }} minWidth="100%" height="480px" gridTemplateColumns="repeat(4, 1fr)" gap="12px">
                         {
-                            // @ts-ignore
-                            filters.map((filtersContainer, index) => (
-                                <GridItem className="filter-card" key={Math.random() + index} gap="12px" display="flex" flexDirection="column">
+                            filters.map((filtersContainer, index2) => (
+                                <GridItem className="filter-card" key={index2} gap="12px" display="flex" flexDirection="column">
                                     {
-                                        // @ts-ignore
                                         filtersContainer.map(({ title, filter, image }) => (
                                             <Box
                                                 key={title}

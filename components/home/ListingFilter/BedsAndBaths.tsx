@@ -117,7 +117,7 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
                     <VStack alignItems="flex-start" gap="16px" width="100%" padding='20px 16px'>
                         {
                             FILTERS.map(({ title, description, name, values }) => (
-                                <VStack gap="16px" alignItems="flex-start" width="100%">
+                                <VStack key={title} gap="16px" alignItems="flex-start" width="100%">
                                     <HStack width="100%" flexWrap="wrap" justifyContent="flex-start" gap="10px">
                                         <Text fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">{title}</Text>
                                         <Text whiteSpace="nowrap" fontSize="13px" lineHeight="150%" color="#A1A1AA">{description}</Text>
@@ -126,6 +126,7 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
                                         {
                                             values.map(({ text, value, id }) => (
                                                 <Box
+                                                    key={text}
                                                     position="relative" 
                                                     flex="1"
                                                     _first={{ '&::before': { opacity: 0} }}
