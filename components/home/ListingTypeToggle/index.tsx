@@ -3,10 +3,9 @@
 import {PropertyOccupationType} from '@/utils/types/property';
 import {Box, Center, HStack, Text} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
-import {Dispatch} from 'react';
 
 interface ListingTypeToggle {
-  setType: Dispatch<PropertyOccupationType>;
+  setType: (value: PropertyOccupationType) => void;
   type: string;
 }
 
