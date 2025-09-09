@@ -28,8 +28,13 @@ export const PropertyCard = ({
   return (
     <MotionBox
       onClick={handleClick}
+      gap="0"
       w={`100%`}
-      gap={`16px`}
+      bg="background.2"
+      borderRadius="16px"
+      border="1px solid"
+      borderColor="border_color.1"
+      overflow="hidden"
       cursor={`pointer`}
       layoutId={`card-${data.id}`} // Define the animation properties
       variants={animationVariants}
@@ -39,63 +44,65 @@ export const PropertyCard = ({
       layout // This enables smooth layout transitions when other items are removed
     >
       <Center
-        position={`relative`}
-        aspectRatio={`411 / 275`}
-        width={`100%`}
-        borderRadius={`16px`}
-        overflow={`hidden`}
+        position="relative"
+        height="257px"
+        overflow="hidden"
+        width="100%"
       >
         <HStack
           position={`absolute`}
           top={`0px`}
           left={`0px`}
-          w={`100%`}
-          h={`62px`}
-          background={`linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)`}
-          zIndex={`1`}
-          p={`24px 24px 12px`}
-          color={`#ffffff`}
+          w="100%"
+          h="100%"
+          background="linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 30%)"
+          zIndex="2"
+          p="16px 16px 12px"
+          color="#ffffff"
+          alignItems="flex-start"
         >
-          <Box
-            p={`7.5px 8px`}
+          <Center
+            px="8px"
+            height="24px"
             fontWeight={`500`}
             fontSize={`13px`}
             lineHeight={`100%`}
             letterSpacing={`2%`}
             background={`#0000007A`}
             borderRadius={`full`}
+            width="fit-content"
           >
-            Listed {dateOrTimeAgo(data?.date_created?.toUTCString())}
-          </Box>
+            Listed {dateOrTimeAgo(data?.created_at)}
+          </Center>
         </HStack>
-        {Array.isArray(data?.featured_image) ? (
+        {data?.photos?.length > 1 ? (
           <Center w={`100%`} h={`100%`}>
             <ImageSlider
-              images={data?.featured_image}
+              images={data?.photos}
               height={{base: `480px`, md: `350px`}}
               property_id={data.id}
             />
           </Center>
         ) : (
           <Image
-            src={data?.featured_image.src}
-            alt={data?.featured_image.src}
+            src={data?.photos?.[0]}
+            alt={`${data?.name} image`}
             fill
             style={{objectFit: `cover`}}
           />
         )}
       </Center>
-      <Flex direction={`column`} gap={`16px`}>
+      <Flex direction={`column`} gap="12px" p="16px">
         <Stack gap={`8px`}>
           <Text fontWeight={`700`} fontSize={`24px`} lineHeight={`140%`} letterSpacing={`0%`}>
-            {formatToCurrency({amount: data?.price || 0})}
+            {formatToCurrency({currency: data?.currency, amount: data?.price || 0})}{!data?.single_unit ? '+' : ''}
             {data?.stay_duration && (
               <Box
                 as={`span`}
                 color={`#52525B`}
                 fontWeight={`400`}
                 fontSize={`18px`}
-              >{`/${data?.stay_duration}`}</Box>
+              >{` per ${data?.stay_duration}`}</Box>
             )}
           </Text>
           <HStack color={`text.3`} gap={`10px`}>
@@ -106,7 +113,7 @@ export const PropertyCard = ({
           </HStack>
         </Stack>
         <FeaturedAmenities property={data} />
-        {data?.developer && (
+        {/* {data?.developer && (
           <HStack gap={`6px`}>
             <VStack
               borderRadius={`50%`}
@@ -142,7 +149,7 @@ export const PropertyCard = ({
               Direct to Developer
             </Text>
           </HStack>
-        )}
+        )} */}
       </Flex>
     </MotionBox>
   );
