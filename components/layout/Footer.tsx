@@ -72,11 +72,12 @@ export const Footer = ({}) => {
               {
                 [
                   {Icon: InstagramOutlineIcon, title: "Instagram", href: "/"},
-                  {Icon: LinkedInOutlineIcon, title: "Instagram", href: "/"},
-                  {Icon: FacebookOutlineIcon, title: "Instagram", href: "/"},
-                  {Icon: TwitterOutlineIcon, title: "Instagram", href: "/"},
+                  {Icon: LinkedInOutlineIcon, title: "LinkedIn", href: "/"},
+                  {Icon: FacebookOutlineIcon, title: "Facebook", href: "/"},
+                  {Icon: TwitterOutlineIcon, title: "Twitter", href: "/"},
                 ].map(({ Icon, title, href }) => (
                   <Center
+                    key={title}
                     as={Link}
                     title={title}
                     href={href}

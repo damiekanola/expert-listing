@@ -70,7 +70,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
         // handleAddress(value);
         setInputValue(value)
         fetchSuggestions(value);
-        if (!value) removeLocation
+        if (!value) removeLocation();
     };
 
     const handleSuggestionClick = (place: PlacePrediction) => {

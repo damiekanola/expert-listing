@@ -177,7 +177,6 @@ function ListingsAndMap({ filters, listingsRef, isLoading, properties }: {listin
               Boolean(properties?.length) ?
                 <Box display="flex" flexDirection="column" gap="8px">
                   {
-                    // @ts-ignore
                     properties?.map((data) => (
                       <Box key={data.id} width="100%">
                         <SearchListingCard data={data} />
