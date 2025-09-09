@@ -1,67 +1,58 @@
 import {dummy_properties} from '@/utils/data/property';
-import {formatToCurrency} from '@/utils/formatting/amount';
 import {PropertyType} from '@/utils/types/property';
 import {shuffleArray} from '@/utils/utility_functions';
-import {Box, Center, Flex, Stack, Text} from '@chakra-ui/react';
-import Image from 'next/image';
-import {FeaturedAmenities} from './card/FeaturedAmenities';
-import {ImageSlider} from '../gallery/ImageSlider';
+import {Box, Button,  Heading, HStack, Stack} from '@chakra-ui/react';
+import { ListingsCarousel } from '../home/TrendingProperties';
+import { HiArrowLeft, HiArrowRight } from 'react-icons/hi';
+import { useEffect, useMemo, useState } from 'react';
 
-export const AvailableUnits = ({property}: {property: PropertyType}) => {
-  const units = shuffleArray(dummy_properties?.filter(el => el.id !== property?.id)).slice(0, 2);
+export const AvailableUnits = ({properties}: {properties?: PropertyType[]}) => {
+  const [pages, setPages] = useState<number[]>([]);
+  const [page, setPage] = useState(0);
+  const translateX = useMemo(() => pages[page], [page, pages]);
+  
+  const nextPage = () => {
+      if (page < (pages.length - 1)) setPage(page + 1);
+  };
+  const prevPage = () => {
+      if (page > 0) setPage(page - 1);
+  }
+
+  useEffect(() => {
+    const container = document.getElementById('property-cards-container');
+    const propertyCardsElement = document.getElementById("property-cards");
+
+    if (!container || !propertyCardsElement) return;
+
+    const containerWidth = container.offsetWidth;
+    const propertiesWidth = propertyCardsElement.offsetWidth;
+
+    if (propertiesWidth <= containerWidth) return;
+    const widths = Array.from({ length: Math.ceil(propertiesWidth / containerWidth) }, () => containerWidth);
+    widths[widths.length - 1] = propertiesWidth % containerWidth || containerWidth;
+    widths[0] = 0;
+    
+    const newPages = widths.reduce((arr, a, i) => [...arr, -a + arr[i]], [0]).slice(1, );
+    setPages(newPages);
+
+  }, [properties]);
+
   return (
-    <Stack gap={`24px`}>
-      {units?.map(unit => (
-        <Flex
-          key={unit.id}
-          gap={`16px`}
-          direction={{base: `column`, md: `row`}}
-          align={`stretch`}
-          borderRadius={`24px`}
-          minH={`240px`}
-          border={`1px solid`}
-          borderColor={`border_color.1`}
-        >
-          <Center
-            position={`relative`}
-            aspectRatio={{base: `4 / 3`}}
-            w={{base: `100%`, md: `320px`}}
-            borderRadius={`16px 0px 0px 16px`}
-            overflow={`hidden`}
-            h={{base: `auto`, md: `100%`}}
-          >
-            {Array.isArray(unit?.featured_image) ? (
-              <Center w={`100%`} h={`100%`}>
-                <ImageSlider images={unit?.featured_image} height={`300px`} property_id={unit.id} />
-              </Center>
-            ) : (
-              <Image
-                src={unit?.featured_image.src}
-                alt={unit?.featured_image.src}
-                fill
-                style={{objectFit: `cover`}}
-              />
-            )}
-          </Center>
-          <Stack justify={`center`} flex={`1`} gap={`12px`}>
-            <Text fontWeight={`700`} fontSize={`24px`} lineHeight={`100%`} letterSpacing={`0%`}>
-              {formatToCurrency({amount: unit?.price || 0})}
-              {unit?.stay_duration && (
-                <Box
-                  as={`span`}
-                  color={`text.3`}
-                  fontWeight={`400`}
-                  fontSize={`18px`}
-                >{`/${unit?.stay_duration}`}</Box>
-              )}
-            </Text>
-            <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`100%`} letterSpacing={`0%`}>
-              {unit?.property_name}
-            </Text>
-            <FeaturedAmenities property={unit} />
-          </Stack>
-        </Flex>
-      ))}
+    <Stack rounded="16px" mb="40px" gap="40px" border="1px solid" borderColor="border_color.1" bg="background.2">
+      <Box width="100%" px="24px">
+        <Heading width="100%" py="24px" fontSize="28px" fontWeight="600" color="#1E1E1E" lineHeight="130%" borderBottom="1px solid" borderColor="border_color.1" letterSpacing={`0%`}>
+          Available Units
+        </Heading>
+      </Box>
+      <ListingsCarousel properties={properties} translateX={translateX} wrapperStyling={{ px: "24px", gap: "16px" }} cardStyling={{ minWidth: "372px" }} />
+      <HStack px="24px" pb="40px" width="100%" justifyContent="flex-end" gap="8px">
+        <Button onClick={prevPage} variant="unstyled" width="52px" height="52px" display="flex" alignItems="center" justifyContent="center" rounded="full" border="1px solid" borderColor="border_color.1">
+          <HiArrowLeft size={20} />
+        </Button>
+        <Button onClick={nextPage} variant="unstyled" width="52px" height="52px" display="flex" alignItems="center" justifyContent="center" rounded="full" border="1px solid" borderColor="border_color.1">
+          <HiArrowRight size={20} />
+        </Button>
+      </HStack>
     </Stack>
   );
 };
