@@ -29,6 +29,7 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice }: { pri
     const [finalValue, setFinalValue] = useState({ min: 0, max: 0 });
 
     const { minValue, maxValue } = useMemo(() => formatPricesFilter(initialValue), [initialValue]);
+    console.log(minValue, maxValue);
 
     const choosePrice = (value: number, key: string) => {
         const newValue = key === "min" ?
@@ -38,7 +39,9 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice }: { pri
     }
     const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
         if (!event.target) return;
-        setInitialValue((prev) => ({ ...prev, [event.target.name]: Math.abs(Number(event.target.value)) }));
+        
+        const numberValue = !isNaN(parseFloat(event.target.value)) ? parseFloat(event.target.value.replace(/[^0-9.]/g, '')) : 0;
+        setInitialValue((prev) => ({ ...prev, [event.target.name]: Math.abs(numberValue) }));
     };
     const handleBlur: React.FocusEventHandler<HTMLInputElement> = (event) => {
         if (!event.target) return;
@@ -116,7 +119,7 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice }: { pri
                             <HStack justifyContent="stretch" alignItems="center" gap="8px">
                                 <Input 
                                     variant="unstyled" 
-                                    type="number" 
+                                    type="text" 
                                     name="min"
                                     value={minValue}
                                     onChange={handleChange}
@@ -138,7 +141,7 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice }: { pri
                                 <Box width="12px" height="1px" border="0" outline="0" bg="border_color.1" />
                                 <Input 
                                     variant="unstyled" 
-                                    type="number" 
+                                    type="text" 
                                     name="max"
                                     value={maxValue}
                                     onChange={handleChange}
