@@ -7,7 +7,7 @@ const ITEMS = [
         title: "Map - powered property discovery",
         description: "Explore listings geographically with Google Maps integration",
         backgroundColor: "Green.2",
-        textColor: "#FFFFFF",
+        textColor: "White",
         images: [
             {
                 src: "/images/home-snagging/snagging-image-1.png",
@@ -69,7 +69,7 @@ const ITEMS = [
     {
         title: "Connect with verified skilled professionals",
         description: "Access skilled workers, architects, and engineers for your projects",
-        backgroundColor: "#BDE58A",
+        backgroundColor: "Green.14",
         textColor: "#04261E",
         Component: AnimatedImage,
         images: [
@@ -90,7 +90,7 @@ export default function WhyExpertListing() {
 
     return (
         <Box width="100%" padding="80px" paddingBottom="111.1px" bg="#FDFFFA">
-            <VStack width="100%" maxWidth="1360px" gap="64px" alignItems="flex-start">
+            <VStack width="100%" maxWidth="1360px" mx="auto" gap="64px" alignItems="flex-start">
                 <VStack alignItems="justify-centent">
                     <Heading color="Gray.2" fontSize="48px" fontWeight="600">Why Expert Listing?</Heading>
                 </VStack>
@@ -122,7 +122,7 @@ export default function WhyExpertListing() {
                                     {
                                         Component ?
                                             <Component /> :
-                                            <VStack width="100%" alignItems="flex-start" gap="23.06px">
+                                            <VStack width="100%" height="282.65px" alignItems="flex-start" gap="23.06px">
                                                 {
                                                     images.map(({ src, alt, styling }) => (
                                                         <Image key={src} src={src} alt={alt} {...styling} />
@@ -227,14 +227,18 @@ function AnimatedImage() {
 
 function Card({ image, name, role, rating, noOfRatings }: { image: string; name: string; role: string; rating: number; noOfRatings: string; }) {
     return (
-        <Box width="100%" rounded="20px" bg="#FFFFFF" border="1px solid" borderColor="border_color.1">
+        <Box width="100%" rounded="20px" bg="White" border="1px solid" borderColor="border_color.1">
             <HStack gap="13px" height="84px" px="16px" width="100%" alignItems="center">
                 <Box pt="10px" height="100%">
-                    <Image src={image} width="44.94px" height="44.94px" objectFit="cover" rounded="full" alt="image" />
+                    <Image src={image} minWidth="44.94px" height="44.94px" objectFit="cover" rounded="full" alt="image" />
                 </Box>
                 <VStack flex="1" alignItems="flex-start" justifyContent="center" height="100%" gap="10px">
-                    <Text fontSize="15.99px" fontWeight="600" color="Grey.2" lineHeight="100%">{name}</Text>
-                    <Text fontSize="13.98px" fontWeight="400" color="Grey.20" lineHeight="100%">{role}</Text>
+                    <Box height="15.99px" width="100%" position="relative">
+                        <Text position="absolute" top="0" left="0" isTruncated width="100%" height="100%" fontSize="15.99px" fontWeight="600" color="Grey.2" lineHeight="100%">{name}</Text>
+                    </Box>
+                    <Box height="15.99px" width="100%" position="relative">
+                        <Text position="absolute" top="0" left="0" isTruncated width="100%" height="100%" fontSize="13.98px" fontWeight="400" color="Grey.20" lineHeight="100%">{role}</Text>
+                    </Box>
                     <HStack justifyContent="flex-start" gap="4px">
                         <Text fontSize="13.98px" fontWeight="400" color="Grey.20" lineHeight="100%">{rating}</Text>
                         <Image src="/images/home/stars.png" alt="Stars" width="auto" height="14px" objectFit="contain" />
