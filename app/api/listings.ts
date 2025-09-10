@@ -38,3 +38,23 @@ export async function fetchListingsWithFitlers (pageParam: any, filters: { [key:
         throw error
     }
 };
+
+export async function fetchListingDetails (propertyId: string) {
+    try {
+        const url = `${BASE_URL}/listings/customer/listings/${propertyId}/`;
+        const result = await axios.get(url);
+        return result.data
+    } catch (error) {
+        console.error((error as Error).message);
+    }
+};
+
+export async function fetchSimilarlistings (propertyId: string) {
+    try {
+        const url = `${BASE_URL}/listings/customer/listings/${propertyId}/similar/`;
+        const result = await axios.get(url);
+        return result.data
+    } catch (error) {
+        console.error((error as Error).message);
+    }
+};
