@@ -16,7 +16,6 @@ import {
   Text,
   VStack,
 } from '@chakra-ui/react';
-import {BsPatchCheck} from "react-icons/bs";
 import {PropertyMoreType, PropertyType} from '@/utils/types/property';
 import {Gallery} from '../gallery';
 import {Footer} from '../layout/Footer';
@@ -33,38 +32,22 @@ import MyMap from '../map/map2';
 import { AvailableUnits } from './AvailableUnits';
 import { Reviews } from './Reviews';
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
 import { useState } from 'react';
+import ListingAmenities from './ListingAmenities';
+import { fetchListingDetails } from '@/app/api/listings';
 
-const BASE_URL = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1"
 
 export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
   const [isReadingMore, setIsReadingMore] = useState(false);
 
   const { isLoading, data: property } = useQuery<PropertyMoreType>({
     queryKey: ["listing_details"],
-    queryFn: async function () {
-      try {
-        const url = `${BASE_URL}/listings/customer/listings/${propertyId}/`;
-        const result = await axios.get(url);
-        return result.data
-      } catch (error) {
-        console.error((error as Error).message);
-      }
-    }
+    queryFn: () => fetchListingDetails(propertyId)
   });
 
   const { isLoading: isLoadingSimilarPropertiesLoading, data: similarPropertiesData } = useQuery<{results: PropertyType[]}>({
     queryKey: ["similar_listing_details"],
-    queryFn: async function () {
-      try {
-        const url = `${BASE_URL}/listings/customer/listings/${propertyId}/similar/`;
-        const result = await axios.get(url);
-        return result.data
-      } catch (error) {
-        console.error((error as Error).message);
-      }
-    }
+    queryFn: () => fetchListingDetails(propertyId)
   });
 
   if (isLoading) return (
@@ -165,62 +148,7 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
               </Grid>
               <VStack width="100%" gap="24px" alignItems="flex-start">
                 <Heading fontSize="19px" fontWeight="600" color="#1E1E1E">{`What's Special?`}</Heading>
-                <Grid gridTemplateColumns="repeat(2, 1fr)" width="100%" columnGap="20px" rowGap="24px">
-                  {
-                    property?.amenities?.map((value) => (
-                      <GridItem key={value} gap="8px" display="flex" justifyContent="flex-start" alignItems="center" color="Grey.20">
-                        {
-                          /kitchen|pool|garden|parking|security|view|home-office/.test(value) ?
-                            <Image 
-                              src={
-                                value === 'kitchen' ?
-                                  "/images/icons/utensils.svg" :
-                                  value === 'pool' ?
-                                    "/images/icons/pool.svg" :
-                                    value === 'garden' ?
-                                      "/images/icons/flower.svg" :
-                                      value === "parking" ?
-                                        "/images/icons/car-sign.svg" :
-                                        value === "security" ?
-                                          "/images/icons/security.svg" :
-                                          value === "view" ?
-                                            "/images/icons/water.svg" :
-                                            value === "home_office" ?
-                                              "/images/icons/chair.svg" :
-                                              "/images/icons/home-smart.svg"
-                              } 
-                              alt={`${value} icon`} 
-                              width={20} 
-                              height={20} 
-                              objectFit="contain" 
-                            /> :
-                            <BsPatchCheck size={20} width="20px" />
-                        }
-                        <Text color="Grey.20" fontSize="16px" fontWeight="400" lineHeight="140%">
-                          {
-                            value === 'kitchen' ?
-                              "Fully equipped kitchen" :
-                              value === 'pool' ?
-                                "Private swimming pool" :
-                                value === 'garden' ?
-                                  "Garden & patio" :
-                                  value === "parking" ?
-                                    "Parking garage available" :
-                                    value === "security" ?
-                                      "Smart home system" :
-                                      value === "view" ?
-                                        "Home office space" :
-                                        value === "home_office" ?
-                                          "24/7 security" :
-                                          value === "smart_home" ?
-                                            "Smart home system" :
-                                            `${value.substring(0, 1).toUpperCase()}${value.substring(1,)} available`
-                          }
-                        </Text>
-                      </GridItem>
-                    ))
-                  }
-                </Grid>
+                <ListingAmenities amenities={property?.amenities} />
               </VStack>
               <Box>
                 <Text fontSize="16px" color="Grey.20">Want to make this listing better? <Text as="span" color="Green.2">Click here</Text> to suggest an edit. If it&apos;s yours, <Text as="span" color="Green.2">claim it now</Text>.</Text>
@@ -231,7 +159,7 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
                 <AvailableUnits properties={property?.units?.map((item) => ({ ...item, address: property.address, single_unit: true }))} /> :
                 null
             }
-            <HStack mb="40px" width="100%" position="relative" minHeight="180px" justifyContent="flex-start" alignItems="stretch" gap="24px" rounded="16px" overflow="hidden" bg="Green.2" color="#FFFFFF">
+            <HStack mb="40px" width="100%" position="relative" minHeight="180px" justifyContent="flex-start" alignItems="stretch" gap="24px" rounded="16px" overflow="hidden" bg="Green.2" color="White">
               <Image width={80} height={80} src="/images/snagging/bg1.png" alt="Snagging backdrop"  style={{ position: "absolute", top: "0", right: "0", width: "auto", height: "auto" }} />
               <Image width={80} height={80} src="/images/snagging/bg2.png" alt="Snagging backdrop"  style={{ position: "absolute", bottom: "0", right: "0", width: "auto", height: "auto" }} />
               <Box position="relative" flex="1" maxWidth="268px" minHeight="180px">
