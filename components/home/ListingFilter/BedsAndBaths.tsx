@@ -185,7 +185,7 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
                         }
                     </VStack>
                     <Box width="100%" padding="0 16px 12px">
-                        <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="#FFFFFF" rounded="full">
+                        <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="White" rounded="full">
                             <Text fontSize="16px" fontWeight="500">Apply Filter</Text>
                         </PopoverCloseButton>
                     </Box>

@@ -94,7 +94,7 @@ export default function ListingTypeFilter({ value, selectListingTypes }: { value
                         </List>
                     </VStack>
                     <Box width="100%" padding="12px 16px">
-                        <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="#FFFFFF" rounded="full">
+                        <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="White" rounded="full">
                             <Text fontSize="16px" fontWeight="500">Apply Filter</Text>
                         </PopoverCloseButton>
                     </Box>

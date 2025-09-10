@@ -36,17 +36,17 @@ export const ListingTypeToggle = ({type, setType}: ListingTypeToggle) => {
             height: `100%`,
             width: `100px`,
             borderRadius: `999px`,
-            background: `#FFFFFF`,
+            background: `White`,
           }}
           layout
         ></motion.div>
 
-        <Center h={`100%`} flex={`1`} onClick={() => setType(`buy`)}>
+        <Center role="button" h={`100%`} flex={`1`} onClick={() => setType(`buy`)}>
           <Text position={`relative`} zIndex={`1`}>
             Buy
           </Text>
         </Center>
-        <Center h={`100%`} flex={`1`} onClick={() => setType(`rent`)}>
+        <Center role="button" h={`100%`} flex={`1`} onClick={() => setType(`rent`)}>
           <Text position={`relative`} zIndex={`1`}>
             Rent
           </Text>

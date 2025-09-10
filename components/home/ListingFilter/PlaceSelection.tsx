@@ -16,7 +16,7 @@ interface AddressAutocompleteProps {
     removeLocation: () => void;
     coordinates?: { lat: number; lng: number } | null;
     inputValue: string;
-    setInputValue: React.Dispatch<React.SetStateAction<any>>;
+    setInputValue: React.Dispatch<string>;
 }
 
 const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
@@ -26,6 +26,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
     onPlaceSelect,
     removeLocation
 }) => {
+    const [error, setError] = useState("");
     const [results, setResults] = useState<PlacePrediction[]>([]);
     const [isSugOpen, setIsSugOpen] = useState(false);
     const placesLibrary = useMapsLibrary('places');
@@ -57,7 +58,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
                 setResults(transformedResults);
                 setIsSugOpen(true);
             } catch (error) {
-                console.log((error as Error).message);
+                setError((error as Error).message);
                 setResults([]);
                 setIsSugOpen(false);
             }
@@ -126,6 +127,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
                 overflowY="auto"
                 bg="background.2"
                 shadow="lg"
+                display={error ? "none" : "block"}
                 pointerEvents={isSugOpen ? 'initial' : 'none'}
                 opacity={isSugOpen ? 1 : 0}
                 transform={`translateY(${isSugOpen ? '0px' : '10px'})`}

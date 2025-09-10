@@ -10,7 +10,7 @@ import BedsAndBathsFilter from './BedsAndBaths';
 import PriceFilter from './Price';
 import { FiSearch } from 'react-icons/fi';
 import { useGetFilterParams } from '@/utils/hooks/useGetFilterParams';
-import { customerContext } from '@/app/context';
+import { CustomerContext } from '@/app/context';
 
 import { formatObjectEntriesToQuery } from '@/utils/formatting/string';
 
@@ -22,7 +22,7 @@ interface PlacePrediction {
 export const ListingsFilterWithoutSuspense = () => {
   const router = useRouter();
   const filterParams = useGetFilterParams();
-  const { type: transactionType } = useContext(customerContext);
+  const { type: transactionType } = useContext(CustomerContext);
 
   const [coordinates, setCoordinates] = useState<{lng: number; lat: number}|null>({lng: 3.406448, lat: 6.465422});
   const [address, setAddress] = useState("Lagos");
