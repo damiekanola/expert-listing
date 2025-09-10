@@ -48,7 +48,7 @@ export const Navbar = ({
               <Text fontSize="16px" fontWeight="500" color="#1E1E1E">List your Property</Text>
             </Center>
             <Center px="18px" height="40px" rounded="full" bg="Green.2">
-              <Text fontSize="16px" fontWeight="500" color="#FFFFFF">Sign In</Text>
+              <Text fontSize="16px" fontWeight="500" color="White">Sign In</Text>
             </Center>
           </GridItem>
         </Grid>
