@@ -184,7 +184,8 @@ function MapComponent({
             options={{disableDefaultUI: true, colorScheme: 'LIGHT'}}
           >
             {/* Child components, such as markers, info windows, etc. */}
-            <></>
+            <>
+            </>
           </GoogleMap>
         ) : (
           <></>

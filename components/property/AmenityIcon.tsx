@@ -1,5 +1,5 @@
-import {ChakraProps} from '@chakra-ui/react';
 import {
+  DefaultAmenitiesIcon,
   GardenIcon,
   HomeOfficeIcon,
   KitchenIcon,
@@ -9,8 +9,9 @@ import {
   SmartHomeIcon,
   TwoCarGarageIcon,
 } from '../assets/property/amenities';
+import { AssetProps } from '../assets/types';
 
-interface AmenityIconProps extends ChakraProps {
+interface AmenityIconProps extends AssetProps {
   type: string;
 }
 
@@ -34,7 +35,7 @@ export const AmenityIcon = ({type, ...rest}: AmenityIconProps) => {
       case `view`:
         return <OceanViewIcon {...rest} />;
       default:
-        return <SecurityIcon {...rest} />;
+        return <DefaultAmenitiesIcon {...rest} />;
     }
   };
   return <>{displayAmenityIcon()}</>;
