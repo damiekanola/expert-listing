@@ -7,10 +7,10 @@ export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
 
     return (
         <Box
-            color="#FFFFFF"
+            color="White"
             position="sticky"
             zIndex={15}
-            px="80px"
+            px={{ xl: "80px", base: "40px" }}
             top="0"
             left="0"
             width="100%"
@@ -22,15 +22,15 @@ export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
             }
         >
             <Grid
-            maxW={`1360px`}
-            mx="auto"
-            w="100%"
-            height="88px"
-            m="0"
-            p="0"
-            gap="30px"
-            transition={`.5s`}
-            gridTemplateColumns="1fr auto 1fr"
+                maxWidth="1360px"
+                my="0"
+                mx="auto"
+                w="100%"
+                height="88px"
+                p="0"
+                gap="30px"
+                transition=".5s"
+                gridTemplateColumns="1fr auto 1fr"
             >
             <GridItem display="flex" alignItems="center" justifyContent="flex-start">
                 <ExpertListingLogo height={`17px`} />
@@ -40,7 +40,7 @@ export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
             </GridItem>
             <GridItem display="flex" alignItems="center" justifyContent="flex-end">
                 <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500">List your Property</Center>
-                <Center h="40px" px="18px" bg={stickyNav ? '#FFFFFF' : 'Green.1'} color={stickyNav ? 'Green.1' : '#FFFFFF'} rounded="full" fontSize="16px" fontWeight="500">Sign in</Center>
+                <Center h="40px" px="18px" bg={stickyNav ? 'White' : 'Green.1'} color={stickyNav ? 'Green.1' : 'White'} rounded="full" fontSize="16px" fontWeight="500">Sign in</Center>
             </GridItem>
             </Grid>
         </Box>
