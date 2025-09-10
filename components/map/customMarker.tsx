@@ -28,7 +28,7 @@ const CustomMarker = ({longitude, latitude, photos, price}: PropertyType) => {
             bg="Green.2"
             fontWeight="600"
             fontSize="13px"
-            color="#FFFFFF"
+            color="White"
           >
             <Text>{photos?.length > 1 ? `${photos?.length > 1 ? photos.length : '3'} unit${photos?.length > 1 ? 's' : ''}` : shortenPrice(Number(price))}</Text>
           </Center>
