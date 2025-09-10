@@ -2,7 +2,7 @@ import { PropertyOccupationType } from "@/utils/types/property";
 import { createContext, useState } from "react";
 
 
-export const customerContext = createContext<{
+export const CustomerContext = createContext<{
     type: PropertyOccupationType;
     changeCustomerType: (value: PropertyOccupationType) => void;
 }>({
@@ -17,8 +17,8 @@ export function CustomerContextProvider ({ children }: { children: React.ReactNo
     };
 
     return (
-        <customerContext.Provider value={{ type: customerType, changeCustomerType }}>
+        <CustomerContext.Provider value={{ type: customerType, changeCustomerType }}>
             {children}
-        </customerContext.Provider>
+        </CustomerContext.Provider>
     )
 }
