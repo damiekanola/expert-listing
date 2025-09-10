@@ -44,15 +44,12 @@ export default function TrendingProperties () {
 
         if (!container || !propertyCardsElement) return;
 
-        const contWidth = container.offsetWidth;
+        const containerWidth = container.offsetWidth;
         const propertiesWidth = propertyCardsElement.offsetWidth;
 
-        if (propertiesWidth <= contWidth) {
-            alert(`${propertiesWidth} ${contWidth}`);
-            return;
-        }
-        const widths = Array.from({ length: Math.ceil(propertiesWidth / contWidth) }, () => contWidth);
-        widths[widths.length - 1] = propertiesWidth % contWidth || contWidth;
+        if (propertiesWidth <= containerWidth) return;
+        const widths = Array.from({ length: Math.ceil(propertiesWidth / containerWidth) }, () => containerWidth);
+        widths[widths.length - 1] = propertiesWidth % containerWidth || containerWidth;
         widths[0] = 0
         const carouselPages = widths.reduce((arr, a, i) => [...arr, -a + arr[i]], [0]).slice(1,)
         setPages(carouselPages);
