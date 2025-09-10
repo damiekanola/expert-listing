@@ -1,4 +1,4 @@
-import { customerContext } from "@/app/context";
+import { CustomerContext } from "@/app/context";
 import { LocationIcon } from "@/components/assets/home/filter";
 import { ImageSlider } from "@/components/gallery/ImageSlider";
 import { formatToCurrency } from "@/utils/formatting/amount";
@@ -13,7 +13,7 @@ import { FeaturedAmenities } from "./FeaturedAmenities";
 
 
 export default function PropertyCard({ data, ...rest }: { data: PropertyType, [key: string]: any }) {
-    const { type: customerType } = useContext(customerContext);
+    const { type: customerType } = useContext(CustomerContext);
 
     return (
         <Box
@@ -46,7 +46,7 @@ export default function PropertyCard({ data, ...rest }: { data: PropertyType, [k
                     background={`linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)`}
                     zIndex={`1`}
                     p={`15.82px 12px`}
-                    color={`#ffffff`}
+                    color="White"
                     pointerEvents="none"
                 >
                     <Box

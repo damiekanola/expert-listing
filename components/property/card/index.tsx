@@ -57,7 +57,7 @@ export const PropertyCard = ({
           background="linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 30%)"
           zIndex="2"
           p="16px 16px 12px"
-          color="#ffffff"
+          color="White"
           alignItems="flex-start"
         >
           <Center
