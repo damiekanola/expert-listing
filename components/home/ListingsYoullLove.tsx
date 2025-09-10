@@ -1,5 +1,5 @@
 
-import { customerContext } from "@/app/context";
+import { CustomerContext } from "@/app/context";
 import { Box, Button, Grid, GridItem, Heading, Text, VStack } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -124,7 +124,7 @@ const FILTERS_2 = [
 
 
 export function ListingsYoullLove() {
-    const { type: customerType } = useContext(customerContext);
+    const { type: customerType } = useContext(CustomerContext);
 
     const filters = useMemo(() => customerType === "buy" ? FILTERS_1 : FILTERS_2, [customerType]);
     const [pages, setPages] = useState<number[]>([]);
@@ -269,7 +269,7 @@ function FiltersGrid({ translateX, filterItems }: { filterItems: FilterType[][][
                                                         background: "linear-gradient(rgba(0,0,0,0.5),transparent)"
                                                     }}
                                                 >
-                                                    <Text position="relative" color="#FFFFFF" fontSize="22.73px" lineHeight="130$" fontWeight="600">{title}</Text>
+                                                    <Text position="relative" color="White" fontSize="22.73px" lineHeight="130$" fontWeight="600">{title}</Text>
                                                 </VStack>
                                             </Box>
                                         ))
