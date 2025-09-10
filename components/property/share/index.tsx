@@ -1,4 +1,3 @@
-import {ShareIcon} from '@/components/assets/property';
 //prettier-ignore
 import {
   Box, Button, Center, Divider, Flex,
@@ -91,18 +90,18 @@ const ExpandedShareView = ({
               borderRadius={`16px`}
               overflow={`hidden`}
             >
-              {Array.isArray(property?.featured_image) ? (
+              {Boolean(property?.photos?.length) ? (
                 <Center w={`100%`} h={`100%`}>
                   <ImageSlider
-                    images={property?.featured_image}
+                    images={property?.photos}
                     height={`200px`}
                     property_id={property.id}
                   />
                 </Center>
               ) : (
                 <Image
-                  src={property?.featured_image.src}
-                  alt={property?.featured_image.src}
+                  src={property?.photos?.[0]}
+                  alt={property?.photos?.[0]}
                   fill
                   style={{objectFit: `cover`}}
                 />
@@ -121,7 +120,7 @@ const ExpandedShareView = ({
                 )}
               </Text>
               <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`100%`} letterSpacing={`0%`}>
-                {property?.property_name}
+                {property?.name}
               </Text>
               <HStack color={`Green.1`} gap={`8px`}>
                 <LocationIcon baseColor="Green.1" boxSize={`16px`} />
@@ -165,18 +164,27 @@ const ExpandedShareView = ({
   );
 };
 
-export const SharePropertyComponent = ({property}: {property: PropertyType}) => {
+export const SharePropertyComponent = ({property}: {property?: PropertyType}) => {
   const [expand, setExpand] = useState(false);
+
+  if (!property) return;
+
   return (
     <>
       <MotionButton
-        variant={`secondary`}
+        variant="unstyled"
         layoutId="share-property-component"
-        leftIcon={<ShareIcon />}
         onClick={() => setExpand(true)}
-        width={`100px`}
+        width="fit-content"
+        height="40px"
+        px="8px"
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        gap="6px"
       >
-        Share
+        <Image src="/images/icons/share.svg" alt="Share icon" width={24} height={24} objectFit='contain' />
+        <Text>Share</Text>
       </MotionButton>
       <AnimatePresence>
         {expand && <ExpandedShareView setExpand={setExpand} property={property} />}

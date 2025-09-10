@@ -12,34 +12,46 @@ export type AmenityType = {
 
 export interface PropertyType {
   id: number | string;
-  featured_image: {src: string; alt?: string}[] | {src: string; alt?: string};
-  images: {src: string; alt?: string; featured?: boolean}[];
-  property_name: string;
-  price: number | string;
-  description: string;
+  name: string;
+  price: number;
+  currency: string;
+  created_at: string;
+  developer_image?: string;
+  published_by?: string;
+  developer_website?: string;
   address: string;
-  location?: {lng: number; lat: number};
-  year_built?: string;
-  property_size?: string | number;
-  property_type?: string;
-  bedrooms?: number;
-  bathrooms?: number;
-  amenities: AmenityType[];
-  has_units?: boolean;
-  stay_duration?: DurationType | DurationType[];
-  property_occupation_type: PropertyOccupationType | PropertyOccupationType[];
-  developer?: {
-    name: string;
-    company_logo: string | null;
-    website: string | null;
-    email: string | null;
-    phone: string | null;
-    whatsapp_url: string | null;
-  };
-  social_media?: {
-    instagram?: string | null;
-    twitter?: string | null;
-    facebook?: string | null;
-  };
-  date_created: Date;
+  size: string;
+  beds: string;
+  bedrooms?: string;
+  baths: string;
+  bathrooms?: string;
+  photos: string[];
+  longitude: number;
+  latitude: number;
+  construction_status: string;
+  single_unit: boolean;
+  
+  stay_duration: string;
+};
+
+export interface PropertyMoreType extends PropertyType {
+  description: string;
+  transaction_type: string[];
+  property_type: string;
+  status: string;
+  construction_start_month?: string | null;
+  construction_start_year?: number | null;
+  construction_end_month?: string | null;
+  construction_end_year?: number | null;
+  report?: string | null;
+  youtube_url?: string;
+  indoor_features?: {[key: string]: string};
+  outdoor_features?: {[key: string]: string};
+  videos?: string[];
+  amenities: string[];
+  units?: PropertyType[];
+  contact_person_phone_number?: string | null;
+  contact_person_country_code?: string | null;
+  contact_whatsapp_number?: string | null;
+  rider?: string | null;
 }

@@ -1,5 +1,5 @@
 import {ExpertListingLogo} from '@/components/assets';
-import {Box, Flex, FlexProps, HStack} from '@chakra-ui/react';
+import {Box, Center, Flex, FlexProps, Grid, GridItem, Text} from '@chakra-ui/react';
 import Link from 'next/link';
 import {NavbarMenu} from './NavbarMenu';
 
@@ -15,34 +15,45 @@ export const Navbar = ({
   return (
     <>
       <Flex
-        position={stickyNav ? `fixed` : `static`}
-        zIndex={`2`}
-        top={`0px`}
-        width={`100%`}
-        left={`0px`}
+        position={stickyNav ? `sticky` : `static`}
+        top="0"
+        left="0"
+        zIndex="12"
+        width="100%"
+        px="80px"
+        borderBottom="1px solid"
+        borderColor="border_color.1"
+        background={background}
+        color={color}
       >
-        <HStack
-          maxW={`2000px`}
-          w={`100%`}
-          margin={`0px auto`}
-          gap={`30px`}
-          p={{base: `20px`, md: `32px 80px`}}
-          transition={`.5s`}
-          bg={`#105B48`}
-          color={color}
-          background={background}
-          pb={{base: `20px`, md: `32px`}}
-          borderBottom={`1px solid`}
-          borderColor={`border_color.1`}
+        <Grid
+          gridTemplateColumns="1fr auto 1fr"
+          gap="24px"
+          width="100%"
+          maxWidth="1360px"
+          mx="auto"
+          py="20px"
+          transition=".5s"
         >
-          <Box as={Link} href={`/`}>
-            <ExpertListingLogo height={`17px`} />
-          </Box>
-          <Box flex={`1`}></Box>
-          <NavbarMenu />
-        </HStack>
+          <GridItem display="flex" alignItems="center">
+            <Box as={Link} href={`/`}>
+              <ExpertListingLogo height={`17px`} />
+            </Box>
+          </GridItem>
+          <GridItem display="flex" alignItems="center">
+            <NavbarMenu />
+          </GridItem>
+          <GridItem display="flex" gap="0" alignItems="center" justifyContent="flex-end">
+            <Center px="12px" height="40px" rounded="full">
+              <Text fontSize="16px" fontWeight="500" color="#1E1E1E">List your Property</Text>
+            </Center>
+            <Center px="18px" height="40px" rounded="full" bg="Green.2">
+              <Text fontSize="16px" fontWeight="500" color="White">Sign In</Text>
+            </Center>
+          </GridItem>
+        </Grid>
       </Flex>
-      {stickyNav && <Box h={`100px`} w={`100%`} />}
+      {/* {stickyNav && <Box h={`100px`} w={`100%`} />} */}
     </>
   );
 };

@@ -5,23 +5,16 @@ import {Box, SimpleGrid, GridItem, BoxProps, Button} from '@chakra-ui/react';
 import {motion, AnimatePresence} from 'framer-motion';
 import {FiCamera} from 'react-icons/fi';
 
-// Define the type for an image object
-type Image = {
-  layoutId?: number;
-  src: string;
-  alt?: string;
-};
-
 // Define the props for the ExpandedView component
 type ExpandedViewProps = {
   selectedImageId: number;
   onDismiss: () => void;
-  images: Image[];
+  images: string[];
 };
 
 // Define the props for the Gallery component
 type GalleryProps = {
-  images: Image[];
+  images: string[];
   fullGallery?: boolean;
 };
 
@@ -39,7 +32,7 @@ const MotionGridItem = motion.create(GridItem);
 const MotionButton = motion.create(Button);
 
 const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, images}) => {
-  const image = images.find(img => img.layoutId === selectedImageId);
+  const image = images.find((_, index) => index === selectedImageId);
 
   if (!image) return null;
 
@@ -68,8 +61,8 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, 
       {/* The expanded image, linked to the gallery thumbnail via layoutId */}
       <MotionBox
         as="img"
-        src={image.src}
-        alt={image.alt}
+        src={image}
+        alt={`image ${selectedImageId}`}
         layoutId={`image-${selectedImageId}`}
         zIndex={50}
         maxH="90vh"
@@ -85,10 +78,6 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
   const [selectedImageId, setSelectedImageId] = useState<number | null>(null);
   const [expandGallery, setExpandGallery] = useState(fullGallery || false);
 
-  const imagesArray = images.map((item: any, i: number) => {
-    return {...item, layoutId: i + 1};
-  });
-
   return (
     <MotionBox>
       <MotionGrid
@@ -96,49 +85,49 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
         gap={`20px`}
         width="full"
         templateRows={
-          imagesArray.length < 3
-            ? `515px`
-            : imagesArray.length == 3
-            ? `240px 240px`
-            : !expandGallery
-            ? `325px 170px`
-            : `repeat(${Math.ceil(imagesArray.length / 3)}, 325px)`
+          images.length < 3 ? 
+            `515px`: 
+            images?.length == 3 ? 
+            `240px 240px`: 
+            !expandGallery ?
+            `325px 170px` :
+            `repeat(${Math.ceil(images?.length / 3)}, 325px)`
         }
       >
-        {imagesArray.map((image, i) => {
-          const imgLength = imagesArray.length;
+        {images.map((image, index) => {
+          const imgLength = images.length;
           //prettier-ignore
           const columnSpan =
             imgLength == 1 ? 30 : imgLength == 2 ? 15: 
-            expandGallery ? 6 : i == 0 ? 18 : i == 1 ||  (i == 2 &&  imgLength == 3) ? 12 : 6;
+            expandGallery ? 6 : index == 0 ? 18 : index == 1 ||  (index == 2 &&  imgLength == 3) ? 12 : 6;
 
           //prettier-ignore
-          const rowSpan = expandGallery || imgLength < 3 ? 1 : i == 0 ? 2 : 1;
+          const rowSpan = expandGallery || imgLength < 3 ? 1 : index == 0 ? 2 : 1;
 
           return (
             <MotionGridItem
-              key={image.layoutId}
+              key={index}
               colSpan={columnSpan}
               rowSpan={rowSpan}
               position={`relative`}
-              display={!expandGallery && i > 3 ? `none` : `block`}
+              display={!expandGallery && index > 3 ? `none` : `block`}
             >
               <MotionBox
-                key={image.layoutId}
-                onClick={() => setSelectedImageId(image.layoutId)}
+                key={index}
+                onClick={() => setSelectedImageId(index)}
                 cursor="pointer"
                 overflow="hidden"
                 borderRadius={`16px`}
                 boxShadow="lg"
                 // The magic happens here: layoutId links the thumbnail to the expanded image
-                layoutId={`image-${image.layoutId}`}
+                layoutId={`image-${index}`}
                 h={`100%`}
-                zIndex={i > 3 ? `0` : `1`}
+                zIndex={index > 3 ? `0` : `1`}
               >
                 <Box
                   as="img"
-                  src={image.src}
-                  alt={image.alt}
+                  src={image}
+                  alt={`${image} ${index + 1}`}
                   height="full"
                   width="full"
                   objectFit="cover"
@@ -146,9 +135,9 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
 
                 {
                   //prettier-ignore
-                  ((expandGallery && i + 1 === imagesArray?.length)//show this on the last button if gallery expanded
-                   || (!expandGallery && i == 3)) //show this on the 4th button if gallery collapsed
-                   && !fullGallery && imagesArray?.length > 4 //show this if there are at least 5 images and it isnt expanded by default
+                  ((expandGallery && index + 1 === images?.length)//show this on the last button if gallery expanded
+                   || (!expandGallery && index == 3)) //show this on the 4th button if gallery collapsed
+                   && !fullGallery && images?.length > 4 //show this if there are at least 5 images and it isnt expanded by default
                 ? (
                   <MotionButton
                     variant={`glass`}
@@ -162,7 +151,7 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
                     }}
                     leftIcon={<FiCamera fontSize={`18px`} />}
                   >
-                    {expandGallery ? `Collapse Gallery` : `See all ${imagesArray?.length} photos`}
+                    {expandGallery ? `Collapse Gallery` : `See all ${images?.length} photos`}
                   </MotionButton>
                 ) : null
                 }
@@ -178,7 +167,7 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
           <ExpandedView
             selectedImageId={selectedImageId}
             onDismiss={() => setSelectedImageId(null)}
-            images={imagesArray}
+            images={images}
           />
         )}
       </AnimatePresence>

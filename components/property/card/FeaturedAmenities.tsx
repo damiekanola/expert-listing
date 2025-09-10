@@ -6,6 +6,7 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
   return (
     <Flex
       align={`center`}
+      wrap="wrap"
       color={`text.3`}
       fontWeight={`400`}
       fontSize={`13px`}
@@ -13,61 +14,49 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
       letterSpacing={`2%`}
       gap={`8px`}
     >
-      {property?.bedrooms ? (
+      {property?.beds || property?.bedrooms ? (
         <HStack
-          p={`9px 12px`}
-          gap={`8px`}
-          borderRadius={`8px`}
+          p={`4px 9px`}
+          gap={`6px`}
+          borderRadius={`6px`}
           border={`1px solid`}
           borderColor={`#E7E7E7`}
+          minHeight="28px"
         >
           <BedsIcon baseColor={`text.3`} />
-          <Text>
-            {property?.bedrooms} Bed{property?.bedrooms == 1 ? '' : 's'}
+          <Text whiteSpace="nowrap">
+            {property?.beds || property?.bedrooms} Bed{property?.beds == '1' || property?.bedrooms == '1' ? '' : 's'}
           </Text>
         </HStack>
       ) : null}
-      {property?.bathrooms ? (
+      {property?.baths || property?.bathrooms ? (
         <HStack
-          p={`9px 12px`}
-          gap={`8px`}
-          borderRadius={`8px`}
+          p={`4px 9px`}
+          gap={`6px`}
+          borderRadius={`6px`}
           border={`1px solid`}
           borderColor={`#E7E7E7`}
+          minHeight="28px"
         >
           <BathsIcon baseColor={`text.3`} />
-          <Text>
-            {property?.bathrooms} Bath{property?.bathrooms == 1 ? '' : 's'}
+          <Text whiteSpace="nowrap">
+            {property?.baths || property?.bathrooms} Bath{property?.baths == '1' || property?.bathrooms == '1' ? '' : 's'}
           </Text>
         </HStack>
       ) : null}
-      {property?.property_size ? (
+      {property?.size ? (
         <HStack
-          p={`9px 12px`}
-          gap={`8px`}
-          borderRadius={`8px`}
+          p={`4px 9px`}
+          gap={`6px`}
+          borderRadius={`6px`}
           border={`1px solid`}
           borderColor={`#E7E7E7`}
+          minHeight="28px"
         >
           <PropertySizeIcon baseColor={`text.3`} />
-          <Text>{property?.property_size}</Text>
+          <Text  whiteSpace="nowrap">{property?.size}</Text>
         </HStack>
       ) : null}
-      {property?.amenities?.map(item =>
-        !item?.featured ? null : (
-          <HStack
-            key={item.value}
-            p={`9px 12px`}
-            gap={`8px`}
-            borderRadius={`8px`}
-            border={`1px solid`}
-            borderColor={`#E7E7E7`}
-          >
-            {item.icon}
-            <Text>{item.value}</Text>
-          </HStack>
-        )
-      )}
     </Flex>
   );
 };

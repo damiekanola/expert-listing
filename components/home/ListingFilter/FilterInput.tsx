@@ -3,75 +3,54 @@
 import {
   Box,
   Button,
-  ButtonGroup,
-  FocusLock,
-  FormControl,
-  FormLabel,
-  Input,
+  PlacementWithLogical,
   Popover,
   PopoverAnchor,
-  PopoverArrow,
-  PopoverCloseButton,
   PopoverContent,
   PopoverTrigger,
-  Stack,
   useDisclosure,
 } from '@chakra-ui/react';
-import React, {ReactNode, useEffect} from 'react';
-const TextInput = (props: any) => {
-  return (
-    <FormControl>
-      <FormLabel htmlFor={props.id}>{props.label}</FormLabel>
-      <Input variant={`regular`} id={props.id} {...props} />
-    </FormControl>
-  );
+import React, {ReactNode} from 'react';
+
+type FilterInputProps = {
+  children: ReactNode; 
+  Trigger: ReactNode; 
+  placement?: PlacementWithLogical, 
+  isDisabled?: boolean;
+  handleOpen?: () => void
 };
 
-const Form = ({onCancel}: any) => {
-  return (
-    <Stack spacing={4}>
-      <TextInput label="Value" id="value" defaultValue="" />
-      <ButtonGroup display="flex" justifyContent="flex-end">
-        <Button variant="outline-radius" onClick={onCancel}>
-          Cancel
-        </Button>
-        <Button variant="filled-radius" isDisabled colorScheme="teal">
-          Save
-        </Button>
-      </ButtonGroup>
-    </Stack>
-  );
-};
-
-export const FilterInput = ({isExpanded, children}: {isExpanded: boolean; children: ReactNode}) => {
+export const FilterInput = ({children, Trigger, handleOpen, placement = "bottom-end", isDisabled = false}: FilterInputProps) => {
   const {onOpen, onClose, isOpen} = useDisclosure();
   const firstFieldRef = React.useRef(null);
 
-  useEffect(() => {
-    if (!isExpanded) {
-      onClose();
-    }
-  }, [isExpanded]);
+  function handleOpenEvent() {
+    if(handleOpen) handleOpen();
+    onOpen();
+  };
+
+  if (isDisabled) return (
+    <Button variant="unstyled" display="block" flex="1" width="100" isDisabled={isDisabled} _disabled={{ pointerEvents: "none", opacity: 0.4 }}>
+      {Trigger}
+    </Button>
+  )
+  
   return (
     <>
       <Popover
         isOpen={isOpen}
         initialFocusRef={firstFieldRef}
-        onOpen={onOpen}
+        onOpen={handleOpenEvent}
         onClose={onClose}
-        placement="bottom"
         closeOnBlur={true}
+        placement={placement}
       >
-        <PopoverTrigger>{children}</PopoverTrigger>
+        <PopoverTrigger>{Trigger}</PopoverTrigger>
         <PopoverAnchor>
           <Box />
         </PopoverAnchor>
-        <PopoverContent p={`20px`}>
-          <FocusLock persistentFocus={false}>
-            <PopoverArrow />
-            <PopoverCloseButton />
-            <Form firstFieldRef={firstFieldRef} onCancel={onClose} />
-          </FocusLock>
+        <PopoverContent width="fit-content" border="0" mt="8" bg="transparent">
+          {children}
         </PopoverContent>
       </Popover>
     </>
