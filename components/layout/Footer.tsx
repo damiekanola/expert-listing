@@ -24,31 +24,33 @@ const FOOTER_SOCIALS = [
 
 export const Footer = ({}) => {
   return (
-    <Box bg={`#0F1010`} color="White" p={`80px 80px 32px`}>
+    <Box bg={`#0F1010`} color="White" p={{ xl: "80px 80px 32px", base: "32px 24px" }}>
       <Stack w="full" maxWidth="1360px" mx="auto" gap={`40px`}>
         <Flex
-          direction={{base: `column`, md: `row`}}
+          direction={{base: `column`, xl: `row`}}
           justify={`space-between`}
           fontWeight={`400`}
           fontSize={`19px`}
           lineHeight={`130%`}
           letterSpacing={`0%`}
-          gap={`20px`}
-          align={{base: `center`, md: `flex-start`}}
+          gap={{ xl: "20px", base: "24px" }}
+          align={{base: `center`, xl: `flex-start`}}
         >
-          <ExpertListingLogo height={`33px`} width={`250px`} />
+          <ExpertListingLogo height={{ xl: "33px", base: "20px" }} width={{ xl: `250px`, base: "auto" }} />
           <HStack
-            flexDir={{base: `column`, md: `row`}}
-            align={{base: `center`, md: `stretch`}}
-            gap={{base: `22px`, md: `80px`}}
+            width={{ base: "100%", xl: "fit-content" }}
+            flexDir={{base: `column`, xl: `row`}}
+            align={{base: `center`, xl: `stretch`}}
+            justify="stretch"
+            gap={{base: `22px`, xl: `80px`}}
           >
             {
               FOOTER_LINKS.map((links, index) => (
-                <VStack key={index} align={{base: `center`, md: `stretch`}} gap={`22px`}>
+                <VStack key={index} align={{base: `center`, xl: `stretch`}} gap={`22px`}>
                   {
                     links.map(({ title, href }) => (
                       <Link key={title} href={href}>
-                        <Text fontSize="16px" fontWeight="400" color="#94998D" _hover={{ color: "Grey.22" }}>{title}</Text>
+                        <Text fontSize={{ xl: "16px", base: "13px" }} fontWeight="400" color="#94998D" _hover={{ color: "Grey.22" }}>{title}</Text>
                       </Link>
                     ))
                   }
@@ -59,23 +61,23 @@ export const Footer = ({}) => {
         </Flex>
         <VStack 
           alignItems="flex-start" 
-          gap="40px"
-          borderTop={`1px solid`}
+          gap={{ xl: "40px", gap: "24px" }}
+          borderTop="1px solid"
           borderColor={`rgba(255, 255, 255, .10)`}
-          pt="24px"
+          pt={{ xl: "24px", base: "12px" }}
         >
-          <Text fontSize="16px" fontWeight="400" color="#798070">
+          <Text fontSize={{ xl: "16px", base: "13px" }} fontWeight="400" color="#798070">
             <Text as="span">By using this site you agree to our <Text as={Link} textDecoration="underline" href="/" _hover={{ color: "White" }}>Terms of service</Text>, <Text as={Link} href="/" textDecoration="underline" _hover={{ color: "White" }}>Privacy policy</Text> and <Text as={Link} textDecoration="underline" href="/" _hover={{ color: "White" }}>Cookies.</Text></Text><Box as="br" />
             <Text as="span">{`Recommendations may use your activity to personalize results. Listings, availability and prices may change; restrictions may apply. Verification and inspections are informational only and not guarantees. Expert Listing is not a broker or party to transactions. External links are third-party; we're not responsible for their content. Payments are processed by third-party providers; review their terms/fees.`}</Text>
           </Text>
           <Flex
             width="100%"
             justifyContent="space-between"
-            alignItems={{base: `center`, md: `baseline`}}
-            gap={`20px`}
-            flexDir={{base: `column`, md: `row`}}
+            alignItems={{base: `flex-start`, xl: `center`}}
+            gap={{ xl: "20px", base: "24px" }}
+            flexDir={{base: `column`, xl: `row`}}
           >
-            <HStack gap={`12px`}>
+            <HStack gap={{ xl: "12px", base: "8px" }  }>
               {
                 FOOTER_SOCIALS.map(({ Icon, title, href }) => (
                   <Center
@@ -89,8 +91,8 @@ export const Footer = ({}) => {
                     borderColor={`rgba(255, 255, 255, .12)`}
                     borderRadius={`50%`}
                     bg={`rgba(255, 255, 255, .08)`}
-                    boxSize={`48px`}
-                    minW={`48px`}
+                    width={{ xl: "48px", base: "32px" }}
+                    aspectRatio="1"
                     p={`10px`}
                     cursor={`pointer`}
                     transition={`.3s`}
