@@ -1,10 +1,20 @@
-import { Box, Center, Grid, GridItem } from "@chakra-ui/react";
+import { Box, Center, Grid, GridItem, HStack } from "@chakra-ui/react";
 import { ExpertListingLogo } from "../assets";
+import { LuMenu } from "react-icons/lu";
 import { NavbarMenu } from "../layout/Navbar/NavbarMenu";
 
 
 export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
 
+    return (
+        <>
+        <DesktopHeader stickyNav={stickyNav} />
+        <MobileHeader />
+        </>
+    )
+};
+
+function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
     return (
         <Box
             color="White"
@@ -15,6 +25,7 @@ export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
             left="0"
             width="100%"
             transition="0.3s"
+            display={{ xl: "block", base: "none" }}
             background={
             stickyNav
                 ? `Green.1`
@@ -43,6 +54,20 @@ export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
                 <Center h="40px" px="18px" bg={stickyNav ? 'White' : 'Green.1'} color={stickyNav ? 'Green.1' : 'White'} rounded="full" fontSize="16px" fontWeight="500">Sign in</Center>
             </GridItem>
             </Grid>
+        </Box>
+    )
+}
+
+function MobileHeader() {
+
+    return (
+        <Box display={{ xl: 'none', base: 'block' }}>
+            <HStack justify="space-between" align="center" gap="24px" width="100%" height="48px" bg="background.2" px="24px">
+                <ExpertListingLogo height="17px" />
+                <Center role="button" width="24px" height="24px">
+                    <LuMenu size={16} />
+                </Center>
+            </HStack>
         </Box>
     )
 }
