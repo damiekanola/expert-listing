@@ -100,7 +100,7 @@ export function ListingsCarousel({ isLoading, isUnit, properties, translateX = 0
                             <MotionBox id="property-cards" width="fit-content" animate={{ translateX }} gap="16px" justifyContent="flex-start" alignItems="stretch" as="ul">
                                 {
                                     propertiesList.map((data) => (
-                                        <PropertyCard key={data.id} data={data} isUnit {...cardStyling} />
+                                        <PropertyCard key={data.id} data={data} isUnit={isUnit} {...cardStyling} />
                                     ))
                                 }
                             </MotionBox>
