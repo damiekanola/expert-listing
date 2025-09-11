@@ -102,7 +102,7 @@ export const SearchPage = ({}) => {
               </Center>
             </Flex>
             <Flex width="100%" padding="12px 80px" bg="background.1" borderBottom="1px solid" borderColor="border_color.1">
-              <Flex width="100%" mx="auto" justifyContent="space-between" alignItems="center" gap="24px">
+              <Flex width="100%" maxWidth="1360px" mx="auto" justifyContent="space-between" alignItems="center" gap="24px">
                 <Text
                   fontFamily={`var(--font_manrope)`}
                   fontWeight={`600`}
