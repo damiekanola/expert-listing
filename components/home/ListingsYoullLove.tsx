@@ -1,5 +1,6 @@
 
 import { CustomerContext } from "@/app/context";
+import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { Box, Button, Grid, GridItem, Heading, Text, VStack } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -19,7 +20,7 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "100 Million & Below",
-                image: "/images/listings/home-filters/100-million-and-below.webp",
+                image: `${IMAGE_BUCKET_URL}/100-million-and-below_1__2_.webp`,
                 isFullRow: true,
                 filter: "min_price=0&max_price=100000000",
             },
@@ -27,13 +28,13 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "Lagos",
-                image: "/images/listings/home-filters/lagos-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/lagos-filter.webp`,
                 isFullRow: false,
                 filter: "longitude=3.3792&latitude=3.3792&location=Lagos",
             },
             {
                 title: "Abuja",
-                image: "/images/listings/home-filters/abuja-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/abuja-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=9.0563&longitude=7.4985&location=Abuja",
             },
@@ -41,7 +42,7 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "Ibadan",
-                image: "/images/listings/home-filters/ibadan-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/ibadan-filter.webp`,
                 isFullRow: true,
                 filter: "latitude=7.3775&longitude=3.9470&location=Ibadan",
             },
@@ -49,13 +50,13 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "Kano",
-                image: "/images/listings/home-filters/kano-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/kano-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=11.7471&longitude=8.5247&location=Kano",
             },
             {
                 title: "Port-Harcourt",
-                image: "/images/listings/home-filters/port-harcourt-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/port-harcourt-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=4.8472&longitude=6.9746&location=Port-Harcourt",
             },
@@ -65,7 +66,7 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "Off-Plan Properties",
-                image: "/images/listings/home-filters/off-plan-properties.webp",
+                image: `${IMAGE_BUCKET_URL}/off-plan-properties.webp`,
                 isFullRow: true,
                 filter: "status=off-plan-properties",
             },
@@ -78,7 +79,7 @@ const FILTERS_2 = [
         [
             {
                 title: "10 Million & Below",
-                image: "/images/listings/home-filters/100-million-and-below.webp",
+                image: `${IMAGE_BUCKET_URL}/100-million-and-below.webp`,
                 isFullRow: true,
                 filter: "min_price=0&max_price=10000000",
             },
@@ -86,13 +87,13 @@ const FILTERS_2 = [
         [
             {
                 title: "Lagos",
-                image: "/images/listings/home-filters/lagos-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/lagos-filter.webp`,
                 isFullRow: false,
                 filter: "longitude=3.3792&latitude=3.3792&location=Lagos",
             },
             {
                 title: "Abuja",
-                image: "/images/listings/home-filters/abuja-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/abuja-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=9.0563&longitude=7.4985&location=Abuja",
             },
@@ -100,7 +101,7 @@ const FILTERS_2 = [
         [
             {
                 title: "Ibadan",
-                image: "/images/listings/home-filters/ibadan-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/ibadan-filter.webp`,
                 isFullRow: true,
                 filter: "latitude=7.3775&longitude=3.9470&location=Ibadan",
             },
@@ -108,13 +109,13 @@ const FILTERS_2 = [
         [
             {
                 title: "Kano",
-                image: "/images/listings/home-filters/kano-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/kano-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=11.7471&longitude=8.5247&location=Kano",
             },
             {
                 title: "Port-Harcourt",
-                image: "/images/listings/home-filters/port-harcourt-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/port-harcourt-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=4.8472&longitude=6.9746&location=Port-Harcourt",
             },
