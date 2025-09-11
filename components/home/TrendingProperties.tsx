@@ -21,6 +21,7 @@ type ListingsCarouselProps = {
     loaderWrapperStyling?: HTMLChakraProps<"div">;
     isLoading?: boolean;
     isError?: boolean;
+    isUnit?: boolean;
 };
 
 
@@ -62,9 +63,9 @@ export default function TrendingProperties () {
     }, [data]);
 
     return (
-        <Box bg="#F4F4F4" width="100%" padding="64px 80px">
-            <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap="40px">
-                <Heading fontSize="48px" fontWeight="600" color="Gray.2">Trending Properties</Heading>
+        <Box bg="#F4F4F4" width="100%" padding={{ xl: "64px 80px", base: "60px 15px 44px" }}>
+            <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
+                <Heading fontSize={{ xl: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">Trending Properties</Heading>
                 <VStack width="100%" alignItems="flex-start" gap="24px">
                     <ListingsCarousel properties={data?.results} isLoading={isLoading} translateX={translateX} />
                     <CarouselPages pages={pages} page={page} selectPage={selectTranslation} />
@@ -74,7 +75,7 @@ export default function TrendingProperties () {
     );
 };
 
-export function ListingsCarousel({ isLoading, properties, translateX = 0, cardStyling = {}, wrapperStyling = {}, loaderWrapperStyling={} }: ListingsCarouselProps) {
+export function ListingsCarousel({ isLoading, isUnit, properties, translateX = 0, cardStyling = {}, wrapperStyling = {}, loaderWrapperStyling={} }: ListingsCarouselProps) {
     const propertiesList = properties || dummy_properties;
     const [containerWidth, setContainerWidth] = useState(0);
 
@@ -99,7 +100,7 @@ export function ListingsCarousel({ isLoading, properties, translateX = 0, cardSt
                             <MotionBox id="property-cards" width="fit-content" animate={{ translateX }} gap="16px" justifyContent="flex-start" alignItems="stretch" as="ul">
                                 {
                                     propertiesList.map((data) => (
-                                        <PropertyCard key={data.id} data={data} {...cardStyling} />
+                                        <PropertyCard key={data.id} data={data} pointerEvents={isUnit ? 'none' : 'auto'} {...cardStyling} />
                                     ))
                                 }
                             </MotionBox>
@@ -112,7 +113,7 @@ export function ListingsCarousel({ isLoading, properties, translateX = 0, cardSt
     )
 };
 
-function CarouselPages({ pages, page, selectPage }: { pages: number[], page: number, selectPage: (index: number) => void }) {
+export function CarouselPages({ pages, page, selectPage }: { pages: number[], page: number, selectPage: (index: number) => void }) {
     return (
         <HStack width="100%" alignItems="center" justifyContent="center" gap="4px">
             {
