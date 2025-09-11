@@ -21,13 +21,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link
+        {/* <link
           rel="preload"
           href="/images/home_hero.png"
           as="image"
           type="image/png"
-          fetchPriority="high"
-        />
+          // fetchPriority="high"
+        /> */}
       </head>
       <body
         className={`${sfPro.variable} ${sfProRounded.variable} ${manrope.variable} ${outfit.variable} ${sfProRounded.className}`}
