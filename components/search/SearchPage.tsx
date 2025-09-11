@@ -171,7 +171,7 @@ function ListingsAndMap({ filters, listingsRef, isLoading, properties }: {listin
   return (
     <Box as="div" ref={listingsRef} transition="0.3s" width="100%" height="100%" padding={{ xl: "0 80px", base: "24px 20px" }}>
       <Stack flexDirection={{ xl: "row", base: "column" }} justifyContent="flex-start" width="100%" gap={{ xl: "0", base: "24px" }} mx="auto" maxWidth="1360px">
-        <VStack display={{ xl: "flex", base: "none" }} width="100%" alignItems="flex-start" gap="16px">
+        <VStack display={{ xl: "none", base: "flex" }} width="100%" alignItems="flex-start" gap="16px">
           <Text fontSize="20px" fontWeight="500" lineHeight="130%" color="#1E1E1E">Properties for Sale in Lagos</Text>
           <HStack width="100%" justifyContent="space-between" gap="16px">
             <Text fontSize="20px" fontWeight="500" color='#1E1E1E'>145 properties for sale</Text>
