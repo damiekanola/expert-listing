@@ -1,9 +1,10 @@
 'use client';
 
 import React, {useState} from 'react';
-import {Box, SimpleGrid, GridItem, BoxProps, Button} from '@chakra-ui/react';
+import {Box, SimpleGrid, GridItem, BoxProps, Button, Skeleton} from '@chakra-ui/react';
 import {motion, AnimatePresence} from 'framer-motion';
 import {FiCamera} from 'react-icons/fi';
+import Image from 'next/image';
 
 // Define the props for the ExpandedView component
 type ExpandedViewProps = {
@@ -124,37 +125,39 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
                 h={`100%`}
                 zIndex={index > 3 ? `0` : `1`}
               >
-                <Box
+                {/* <Box
                   as="img"
-                  src={image}
-                  alt={`${image} ${index + 1}`}
+                  // src={image}
+                  // position="relative"
+                  // alt={`${image} ${index + 1}`}
                   height="full"
                   width="full"
-                  objectFit="cover"
-                />
-
-                {
-                  //prettier-ignore
-                  ((expandGallery && index + 1 === images?.length)//show this on the last button if gallery expanded
-                   || (!expandGallery && index == 3)) //show this on the 4th button if gallery collapsed
-                   && !fullGallery && images?.length > 4 //show this if there are at least 5 images and it isnt expanded by default
-                ? (
-                  <MotionButton
-                    variant={`glass`}
-                    zIndex={`1`}
-                    position={`absolute`}
-                    right={`10px`}
-                    bottom={`10px`}
-                    onClick={e => {
-                      e.stopPropagation();
-                      setExpandGallery(!expandGallery);
-                    }}
-                    leftIcon={<FiCamera fontSize={`18px`} />}
-                  >
-                    {expandGallery ? `Collapse Gallery` : `See all ${images?.length} photos`}
-                  </MotionButton>
-                ) : null
-                }
+                  // objectFit="cover"
+                /> */}
+                  <Skeleton position="absolute" top="0" left="0" width="100%" height="100%" rounded="16px" />
+                  <Image src={image} alt={`${image} ${index + 1}`} style={{ objectFit: "cover", borderRadius: "16px" }} fill />
+                  {
+                    //prettier-ignore
+                    ((expandGallery && index + 1 === images?.length)//show this on the last button if gallery expanded
+                    || (!expandGallery && index == 3)) //show this on the 4th button if gallery collapsed
+                    && !fullGallery && images?.length > 4 //show this if there are at least 5 images and it isnt expanded by default
+                      ? (
+                        <MotionButton
+                          variant={`glass`}
+                          zIndex={`1`}
+                          position={`absolute`}
+                          right={`10px`}
+                          bottom={`10px`}
+                          onClick={e => {
+                            e.stopPropagation();
+                            setExpandGallery(!expandGallery);
+                          }}
+                          leftIcon={<FiCamera fontSize={`18px`} />}
+                        >
+                          {expandGallery ? `Collapse Gallery` : `See all ${images?.length} photos`}
+                        </MotionButton>
+                      ) : null
+                  }
               </MotionBox>
             </MotionGridItem>
           );

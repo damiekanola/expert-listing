@@ -5,6 +5,7 @@ import { ListingFilter } from "./ListingFilter";
 import { useContext } from "react";
 import { CustomerContext } from "@/app/context";
 import { HomeMobileFilter } from "./HomeMobileFilter";
+import { IMAGE_BUCKET_URL } from "@/utils/data";
 
 
 export default function HomeHero() {
@@ -13,11 +14,11 @@ export default function HomeHero() {
     return (
       <Box position="relative" width="100%" minHeight="768px" mt={{ xl: "-88px", base: "-44px" }} display="flex" flexDirection="column" gap="32px">
         <Image
-          src={`/images/home_hero.png`}
+          src={`${IMAGE_BUCKET_URL}/home_hero.webp`}
           alt="Hero"
           fill
           style={{objectFit: `cover`}}
-          priority={true}
+          // priority={true}
         />
         <Box width="100%" flex="1" position="relative" bg={`linear-gradient(360deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 100%)`}>
           <Center
@@ -51,14 +52,17 @@ export default function HomeHero() {
         <Box px={{ xl: "80px", base: "24px" }} pb={{ xl: "0", base: "84px" }} position="relative" w="100%" bg={`linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000AF 100%)`}>
           <Center
             flexDir={`column`}
+            display={{ xl: "flex", base: "none" }}
             h={{ xl: "300px", base: "auto" }}
             w={`100%`}
             maxWidth="1360px"
             mx="auto"
           >
             <ListingFilter />
-            <HomeMobileFilter />
           </Center>
+          <Box display={{ xl: "none", base: "block" }} width="100%">
+            <HomeMobileFilter />
+          </Box>
         </Box>
       </Box>
     )

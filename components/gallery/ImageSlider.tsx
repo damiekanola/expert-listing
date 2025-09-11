@@ -96,7 +96,7 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
                   style={{objectFit: `cover`}}
                   src={slideImage}
                   alt={`Image`}
-                  priority
+                  // priority
                 />
               </Box>
             ))}
