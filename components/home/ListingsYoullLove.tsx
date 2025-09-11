@@ -126,7 +126,7 @@ const FILTERS_2 = [
 export function ListingsYoullLove() {
     const { type: customerType } = useContext(CustomerContext);
 
-    const filters = useMemo(() => customerType === "buy" ? FILTERS_1 : FILTERS_2, [customerType]);
+    const filters = useMemo(() => customerType === "sale" ? FILTERS_1 : FILTERS_2, [customerType]);
     const [pages, setPages] = useState<number[]>([]);
     const [page, setPage] = useState(0);
 
@@ -154,9 +154,9 @@ export function ListingsYoullLove() {
     }, [filters])
 
     return (
-        <Box padding="74.3px 80px" bg="#F4F4F4">
-            <VStack width="100%" mx="auto" maxWidth="1360px" position="relative" alignItems="flex-start" gap="40px">
-                <Heading fontSize="48px" fontWeight="600" color="Gray.2">{"Listings You'll Love"}</Heading>
+        <Box padding={{ xl: "74.3px 80px", base: "40px 15px 54px" }} bg="#F4F4F4">
+            <VStack width="100%" mx="auto" maxWidth="1360px" position="relative" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
+                <Heading fontSize={{ xl: "48px", base: "23px" }} fontWeight="600" color="Grey.2">{"Listings You'll Love"}</Heading>
                 <Button 
                     variant="unstyled" 
                     position="absolute" 
@@ -231,7 +231,7 @@ function FiltersGrid({ translateX, filterItems }: { filterItems: FilterType[][][
         <Box as="div" width="100%" overflow="hidden" display="flex" gap="12px">
             {
                 filterItems.map((filters, index) => (
-                    <MotionBox key={index} animate={{ translateX }} minWidth="100%" height="480px" gridTemplateColumns="repeat(4, 1fr)" gap="12px">
+                    <MotionBox key={index} animate={{ translateX }} minWidth="100%" height={{ xl: "480px", base: "402px" }} gridTemplateColumns="repeat(4, 1fr)" gap="12px">
                         {
                             filters.map((filtersContainer, index2) => (
                                 <GridItem className="filter-card" key={index2} gap="12px" display="flex" flexDirection="column">
