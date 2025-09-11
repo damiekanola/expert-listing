@@ -13,6 +13,7 @@ import { useGetFilterParams } from '@/utils/hooks/useGetFilterParams';
 import { CustomerContext } from '@/app/context';
 
 import { formatObjectEntriesToQuery } from '@/utils/formatting/string';
+import MobileFilter from './MobileFilter';
 
 interface PlacePrediction {
     place_id: string;
@@ -116,6 +117,7 @@ export const ListingsFilterWithoutSuspense = () => {
   }, [router]);
 
   return (
+    <>
     <Box
       id={`listings-filter`}
       maxWidth="100%"
@@ -127,7 +129,7 @@ export const ListingsFilterWithoutSuspense = () => {
       zIndex={`4`}
       borderRadius="24px"
       transition={`.5s`}
-      display={{base: `none`, xl: `block`}}
+      display={{ xl: "block", base: "none" }}
     >
       <HStack
         gap="12px"
@@ -184,6 +186,8 @@ export const ListingsFilterWithoutSuspense = () => {
         </Center>
       </HStack>
     </Box>
+    <MobileFilter />
+    </>
   );
 };
 
