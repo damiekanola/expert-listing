@@ -60,7 +60,7 @@ export default function TrendingProperties () {
         widths[0] = 0;
         const carouselPages = widths.reduce((arr, a, i) => [...arr, -a + arr[i]], [0]).slice(1,)
         setPages(carouselPages);
-    }, [data]);
+    }, [data, isLoading, transactionType]);
 
     return (
         <Box bg="#F4F4F4" width="100%" padding={{ xl: "64px 80px", base: "60px 15px 44px" }}>
@@ -100,7 +100,7 @@ export function ListingsCarousel({ isLoading, isUnit, properties, translateX = 0
                             <MotionBox id="property-cards" width="fit-content" animate={{ translateX }} gap="16px" justifyContent="flex-start" alignItems="stretch" as="ul">
                                 {
                                     propertiesList.map((data) => (
-                                        <PropertyCard key={data.id} data={data} pointerEvents={isUnit ? 'none' : 'auto'} {...cardStyling} />
+                                        <PropertyCard key={data.id} data={data} isUnit {...cardStyling} />
                                     ))
                                 }
                             </MotionBox>
