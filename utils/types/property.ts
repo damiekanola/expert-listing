@@ -1,7 +1,7 @@
 import {ReactNode} from 'react';
 
 export type DurationType = 'month' | 'year' | 'quarter' | 'night' | 'week';
-export type PropertyOccupationType = 'rent' | 'buy' | 'shortlet';
+export type PropertyOccupationType = 'rent' | 'sale' | 'shortlet';
 export type AmenityType = {
   type: string;
   value: string;
