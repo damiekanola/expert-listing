@@ -1,5 +1,6 @@
 
 import { CustomerContext } from "@/app/context";
+import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { Box, Button, Grid, GridItem, Heading, Text, VStack } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -19,7 +20,7 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "100 Million & Below",
-                image: "/images/listings/home-filters/100-million-and-below.webp",
+                image: `${IMAGE_BUCKET_URL}/100-million-and-below_1__2_.webp`,
                 isFullRow: true,
                 filter: "min_price=0&max_price=100000000",
             },
@@ -27,13 +28,13 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "Lagos",
-                image: "/images/listings/home-filters/lagos-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/lagos-filter.webp`,
                 isFullRow: false,
                 filter: "longitude=3.3792&latitude=3.3792&location=Lagos",
             },
             {
                 title: "Abuja",
-                image: "/images/listings/home-filters/abuja-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/abuja-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=9.0563&longitude=7.4985&location=Abuja",
             },
@@ -41,7 +42,7 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "Ibadan",
-                image: "/images/listings/home-filters/ibadan-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/ibadan-filter.webp`,
                 isFullRow: true,
                 filter: "latitude=7.3775&longitude=3.9470&location=Ibadan",
             },
@@ -49,13 +50,13 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "Kano",
-                image: "/images/listings/home-filters/kano-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/kano-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=11.7471&longitude=8.5247&location=Kano",
             },
             {
                 title: "Port-Harcourt",
-                image: "/images/listings/home-filters/port-harcourt-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/port-harcourt-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=4.8472&longitude=6.9746&location=Port-Harcourt",
             },
@@ -65,7 +66,7 @@ const FILTERS_1: FilterType[][][] = [
         [
             {
                 title: "Off-Plan Properties",
-                image: "/images/listings/home-filters/off-plan-properties.webp",
+                image: `${IMAGE_BUCKET_URL}/off-plan-properties.webp`,
                 isFullRow: true,
                 filter: "status=off-plan-properties",
             },
@@ -78,7 +79,7 @@ const FILTERS_2 = [
         [
             {
                 title: "10 Million & Below",
-                image: "/images/listings/home-filters/100-million-and-below.webp",
+                image: `${IMAGE_BUCKET_URL}/100-million-and-below.webp`,
                 isFullRow: true,
                 filter: "min_price=0&max_price=10000000",
             },
@@ -86,13 +87,13 @@ const FILTERS_2 = [
         [
             {
                 title: "Lagos",
-                image: "/images/listings/home-filters/lagos-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/lagos-filter.webp`,
                 isFullRow: false,
                 filter: "longitude=3.3792&latitude=3.3792&location=Lagos",
             },
             {
                 title: "Abuja",
-                image: "/images/listings/home-filters/abuja-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/abuja-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=9.0563&longitude=7.4985&location=Abuja",
             },
@@ -100,7 +101,7 @@ const FILTERS_2 = [
         [
             {
                 title: "Ibadan",
-                image: "/images/listings/home-filters/ibadan-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/ibadan-filter.webp`,
                 isFullRow: true,
                 filter: "latitude=7.3775&longitude=3.9470&location=Ibadan",
             },
@@ -108,13 +109,13 @@ const FILTERS_2 = [
         [
             {
                 title: "Kano",
-                image: "/images/listings/home-filters/kano-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/kano-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=11.7471&longitude=8.5247&location=Kano",
             },
             {
                 title: "Port-Harcourt",
-                image: "/images/listings/home-filters/port-harcourt-filter.webp",
+                image: `${IMAGE_BUCKET_URL}/port-harcourt-filter.webp`,
                 isFullRow: false,
                 filter: "latitude=4.8472&longitude=6.9746&location=Port-Harcourt",
             },
@@ -126,7 +127,7 @@ const FILTERS_2 = [
 export function ListingsYoullLove() {
     const { type: customerType } = useContext(CustomerContext);
 
-    const filters = useMemo(() => customerType === "buy" ? FILTERS_1 : FILTERS_2, [customerType]);
+    const filters = useMemo(() => customerType === "sale" ? FILTERS_1 : FILTERS_2, [customerType]);
     const [pages, setPages] = useState<number[]>([]);
     const [page, setPage] = useState(0);
 
@@ -154,9 +155,9 @@ export function ListingsYoullLove() {
     }, [filters])
 
     return (
-        <Box padding="74.3px 80px" bg="#F4F4F4">
-            <VStack width="100%" mx="auto" maxWidth="1360px" position="relative" alignItems="flex-start" gap="40px">
-                <Heading fontSize="48px" fontWeight="600" color="Gray.2">{"Listings You'll Love"}</Heading>
+        <Box padding={{ xl: "74.3px 80px", base: "40px 15px 54px" }} bg="#F4F4F4">
+            <VStack width="100%" mx="auto" maxWidth="1360px" position="relative" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
+                <Heading fontSize={{ xl: "48px", base: "23px" }} fontWeight="600" color="Grey.2">{"Listings You'll Love"}</Heading>
                 <Button 
                     variant="unstyled" 
                     position="absolute" 
@@ -231,7 +232,7 @@ function FiltersGrid({ translateX, filterItems }: { filterItems: FilterType[][][
         <Box as="div" width="100%" overflow="hidden" display="flex" gap="12px">
             {
                 filterItems.map((filters, index) => (
-                    <MotionBox key={index} animate={{ translateX }} minWidth="100%" height="480px" gridTemplateColumns="repeat(4, 1fr)" gap="12px">
+                    <MotionBox key={index} animate={{ translateX }} minWidth="100%" height={{ xl: "480px", base: "402px" }} gridTemplateColumns="repeat(4, 1fr)" gap="12px">
                         {
                             filters.map((filtersContainer, index2) => (
                                 <GridItem className="filter-card" key={index2} gap="12px" display="flex" flexDirection="column">

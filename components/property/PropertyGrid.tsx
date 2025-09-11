@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {SimpleGrid} from '@chakra-ui/react';
+import {SimpleGrid, Skeleton} from '@chakra-ui/react';
 import {motion, AnimatePresence} from 'framer-motion';
 import {PropertyCard} from './card';
 import {PropertyOccupationType, PropertyType} from '@/utils/types/property';
@@ -13,9 +13,10 @@ interface PropertyGridProps {
   listingsType?: PropertyOccupationType;
   columns?: {base: number; md: number; lg: number};
   showAll?: boolean;
+  isLoading: boolean;
 }
 
-export const PropertyGrid = ({properties, columns}: PropertyGridProps) => {
+export const PropertyGrid = ({properties, columns, isLoading}: PropertyGridProps) => {
   // Animation variants for the enter/exit transition
   const itemVariants = {
     initial: {
@@ -37,12 +38,17 @@ export const PropertyGrid = ({properties, columns}: PropertyGridProps) => {
     },
   };
 
+
   return (
     <AnimatePresence>
       <MotionGrid columns={columns || {base: 1, md: 2, lg: 3}} gap={`40px 24px`}>
-        {properties?.map(data => (
-          <PropertyCard key={data.id} data={data} animationVariants={itemVariants} />
-        ))}
+        {
+          isLoading ?
+            [1, 2, 3, 4, 5, 6].map((item) => <Skeleton key={item} height="320px" rounded="20px" />) :
+            properties?.map(data => (
+              <PropertyCard key={data.id} data={data} animationVariants={itemVariants} />
+            ))
+        }
       </MotionGrid>
     </AnimatePresence>
   );

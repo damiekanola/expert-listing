@@ -42,7 +42,7 @@ export const AvailableUnits = ({properties}: {properties?: PropertyType[]}) => {
           Available Units
         </Heading>
       </Box>
-      <ListingsCarousel properties={properties} translateX={translateX} wrapperStyling={{ px: "24px", gap: "16px" }} cardStyling={{ minWidth: "372px" }} />
+      <ListingsCarousel isUnit properties={properties} translateX={translateX} wrapperStyling={{ px: "24px", gap: "16px" }} cardStyling={{ minWidth: "372px" }} />
       <HStack px="24px" pb="40px" width="100%" justifyContent="flex-end" gap="8px">
         <Button onClick={prevPage} variant="unstyled" width="52px" height="52px" display="flex" alignItems="center" justifyContent="center" rounded="full" border="1px solid" borderColor="border_color.1">
           <HiArrowLeft size={20} />

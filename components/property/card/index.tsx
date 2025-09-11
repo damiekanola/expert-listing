@@ -94,7 +94,7 @@ export const PropertyCard = ({
       <Flex direction={`column`} gap="12px" p="16px">
         <Stack gap={`8px`}>
           <Text fontWeight={`700`} fontSize={`24px`} lineHeight={`140%`} letterSpacing={`0%`}>
-            {formatToCurrency({currency: data?.currency, amount: data?.price || 0})}{!data?.single_unit ? '+' : ''}
+            {formatToCurrency({ amount: data?.price || 0})}{!data?.single_unit ? '+' : ''}
             {data?.stay_duration && (
               <Box
                 as={`span`}

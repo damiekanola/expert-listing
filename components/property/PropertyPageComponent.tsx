@@ -35,6 +35,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import ListingAmenities from './ListingAmenities';
 import { fetchListingDetails } from '@/app/api/listings';
+import EmptyListing from './EmptyListings';
 
 
 export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
@@ -54,7 +55,7 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
     <Center width="100%" height="90dvh">
       <Spinner size={"120px"} />
     </Center>
-  )
+  );
 
   return (
     <Box color={`text.1`} background={`#FAFAFA`}>
@@ -81,13 +82,13 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
                 <Text textTransform="uppercase" fontSize="14px" color="#5E5E5E">For Sale</Text>
               </HStack>
               <Text fontWeight={`600`} fontSize={`40px`} lineHeight={`130%`} letterSpacing={`0%`} color="#1E1E1E">
-                {formatToCurrency({currency: property?.currency, amount: property?.price})}
+                {formatToCurrency({ amount: property?.price })}
               </Text>
               <HStack gap="12px" divider={<FaCircle size={4} width="4px" />}>
                 {
-                  [{ title: "Beds", value: property?.bedrooms || property?.beds }, { title: "Baths", value: property?.bathrooms || property?.beds }, { title: "Sqm", value: property?.size }].map(({ title, value }) => (
+                  [{ title: "Beds", value: property?.bedrooms || property?.beds }, { title: "Baths", value: property?.bathrooms || property?.beds }, { title: "", value: property?.size }].map(({ title, value }, index) => (
                     value ?
-                      <Text key={title} color="Grey.2"><Text as="span" fontWeight="600">{value}</Text> {title}</Text> :
+                      <Text key={index} color="Grey.2"><Text as="span" fontWeight="600">{value}</Text> {title}</Text> :
                       null
                   ))
                 }
@@ -128,11 +129,11 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
               <Grid gridTemplateColumns="repeat(2, 1fr)" rowGap="16px" columnGap="8px">
                 {
                   [
-                    {iconSrc: "/images/icons/Buildings.svg", title: "Property Type", value: property?.property_type},
+                    {iconSrc: "/images/icons/Buildings.svg", title: "Property Type", value: property?.property_type?.replace(/[^a-z]/ig, ' ')},
                     {iconSrc: "/images/icons/Hammer.svg", title: "Year Built", value: property?.construction_end_year},
-                    property?.stay_duration ? {iconSrc: "/images/icons/Clock.svg", title: "Month Built", value: property?.construction_end_month} : {},
+                    !property?.stay_duration ? {iconSrc: "/images/icons/Clock.svg", title: "Month Built", value: property?.construction_end_month} : {},
                     {iconSrc: "/images/icons/Buildings-1.svg", title: "Size", value: property?.size },
-                    {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: property?.stay_duration ? `3 ${property.stay_duration}` : null }
+                    {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: property?.stay_duration ? property.stay_duration : null }
                   ].map(({ iconSrc, title, value }) => (
                     value ? 
                       <GridItem key={title} display="flex" alignItems="flex-start" justifyContent="flex-start" gap="12px" padding="15px 12px">
@@ -163,7 +164,7 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
               <Image width={80} height={80} src="/images/snagging/bg1.png" alt="Snagging backdrop"  style={{ position: "absolute", top: "0", right: "0", width: "auto", height: "auto" }} />
               <Image width={80} height={80} src="/images/snagging/bg2.png" alt="Snagging backdrop"  style={{ position: "absolute", bottom: "0", right: "0", width: "auto", height: "auto" }} />
               <Box position="relative" flex="1" maxWidth="268px" minHeight="180px">
-                <Image src="/images/snagging/home.png" alt="Snagging listing image" fill objectFit='cover' />
+                <Image src="/images/images-to-upload/home.webp" alt="Snagging listing image" fill objectFit='cover' />
               </Box>
               <VStack position="relative" flex="1" alignItems="flex-start" justifyContent="space-between" gap="24px" p="24px">
                 <VStack alignItems="flex-start" gap="16px">
@@ -318,11 +319,11 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
           >Similar homes you might like</Heading>
           <Box width="100%">
             {
-              isLoadingSimilarPropertiesLoading ?
-                <Center width="100%" height="80vh">
-                  <Spinner size={"160px"} />
-                </Center> :
-                <PropertyGrid properties={similarPropertiesData?.results} />
+              Boolean(similarPropertiesData?.results?.length) ?
+                <PropertyGrid isLoading={isLoadingSimilarPropertiesLoading} properties={similarPropertiesData?.results} /> :
+                <Center width="100%" height="480px">
+                  <EmptyListing />
+                </Center>
             }
           </Box>
         </Stack>

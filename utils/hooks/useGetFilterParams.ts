@@ -14,7 +14,7 @@ export function useGetFilterParams() {
     const max_baths = Number(searchParams.get('max_bathrooms')) >= 0 ? Number(searchParams.get('max_bathrooms')) : undefined;
     const listingType = searchParams.getAll('listing_type') || [];
     const propertyType = searchParams.getAll('property_type') || [];
-    const customerType = searchParams.get('transaction_type') || 'buy';
+    const customerType = searchParams.get('transaction_type') || 'sale';
 
     return {
         minPrice,
