@@ -6,14 +6,19 @@ import { dateOrTimeAgo } from "@/utils/formatting/date";
 import { PropertyType } from "@/utils/types/property";
 import { Box, Center, Flex, HStack, Stack, Text } from "@chakra-ui/react";
 import Image from "next/image";
-import Link from "next/link";
 import { useContext } from "react";
 import { FeaturedAmenities } from "./FeaturedAmenities";
+import { useRouter } from "next/navigation";
 
 
 
-export default function PropertyCard({ data, ...rest }: { data: PropertyType, [key: string]: any }) {
+export default function PropertyCard({ data, isUnit, ...rest }: { data: PropertyType; isUnit?: boolean; [key: string]: any }) {
+    const route = useRouter();
     const { type: customerType } = useContext(CustomerContext);
+
+    const navigateToProperty = () => {
+        if (!isUnit) route.push(`/property/${data?.id}`);
+    }
 
     return (
         <Box
@@ -29,8 +34,7 @@ export default function PropertyCard({ data, ...rest }: { data: PropertyType, [k
             border="1px solid"
             bg="background.2"
             borderColor="border_color.1"
-            as={Link}
-            href={`/property/${data.id}`}
+            onClick={navigateToProperty}
             {...rest}
         >
             <Center
