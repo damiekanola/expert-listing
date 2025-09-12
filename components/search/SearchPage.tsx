@@ -228,7 +228,7 @@ function ListingsAndMap({ filters, listingsRef, isLoading, properties }: {listin
   )
 };
 
-export const SearchPageComponent = () => {
+export default function SearchPageComponent() {
   return (
     <Suspense>
       <SearchPage />

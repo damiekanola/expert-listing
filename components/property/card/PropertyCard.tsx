@@ -8,7 +8,7 @@ import { Box, Center, Flex, HStack, Stack, Text } from "@chakra-ui/react";
 import Image from "next/image";
 import { useContext } from "react";
 import { FeaturedAmenities } from "./FeaturedAmenities";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 
 

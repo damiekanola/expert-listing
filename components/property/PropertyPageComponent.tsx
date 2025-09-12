@@ -36,9 +36,10 @@ import { useState } from 'react';
 import ListingAmenities from './ListingAmenities';
 import { fetchListingDetails } from '@/app/api/listings';
 import EmptyListing from './EmptyListings';
+import { IMAGE_BUCKET_URL } from '@/utils/data';
 
 
-export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
+export default function PropertyPageComponent ({propertyId}: {propertyId: string;}) {
   const [isReadingMore, setIsReadingMore] = useState(false);
 
   const { isLoading, data: property } = useQuery<PropertyMoreType>({
@@ -164,7 +165,7 @@ export const PropertyPageComponent = ({propertyId}: {propertyId: string;}) => {
               <Image width={80} height={80} src="/images/snagging/bg1.png" alt="Snagging backdrop"  style={{ position: "absolute", top: "0", right: "0", width: "auto", height: "auto" }} />
               <Image width={80} height={80} src="/images/snagging/bg2.png" alt="Snagging backdrop"  style={{ position: "absolute", bottom: "0", right: "0", width: "auto", height: "auto" }} />
               <Box position="relative" flex="1" maxWidth="268px" minHeight="180px">
-                <Image src="/images/images-to-upload/home.webp" alt="Snagging listing image" fill objectFit='cover' />
+                <Image src={`${IMAGE_BUCKET_URL}/home.webp`} alt="Snagging listing image" fill objectFit='cover' />
               </Box>
               <VStack position="relative" flex="1" alignItems="flex-start" justifyContent="space-between" gap="24px" p="24px">
                 <VStack alignItems="flex-start" gap="16px">
