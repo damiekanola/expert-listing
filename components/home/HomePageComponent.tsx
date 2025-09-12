@@ -13,7 +13,7 @@ import MapPoweredProprtySection from './MapPoweredProprtySction';
 import PropertiesNewToTheMarket from './PropertiesNewToTheMarket';
 import WhyExpertListingMobile from './WhyExpertListingMobile';
 
-export function HomePageComponent() {
+export default function HomePageComponent() {
   const [stickyNav, setStickyNav] = useState(false);
 
   useEffect(() => {
