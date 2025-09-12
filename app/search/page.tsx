@@ -1,4 +1,4 @@
-import {SearchPageComponent} from '@/components/search/SearchPage';
+import SearchPageComponent from '@/components/search/SearchPage';
 
 export default function SearchPage() {
   return <SearchPageComponent />;
