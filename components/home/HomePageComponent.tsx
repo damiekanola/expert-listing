@@ -9,7 +9,7 @@ import WhyExpertListing from './WhyExpertListing';
 import TrendingProperties from './TrendingProperties';
 import HomeHero from './HomeHero';
 import HomeHeader from './HomeHeader';
-import MapPoweredProprtySection from './MapPoweredProprtySction';
+import MapPoweredProprtySection from './MapPoweredPropertySection';
 import PropertiesNewToTheMarket from './PropertiesNewToTheMarket';
 import WhyExpertListingMobile from './WhyExpertListingMobile';
 
