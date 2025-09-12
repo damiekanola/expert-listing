@@ -1,3 +1,4 @@
+import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { Box, Center, Heading, Image, Text, VStack } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 
@@ -17,9 +18,9 @@ export default function MapPoweredProprtySection() {
             <Box position="relative" width="100%" pt="48px" pb="44px">
                 <Box position="relative" width="100%" height="408px" borderRadius="9.27px" display="flex" flexDirection="column" gap="23.06px">
                     <Box position="relative" width="100%" flex="1" display="flex" flexDirection="column" rounded="23px" overflow="hidden">
-                        <Image src="/images/home/map.png" alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
+                        <Image src={`${IMAGE_BUCKET_URL}/home/map.png`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
                         <MotionBox whileInView={{ y: "0" }} initial={{ y: "-100%" }} transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }} position="relative" width="100%" p="9.5px 7.5px">
-                            <Image src="/images/home/Container-2.png" alt="notification image" width="100%" height="auto" />
+                            <Image src={`${IMAGE_BUCKET_URL}/Container-2.png`} alt="notification image" width="100%" height="auto" />
                         </MotionBox>
                         <Center flex="1">
                             <Box position="relative">
