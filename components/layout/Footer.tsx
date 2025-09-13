@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Center, Flex, HStack, Stack, Text, VStack} from '@chakra-ui/react';
+import {Box, Center, Flex, HStack, Icon, Stack, Text, VStack} from '@chakra-ui/react';
 import {
   ExpertListingLogo,
   FacebookOutlineIcon,
@@ -16,10 +16,10 @@ const FOOTER_LINKS = [
 ];
 
 const FOOTER_SOCIALS = [
-  {Icon: InstagramOutlineIcon, title: "Instagram", href: "/"},
-  {Icon: LinkedInOutlineIcon, title: "LinkedIn", href: "/"},
-  {Icon: FacebookOutlineIcon, title: "Facebook", href: "/"},
-  {Icon: TwitterOutlineIcon, title: "Twitter", href: "/"},
+  {SocialIcon: InstagramOutlineIcon, title: "Instagram", href: "/"},
+  {SocialIcon: LinkedInOutlineIcon, title: "LinkedIn", href: "/"},
+  {SocialIcon: FacebookOutlineIcon, title: "Facebook", href: "/"},
+  {SocialIcon: TwitterOutlineIcon, title: "Twitter", href: "/"},
 ];
 
 export const Footer = ({}) => {
@@ -29,6 +29,7 @@ export const Footer = ({}) => {
         <Flex
           direction={{base: `column`, xl: `row`}}
           justify={`space-between`}
+          alignItems={{xl: "center", base: "flex-start"}}
           fontWeight={`400`}
           fontSize={`19px`}
           lineHeight={`130%`}
@@ -39,14 +40,13 @@ export const Footer = ({}) => {
           <ExpertListingLogo height={{ xl: "33px", base: "20px" }} width={{ xl: `250px`, base: "auto" }} />
           <HStack
             width={{ base: "100%", xl: "fit-content" }}
-            flexDir={{base: `column`, xl: `row`}}
-            align={{base: `center`, xl: `stretch`}}
+            align={{base: `flex-start`, xl: `center`}}
             justify="stretch"
             gap={{base: `22px`, xl: `80px`}}
           >
             {
               FOOTER_LINKS.map((links, index) => (
-                <VStack key={index} align={{base: `center`, xl: `stretch`}} gap={`22px`}>
+                <VStack key={index} width={{ xl: "auto", base: "full" }} flex={{ xl: "auto", base: "1" }} justify="flex-start" align="flex-start" gap={`22px`}>
                   {
                     links.map(({ title, href }) => (
                       <Link key={title} href={href}>
@@ -61,7 +61,7 @@ export const Footer = ({}) => {
         </Flex>
         <VStack 
           alignItems="flex-start" 
-          gap={{ xl: "40px", gap: "24px" }}
+          gap={{ xl: "40px", base: "24px" }}
           borderTop="1px solid"
           borderColor={`rgba(255, 255, 255, .10)`}
           pt={{ xl: "24px", base: "12px" }}
@@ -79,7 +79,7 @@ export const Footer = ({}) => {
           >
             <HStack gap={{ xl: "12px", base: "8px" }  }>
               {
-                FOOTER_SOCIALS.map(({ Icon, title, href }) => (
+                FOOTER_SOCIALS.map(({ SocialIcon, title, href }) => (
                   <Center
                     key={title}
                     as={Link}
@@ -93,20 +93,19 @@ export const Footer = ({}) => {
                     bg={`rgba(255, 255, 255, .08)`}
                     width={{ xl: "48px", base: "32px" }}
                     aspectRatio="1"
-                    p={`10px`}
                     cursor={`pointer`}
                     transition={`.3s`}
                     transform={`translate(0px)`}
                     _hover={{transform: `translate(5px, -5px) scale(1.1)`}}
                   >
-                    <Icon />
+                    <Icon as={SocialIcon} boxSize={{ xl: "24px", base: "20px" }} />
                   </Center>
                 ))
               }
             </HStack>
             <Text
               fontWeight={`400`}
-              fontSize={`16px`}
+              fontSize={{ xl: "16px", base: "13px" }}
               lineHeight={`140%`}
               letterSpacing={`1%`}
               textAlign={`right`}

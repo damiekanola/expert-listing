@@ -1,5 +1,5 @@
 import { PropertyType } from "@/utils/types/property";
-import { Box, Button, Center, Flex, HStack, Text, VStack } from "@chakra-ui/react";
+import { Box, Button, Center, Flex, HStack, Icon, Text, VStack } from "@chakra-ui/react";
 import Link from "next/link";
 import { ImageSlider } from "@/components/gallery/ImageSlider";
 import Image from "next/image";
@@ -16,7 +16,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
     <Box
       w="100%"
       display="block"
-      rounded="24px"
+      rounded={{ xl: "24px", base: "16px" }}
       overflow="hidden"
       border="1px solid"
       borderColor="border_color.1"
@@ -24,19 +24,19 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
       href={`/property/${data.id}`}
       boxShadow="0 8px 16px -6px #18274B14"
     >
-      <Flex width="100%" justifyContent="flex-start">
+      <Flex width="100%" justifyContent="flex-start" direction={{ xl: "row", base: "column" }}>
         <Center
           position="relative"
           width="100%"
-          maxWidth="266px"
-          height="200px"
+          maxWidth={{ xl: "266px", base: "auto" }}
+          minHeight={{ xl: "200px", base: "258px" }}
           overflow="hidden"
         > 
           {data?.photos?.length > 1 ? (
             <Center w={`100%`} h={`100%`}>
               <ImageSlider
                 images={data?.photos}
-                height={{base: `480px`, md: `350px`}}
+                height="100%"
                 property_id={data.id}
               />
             </Center>
@@ -77,50 +77,64 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
             </Box>
           </HStack>
         </Center>
-        <VStack flex="1" alignItems="flex-start" justifyContent="space-between" gap="24px" padding="16px">
+        <VStack flex="1" alignItems="flex-start" justifyContent="space-between" gap={{ xl: "24px", base: "16px" }} padding="16px">
           <HStack width="100%" justifyContent="space-between" alignItems="flex-start" gap="16px">
-            <VStack alignItems="flex-start" width="100%" gap="10px">
-              <Text color="Grey.5" lineHeight="140%" fontWeight="700" fontSize="32.78px">{formatToCurrency({amount: Number(data?.price) || 0})}{data?.photos?.length > 1 ? '+' : ''}</Text>
-              <HStack color="Grey.20" gap={`8px`}>
+            <VStack alignItems="flex-start" width="100%" gap={{ xl: "10px", base: "6px" }}>
+              <Text color="Grey.5" lineHeight="140%" fontWeight={{ xl: "700", base: "600" }} fontSize={{ xl: "32.78px", base: "22.35px" }}>
+                <Text as="span">{formatToCurrency({amount: Number(data?.price) || 0})}{data?.photos?.length > 1 ? '+' : ''}</Text>
+                {
+                  data?.stay_duration ? 
+                    <Text
+                        as="span"
+                        color="#52525B"
+                        fontWeight="400"
+                        fontSize={{ xl: "18px", base: "16px" }}
+                    >{` per ${data?.stay_duration}`}</Text> :
+                    null
+                }
+              </Text>
+              <HStack width="100%" color="Grey.20" gap={`8px`}>
                 <LocationIcon baseColor="Grey.20" boxSize={`20px`} />
-                <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`120%`} letterSpacing={`0%`}>
-                  {data?.address}
-                </Text>
+                <Box position="relative" flex="1" height={{ xl: "20px", base: "18px" }}>
+                  <Text position="absolute" left="0" top="50%" width="100%" height="100%" transform="translateY(-50%)" isTruncated fontWeight={`400`} fontSize={{ xl: "16px", base: "14px" }} lineHeight={`120%`} letterSpacing={`0%`}>
+                    {data?.address}
+                  </Text>
+                </Box>
               </HStack>
               {
                 data?.published_by && data?.developer_image && data?.developer_website ?
-                  <HStack>
-                    <Text mt="4px" fontSize="14px" fontWeight="400" lineHeight="100%" color="Grey.20">5.0</Text>
-                    <HStack justifyContent="flex-start" alignItems="center" gap="2px" color="Green.2">{[1, 2, 3, 4, 5].map((index) => <FaStar key={index} size={16} width="16px" />)}</HStack>
+                  <HStack mt={{ xl: "0", base: "8px" }}>
+                    <Text mt={{ xl: "4px", base: "2px" }} fontSize="14px" fontWeight="400" lineHeight="100%" color="Grey.20">5.0</Text>
+                    <HStack justifyContent="flex-start" alignItems="center" gap="2px" color="Green.2">{[1, 2, 3, 4, 5].map((index) => <Icon as={FaStar} key={index} size={16} width="16px" />)}</HStack>
                     <Text fontSize="14px" fontWeight="400" color="Grey.20" textDecoration="underline">(9,210 reviews)</Text>
                   </HStack> :
                   null
               }
             </VStack>
-            <Button
-              variant="unstyled" 
-              margin="9px 12px"
+            <Center
+              role="button" 
+              margin={{ xl: "9px 12px", base: "0" }}
               px="11px"
               height="32px"
               minWidth="24px"
               dropShadow="xl"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
               border="1px solid"
               borderColor="border_color.1"
               rounded="full"
               color="Green.2"
             >
-              <AiOutlineHeart size={20} width="20px" />
-            </Button>
+              <Icon as={AiOutlineHeart} size={20} width="20px" />
+            </Center>
           </HStack>
           <FeaturedAmenities property={data} />
+            <HStack mt="4px" display={{ xl: "none", base: "flex" }} justifyContent="flex-start" width="100%">
+              <Text fontSize="14px" fontWeight="400" color="Grey.20" lineHeight="150%">DIRECT TO DEVELOPER</Text>
+            </HStack>
         </VStack>
       </Flex>
       {
         data?.published_by && data?.developer_image && data?.developer_website ?
-          <Flex padding="10px" bg="#FAFAFA" borderTop="1px solid" borderColor="border_color.1" gap="24px" alignItems="center" justifyContent="space-between">
+          <Flex display={{ xl: "flex", base: "none" }} padding="10px" bg="#FAFAFA" borderTop="1px solid" borderColor="border_color.1" gap="24px" alignItems="center" justifyContent="space-between">
             <HStack gap={`4px`}>
               <Image
                 src={data?.developer_image || '/images/expert_listing_icon.svg'}

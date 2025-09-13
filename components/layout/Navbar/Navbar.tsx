@@ -15,6 +15,7 @@ export const Navbar = ({
   return (
     <>
       <Flex
+        display={{ xl: "flex", base: "none" }}
         position={stickyNav ? `sticky` : `static`}
         top="0"
         left="0"
@@ -53,7 +54,6 @@ export const Navbar = ({
           </GridItem>
         </Grid>
       </Flex>
-      {/* {stickyNav && <Box h={`100px`} w={`100%`} />} */}
     </>
   );
 };

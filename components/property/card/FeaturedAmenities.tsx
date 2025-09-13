@@ -3,6 +3,12 @@ import {PropertyType} from '@/utils/types/property';
 import {Flex, HStack, Text} from '@chakra-ui/react';
 
 export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
+  const amenities = [
+    { Icon: BedsIcon, value: property?.beds || property?.bedrooms, metric: ` Bed${property?.beds == '1' || property?.bedrooms == '1' ? '' : 's'}`},
+    { Icon: BathsIcon, value: property?.baths || property?.bathrooms, metric: ` Baths${property?.baths == '1' || property?.bathrooms == '1' ? '' : 's'}`},
+    { Icon: PropertySizeIcon, value: property?.size, metric: "" },
+  ];
+
   return (
     <Flex
       align={`center`}
@@ -14,49 +20,26 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
       letterSpacing={`2%`}
       gap={`8px`}
     >
-      {property?.beds || property?.bedrooms ? (
-        <HStack
-          p={`4px 9px`}
-          gap={`6px`}
-          borderRadius={`6px`}
-          border={`1px solid`}
-          borderColor={`#E7E7E7`}
-          minHeight="28px"
-        >
-          <BedsIcon baseColor={`text.3`} />
-          <Text whiteSpace="nowrap">
-            {property?.beds || property?.bedrooms} Bed{property?.beds == '1' || property?.bedrooms == '1' ? '' : 's'}
-          </Text>
-        </HStack>
-      ) : null}
-      {property?.baths || property?.bathrooms ? (
-        <HStack
-          p={`4px 9px`}
-          gap={`6px`}
-          borderRadius={`6px`}
-          border={`1px solid`}
-          borderColor={`#E7E7E7`}
-          minHeight="28px"
-        >
-          <BathsIcon baseColor={`text.3`} />
-          <Text whiteSpace="nowrap">
-            {property?.baths || property?.bathrooms} Bath{property?.baths == '1' || property?.bathrooms == '1' ? '' : 's'}
-          </Text>
-        </HStack>
-      ) : null}
-      {property?.size ? (
-        <HStack
-          p={`4px 9px`}
-          gap={`6px`}
-          borderRadius={`6px`}
-          border={`1px solid`}
-          borderColor={`#E7E7E7`}
-          minHeight="28px"
-        >
-          <PropertySizeIcon baseColor={`text.3`} />
-          <Text  whiteSpace="nowrap">{property?.size}</Text>
-        </HStack>
-      ) : null}
+      {
+        amenities.map(({ Icon, value, metric }, index) => (
+          value ?
+            <HStack
+              key={index}
+              px="9px"
+              gap={`6px`}
+              borderRadius={`6px`}
+              border="1px solid"
+              borderColor="border_color.1"
+              minHeight="28px"
+            >
+              <Icon baseColor={`text.3`} />
+              <Text whiteSpace="nowrap">
+                {value}{metric}
+              </Text>
+            </HStack> :
+            null
+        ))
+      }
     </Flex>
   );
 };

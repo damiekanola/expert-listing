@@ -1,4 +1,4 @@
-import { Box, Center, Heading, HStack, Icon, Image, Text, VStack } from "@chakra-ui/react";
+import { Box, Center, Flex, Heading, HStack, Icon, Image, Stack, Text, VStack } from "@chakra-ui/react";
 import { FaStar } from "react-icons/fa6";
 import { FiMoreHorizontal } from "react-icons/fi";
 import { LiaAngleDownSolid } from "react-icons/lia";
@@ -8,20 +8,20 @@ import { LiaAngleDownSolid } from "react-icons/lia";
 export function Reviews() {
 
     return (
-        <Box width="100%" border="1px solid" borderColor="border_color.1" bg="background.2" rounded="16px">
-            <HStack p="24px" justifyContent="space-between" alignItems="center" gap="24px">
+        <Box width="100%" borderX={{ xl: "1px solid", base: "none" }} borderY="1px solid" borderColor="border_color.1" bg={{ xl: "background.2", base: "transparent" }} rounded={{ xl: "16px", base: "0" }}>
+            <Flex flexWrap="wrap" p="24px" justifyContent="space-between" alignItems="center" gap="24px">
                 <Heading fontSize="28px" fontWeight="600" color="#1E1E1E">Reviews</Heading>
-                <HStack gap="10px">
-                    <Center px="24px" role="button" whiteSpace="nowrap" height="43px" border="1px solid" borderColor="brand_color" bg="brand_color" color="text.1" rounded="full">
-                        <Text fontSize="16px" fontWeight="600" lineHeight="100%">Write a review</Text>
+                <HStack flexWrap="wrap" gap="10px">
+                    <Center px={{ xl: "24px", base: "20px" }} role="button" whiteSpace="nowrap" height="43px" border="1px solid" borderColor="brand_color" bg="brand_color" color="text.1" rounded="full">
+                        <Text fontSize="16px" fontWeight="600" lineHeight="100%" whiteSpace="nowrap">Write a review</Text>
                     </Center>
-                    <Center px="24px" role="button" whiteSpace="nowrap" height="43px" border="1px solid" borderColor="border_color.1" bg="transparent" color="Grey.3" rounded="full">
-                        <Text fontSize="16px" fontWeight="600" lineHeight="100%">See  all reviews (9,210)</Text>
+                    <Center px={{ xl: "24px", base: "20px" }} role="button" whiteSpace="nowrap" height="43px" border="1px solid" borderColor="border_color.1" bg="transparent" color="Grey.3" rounded="full">
+                        <Text fontSize="16px" fontWeight="600" lineHeight="100%" whiteSpace="nowrap">See  all reviews (9,210)</Text>
                     </Center>
                 </HStack>
-            </HStack>
-            <HStack p="24px" borderY="1px solid" borderColor="border_color.1">
-                <VStack width="100%" maxWidth="290px" justifyContent="center" gap="8px" px="44px" borderRight="1px solid" borderColor="border_color.1">
+            </Flex>
+            <Stack direction={{ xl: "row", base: "column" }} p="24px" gap={{ xl: "0", base: "24px" }} borderY="1px solid" borderColor="border_color.1">
+                <VStack width="100%" maxWidth={{ xl: "290px", base: "auto" }} justifyContent="center" gap="8px" px={{ xl: "44px", base: "0" }} pb={{ xl: "0", base: "40px" }} border={{ xl: "0 1px 0 0 solid", base: "0 0 1px 0 solid" }} borderColor="border_color.1">
                     <Text fontSize="64px" fontWeight="800" lineHeight="100%">4.9</Text>
                     <Text color="text.1" fontSize="16px" fontWeight="500">Excellent</Text>
                     <HStack mt="8px" gap="9px">
@@ -31,7 +31,7 @@ export function Reviews() {
                         <Text fontSize="16px" color="Grey.20" fontWeight="400" lineHeight="100%">(9,210) reviews</Text>
                     </HStack>
                 </VStack>
-                <VStack width="100%" justifyContent="center" alignItems="flex-start" gap="12px" pl="44px">
+                <VStack width="100%" justifyContent="center" alignItems="flex-start" gap="12px" pl={{ xl: "44px", base: "0" }}>
                     {
                         [
                             {title: "Location", progress: 90, value: "5,200"},
@@ -40,7 +40,7 @@ export function Reviews() {
                             {title: "Seller's Quality", progress: 90, value: "25"},
                         ].map(({ title, progress, value }) => (
                             <HStack key={title} gap="8px" width="100%">
-                                <Text width="240px" color="Grey.20" fontSize="16px" fontWeight="500">{title}</Text>
+                                <Text width={{ xl: "240px", base: "260px" }} color="Grey.20" fontSize="16px" fontWeight="500">{title}</Text>
                                 <Box
                                     bg="background.1"
                                     width="100%"
@@ -54,12 +54,12 @@ export function Reviews() {
                         ))
                     }
                 </VStack>
-            </HStack>
-            <VStack p="24px 48px 16px" gap="16px" width="100%" alignItems="flex-start">
+            </Stack>
+            <VStack padding={{ xl: "24px 48px 16px", base: "24px" }} gap="16px" width="100%" alignItems="flex-start">
                 <HStack width="100%" justifyContent="space-between" alignItems="center" gap="24px">
                     <HStack gap="12px">
                         <Image src="/images/listings/review-profile-pic.jpg" alt="Profile picture" width="42px" height="42px" rounded="full" objectFit="cover" />
-                        <VStack alignItems="flex-start" gap="0">
+                        <VStack alignItems="flex-start" gap="2px">
                             <Text fontSize="20px" fontWeight="500" color="text.1" lineHeight="100%">Grace Akindele</Text>
                             <Text fontSize="13px" fontWeight="500" color="Grey.20" lineHeight="100%">1 Contribution</Text>
                         </VStack>
@@ -81,8 +81,10 @@ export function Reviews() {
                 </Text>
                 <Text mt="8px" fontSize="13px" fontWeight="500" color="text.1" lineHeight="100%">Date Visited: August 2025</Text>
             </VStack>
-            <Text width="100%" p="16px 48px" borderY="1px solid" borderColor="border_color.1" fontSize="13px" fontWeight="500" color="Grey.2">{`This review reflects the personal opinion of the individual user and does not represent the views of Expert Listing or its partners. All reviews are subject to checks under our industry-leading trust and safety standards.`}</Text>
-            <HStack width="100%" p="16px 48px" gap="8px" justifyContent="flex-start" alignItems="flex-start" borderBottom="1px solid" borderColor="border_color.1">
+            <Box width="100%" px={{ xl: "48px", base: "0" }} borderTop="1px solid" borderColor="border_color.1">
+                <Text mx={{ xl: "0", base: "24px" }} py="16px" borderBottom="1px solid" borderColor="border_color.1" fontSize="13px" fontWeight="500" color="Grey.2">{`This review reflects the personal opinion of the individual user and does not represent the views of Expert Listing or its partners. All reviews are subject to checks under our industry-leading trust and safety standards.`}</Text>
+            </Box>
+            <HStack width="100%" padding={{ xl: "16px 48px", base: "16px 24px" }} gap="8px" justifyContent="flex-start" alignItems="flex-start" borderBottom="1px solid" borderColor="border_color.1">
                 <Image src="/images/listings/review-profile-pic-2.jpg" alt="Review admin profile pic" width="50px" height="50px" rounded="full" objectFit="cover" />
                 <VStack flex="1" alignItems="flex-start" gap="0">
                     <Center justifyContent="flex-start" height="50px">
@@ -91,7 +93,7 @@ export function Reviews() {
                     <Text width="100%" fontSize="16px" fontWeight="400" lineHeight="20px" color="Grey.20">{`I recently inspected this apartment and it was truly impressive! As soon as my daughters and I arrived, we were captivated. They exclaimed, "It feels like we stepped into a fairytale, this can't be real!" The apartment was tastefully decorated and had all the amenities we could need. I would..`}</Text>
                 </VStack>
             </HStack>
-            <Text p="16px 48px 24px" fontSize="13px" fontWeight="500" lineHeight="20px" color="Grey.2" >The views expressed in this response are solely those of the management representative and do not reflect the official position of Expert Listing</Text>
+            <Text padding={{ xl: "16px 48px 24px", base: "16px 24px" }} fontSize="13px" fontWeight="500" lineHeight="20px" color="Grey.2" >The views expressed in this response are solely those of the management representative and do not reflect the official position of Expert Listing</Text>
         </Box>
     )
 }
