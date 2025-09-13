@@ -5,7 +5,7 @@ import {Suspense, useCallback, useContext, useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import AddressAutocomplete from './PlaceSelection';
 import ListingTypeFilter from './ListingType';
-import ApartmentTypeFilter from './ApartmentType';
+import PropertyTypeFilter from './PropertyType';
 import BedsAndBathsFilter from './BedsAndBaths';
 import PriceFilter from './Price';
 import { FiSearch } from 'react-icons/fi';
@@ -13,7 +13,7 @@ import { useGetFilterParams } from '@/utils/hooks/useGetFilterParams';
 import { CustomerContext } from '@/app/context';
 
 import { formatObjectEntriesToQuery } from '@/utils/formatting/string';
-import MobileFilter from './MobileFilter';
+import MobileFilter, { AllFilters } from './MobileFilter';
 
 interface PlacePrediction {
     place_id: string;
@@ -25,16 +25,25 @@ export const ListingsFilterWithoutSuspense = () => {
   const filterParams = useGetFilterParams();
   const { type: transactionType } = useContext(CustomerContext);
 
+  const [isShowingAllFilters, setIsShowingAllFilters] = useState(false);
+
   const [coordinates, setCoordinates] = useState<{lng: number; lat: number}|null>({lng: 3.406448, lat: 6.465422});
   const [address, setAddress] = useState("Lagos");
   const [listingTypes, setListingTypes] = useState<string[]>([]);
-  const [apartmentTypes, setApartmentTypes] = useState<string[]>([]);
+  const [propertyType, setPropertyType] = useState<string[]>([]);
   const [prices, setPrices] = useState({ min: 0, max: 0 });
   const [bedrooms, setBedrooms] = useState<{min?: number; max?: number;}>({ min: undefined, max: undefined });
   const [bathrooms, setBathrooms] = useState<{min?: number; max?: number;}>({ min: undefined, max: undefined });
 
-  const selectApartmentType = (value: string[]) => {
-    setApartmentTypes(value);
+  const displayAllFilters = () => {
+    setIsShowingAllFilters(true);
+  };
+  const hideAllFilters = () => {
+    setIsShowingAllFilters(false);
+  }
+
+  const selectPropertyType = (value: string[]) => {
+    setPropertyType(value);
   };
   const selectListingType = (value: string[]) => {
     setListingTypes(value);
@@ -93,7 +102,7 @@ export const ListingsFilterWithoutSuspense = () => {
       max_bathrooms: bathrooms.max,
       listing_type: listingTypes,
       transaction_type: transactionType,
-      property_type: apartmentTypes
+      property_type: propertyType
     };
 
     const query = Object
@@ -113,7 +122,7 @@ export const ListingsFilterWithoutSuspense = () => {
     selectBedrooms(min_beds, max_beds);
     selectBathrooms(min_baths, max_baths);
     selectListingType(listingType);
-    selectApartmentType(propertyType);
+    selectPropertyType(propertyType);
   }, [router]);
 
   return (
@@ -153,9 +162,9 @@ export const ListingsFilterWithoutSuspense = () => {
           setInputValue={setAddress}
           onPlaceSelect={handlePlaceSelect}
         />
-        <ApartmentTypeFilter
-          value={apartmentTypes}
-          selectApartmentTypes={selectApartmentType}
+        <PropertyTypeFilter
+          value={propertyType}
+          selectPropertyTypes={selectPropertyType}
         />
         <BedsAndBathsFilter
           beds={bedrooms}
@@ -166,7 +175,7 @@ export const ListingsFilterWithoutSuspense = () => {
 
         <ListingTypeFilter
           value={listingTypes}
-          selectListingTypes={selectListingType}
+          selectListingType={selectListingType}
         />
         <PriceFilter
           selectPrice={selectPrice}
@@ -186,7 +195,22 @@ export const ListingsFilterWithoutSuspense = () => {
         </Center>
       </HStack>
     </Box>
-    <MobileFilter />
+    <MobileFilter isShowingAllFilters={isShowingAllFilters} displayAllFilters={displayAllFilters} hideAllFilters={hideAllFilters} />
+    <AllFilters
+      isShowingAllFilters={isShowingAllFilters}
+      displayAllFilters={displayAllFilters}
+      hideAllFilters={hideAllFilters}
+      price={prices}
+      propertyType={propertyType}
+      bathrooms={bathrooms}
+      bedrooms={bedrooms}
+      listingType={listingTypes}
+      selectPrice={selectPrice}
+      selectPropertyTypes={selectPropertyType}
+      selectBathrooms={selectBathrooms}
+      selectBedrooms={selectBedrooms}
+      selectListingType={selectListingType}
+    />
     </>
   );
 };
