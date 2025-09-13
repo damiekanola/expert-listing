@@ -12,13 +12,12 @@ export default function HomeHero() {
     const { type: transactionType, changeCustomerType } = useContext(CustomerContext)
 
     return (
-      <Box position="relative" width="100%" minHeight="768px" mt={{ xl: "-88px", base: "-44px" }} display="flex" flexDirection="column" gap="32px">
+      <Box position="relative" width="100%" minHeight={{ xl: "768px", base: "363px" }} mt={{ xl: "-88px", base: "-44px" }} display="flex" flexDirection="column" gap="32px">
         <Image
           src={`${IMAGE_BUCKET_URL}/home_hero.webp`}
           alt="Hero"
           fill
           style={{objectFit: `cover`}}
-          // priority={true}
         />
         <Box width="100%" flex="1" position="relative" bg={`linear-gradient(360deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 100%)`}>
           <Center
@@ -31,13 +30,13 @@ export default function HomeHero() {
             p={{base: `20px`, md: `32px 80px`}}
           >
             <VStack gap={{ xl: "40px", base: "16px" }} pt={{ xl: "124px", base: "84px" }} position={`relative`} zIndex={`1`} textAlign={`center`}>
-              <Stack gap={`24px`}>
+              <Stack gap={{ xl: `24px`, base: "16px" }}>
                 <Heading
+                  lineHeight="120%"
                   fontWeight={{ xl: "700", base: "600" }}
                   fontSize={{ xl: "60px", base: "33px" }}
-                  lineHeight={{ xl: "120%", base: "150%" }}
                   letterSpacing={{ xl: "-1%", base: "0" }}
-                  maxWidth={{ xl: "none", base: "16ch" }}
+                  maxWidth={{ xl: "none", base: "12ch" }}
                 >
                   Your Home is Waiting for You
                 </Heading>

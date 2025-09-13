@@ -1,15 +1,25 @@
-import { Box, Center, Grid, GridItem, HStack } from "@chakra-ui/react";
+import { Box, Center, Grid, GridItem, HStack, List, ListItem, Text, VStack } from "@chakra-ui/react";
 import { ExpertListingLogo } from "../assets";
 import { LuMenu } from "react-icons/lu";
 import { NavbarMenu } from "../layout/Navbar/NavbarMenu";
+import { useState } from "react";
+import { IoMdClose } from "react-icons/io";
+import Link from "next/link";
 
+
+const NAV_LINKS = [
+    { title: "Rent", href: "/" },
+    { title: "Buy", href: "/" },
+    { title: "Shortlet", href: "/" },
+    { title: "Snugging", href: "/" },
+]
 
 export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
 
     return (
         <>
         <DesktopHeader stickyNav={stickyNav} />
-        <MobileHeader />
+        <MobileHeader headerIsSticky={stickyNav} />
         </>
     )
 };
@@ -58,16 +68,43 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
     )
 }
 
-function MobileHeader() {
+export function MobileHeader({ headerIsSticky }: { headerIsSticky?: boolean }) {
+    const [isShowingHeaderMenu, setIsShowingHeaderMenu] = useState(false);
+
+    const displayHeaderMenu = () => {
+        setIsShowingHeaderMenu(true);
+        if (!headerIsSticky) window.scrollTo(0, 0);
+    };
+    const hideHeaderMenu = () => {
+        setIsShowingHeaderMenu(false);
+        if (!headerIsSticky) window.scrollTo(0, 0);
+    };
 
     return (
-        <Box display={{ xl: 'none', base: 'block' }}>
-            <HStack justify="space-between" align="center" gap="24px" width="100%" height="48px" bg="background.2" px="24px">
-                <ExpertListingLogo height="17px" />
-                <Center role="button" width="24px" height="24px">
-                    <LuMenu size={16} />
+        <Box width="100%" position={headerIsSticky ? "sticky" : "relative"} zIndex={15} top="0" left="0" display={{ xl: 'none', base: 'block' }} bg="background.2" height="48px">
+            <HStack justify="space-between" align="center" gap="24px" width="100%" minHeight="48px" bg="background.2" px="24px">
+                <Link href="/"><ExpertListingLogo height="17px" color="Green.2" /></Link>
+                <Center role="button" onClick={isShowingHeaderMenu ? hideHeaderMenu : displayHeaderMenu} width="24px" height="24px">
+                    {
+                        isShowingHeaderMenu ?
+                            <IoMdClose size={16} /> :
+                            <LuMenu size={16} />
+                    }
                 </Center>
             </HStack>
+            <VStack display={isShowingHeaderMenu ? "flex" : "none"} alignItems="stretch" width="100%" height="calc(100dvh - 48px)" bg="background.2">
+                <List width="100%" display="flex" flexDirection="column" gap="24px" py="36px">
+                    {
+                        NAV_LINKS.map(({ title, href }) => (
+                            <ListItem key={title} width="100%">
+                                <Box as={Link} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.2">
+                                    <Text fontSize="19px" fontWeight="500" lineHeight="130%">{title}</Text>
+                                </Box>
+                            </ListItem>
+                        ))
+                    }
+                </List>
+            </VStack>
         </Box>
     )
-}
+};

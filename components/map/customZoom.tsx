@@ -49,6 +49,7 @@ const CustomZoom = ({handleZoomOut, handleZoomIn}: { handleZoomIn: () => void; h
         rounded="full" 
         bg="background.2"
         boxShadow="3px 4px 8.17px rgba(0,0,0,0.06)"
+        display={{ xl: "flex", base: "none" }}
       >
         <Icon as={CgExpand} color="#1E1E1E" boxSize="24px" />
       </Center>

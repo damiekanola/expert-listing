@@ -8,15 +8,16 @@ const SNAGS = [
     image: "/images/icons/Wall.svg",
     styling: {
       left: "94.6px",
-      top: "-22px"
+      top: "-22px",
+      display: { xl: "flex", base: "none" }
     }
   },
   {
     title: "Wiring Defects",
     image: "/images/icons/LightbulbFilament.svg",
     styling: {
-      right: { lg: "-40px", /* base: "" */ },
-      // left: { lg: "", base: "-20px" },
+      right: { lg: "-40px", base: "auto" },
+      left: { lg: "auto", base: "-20px" },
       top: { lg: "164px", base: "92px" }
     }
   },
@@ -46,19 +47,21 @@ export const SnaggingServiceCard = () => {
       color={`Grey.15`}
       align={`stretch`}
       padding={{ xl: "84px 80px", base: "40px 15px 56px" }}
+      overflow="hidden"
     >
       <Box
         flex={`1`}
         width="100%"
         maxWidth="1360px"
         mx="auto"
-        height="618px"
-        bg={`Green.2`}
+        bg="Green.2"
+        height={{ xl: "618px", base: "auto" }}
         padding={{ xl: "50px 54px", base: "24px 16px" }}
         position="relative"
         rounded={{ xl: "40px", base: "16px" }}
         display="flex"
-        gap="58px"
+        gap={{ xl: "58px", base: "48px" }}
+        flexDirection={{ xl: "row", base: "column-reverse" }}
       >
         <ChakraImage 
           src="/images/home-snagging/snagging-hero-background.svg" 
@@ -73,7 +76,7 @@ export const SnaggingServiceCard = () => {
         />
         <VStack alignItems="flex-start" gap={{ xl: "38px", base: "24px" }} position="relative" height="100%" padding={{ xl: "62px 0", base: "0" }} width="fit-content">
           <VStack alignItems="flex-start" gap={{ xl: "29px", base: "24px" }}>
-            <Heading maxWidth={{ xl: "20ch", base: undefined }} fontSize={{ xl: "58.14px", base: "36px"  }} fontWeight="800" lineHeight={{ xl: "63px", base: "150%" }} letterSpacing={`0%`}>
+            <Heading maxWidth={{ xl: "20ch", base: undefined }} fontSize={{ xl: "58.14px", base: "36px"  }} fontWeight="800" lineHeight={{ xl: "63px", base: "120%" }} letterSpacing={`0%`}>
               <Text as="span" display="block">
                 <Text as="span">Say </Text>
                 <Text aria-label='goodbye' as="span">goodb<ChakraImage src="/images/home-snagging/Pictogram-goodbye 1.svg" alt="Peace sign" display="inline-block" width={{ xl: "34px", base: "30.48px" }} height="auto"/>ye</Text>
@@ -88,9 +91,9 @@ export const SnaggingServiceCard = () => {
               lineHeight={`130%`}
               letterSpacing={`0%`}
             >
-              <Text>Professional property snagging that catches defects developers hope</Text>
-              <Text>{`you'll miss, ensuring your dream home meets the highest quality`}</Text>
-              <Text>standards.</Text>
+              <Text display={{ xl: "block", base: "inline" }}>Professional property snagging that catches defects developers hope</Text>
+              <Text display={{ xl: "block", base: "inline" }}>{` you'll miss, ensuring your dream home meets the highest quality`}</Text>
+              <Text display={{ xl: "block", base: "inline" }}> standards.</Text>
             </Text>
           </VStack>
           <Button

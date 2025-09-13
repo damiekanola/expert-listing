@@ -1,0 +1,20 @@
+
+
+export interface MobileFilterProps {
+    isShowingAllFilters: boolean;
+    displayAllFilters: () => void;
+    hideAllFilters: () => void;
+}
+
+export interface MobileAllFilterProps extends MobileFilterProps {
+    price: { min: number; max: number; };
+    bedrooms: { min?: number; max?: number };
+    bathrooms: { min?: number; max?: number };
+    propertyType: string[];
+    listingType: string[];
+    selectPrice: (min: number, max: number) => void;
+    selectBedrooms: (min?: number, max?: number) => void;
+    selectBathrooms: (min?: number, max?: number) => void;
+    selectPropertyTypes: (value: string[]) => void;
+    selectListingType: (value: string[]) => void;
+};
