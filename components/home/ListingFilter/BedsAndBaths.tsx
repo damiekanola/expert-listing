@@ -4,7 +4,7 @@ import { BedsIcon } from "@/components/assets/property/amenities";
 import { Box, Button, Checkbox, HStack, PopoverCloseButton, Stack, Text, VStack } from "@chakra-ui/react";
 import { FiChevronDown } from "react-icons/fi";
 import { FilterInput } from "./FilterInput";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const FILTERS = [
     {
@@ -44,9 +44,52 @@ type BedsAndBathFilterProps = {
     bathrooms: Filter; 
     selectBedrooms: (min?: number, max?: number) => void; 
     selectBathrooms: (min?: number, max?: number) => void;
+    setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
+    isMobileFilter?: boolean;
 };
 
 export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectBedrooms }: BedsAndBathFilterProps) {
+    const handleClose = () => {};
+    const [handlePopoverClose, setHandlePopoverClose] = useState(() => handleClose);
+
+    return (
+        <FilterInput
+            handleOpen={handlePopoverClose}
+            Trigger={
+                <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%" height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text>
+                        <Button variant="unstyled" display="flex" width="100%" height="24px" alignItems="center" justifyContent="center" gap={`8px`}>
+                            <BedsIcon boxSize={`24px`} baseColor="text.2" />
+                            <Box position="relative" flex="1">
+                                <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
+                                    <Text width="100%" isTruncated fontWeight="400" fontSize="19px" textAlign="left">
+                                        {
+                                            beds ? 
+                                                getFilterText(beds, 'Bed') : 
+                                                'Beds'
+                                        }
+                                        {' / '}
+                                        {
+                                            bathrooms ? 
+                                                getFilterText(bathrooms, 'Bath') : 
+                                                'Baths'
+                                        }
+                                    </Text>
+                                </Box>
+                            </Box>
+                            <FiChevronDown />
+                        </Button>
+                    </Stack>
+                </Box>
+            }
+        >
+            <BedsAndBathsFilter beds={beds} bathrooms={bathrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} setHandlePopoverClose={setHandlePopoverClose} />
+        </FilterInput>
+    )
+};
+
+export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, setHandlePopoverClose, isMobileFilter }: BedsAndBathFilterProps) {
     const [initialBedValues, setInitialBedValues] = useState<Filter>({ min: 0, max: 0 })
     const [initialBathValues, setInitialBathValues] = useState<Filter>({ min: 0, max: 0 });
 
@@ -80,120 +123,106 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
         setInitialBathValues(bathrooms);
     };
 
+    useEffect(() => {
+        if(setHandlePopoverClose) setHandlePopoverClose(reset);
+    }, [setHandlePopoverClose])
+
     return (
-        <FilterInput
-            handleOpen={reset}
-            Trigger={
-                <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
-                    <Stack width="100%" height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text>
-                        <Button variant="unstyled" display="flex" width="100%" height="24px" alignItems="center" justifyContent="center" gap={`8px`}>
-                            <BedsIcon boxSize={`24px`} baseColor="text.2" />
-                            <Box position="relative" flex="1">
-                                <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text width="100%" isTruncated fontWeight="400" fontSize="19px" textAlign="left">
-                                        {
-                                            beds ? 
-                                                getFilterText(beds, 'Bed') : 
-                                                'Beds'
-                                        }
-                                        {' / '}
-                                        {
-                                            bathrooms ? 
-                                                getFilterText(bathrooms, 'Bath') : 
-                                                'Baths'
-                                        }
-                                    </Text>
-                                </Box>
-                            </Box>
-                            <FiChevronDown />
-                        </Button>
-                    </Stack>
-                </Box>
-            }
-        >
-            <Box as="form" onSubmit={handleSubmit} width="375px">
-                <VStack position="relative" justifyContent="flex-start" gap="0" width="100%" rounded="24px" border="1px solid" borderColor="border_color.1" bg="background.2" boxShadow="0 4px 6px -2px rgba(0, 0, 0, 0.05)">
-                    <VStack alignItems="flex-start" gap="16px" width="100%" padding='20px 16px'>
-                        {
-                            FILTERS.map(({ title, description, name, values }) => (
-                                <VStack key={title} gap="16px" alignItems="flex-start" width="100%">
-                                    <HStack width="100%" flexWrap="wrap" justifyContent="flex-start" gap="10px">
-                                        <Text fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">{title}</Text>
-                                        <Text whiteSpace="nowrap" fontSize="13px" lineHeight="150%" color="#A1A1AA">{description}</Text>
-                                    </HStack>
-                                    <HStack p="4px" gap="4px" border="1px solid" borderColor="border_color.1" rounded="10px" width="100%">
-                                        {
-                                            values.map(({ text, value, id }) => (
-                                                <Box
-                                                    key={text}
-                                                    position="relative" 
-                                                    flex="1"
-                                                    _first={{ '&::before': { opacity: 0} }}
-                                                    _before={{content: "''", position: "absolute", top: "50%", transform: "translateY(-50%)", left: "-2.5px", width: "1px", height: "19px", bg: "border_color.1"}}
+        <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
+            <VStack 
+                position="relative" 
+                justifyContent="flex-start" 
+                gap="0" 
+                width="100%" 
+                rounded={isMobileFilter ? "0" : "24px"}
+                border={isMobileFilter ? "none" : "1px solid"}
+                borderColor="border_color.1" 
+                bg={isMobileFilter ? "transparent" : "background.2"}
+                boxShadow={isMobileFilter ? "none" : "0 4px 6px -2px rgba(0, 0, 0, 0.05)"}
+            >
+                <VStack alignItems="flex-start" gap={{ xl: "16px", base: "24px" }} width="100%" padding={{ xl: '20px 16px', base: "40px 20px 24px" }}>
+                    {
+                        FILTERS.map(({ title, description, name, values }) => (
+                            <VStack key={title} gap="16px" alignItems="flex-start" width="100%">
+                                <HStack width="100%" flexWrap="wrap" justifyContent="flex-start" gap="10px">
+                                    <Text fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">{title}</Text>
+                                    <Text whiteSpace="nowrap" fontSize="13px" lineHeight="150%" color="#A1A1AA">{description}</Text>
+                                </HStack>
+                                <HStack p="4px" gap="4px" border="1px solid" borderColor="border_color.1" rounded="10px" width="100%">
+                                    {
+                                        values.map(({ text, value, id }) => (
+                                            <Box
+                                                key={text}
+                                                position="relative" 
+                                                flex="1"
+                                                _first={{ '&::before': { opacity: 0} }}
+                                                _before={{content: "''", position: "absolute", top: "50%", transform: "translateY(-50%)", left: "-2.5px", width: "1px", height: "19px", bg: "border_color.1"}}
+                                            >
+                                                <Checkbox 
+                                                    id={id} 
+                                                    isChecked={
+                                                        name === 'beds' ? 
+                                                        (!value && !initialBedValues.min && !initialBedValues.max) || (Boolean(value) && (initialBedValues.min === value || initialBedValues.max === value)) : 
+                                                        (!value && !initialBathValues.min && !initialBathValues.max) || (Boolean(value) && (initialBathValues.min === value || initialBathValues.max === value))
+                                                    } 
+                                                    onChange={() => selectValue(value, name)} 
+                                                    className="peer" 
+                                                    position="absolute" 
+                                                    display="block" 
+                                                    width="100%" 
+                                                    height="100%"
+                                                    left="0" 
+                                                    top="0" 
+                                                    opacity="0" 
+                                                />
+                                                <Box 
+                                                    key={id}
+                                                    position="relative"
+                                                    cursor="pointer"
+                                                    as="label" 
+                                                    htmlFor={id} 
+                                                    width="100%"
+                                                    height="38px" 
+                                                    display="flex" 
+                                                    alignItems="center" 
+                                                    justifyContent="center" 
+                                                    border="1px solid" 
+                                                    borderColor="transparent"
+                                                    color="Gray.3"
+                                                    rounded="8px"
+                                                    textAlign="center"
+                                                    _peerHover={{
+                                                        bg: "background.1"
+                                                    }}
+                                                    _peerChecked={{
+                                                        borderColor: "Green.2",
+                                                        color: "Green.2",
+                                                        bg: "background.1"
+                                                    }}
                                                 >
-                                                    <Checkbox 
-                                                        id={id} 
-                                                        isChecked={
-                                                            name === 'beds' ? 
-                                                            (!value && !initialBedValues.min && !initialBedValues.max) || (Boolean(value) && (initialBedValues.min === value || initialBedValues.max === value)) : 
-                                                            (!value && !initialBathValues.min && !initialBathValues.max) || (Boolean(value) && (initialBathValues.min === value || initialBathValues.max === value))
-                                                        } 
-                                                        onChange={() => selectValue(value, name)} 
-                                                        className="peer" 
-                                                        position="absolute" 
-                                                        display="block" 
-                                                        width="100%" 
-                                                        height="100%"
-                                                        left="0" 
-                                                        top="0" 
-                                                        opacity="0" 
-                                                    />
-                                                    <Box 
-                                                        key={id}
-                                                        position="relative"
-                                                        cursor="pointer"
-                                                        as="label" 
-                                                        htmlFor={id} 
-                                                        width="100%"
-                                                        height="38px" 
-                                                        display="flex" 
-                                                        alignItems="center" 
-                                                        justifyContent="center" 
-                                                        border="1px solid" 
-                                                        borderColor="transparent"
-                                                        color="Gray.3"
-                                                        rounded="8px"
-                                                        textAlign="center"
-                                                        _peerHover={{
-                                                            bg: "background.1"
-                                                        }}
-                                                        _peerChecked={{
-                                                            borderColor: "Green.2",
-                                                            color: "Green.2",
-                                                            bg: "background.1"
-                                                        }}
-                                                    >
-                                                        <Text fontSize="16px" fontWeight="500" lineHeight="140%">{text}</Text>
-                                                    </Box>
+                                                    <Text fontSize="16px" fontWeight="500" lineHeight="140%">{text}</Text>
                                                 </Box>
-                                            ))
-                                        }
-                                    </HStack>
-                                </VStack>
-                            ))
-                        }
-                    </VStack>
-                    <Box width="100%" padding="0 16px 12px">
-                        <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="White" rounded="full">
-                            <Text fontSize="16px" fontWeight="500">Apply Filter</Text>
-                        </PopoverCloseButton>
-                    </Box>
+                                            </Box>
+                                        ))
+                                    }
+                                </HStack>
+                            </VStack>
+                        ))
+                    }
                 </VStack>
-            </Box>
-        </FilterInput>
-    )
-};
+                {
+                    !isMobileFilter ? 
+                        <Box width="100%" padding="0 16px 12px">
+                            <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="White" rounded="full">
+                                <Text fontSize="16px" fontWeight="500">Apply Filter</Text>
+                            </PopoverCloseButton>
+                        </Box> :
+                        null
+                }
+            </VStack>
+        </Box>
+    );
+}
 
 function getFilterText(values: Filter, field: string) {
     const filters = field.toLowerCase() === 'bed' ? FILTERS[0] : FILTERS[1];
