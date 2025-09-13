@@ -175,16 +175,21 @@ export const SharePropertyComponent = ({property}: {property?: PropertyType}) =>
         variant="unstyled"
         layoutId="share-property-component"
         onClick={() => setExpand(true)}
-        width="fit-content"
+        width={{ xl: "fit-content", base: "40px" }}
         height="40px"
-        px="8px"
+        px={{ xl: "8px", base: "0" }}
         display="flex"
         alignItems="center"
         justifyContent="center"
         gap="6px"
+        bg={{ xl: "transparent", base: "White" }}
+        border={{ xl: "none", base: "1px solid" }}
+        borderColor="border_color.1"
+        dropShadow={{ xl: "none", base: "2px 3px 12px rgba(0, 0, 0, 0.08)" }}
+        rounded={{ xl: "0", base: "full" }}
       >
         <Image src="/images/icons/share.svg" alt="Share icon" width={24} height={24} objectFit='contain' />
-        <Text>Share</Text>
+        <Text display={{ xl: "inline-block", base: "none" }}>Share</Text>
       </MotionButton>
       <AnimatePresence>
         {expand && <ExpandedShareView setExpand={setExpand} property={property} />}
