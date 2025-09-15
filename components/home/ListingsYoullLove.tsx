@@ -1,8 +1,9 @@
 
 import { CustomerContext } from "@/app/context";
 import { IMAGE_BUCKET_URL } from "@/utils/data";
+import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 import { Box, Button, Heading, Text, VStack } from "@chakra-ui/react";
-import { motion, ResolvedValues } from "framer-motion";
+import { motion, PanInfo } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useContext, useEffect, useMemo, useState } from "react";
@@ -122,59 +123,18 @@ export function ListingsYoullLove() {
     const { type: customerType } = useContext(CustomerContext);
 
     const filters = useMemo(() => customerType === "sale" ? FILTERS_1 : FILTERS_2, [customerType]);
-    const [pages, setPages] = useState<number[]>([]);
-    const [page, setPage] = useState(0);
+    const { page, pages, nextPage, prevPage, selectPage } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters);
+    const translateX = useMemo(() => pages[page], [page]);
+    
+    const handleDragEnd = (event: Event, info: PanInfo) => {
+        if (!event) return;
 
-    // const translateX = useMemo(() => pages[page] || 0, [pages, page]);
-
-    const nextPage = () => {
-        if (page < (pages.length - 1)) setPage(page + 1);
-    };
-    const prevPage = () => {
-        if (page > 0) setPage(page - 1);
-    };
-    const handleDragUpdate = (latest: ResolvedValues) => {
         const absPages = pages.map((page) => Math.abs(page))
-        const xValue = Math.max(0, Math.min(pages[pages.length -1 ], Math.abs(Number(latest.x))));
+        const xValue = Math.max(0, Math.min(pages[pages.length -1 ], Math.abs(Number(info.point.x))));
         const currentPageIndex = absPages.findIndex((page, index) => (xValue >= (absPages[index - 1] || 0)) && xValue <= page)
 
-        setPage(currentPageIndex)
+        selectPage(currentPageIndex);
     }
-
-    useEffect(() => {
-        
-        setPage(0);
-        setPages([]);
-        const filterGridContainer = document.getElementById("listing-filter-grid-container");
-        const filterGrid = document.getElementById("listing-filter-grid");
-        const filterCards = (document.getElementsByClassName('filter-card') as HTMLCollectionOf<HTMLElement>);
-
-        if (!filterGrid || !filterGridContainer || !filterCards.length) return;
-        const filterGridContainerWidth = filterGridContainer.offsetWidth;
-
-        const minColumnWidth = 280;
-        const columns = Math.max(2, Math.min(4, Math.floor(filterGridContainerWidth/ minColumnWidth)));
-        const gap = filterGridContainerWidth <= 800 ? 10 : 12;
-        const columnWidth = Math.max(minColumnWidth, (filterGridContainerWidth / columns) - (gap * (columns - 1)));
-        
-        filterGrid.style.gap = `${gap}px`;
-
-        for(let i = 0; i < filterCards.length; i++) {
-            filterCards[i].style.width = `${columnWidth}px`;
-        };
-        
-        if (!gap && !columnWidth) return;
-
-        const arrayLength = Math.ceil(filterGrid.offsetWidth / filterGridContainerWidth);
-        
-        if (arrayLength <= 1) return;
-
-        const widths = Array.from({ length: arrayLength }, () => filterGridContainerWidth + gap);
-        widths[0] = 0;
-        widths[widths.length - 1] = filterGrid.offsetWidth % filterGridContainerWidth;
-        const newPages = widths.reduce((arr, a, i) => [...arr, a - arr[i]], [0]).slice(1, );
-        setPages(newPages);
-    }, [filters])
 
     return (
         <Box padding={{ xl: "74.3px 80px", base: "40px 15px 54px" }} bg="#F4F4F4">
@@ -223,13 +183,13 @@ export function ListingsYoullLove() {
                     <LiaAngleRightSolid size={12} width="12px" />
                 </Button>
                 <VStack id="listing-filter-grid-container" alignItems="flex-start" width="100%" overflow="hidden" gap={{ xl: "24px", base: "12px" }}>
-                    <FiltersGrid filterItems={filters} translateX={0} handleDragUpdate={handleDragUpdate} />
+                    <FiltersGrid filterItems={filters} translateX={translateX} handleDragEnd={handleDragEnd} />
                     <Box width="100%" display="flex" flexWrap="wrap" alignItems="center" justifyContent="center" gap="4px">
                         {
                             pages.map((_, index) => (
                                 <MotionBox 
                                     key={index}
-                                    onClick={() => setPage(index)}
+                                    onClick={() => selectPage(index)}
                                     layout
                                     role="button"
                                     display="block"
@@ -249,16 +209,35 @@ export function ListingsYoullLove() {
 
 const MotionBox = motion(Box)
 
-function FiltersGrid({ filterItems, translateX, handleDragUpdate }: { filterItems: FilterType[][], translateX: number, handleDragUpdate: (latest: ResolvedValues) => void }) {
-
+function FiltersGrid({ filterItems, translateX, handleDragEnd }: { filterItems: FilterType[][], translateX: number, handleDragEnd: (Event: Event, info: PanInfo) => void }) {
     const [sliderLeftConstraint, setSliderLeftConstraint] = useState(0);
 
     useEffect(() => {
-        const filterGridContainer = document.getElementById('listing-filter-grid-container');
+        const filterGridContainer = document.getElementById("listing-filter-grid-container");
         const filterGrid = document.getElementById("listing-filter-grid");
-        if (!filterGrid || !filterGridContainer) return;
-        setSliderLeftConstraint(filterGridContainer.offsetWidth - filterGrid.offsetWidth);
-    }, []);
+        const filterCards = (document.getElementsByClassName('filter-card') as HTMLCollectionOf<HTMLElement>);
+
+        if (!filterGrid || !filterGridContainer || !filterCards.length) return;
+        const filterGridContainerWidth = filterGridContainer.offsetWidth;
+
+        const minColumnWidth = 280;
+        const columns = Math.max(2, Math.min(4, Math.floor(filterGridContainerWidth/ minColumnWidth)));
+        const gap = filterGridContainerWidth <= 800 ? 10 : 12;
+        const columnWidth = Math.max(minColumnWidth, (filterGridContainerWidth / columns) - gap);
+        
+        filterGrid.style.gap = `${gap}px`;
+
+        for(let i = 0; i < filterCards.length; i++) {
+            filterCards[i].style.width = `${columnWidth}px`;
+        };
+
+        setTimeout(() => {
+            const filterGridContainer = document.getElementById('listing-filter-grid-container');
+            const filterGrid = document.getElementById("listing-filter-grid");
+            if (!filterGrid || !filterGridContainer) return;
+            setSliderLeftConstraint(filterGridContainer.offsetWidth - filterGrid.offsetWidth);
+        }, 500);
+    }, [filterItems]);
     
     return (
         <MotionBox 
@@ -270,7 +249,7 @@ function FiltersGrid({ filterItems, translateX, handleDragUpdate }: { filterItem
             drag="x" 
             dragConstraints={{ left: sliderLeftConstraint, right: 0 }}
             animate={{ x: translateX }}
-            onUpdate={handleDragUpdate}
+            onDragEnd={handleDragEnd}
         >
             {
                 filterItems.map((filters, index) => (
