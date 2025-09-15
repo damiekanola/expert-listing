@@ -195,7 +195,15 @@ export const ListingsFilterWithoutSuspense = () => {
         </Center>
       </HStack>
     </Box>
-    <MobileFilter isShowingAllFilters={isShowingAllFilters} displayAllFilters={displayAllFilters} hideAllFilters={hideAllFilters} />
+    <MobileFilter 
+      inputValue={address}
+      setInputValue={setAddress}
+      onPlaceSelect={handlePlaceSelect}
+      removeLocation={removeLocation}
+      isShowingAllFilters={isShowingAllFilters} 
+      displayAllFilters={displayAllFilters} 
+      hideAllFilters={hideAllFilters} 
+    />
     <AllFilters
       isShowingAllFilters={isShowingAllFilters}
       displayAllFilters={displayAllFilters}
