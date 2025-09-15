@@ -1,24 +1,59 @@
 'use client';
 
+import { CustomerContext } from '@/app/context';
 import {PropertyOccupationType} from '@/utils/types/property';
 import {Box, Center, HStack, Text} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
+import { useContext, useEffect, useState } from 'react';
 
-interface ListingTypeToggle {
-  setType: (value: PropertyOccupationType) => void;
-  type: string;
-}
+const TRANSACTION_TYPES = [
+  {
+    title: "Buy",
+    value: "sale"
+  },
+  {
+    title: "Rent",
+    value: "rent"
+  },
+  {
+    title: "Commercial",
+    value: "shortlet"
+  }
+];
 
-export const ListingTypeToggle = ({type, setType}: ListingTypeToggle) => {
+const MotionBox = motion.create(Box);
+
+export const ListingTypeToggle = () => {
+  const { type: transactionType, changeCustomerType } = useContext(CustomerContext);
+  
+  const [activeIndex, setActiveIndex] = useState(TRANSACTION_TYPES.findIndex(({value}) => value === transactionType));
+  const [activeBlockWidths, setActiveBlockWidth] = useState([0, 0, 0]);
+
+  const selectTransactionType = (transactionType: string, index: number) => {
+    changeCustomerType(transactionType as PropertyOccupationType);
+    setActiveIndex(index);
+  };
+
+  useEffect(() => {
+    const newBlockWidths = [];
+    const transactionTypeButtons = document.querySelectorAll(".transaction_type_selector_btn");
+
+    for (let index = 0; index < transactionTypeButtons.length; index++) {
+      newBlockWidths[index] = (transactionTypeButtons[index] as HTMLElement).offsetWidth;
+    };
+
+    return setActiveBlockWidth(newBlockWidths);
+  }, [activeIndex, transactionType]);
+
   return (
-    <Box bg={`brand_color`} p={`4px`} borderRadius={`full`}>
+    <Box bg={`brand_color`} p="4px" rounded={`full`}>
       <HStack
+        overflow="hidden"
         gap={`0px`}
-        color={`#0b1933`}
         as={motion.div}
         position={`relative`}
-        w={`200px`}
-        h={`40px`}
+        w="fit-content"
+        h="fit-content"
         borderRadius={`full`}
         fontWeight={`600`}
         fontSize={`16px`}
@@ -27,30 +62,28 @@ export const ListingTypeToggle = ({type, setType}: ListingTypeToggle) => {
         cursor={`pointer`}
         userSelect={`none`}
       >
-        <motion.div
-          style={{
-            position: `absolute`,
-            top: `0px`,
-            left: type === `rent` ? `auto` : `0px`,
-            right: type === `sale` ? `auto` : `0px`,
-            height: `100%`,
-            width: `100px`,
-            borderRadius: `999px`,
-            background: `White`,
-          }}
+        <MotionBox
+          position="absolute"
+          left="0"
+          top="0"
+          height="40px"
+          rounded="full"
+          bg="White"
+          animate={{ width: activeBlockWidths[activeIndex], x: activeBlockWidths.slice(0, activeIndex).reduce((a, b) => a + b, 0), opacity: 1 }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+          initial={{ opacity: 0 }}
           layout
-        ></motion.div>
+        />
 
-        <Center role="button" h={`100%`} flex={`1`} onClick={() => setType(`sale`)}>
-          <Text position={`relative`} zIndex={`1`}>
-            Buy
-          </Text>
-        </Center>
-        <Center role="button" h={`100%`} flex={`1`} onClick={() => setType(`rent`)}>
-          <Text position={`relative`} zIndex={`1`}>
-            Rent
-          </Text>
-        </Center>
+        {
+          TRANSACTION_TYPES.map(({ title, value }, index) => (
+            <Center key={title} className="transaction_type_selector_btn" role="button" h="40px" minWidth="100px" px="36px" flex={`1`} onClick={() => selectTransactionType(value, index)}>
+              <Text position={`relative`} zIndex={`1`} fontSize="16px" fontWeight="600" lineHeight="150%" color="#0B1933">
+                {title}
+              </Text>
+            </Center>
+          ))
+        }
       </HStack>
     </Box>
   );
