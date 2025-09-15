@@ -1,6 +1,6 @@
 
-import React, {useState, useEffect, useCallback, ChangeEvent, useRef} from 'react';
-import {Input, List, ListItem, Box, Text, useOutsideClick, Stack, HStack, Center} from '@chakra-ui/react';
+import React, {useState, useEffect, useCallback, useRef} from 'react';
+import {Input, List, ListItem, Box, Text, useOutsideClick, Stack, HStack, Center, ChakraProps} from '@chakra-ui/react';
 import { IoMdClose } from "react-icons/io";
 import {useMapsLibrary} from '@vis.gl/react-google-maps';
 import { LocationIcon } from '@/components/assets/home/filter';
@@ -17,6 +17,11 @@ interface AddressAutocompleteProps {
     coordinates?: { lat: number; lng: number } | null;
     inputValue: string;
     setInputValue: React.Dispatch<string>;
+    children?: JSX.Element;
+    wrapperStyling?: ChakraProps;
+    suggestionWrapperStyling?: ChakraProps;
+    suggestionStyling?: ChakraProps;
+    inputRef?: React.RefObject<HTMLInputElement>;
 }
 
 const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
@@ -24,7 +29,12 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
     coordinates,
     setInputValue,
     onPlaceSelect,
-    removeLocation
+    removeLocation,
+    children,
+    wrapperStyling = {},
+    suggestionWrapperStyling = {},
+    suggestionStyling = {},
+    inputRef
 }) => {
     const [error, setError] = useState("");
     const [results, setResults] = useState<PlacePrediction[]>([]);
@@ -66,9 +76,8 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
         [autocompleteService]
     );
 
-    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
-        // handleAddress(value);
+    const handleInputChange: React.ChangeEventHandler<HTMLInputElement> & ((event: Event) => void) = (event) => {
+        const value = (event?.target as HTMLInputElement)?.value || '';
         setInputValue(value)
         fetchSuggestions(value);
         if (!value) removeLocation();
@@ -88,37 +97,46 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
         handler: () => setIsSugOpen(false),
     });
 
+    useEffect(() => {
+        if (!inputRef?.current) return;
+        inputRef.current.addEventListener('change', handleInputChange);
+    }, [inputRef])
+
     return (
-        <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
-            <Stack height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Location</Text>
-                <HStack height="fit-content" gap={`8px`}>
-                    <LocationIcon />
-                    <Input
-                        variant="unstyled"
-                        border="0" 
-                        p="0"
-                        fontSize="19px"
-                        fontWeight="400"
-                        color="Gray.2"
-                        _placeholder={{ color: "Grey.2" }}
-                        _focus={{ outline: "none", outlineColor: "transparent", borderColor: "transparent", bg: "transparent" }}
-                        bg="transparent"
-                        flex="1"
-                        placeholder="Location"
-                        value={inputValue}
-                        onChange={handleInputChange}
-                        height="24px"
-                    />
-                    {
-                        typeof coordinates?.lng === 'number' && typeof coordinates?.lat === 'number' ?
-                            <Center role="button" onClick={removeLocation} width="24px" height="24px" rounded="full" _hover={{ bg: "background.1" }}>
-                                <IoMdClose size={20} />
-                            </Center> :
-                            null
-                    }
-                </HStack>
-            </Stack>
+        <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center" {...wrapperStyling}>
+            {
+                children ?
+                    children :
+                    <Stack height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Location</Text>
+                        <HStack height="fit-content" gap={`8px`}>
+                            <LocationIcon />
+                            <Input
+                                variant="unstyled"
+                                border="0" 
+                                p="0"
+                                fontSize="19px"
+                                fontWeight="400"
+                                color="Gray.2"
+                                bg="transparent"
+                                flex="1"
+                                placeholder="Location"
+                                height="24px"
+                                value={inputValue}
+                                onChange={handleInputChange}
+                                _placeholder={{ color: "Grey.20" }}
+                                _focus={{ outline: "none", outlineColor: "transparent", borderColor: "transparent", bg: "transparent" }}
+                            />
+                            {
+                                typeof coordinates?.lng === 'number' && typeof coordinates?.lat === 'number' ?
+                                    <Center role="button" onClick={removeLocation} width="24px" height="24px" rounded="full" _hover={{ bg: "background.1" }}>
+                                        <IoMdClose size={20} />
+                                    </Center> :
+                                    null
+                            }
+                        </HStack>
+                    </Stack>
+            }
             <List
                 position="absolute"
                 top="calc(100% + 10px)"
@@ -139,6 +157,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
                 borderColor="border_color.1"
                 overflow="hidden"
                 mt={1}
+                {...suggestionWrapperStyling}
             >
                 {results.map(place => (
                     <ListItem
@@ -155,6 +174,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
                         color="Grey.2"
                         cursor="pointer"
                         onClick={() => handleSuggestionClick(place)}
+                        {...suggestionStyling}
                     >
                         <Text fontSize="13px" fontWeight="500">{place.description}</Text>
                     </ListItem>
