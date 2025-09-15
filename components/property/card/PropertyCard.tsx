@@ -1,0 +1,112 @@
+import { CustomerContext } from "@/app/context";
+import { LocationIcon } from "@/components/assets/home/filter";
+import { ImageSlider } from "@/components/gallery/ImageSlider";
+import { formatToCurrency } from "@/utils/formatting/amount";
+import { dateOrTimeAgo } from "@/utils/formatting/date";
+import { PropertyType } from "@/utils/types/property";
+import { Box, Center, Flex, HStack, Stack, Text } from "@chakra-ui/react";
+import Image from "next/image";
+import { useContext } from "react";
+import { FeaturedAmenities } from "./FeaturedAmenities";
+import { useRouter } from "next/navigation";
+
+
+
+export default function PropertyCard({ data, isUnit, ...rest }: { data: PropertyType; isUnit?: boolean; [key: string]: any }) {
+    const route = useRouter();
+    const { type: customerType } = useContext(CustomerContext);
+
+    const navigateToProperty = () => {
+        if (!isUnit) route.push(`/property/${data?.id}`);
+    }
+
+    return (
+        <Box
+            className="property-card"
+            w="100%"
+            cursor="pointer"
+            display="flex"
+            flexDirection="column"
+            minWidth="341px"
+            minHeight="100%"
+            overflow="hidden"
+            rounded="16px"
+            border="1px solid"
+            bg="background.2"
+            borderColor="border_color.1"
+            onClick={navigateToProperty}
+            {...rest}
+        >
+            <Center
+                position={`relative`}
+                width={`100%`}
+                height="260px"
+            >
+                <HStack
+                    position={`absolute`}
+                    top={`0px`}
+                    left={`0px`}
+                    w={`100%`}
+                    background={`linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)`}
+                    zIndex={`1`}
+                    p={`15.82px 12px`}
+                    color="White"
+                    pointerEvents="none"
+                >
+                    <Box
+                        p={`7.5px 8px`}
+                        fontWeight={`500`}
+                        fontSize={`13px`}
+                        lineHeight={`100%`}
+                        letterSpacing={`2%`}
+                        background={`#0000007A`}
+                        borderRadius={`full`}
+                    >
+                        Listed {dateOrTimeAgo(data.created_at)}
+                    </Box>
+                </HStack>
+                {data?.photos?.length > 1 ? (
+                    <Center width="100%" height="100%" position="relative">
+                        <ImageSlider
+                            images={data?.photos}
+                            width="100%"
+                            height="260px"
+                            property_id={data.id}
+                        />
+                    </Center>
+                ) : (
+                    <Image
+                        fill
+                        src={data?.photos?.[0]}
+                        alt={`${data.name} image`}
+                        style={{objectFit: `cover`}}
+                    />
+                )}
+            </Center>
+            <Flex flex="1" alignItems="flex-start" direction={`column`} gap={`12px`} p="16px" roundedBottom="10px">
+                <Stack gap={`8px`}>
+                    <Text fontWeight={`700`} fontSize={`24px`} lineHeight={`140%`} letterSpacing={`0%`}>
+                    {formatToCurrency({currency: data?.currency, amount: Number(data?.price) || 0})}{!data?.single_unit ? '+' : ''}
+                    {
+                        customerType === "rent" && data?.stay_duration ? 
+                            <Text
+                                as={`span`}
+                                color={`#52525B`}
+                                fontWeight={`400`}
+                                fontSize={`18px`}
+                            >{` per ${data?.stay_duration}`}</Text> :
+                            null
+                    }
+                    </Text>
+                    <HStack color={`text.3`} gap={`10px`}>
+                    <LocationIcon baseColor="text.3" boxSize={`16px`} />
+                    <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`120%`} letterSpacing={`0%`}>
+                        {data?.address}
+                    </Text>
+                    </HStack>
+                </Stack>
+                <FeaturedAmenities property={data} />
+            </Flex>
+        </Box>
+    );
+};

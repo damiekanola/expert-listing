@@ -1,0 +1,232 @@
+
+
+import { BedsIcon } from "@/components/assets/property/amenities";
+import { Box, Button, Checkbox, HStack, PopoverCloseButton, Stack, Text, VStack } from "@chakra-ui/react";
+import { FiChevronDown } from "react-icons/fi";
+import { FilterInput } from "./FilterInput";
+import React, { useEffect, useState } from "react";
+
+const FILTERS = [
+    {
+        title: "Beds",
+        name: "beds",
+        description: "Tap two numbers to select a range",
+        values: [
+            { id: "beds-any", text: "Any", value: undefined },
+            { id: "beds-sty", text: "Stu.", value: 0.5 },
+            { id: "beds-1",text: "1", value: 1 },
+            { id: "beds-2", text: "2", value: 2 },
+            { id: "beds-3", text: "3", value: 3 },
+            { id: "beds-4", text: "4", value: 4 },
+            { id: "beds-5+", text: "5+", value: 5 },
+        ]
+    },
+    {
+        title: "Baths",
+        name: "baths",
+        description: "",
+        values: [
+            { id: "baths-any", text: "Any", value: undefined },
+            { id: "baths-1+", text: "1", value: 1 },
+            { id: "baths-1.5+", text: "2", value: 2 },
+            { id: "baths-2+", text: "3", value: 3 },
+            { id: "baths-2.5+", text: "4", value: 4 },
+            { id: "baths-3+", text: "5", value: 5 },
+            { id: "baths-4+", text: "6+", value: 6 },
+        ]
+    },
+];
+
+type Filter = {min?: number, max?: number};
+
+type BedsAndBathFilterProps = { 
+    beds: Filter; 
+    bathrooms: Filter; 
+    selectBedrooms: (min?: number, max?: number) => void; 
+    selectBathrooms: (min?: number, max?: number) => void;
+    setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
+    isMobileFilter?: boolean;
+};
+
+export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectBedrooms }: BedsAndBathFilterProps) {
+    const handleClose = () => {};
+    const [handlePopoverClose, setHandlePopoverClose] = useState(() => handleClose);
+
+    return (
+        <FilterInput
+            handleOpen={handlePopoverClose}
+            Trigger={
+                <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%" height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text>
+                        <Button variant="unstyled" display="flex" width="100%" height="24px" alignItems="center" justifyContent="center" gap={`8px`}>
+                            <BedsIcon boxSize={`24px`} baseColor="text.2" />
+                            <Box position="relative" flex="1">
+                                <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
+                                    <Text width="100%" isTruncated fontWeight="400" fontSize="19px" textAlign="left">
+                                        {
+                                            beds ? 
+                                                getFilterText(beds, 'Bed') : 
+                                                'Beds'
+                                        }
+                                        {' / '}
+                                        {
+                                            bathrooms ? 
+                                                getFilterText(bathrooms, 'Bath') : 
+                                                'Baths'
+                                        }
+                                    </Text>
+                                </Box>
+                            </Box>
+                            <FiChevronDown />
+                        </Button>
+                    </Stack>
+                </Box>
+            }
+        >
+            <BedsAndBathsFilter beds={beds} bathrooms={bathrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} setHandlePopoverClose={setHandlePopoverClose} />
+        </FilterInput>
+    )
+};
+
+export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, setHandlePopoverClose, isMobileFilter }: BedsAndBathFilterProps) {
+    const [initialBedValues, setInitialBedValues] = useState<Filter>({ min: 0, max: 0 })
+    const [initialBathValues, setInitialBathValues] = useState<Filter>({ min: 0, max: 0 });
+
+    const selectValue = (value?: number, field?: string) => {
+        const setField = field === "beds" ? setInitialBedValues : setInitialBathValues;
+
+        setField((prev) => {
+            const minValue = !isNaN(Number(prev.min)) ? Number(prev.min) : 0;
+            const maxValue = !isNaN(Number(prev.max)) ? Number(prev.max) : 0;
+
+            if (!value) return { min: undefined, max: undefined };
+            else if (!prev.min && !prev.max) return { min: value, max: value };
+            else if (prev.min === value || prev.max === value) return { min: prev.max ? (value === prev.min ? prev.max : prev.min) : undefined, max: undefined };
+            else if (prev.min === value) return { ...prev, min: undefined };
+            else if (prev.max === value) return { ...prev, max: undefined };
+            else return { 
+                min: value < minValue ? value : minValue,
+                max: value > minValue ? value : Math.max(minValue, maxValue)
+            }
+        });
+    };
+
+    const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
+        event.preventDefault();
+        selectBathrooms(initialBathValues.min, initialBathValues.max);
+        selectBedrooms(initialBedValues.min, initialBedValues.max);
+    };
+
+    const reset = () => {
+        setInitialBedValues(beds);
+        setInitialBathValues(bathrooms);
+    };
+
+    useEffect(() => {
+        if(setHandlePopoverClose) setHandlePopoverClose(reset);
+    }, [setHandlePopoverClose])
+
+    return (
+        <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
+            <VStack 
+                position="relative" 
+                justifyContent="flex-start" 
+                gap="0" 
+                width="100%" 
+                rounded={isMobileFilter ? "0" : "24px"}
+                border={isMobileFilter ? "none" : "1px solid"}
+                borderColor="border_color.1" 
+                bg={isMobileFilter ? "transparent" : "background.2"}
+                boxShadow={isMobileFilter ? "none" : "0 4px 6px -2px rgba(0, 0, 0, 0.05)"}
+            >
+                <VStack alignItems="flex-start" gap={{ xl: "16px", base: "24px" }} width="100%" padding={{ xl: '20px 16px', base: "40px 20px 24px" }}>
+                    {
+                        FILTERS.map(({ title, description, name, values }) => (
+                            <VStack key={title} gap="16px" alignItems="flex-start" width="100%">
+                                <HStack width="100%" flexWrap="wrap" justifyContent="flex-start" gap="10px">
+                                    <Text fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">{title}</Text>
+                                    <Text whiteSpace="nowrap" fontSize="13px" lineHeight="150%" color="#A1A1AA">{description}</Text>
+                                </HStack>
+                                <HStack p="4px" gap="4px" border="1px solid" borderColor="border_color.1" rounded="10px" width="100%">
+                                    {
+                                        values.map(({ text, value, id }) => (
+                                            <Box
+                                                key={text}
+                                                position="relative" 
+                                                flex="1"
+                                                _first={{ '&::before': { opacity: 0} }}
+                                                _before={{content: "''", position: "absolute", top: "50%", transform: "translateY(-50%)", left: "-2.5px", width: "1px", height: "19px", bg: "border_color.1"}}
+                                            >
+                                                <Checkbox 
+                                                    id={id} 
+                                                    isChecked={
+                                                        name === 'beds' ? 
+                                                        (!value && !initialBedValues.min && !initialBedValues.max) || (Boolean(value) && (initialBedValues.min === value || initialBedValues.max === value)) : 
+                                                        (!value && !initialBathValues.min && !initialBathValues.max) || (Boolean(value) && (initialBathValues.min === value || initialBathValues.max === value))
+                                                    } 
+                                                    onChange={() => selectValue(value, name)} 
+                                                    className="peer" 
+                                                    position="absolute" 
+                                                    display="block" 
+                                                    width="100%" 
+                                                    height="100%"
+                                                    left="0" 
+                                                    top="0" 
+                                                    opacity="0" 
+                                                />
+                                                <Box 
+                                                    key={id}
+                                                    position="relative"
+                                                    cursor="pointer"
+                                                    as="label" 
+                                                    htmlFor={id} 
+                                                    width="100%"
+                                                    height="38px" 
+                                                    display="flex" 
+                                                    alignItems="center" 
+                                                    justifyContent="center" 
+                                                    border="1px solid" 
+                                                    borderColor="transparent"
+                                                    color="Gray.3"
+                                                    rounded="8px"
+                                                    textAlign="center"
+                                                    _peerHover={{
+                                                        bg: "background.1"
+                                                    }}
+                                                    _peerChecked={{
+                                                        borderColor: "Green.2",
+                                                        color: "Green.2",
+                                                        bg: "background.1"
+                                                    }}
+                                                >
+                                                    <Text fontSize="16px" fontWeight="500" lineHeight="140%">{text}</Text>
+                                                </Box>
+                                            </Box>
+                                        ))
+                                    }
+                                </HStack>
+                            </VStack>
+                        ))
+                    }
+                </VStack>
+                {
+                    !isMobileFilter ? 
+                        <Box width="100%" padding="0 16px 12px">
+                            <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="White" rounded="full">
+                                <Text fontSize="16px" fontWeight="500">Apply Filter</Text>
+                            </PopoverCloseButton>
+                        </Box> :
+                        null
+                }
+            </VStack>
+        </Box>
+    );
+}
+
+function getFilterText(values: Filter, field: string) {
+    const filters = field.toLowerCase() === 'bed' ? FILTERS[0] : FILTERS[1];
+    const value = Math.max(isNaN(Number(values.min)) ? 0 : Number(values.min), isNaN(Number(values.max)) ? 0 : Number(values.max));
+    const foundText = filters?.values?.find((item) => item.value === value)?.text || filters?.values?.[0]?.text;
+    return `${foundText} ${field}${value > 1 ? 's' : ''}`;
+}

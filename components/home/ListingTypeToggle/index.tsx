@@ -3,10 +3,9 @@
 import {PropertyOccupationType} from '@/utils/types/property';
 import {Box, Center, HStack, Text} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
-import {Dispatch} from 'react';
 
 interface ListingTypeToggle {
-  setType: Dispatch<PropertyOccupationType>;
+  setType: (value: PropertyOccupationType) => void;
   type: string;
 }
 
@@ -33,21 +32,21 @@ export const ListingTypeToggle = ({type, setType}: ListingTypeToggle) => {
             position: `absolute`,
             top: `0px`,
             left: type === `rent` ? `auto` : `0px`,
-            right: type === `buy` ? `auto` : `0px`,
+            right: type === `sale` ? `auto` : `0px`,
             height: `100%`,
             width: `100px`,
             borderRadius: `999px`,
-            background: `#FFFFFF`,
+            background: `White`,
           }}
           layout
         ></motion.div>
 
-        <Center h={`100%`} flex={`1`} onClick={() => setType(`buy`)}>
+        <Center role="button" h={`100%`} flex={`1`} onClick={() => setType(`sale`)}>
           <Text position={`relative`} zIndex={`1`}>
             Buy
           </Text>
         </Center>
-        <Center h={`100%`} flex={`1`} onClick={() => setType(`rent`)}>
+        <Center role="button" h={`100%`} flex={`1`} onClick={() => setType(`rent`)}>
           <Text position={`relative`} zIndex={`1`}>
             Rent
           </Text>

@@ -1,0 +1,209 @@
+import { IMAGE_BUCKET_URL } from "@/utils/data";
+import { Box, Center, Heading, Image, List, ListItem, Text, VStack } from "@chakra-ui/react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+const ITEMS = [
+    {
+        title: "Map - powered property discovery",
+        description: "Explore listings geographically with Google Maps integration",
+        backgroundColor: "Green.2",
+        textColor: "White",
+        Component: FirstAnimatedImage,
+        backgroundImages: [
+            {
+                src: "/images/home-snagging/snagging-background-2.png",
+                alt: "Snagging background image 1",
+                styling: {
+                    top: "0",
+                    left: "0",
+                    width: "auto",
+                    height: "auto"
+                }
+            },
+            {
+                src: "/images/home-snagging/snagging-background-1.png",
+                alt: "Snagging background image 2",
+                styling: {
+                    top: "236px",
+                    right: "0",
+                    width: "auto",
+                    height: "auto"
+                }
+            },
+        ]
+    },
+    {
+        title: "Get pre-qualified for Rental Loan",
+        description: "Explore listings geographically with Google Maps integration",
+        backgroundColor: "border_color.1",
+        textColor: "Gray.2",
+        Component: SecondAnimatedImage
+    },
+    {
+        title: "Connect with verified skilled professionals",
+        description: "Access skilled workers, architects, and engineers for your projects",
+        backgroundColor: "Green.14",
+        textColor: "#04261E",
+        Component: ThirdAnimatedImage,
+    }
+]
+
+export default function WhyExpertListing() {
+
+    return (
+        <Box width="100%" padding="80px" paddingBottom="111.1px" bg="#FDFFFA" display={{ xl: "block", base: "none" }}>
+            <VStack width="100%" maxWidth="1360px" mx="auto" gap="64px" alignItems="flex-start">
+                <Heading color="Grey.2" fontSize="48px" fontWeight="600">Why Expert Listing?</Heading>
+                <List as="ul" width="100%" display="flex" gap="23.06px">
+                    {
+                        ITEMS.map(({ title, description, backgroundColor, textColor, backgroundImages, Component}) => (
+                            <ListItem 
+                                key={title} 
+                                background={backgroundColor} 
+                                color={textColor} 
+                                as="li" 
+                                padding="30.75px 23.06px 33.79px" 
+                                borderRadius="15.38px" 
+                                display="flex" 
+                                flexDirection="column" 
+                                gap="38px"
+                                position="relative"
+                                overflow="hidden"
+                                flex="1"
+                            >
+                                {
+                                    Array.isArray(backgroundImages) ?
+                                        <Box position="absolute" top="0" left="0" width="100%" height="100%">
+                                            {
+                                                backgroundImages.map(({ src, alt, styling }) => (
+                                                    <Image key={src} src={src} alt={alt} position="absolute" {...styling} />
+                                                ))
+                                            }
+                                        </Box> :
+                                        null
+                                }
+                                <VStack position="relative" alignItems="flex-start" width="100%" height="100%" display="flex" gap="38.15px">
+                                    {
+                                        Component ?
+                                            <Component /> :
+                                            null
+                                    }
+                                    <VStack width="100%" alignItems="flex-start" gap="23.06px">
+                                        <Text fontSize="26.91px" fontWeight="800" lineHeight="100%">{title}</Text>
+                                        <Text fontSize="15.38px" lineHeight="140%">{description}</Text>
+                                    </VStack>
+                                </VStack>
+                            </ListItem>
+                        ))
+                    }
+                </List>
+            </VStack>
+        </Box>
+    )
+};
+
+
+const MotionBox = motion.create(Box);
+
+function FirstAnimatedImage() {
+
+    return (
+        <Box position="relative" width="100%" aspectRatio="1.258" borderRadius="9.27px" display="flex" flexDirection="column" gap="23.06px">
+            <Box position="relative" width="100%" flex="1" display="flex" flexDirection="column" rounded="23px" overflow="hidden">
+                <Image src={`${IMAGE_BUCKET_URL}/map.png`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
+                <MotionBox whileInView={{ y: "0" }} initial={{ y: "-100%" }} transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }} position="relative" width="100%" p="9.5px 7.5px">
+                    <Image src={`${IMAGE_BUCKET_URL}/Container-2.png`} alt="notification image" width="100%" height="auto" />
+                </MotionBox>
+                <Center flex="1">
+                    <Box position="relative">
+                        <MotionBox 
+                            position="absolute" 
+                            top="0" 
+                            left="0"
+                            width="100%" 
+                            aspectRatio="1" 
+                            rounded="full" 
+                            bg="#6393F2" 
+                            initial={{scale: 0, opacity: 1}} 
+                            animate={{scale: 2, opacity: 0}} 
+                            transition={{duration: 1, repeat: Infinity, ease: "easeInOut"}}
+                        />
+                        <Center width="23.06px" aspectRatio="1" bg="White" rounded="full" border="1px solid" borderColor="#6393F2" dropShadow="md">
+                            <Box width="16px" aspectRatio="1" bg="#6393F2" rounded="full" />
+                        </Center>
+                    </Box>
+                </Center>
+            </Box>
+        </Box>
+    )
+}
+
+export function SecondAnimatedImage() {
+
+    return (
+        <Box position="relative" width="100%" aspectRatio={{ xl: "1.258", base: "auto" }} borderRadius="9.27px" display="flex" gap="23.06px" flexDirection={{ xl: "column", base: "column-reverse" }}>
+            <Box position="relative" width="100%" minHeight={{ xl: "auto", base: "380px" }} flex="1" display="flex" alignItems="flex-end" rounded="9.27px" overflow="hidden">
+                <Image src={`${IMAGE_BUCKET_URL}/snagging-image-2-1.png`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
+                <MotionBox whileInView={{ y: "0" }} initial={{ y: "100%" }} transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }} position="relative" width="100%" p="12px 6px">
+                    <Image src={`${IMAGE_BUCKET_URL}/Container.png`} alt="notification image" width="100%" height="auto" />
+                </MotionBox>
+            </Box>
+            <Box>
+                <Image src={`${IMAGE_BUCKET_URL}/Container-3.png`} alt="image" width="100%" height="auto" />
+            </Box>
+        </Box>
+    )
+}
+
+export function ThirdAnimatedImage() {
+    const CARDS = [
+        `${IMAGE_BUCKET_URL}/profile_1.png`,
+        `${IMAGE_BUCKET_URL}/profile_2.png`,
+        `${IMAGE_BUCKET_URL}/profile_3.png`,
+        `${IMAGE_BUCKET_URL}/profile_4.png`,
+        `${IMAGE_BUCKET_URL}/profile_5.png`
+    ];
+    
+    const interval = useRef<NodeJS.Timeout|null>(null);
+
+    const [imageHeight, setImageHeight] = useState(0);
+    const [sliceStart, setSliceStart] = useState(0);
+
+    const cards = useMemo(() => [CARDS[sliceStart%CARDS.length], CARDS[(sliceStart + 1)%CARDS.length], CARDS[(sliceStart + 2)%CARDS.length]], [sliceStart]);
+
+    useEffect(() => {
+        const profileImage = (document.querySelector('.animated-profile-image') as HTMLImageElement);
+        setImageHeight(profileImage?.offsetHeight || 88);
+    }, [])
+
+    useEffect(() => {
+        if (interval.current) clearInterval(interval.current);
+        interval.current = setInterval(() => setSliceStart((prev) => prev + 1), 2000);
+
+        return () => {
+            if (interval.current) clearInterval(interval.current);
+        }
+    }, [interval]);
+
+    return (
+        <MotionBox layout p="8px 8px" rounded="16px" bg="#F4F4F5" display="flex" flexDirection="column" width="100%" aspectRatio="1.258" gap="8px" overflow="hidden">
+            <AnimatePresence>
+                {
+                    cards.map((card) => (
+                            <MotionBox key={card}
+                                position="relative"
+                                width="100%" 
+                                exit={{ height: 0, translateY: '-88px', opacity: 0, scale: 0.8 }} 
+                                animate={{ height: imageHeight, translateY: '0', opacity: 1, scale: 1 }} 
+                                initial={{ height: 0, translateY: '0', opacity: 0, scale: 0.8 }}
+                                transition={{ duration: 0.3, ease: "easeInOut" }}
+                            >
+                                <Image className="animated-profile-image" position="absolute" top="0" left="0" src={card} width="100%" height="auto" objectFit="contain" />
+                            </MotionBox>
+                    ))
+                }
+            </AnimatePresence>
+        </MotionBox>
+    )
+};

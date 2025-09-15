@@ -2,6 +2,7 @@ import {extendTheme} from '@chakra-ui/react';
 import {colors, constant_colors} from './colors';
 import {textStyles} from './typography';
 import {components} from './components';
+import { breakpoints } from './breakpoints';
 
 export const theme = extendTheme({
   styles: {
@@ -21,4 +22,5 @@ export const theme = extendTheme({
   colors: {...constant_colors, ...colors.light},
   textStyles,
   components,
+  breakpoints
 });

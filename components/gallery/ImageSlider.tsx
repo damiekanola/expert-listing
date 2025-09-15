@@ -6,7 +6,7 @@ import Image from 'next/image';
 import {IoChevronBack, IoChevronForward} from 'react-icons/io5';
 
 interface ImageSliderProps extends BoxProps {
-  images: {src: string; alt?: string | undefined}[];
+  images?: string[];
   property_id?: string | number;
   arrowPositionStyle?: FlexProps;
 }
@@ -38,9 +38,9 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
     const slider = document.getElementById(`image_slider-${property_id}`);
     if (slider) {
       if (imageIndex == 1) {
-        setImageIndex(images?.length);
+        setImageIndex(images?.length || 0);
 
-        slider?.scrollTo(slider?.clientWidth * images?.length, 0);
+        slider?.scrollTo(slider?.clientWidth * (images?.length || 1), 0);
       } else {
         setImageIndex(imageIndex - 1);
         slider?.scrollBy(-slider?.clientWidth || 1000, 0);
@@ -94,9 +94,9 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
                 <Image
                   fill
                   style={{objectFit: `cover`}}
-                  src={slideImage?.src}
+                  src={slideImage}
                   alt={`Image`}
-                  priority
+                  // priority
                 />
               </Box>
             ))}
@@ -147,35 +147,37 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
           </Center>
         </VStack>
 
-        {images?.length > 1 && (
-          <HStack
-            justify={`center`}
-            width={`100%`}
-            gap={`4px`}
-            position="absolute"
-            bottom={`10px`}
-            left={`0px`}
-            right={`0px`}
-            zIndex={`1`}
-            w={`100%`}
-          >
-            {images?.map((image, i) => (
-              <Box
-                key={i}
-                boxSize={`10px`}
-                borderRadius={`full`}
-                cursor={`pointer`}
-                bg={imageIndex === i + 1 ? `Grey.15` : `Grey.4`}
-                onClick={e => {
-                  e.stopPropagation();
-                  select_slide(i + 1);
-                }}
-                transition={`.3s`}
-                opacity={imageIndex === i + 1 ? `1` : `.7`}
-              />
-            ))}
-          </HStack>
-        )}
+        {
+          Number(images?.length) > 1 ? 
+            <HStack
+              justify={`center`}
+              width={`100%`}
+              gap={`4px`}
+              position="absolute"
+              bottom={`10px`}
+              left={`0px`}
+              right={`0px`}
+              zIndex={`1`}
+              w={`100%`}
+            >
+              {images?.map((image, i) => (
+                <Box
+                  key={i}
+                  boxSize={`10px`}
+                  borderRadius={`full`}
+                  cursor={`pointer`}
+                  bg={imageIndex === i + 1 ? `Grey.15` : `Grey.4`}
+                  onClick={e => {
+                    e.stopPropagation();
+                    select_slide(i + 1);
+                  }}
+                  transition={`.3s`}
+                  opacity={imageIndex === i + 1 ? `1` : `.7`}
+                />
+              ))}
+            </HStack> :
+            null
+        }
       </Center>
     </>
   );

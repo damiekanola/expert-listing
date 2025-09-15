@@ -1,5 +1,6 @@
 export const constant_colors = {
   brand_color: '#A8DC66',
+  White: "#FFFFFF",
   Grey: {
     0: '#101828',
     1: '#5A5461',
@@ -55,6 +56,7 @@ export const constant_colors = {
     11: '#D4F7D4',
     12: '#F0FDF4',
     13: '#12D8A02a',
+    14: '#BDE58A'
   },
   Yellow: {
     0: '#70660F',
@@ -134,9 +136,9 @@ export const get_color_pop = (hex: string, background: string) => {
       ? `${hex_string[0]}${hex_string[0]}${hex_string[1]}${hex_string[1]}${hex_string[2]}${hex_string[2]}`
       : hex_string;
 
-  const r1 = parseInt(hexcolor.substr(0, 2), 16);
-  const g1 = parseInt(hexcolor.substr(2, 2), 16);
-  const b1 = parseInt(hexcolor.substr(4, 2), 16);
+  const r1 = parseInt(hexcolor.substring(0, 2), 16);
+  const g1 = parseInt(hexcolor.substring(2, 2), 16);
+  const b1 = parseInt(hexcolor.substring(4, 2), 16);
   const yiq1 = (r1 * 299 + g1 * 587 + b1 * 114) / 1000;
 
   //background
@@ -146,9 +148,9 @@ export const get_color_pop = (hex: string, background: string) => {
       ? `${backgroundHex[0]}${backgroundHex[0]}${backgroundHex[1]}${backgroundHex[1]}${backgroundHex[2]}${backgroundHex[2]}`
       : backgroundHex;
 
-  const r2 = parseInt(backgroundColor.substr(0, 2), 16);
-  const g2 = parseInt(backgroundColor.substr(2, 2), 16);
-  const b2 = parseInt(backgroundColor.substr(4, 2), 16);
+  const r2 = parseInt(backgroundColor.substring(0, 2), 16);
+  const g2 = parseInt(backgroundColor.substring(2, 2), 16);
+  const b2 = parseInt(backgroundColor.substring(4, 2), 16);
   const yiq2 = (r2 * 299 + g2 * 587 + b2 * 114) / 1000;
 
   return yiq1 >= 183 && yiq2 >= 128 ? '#191919' : yiq1 < 100 && yiq2 < 128 ? '#ffffff' : hex;
@@ -166,11 +168,10 @@ export const get_hex_color_complements = (hex: string, theme: string) => {
     hex_string?.length === 3
       ? `${hex_string[0]}${hex_string[0]}${hex_string[1]}${hex_string[1]}${hex_string[2]}${hex_string[2]}`
       : hex_string;
-  console.log(hexcolor);
 
-  const r = parseInt(hexcolor.substr(0, 2), 16);
-  const g = parseInt(hexcolor.substr(2, 2), 16);
-  const b = parseInt(hexcolor.substr(4, 2), 16);
+  const r = parseInt(hexcolor.substring(0, 2), 16);
+  const g = parseInt(hexcolor.substring(2, 2), 16);
+  const b = parseInt(hexcolor.substring(4, 2), 16);
   const yiq = (r * 299 + g * 587 + b * 114) / 1000;
 
   const color_pop =

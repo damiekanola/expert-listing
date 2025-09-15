@@ -1,0 +1,167 @@
+
+import React, {useState, useEffect, useCallback, ChangeEvent, useRef} from 'react';
+import {Input, List, ListItem, Box, Text, useOutsideClick, Stack, HStack, Center} from '@chakra-ui/react';
+import { IoMdClose } from "react-icons/io";
+import {useMapsLibrary} from '@vis.gl/react-google-maps';
+import { LocationIcon } from '@/components/assets/home/filter';
+
+interface PlacePrediction {
+    place_id: string;
+    description: string;
+}
+
+interface AddressAutocompleteProps {
+    onPlaceSelect: (place: PlacePrediction) => void;
+    handleAddress?: (val: string) => void;
+    removeLocation: () => void;
+    coordinates?: { lat: number; lng: number } | null;
+    inputValue: string;
+    setInputValue: React.Dispatch<string>;
+}
+
+const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
+    inputValue,
+    coordinates,
+    setInputValue,
+    onPlaceSelect,
+    removeLocation
+}) => {
+    const [error, setError] = useState("");
+    const [results, setResults] = useState<PlacePrediction[]>([]);
+    const [isSugOpen, setIsSugOpen] = useState(false);
+    const placesLibrary = useMapsLibrary('places');
+    const [autocompleteService, setAutocompleteService] = useState<google.maps.places.AutocompleteSuggestion | null>(null);
+
+    useEffect(() => {
+        if (placesLibrary) {
+            setAutocompleteService(new placesLibrary.AutocompleteSuggestion());
+        }
+    }, [placesLibrary]);
+
+    const fetchSuggestions = useCallback(
+        async (input: string) => {
+            if (!autocompleteService || input.length < 3) {
+                setResults([]);
+                setIsSugOpen(false);
+                return;
+            }
+            try {
+                const {AutocompleteSuggestion} = await (window as any).google.maps.importLibrary('places');
+                const request: google.maps.places.AutocompletionRequest = {input};
+
+                const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
+                const transformedResults: PlacePrediction[] = suggestions.map((suggestion: any) => ({
+                    place_id: suggestion.placePrediction.placeId,
+                    description: suggestion.placePrediction.text.text,
+                }));
+
+                setResults(transformedResults);
+                setIsSugOpen(true);
+            } catch (error) {
+                setError((error as Error).message);
+                setResults([]);
+                setIsSugOpen(false);
+            }
+        },
+        [autocompleteService]
+    );
+
+    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        // handleAddress(value);
+        setInputValue(value)
+        fetchSuggestions(value);
+        if (!value) removeLocation();
+    };
+
+    const handleSuggestionClick = (place: PlacePrediction) => {
+        setInputValue(place.description);
+        setResults([]);
+        setIsSugOpen(false);
+        onPlaceSelect(place);
+    };
+
+    const wrapRef = useRef<HTMLDivElement>(null);
+
+    useOutsideClick({
+        ref: wrapRef,
+        handler: () => setIsSugOpen(false),
+    });
+
+    return (
+        <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
+            <Stack height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Location</Text>
+                <HStack height="fit-content" gap={`8px`}>
+                    <LocationIcon />
+                    <Input
+                        variant="unstyled"
+                        border="0" 
+                        p="0"
+                        fontSize="19px"
+                        fontWeight="400"
+                        color="Gray.2"
+                        _placeholder={{ color: "Grey.2" }}
+                        _focus={{ outline: "none", outlineColor: "transparent", borderColor: "transparent", bg: "transparent" }}
+                        bg="transparent"
+                        flex="1"
+                        placeholder="Location"
+                        value={inputValue}
+                        onChange={handleInputChange}
+                        height="24px"
+                    />
+                    {
+                        typeof coordinates?.lng === 'number' && typeof coordinates?.lat === 'number' ?
+                            <Center role="button" onClick={removeLocation} width="24px" height="24px" rounded="full" _hover={{ bg: "background.1" }}>
+                                <IoMdClose size={20} />
+                            </Center> :
+                            null
+                    }
+                </HStack>
+            </Stack>
+            <List
+                position="absolute"
+                top="calc(100% + 10px)"
+                left="0"
+                width="375px"
+                overflowY="auto"
+                bg="background.2"
+                shadow="lg"
+                display={error ? "none" : "block"}
+                pointerEvents={isSugOpen ? 'initial' : 'none'}
+                opacity={isSugOpen ? 1 : 0}
+                transform={`translateY(${isSugOpen ? '0px' : '10px'})`}
+                transition="0.3s ease-in-out"
+                zIndex={2}
+                boxShadow="md"
+                borderRadius="16px"
+                borderWidth="0.5px"
+                borderColor="border_color.1"
+                overflow="hidden"
+                mt={1}
+            >
+                {results.map(place => (
+                    <ListItem
+                        key={place.place_id}
+                        py="8px"
+                        px="24px"
+                        minH="48px"
+                        display="flex"
+                        alignItems="center"
+                        borderTop="1px solid"
+                        borderColor="border_color.1"
+                        _first={{ borderTop: "0" }}
+                        _hover={{bg: 'background.1'}}
+                        color="Grey.2"
+                        cursor="pointer"
+                        onClick={() => handleSuggestionClick(place)}
+                    >
+                        <Text fontSize="13px" fontWeight="500">{place.description}</Text>
+                    </ListItem>
+                ))}
+            </List>
+        </Box>
+    );
+};
+
+export default AddressAutocomplete;

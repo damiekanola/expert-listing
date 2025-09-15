@@ -2,6 +2,8 @@ import {Box, useTheme} from '@chakra-ui/react';
 import {get} from '@chakra-ui/utils';
 import {AssetProps} from '../types';
 
+import {BsPatchCheck} from "react-icons/bs";
+
 export const BedsIcon = ({
   boxSize = `16px`,
   baseColor = `text.2`,
@@ -378,6 +380,24 @@ export const OceanViewIcon = ({
           fill={svgFillColor}
         />
       </svg>
+    </Box>
+  );
+};
+
+
+
+export const DefaultAmenitiesIcon = ({
+  boxSize = `20px`,
+  baseColor = `text.2`,
+  color = `text.2`,
+  ...rest
+}: AssetProps) => {
+  const theme = useTheme();
+  const svgFillColor = get(theme.colors, baseColor, color);
+
+  return (
+    <Box boxSize={boxSize} minW={boxSize} {...rest}>
+      <BsPatchCheck width="100%" color={svgFillColor} />
     </Box>
   );
 };

@@ -1,195 +1,225 @@
 'use client';
 
-import {LocationIcon, PriceIcon, PropertyTypeIcon} from '@/components/assets/home/filter';
-import {Box, BoxProps, Center, Divider, HStack, Stack, Text} from '@chakra-ui/react';
-import {Dispatch, useEffect, useState} from 'react';
-import {FilterInput} from './FilterInput';
-import {FiChevronDown, FiSearch} from 'react-icons/fi';
-import {BedsIcon} from '@/components/assets/property/amenities';
+import {Box, Center, Divider, HStack} from '@chakra-ui/react';
+import {Suspense, useCallback, useContext, useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
+import AddressAutocomplete from './PlaceSelection';
+import ListingTypeFilter from './ListingType';
+import PropertyTypeFilter from './PropertyType';
+import BedsAndBathsFilter from './BedsAndBaths';
+import PriceFilter from './Price';
+import { FiSearch } from 'react-icons/fi';
+import { useGetFilterParams } from '@/utils/hooks/useGetFilterParams';
+import { CustomerContext } from '@/app/context';
 
-export const ListingFilter = ({
-  stickyNav,
-  expandNavbar,
-  startExpanded = true,
-  setExpandNavbar,
-}: {
-  stickyNav: boolean;
-  expandNavbar: boolean;
-  startExpanded?: boolean;
-  setExpandNavbar: Dispatch<boolean>;
-}) => {
+import { formatObjectEntriesToQuery } from '@/utils/formatting/string';
+import MobileFilter, { AllFilters } from './MobileFilter';
+
+interface PlacePrediction {
+    place_id: string;
+    description: string;
+}
+
+export const ListingsFilterWithoutSuspense = () => {
   const router = useRouter();
-  const [isExpanded, setIsExpanded] = useState<boolean>(startExpanded || true);
+  const filterParams = useGetFilterParams();
+  const { type: transactionType } = useContext(CustomerContext);
 
-  const filterStackStyle: BoxProps = {
-    flex: isExpanded ? `1` : `auto`,
-    gap: isExpanded ? `12px` : `0px`,
-    transition: `.5s`,
-    cursor: `pointer`,
-    fontWeight: `400`,
-    fontSize: isExpanded ? `19px` : `16px`,
-    lineHeight: `130%`,
-    letterSpacing: `0%`,
+  const [isShowingAllFilters, setIsShowingAllFilters] = useState(false);
+
+  const [coordinates, setCoordinates] = useState<{lng: number; lat: number}|null>({lng: 3.406448, lat: 6.465422});
+  const [address, setAddress] = useState("Lagos");
+  const [listingTypes, setListingTypes] = useState<string[]>([]);
+  const [propertyType, setPropertyType] = useState<string[]>([]);
+  const [prices, setPrices] = useState({ min: 0, max: 0 });
+  const [bedrooms, setBedrooms] = useState<{min?: number; max?: number;}>({ min: undefined, max: undefined });
+  const [bathrooms, setBathrooms] = useState<{min?: number; max?: number;}>({ min: undefined, max: undefined });
+
+  const displayAllFilters = () => {
+    setIsShowingAllFilters(true);
   };
+  const hideAllFilters = () => {
+    setIsShowingAllFilters(false);
+  }
 
-  const filterLabelStyle: BoxProps = {
-    height: !isExpanded ? `0px` : `15px`,
-    overflow: `hidden`,
-    transition: `.5s`,
-    color: `text.3`,
-    fontWeight: `400`,
-    fontSize: `13px`,
-    lineHeight: `150%`,
-    letterSpacing: `2%`,
+  const selectPropertyType = (value: string[]) => {
+    setPropertyType(value);
   };
-
-  const handleClick = () => {
-    if (stickyNav) {
-      setIsExpanded(!isExpanded);
-      setExpandNavbar(!isExpanded);
-    }
+  const selectListingType = (value: string[]) => {
+    setListingTypes(value);
   };
+  const selectPrice = (min: number, max: number) => {
+    setPrices({ min, max });
+  };
+  const selectBedrooms = (minValue?: number, maxValue?: number) => {
+    setBedrooms({ min: minValue, max: maxValue });
+  };
+  const selectBathrooms = (minValue?: number, maxValue?: number) => {
+    setBathrooms({ min: minValue, max: maxValue });
+  };
+  const handlePlaceSelect = useCallback(async (place: PlacePrediction) => {
+      if (!place.place_id) return;
 
-  useEffect(() => {
-    if (stickyNav) {
-      setIsExpanded(false);
-      setExpandNavbar(false);
-    } else {
-      setIsExpanded(true);
-      setExpandNavbar(true);
-    }
-  }, [stickyNav]);
+      try {
+      const {Place} = (await google.maps.importLibrary('places')) as google.maps.PlacesLibrary;
 
-  useEffect(() => {
-    if (stickyNav) {
-      if (expandNavbar) {
-        setIsExpanded(true);
+      const placeInstance = new Place({
+          id: place.place_id,
+          requestedLanguage: 'en',
+      });
+
+      await placeInstance.fetchFields({
+          fields: ['location', 'displayName'],
+      });
+
+      if (placeInstance.location) {
+          const lat = placeInstance.location.lat();
+          const lng = placeInstance.location.lng();
+          setCoordinates({lat, lng});
+          setAddress(place.description);
       } else {
-        setIsExpanded(false);
+          console.error('No location data found for place');
       }
-    }
-  }, [expandNavbar]);
+      } catch (error) {
+      console.error('Error with new Places API:', error);
+      }
+  }, []);
+  const removeLocation = () => {
+    setAddress("");
+    setCoordinates(null);
+  }
+
+  const handleSubmit = () => {
+    const values = {
+      min_price: prices.min,
+      max_price: prices.max,
+      location: encodeURIComponent(address),
+      longitude: coordinates?.lng,
+      latitude: coordinates?.lat,
+      min_bedrooms: bedrooms.min,
+      max_bedrooms: bedrooms.max,
+      min_bathrooms: bathrooms.min,
+      max_bathrooms: bathrooms.max,
+      listing_type: listingTypes,
+      transaction_type: transactionType,
+      property_type: propertyType
+    };
+
+    const query = Object
+      .entries(values)
+      .filter(([key, value]) => Boolean(key) && Boolean(value))
+      .map(formatObjectEntriesToQuery)
+      .join("&");
+    router.push(`/search?${query}`);
+  }
+
+  useEffect(() => {
+    const { maxPrice, minPrice, longitude, latitude, location, min_beds, max_beds, min_baths, max_baths, listingType, propertyType } = filterParams;
+    
+    selectPrice(minPrice, maxPrice);
+    setCoordinates(typeof longitude === 'number' && typeof latitude === 'number' ? { lng: longitude, lat: latitude } : null);
+    setAddress(location);
+    selectBedrooms(min_beds, max_beds);
+    selectBathrooms(min_baths, max_baths);
+    selectListingType(listingType);
+    selectPropertyType(propertyType);
+  }, [router]);
 
   return (
+    <>
     <Box
       id={`listings-filter`}
-      maxWidth={isExpanded ? `100%` : `565px`}
+      maxWidth="100%"
       w={`100%`}
       margin={`0px auto`}
-      background={`#ffffff`}
-      padding={isExpanded ? `28px 24px` : `10.5px 14px`}
+      background={`background.2`}
+      padding="28px 24px"
       position={`relative`}
       zIndex={`4`}
-      borderRadius={isExpanded ? `24px` : `10.5px`}
+      borderRadius="24px"
       transition={`.5s`}
-      display={{base: `none`, xl: `block`}}
+      display={{ xl: "block", base: "none" }}
     >
-      {!isExpanded && (
-        <Box
-          onClick={handleClick}
-          position={`absolute`}
-          top={`0px`}
-          right={`0px`}
-          bottom={`0px`}
-          left={`0px`}
-          cursor={`pointer`}
-        />
-      )}
       <HStack
-        gap={isExpanded ? `16px` : `14px`}
+        gap="12px"
         transition={`.2s`}
-        color={`text`}
-        overflowX={`hidden`}
+        color={`Grey.2`}
+        maxHeight="116px"
         divider={
           <Divider
             orientation="vertical"
             borderColor={`border_color.2 !important`}
             margin={`0px !important`}
             minH={`60px`}
-            display={isExpanded ? `block` : `none`}
+            display="block"
           />
         }
       >
-        <Stack {...filterStackStyle}>
-          <Text {...filterLabelStyle}>Location</Text>
-          <FilterInput isExpanded={isExpanded}>
-            <HStack gap={`8px`}>
-              <LocationIcon />
-              <Text flex={`1`} minW={`max-content`}>
-                {!isExpanded ? `Location` : `Lagos`}
-              </Text>
-              <FiChevronDown />
-            </HStack>
-          </FilterInput>
-        </Stack>
-        <Stack {...filterStackStyle}>
-          <Text {...filterLabelStyle}>Property type</Text>
-          <FilterInput isExpanded={isExpanded}>
-            <HStack gap={`8px`}>
-              <PropertyTypeIcon />
-              <Text flex={`1`} minW={`max-content`}>
-                {!isExpanded ? `Property` : `Apartment`}
-              </Text>
-              <FiChevronDown />
-            </HStack>
-          </FilterInput>
-        </Stack>
-        <Stack {...filterStackStyle}>
-          <Text {...filterLabelStyle}>Beds & Baths</Text>
+        <AddressAutocomplete
+          removeLocation={removeLocation}
+          inputValue={address}
+          coordinates={coordinates}
+          setInputValue={setAddress}
+          onPlaceSelect={handlePlaceSelect}
+        />
+        <PropertyTypeFilter
+          value={propertyType}
+          selectPropertyTypes={selectPropertyType}
+        />
+        <BedsAndBathsFilter
+          beds={bedrooms}
+          selectBedrooms={selectBedrooms}
+          bathrooms={bathrooms}
+          selectBathrooms={selectBathrooms}
+        />
 
-          <FilterInput isExpanded={isExpanded}>
-            <HStack gap={`8px`}>
-              <BedsIcon boxSize={`24px`} baseColor="text.2" />
-              <Text flex={`1`} minW={`max-content`}>
-                {!isExpanded ? `Beds` : `1 Bed / 1 Bath`}
-              </Text>
-              <FiChevronDown />
-            </HStack>
-          </FilterInput>
-        </Stack>
-        <Stack {...filterStackStyle}>
-          <Text {...filterLabelStyle}>Price</Text>
-          <FilterInput isExpanded={isExpanded}>
-            <HStack gap={`8px`}>
-              <PriceIcon />
-              <Text flex={`1`} minW={`max-content`}>
-                {!isExpanded ? `Price` : `Min price`}
-              </Text>
-              <FiChevronDown />
-            </HStack>
-          </FilterInput>
-        </Stack>
-        {isExpanded && (
-          <Stack {...filterStackStyle}>
-            <Text {...filterLabelStyle}>{` `}</Text>
-            <FilterInput isExpanded={isExpanded}>
-              <HStack gap={`8px`}>
-                <PriceIcon />
-                <Text flex={`1`} minW={`max-content`}>
-                  Max price
-                </Text>
-                <FiChevronDown />
-              </HStack>
-            </FilterInput>
-          </Stack>
-        )}
+        <ListingTypeFilter
+          value={listingTypes}
+          selectListingType={selectListingType}
+        />
+        <PriceFilter
+          selectPrice={selectPrice}
+          price={prices}
+        />
 
         <Center
           transition={`.5s`}
           cursor={`pointer`}
-          boxSize={isExpanded ? `55px` : `35px`}
-          minW={isExpanded ? `55px` : `35px`}
+          boxSize="55px"
+          minW="55px"
           bg={`brand_color`}
           borderRadius={`50%`}
-          onClick={() => {
-            handleClick();
-            router.push(`/search`);
-          }}
+          onClick={handleSubmit}
         >
-          <FiSearch fontSize={isExpanded ? `24px` : `18px`} />
+          <FiSearch fontSize="24px" />
         </Center>
       </HStack>
     </Box>
+    <MobileFilter isShowingAllFilters={isShowingAllFilters} displayAllFilters={displayAllFilters} hideAllFilters={hideAllFilters} />
+    <AllFilters
+      isShowingAllFilters={isShowingAllFilters}
+      displayAllFilters={displayAllFilters}
+      hideAllFilters={hideAllFilters}
+      price={prices}
+      propertyType={propertyType}
+      bathrooms={bathrooms}
+      bedrooms={bedrooms}
+      listingType={listingTypes}
+      selectPrice={selectPrice}
+      selectPropertyTypes={selectPropertyType}
+      selectBathrooms={selectBathrooms}
+      selectBedrooms={selectBedrooms}
+      selectListingType={selectListingType}
+    />
+    </>
   );
+};
+
+export const ListingFilter = () => {
+
+  return (
+    <Suspense>
+      <ListingsFilterWithoutSuspense />
+    </Suspense>
+  )
 };
