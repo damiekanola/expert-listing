@@ -97,7 +97,7 @@ export function MobileHeader({ headerIsSticky }: { headerIsSticky?: boolean }) {
                     {
                         NAV_LINKS.map(({ title, href }) => (
                             <ListItem key={title} width="100%">
-                                <Box as={Link} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.2">
+                                <Box as={Link} onClick={hideHeaderMenu} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.2">
                                     <Text fontSize="19px" fontWeight="500" lineHeight="130%">{title}</Text>
                                 </Box>
                             </ListItem>
