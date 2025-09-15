@@ -4,9 +4,9 @@ import { ImageSlider } from "@/components/gallery/ImageSlider";
 import { formatToCurrency } from "@/utils/formatting/amount";
 import { dateOrTimeAgo } from "@/utils/formatting/date";
 import { PropertyType } from "@/utils/types/property";
-import { Box, Center, Flex, HStack, Stack, Text } from "@chakra-ui/react";
+import { Box, Center, Flex, HStack, Stack, Text, VStack } from "@chakra-ui/react";
 import Image from "next/image";
-import { useContext } from "react";
+import React, { useContext, useMemo } from "react";
 import { FeaturedAmenities } from "./FeaturedAmenities";
 import { useRouter } from "next/navigation";
 
@@ -15,9 +15,23 @@ import { useRouter } from "next/navigation";
 export default function PropertyCard({ data, isUnit, ...rest }: { data: PropertyType; isUnit?: boolean; [key: string]: any }) {
     const route = useRouter();
     const { type: customerType } = useContext(CustomerContext);
+    const selectionId = useMemo(() => `${data?.id}_${Date.now}`, [data]);
 
-    const navigateToProperty = () => {
-        if (!isUnit) route.push(`/property/${data?.id}`);
+    const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
+        const nextButton = document.getElementById(`property_image_next_btn_${selectionId}`);
+        const prevButton = document.getElementById(`property_image_prev_btn_${selectionId}`);
+
+        if (prevButton && nextButton) {
+            const prevButtonRect = prevButton.getBoundingClientRect();
+            const nextButtonRect = nextButton.getBoundingClientRect();
+
+            const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
+            const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
+
+            if (!leftButtonConstraint && !rightButtonConstraint) route.push(`/property/${data?.id}`);
+        } else if (!isUnit) {
+            route.push(`/property/${data?.id}`);
+        };
     }
 
     return (
@@ -71,7 +85,7 @@ export default function PropertyCard({ data, isUnit, ...rest }: { data: Property
                             images={data?.photos}
                             width="100%"
                             height="260px"
-                            property_id={data.id}
+                            property_id={selectionId}
                         />
                     </Center>
                 ) : (
@@ -98,11 +112,15 @@ export default function PropertyCard({ data, isUnit, ...rest }: { data: Property
                             null
                     }
                     </Text>
-                    <HStack color={`text.3`} gap={`10px`}>
-                    <LocationIcon baseColor="text.3" boxSize={`16px`} />
-                    <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`120%`} letterSpacing={`0%`}>
-                        {data?.address}
-                    </Text>
+                    <HStack color={`text.3`} gap={`10px`} alignItems="flex-start">
+                        <Center height="20px" width="16px">
+                            <LocationIcon baseColor="text.3" boxSize={`16px`} />
+                        </Center>
+                        <VStack alignItems="flex-start" justifyContent="center" minHeight="16px">
+                            <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`120%`} letterSpacing={`0%`}>
+                                {data?.address}
+                            </Text>
+                        </VStack>
                     </HStack>
                 </Stack>
                 <FeaturedAmenities property={data} />
