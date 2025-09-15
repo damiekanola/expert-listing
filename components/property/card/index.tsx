@@ -4,29 +4,49 @@ import {LocationIcon} from '@/components/assets/home/filter';
 import {formatToCurrency} from '@/utils/formatting/amount';
 import {dateOrTimeAgo} from '@/utils/formatting/date';
 import {PropertyType} from '@/utils/types/property';
-import {Box, Center, Flex, HStack, Stack, Text} from '@chakra-ui/react';
+import {Box, Center, Flex, HStack, Stack, Text, VStack} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
 import Image from 'next/image';
 import {useRouter} from 'next/navigation';
 import {FeaturedAmenities} from './FeaturedAmenities';
 import {ImageSlider} from '@/components/gallery/ImageSlider';
+import { useMemo } from 'react';
 
 const MotionBox = motion(Stack);
 
 export const PropertyCard = ({
   data,
   animationVariants,
+  isUnit
 }: {
   data: PropertyType;
   animationVariants: any;
+  isUnit?: boolean;
 }) => {
   const router = useRouter();
-  const handleClick = () => {
-    router.push(`/property/${data.id}`);
-  };
+  const selectionId = useMemo(() => `${data?.id}_${Date.now}`, [data]);
+
+  const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
+      const nextButton = document.getElementById(`property_image_next_btn_${selectionId}`);
+      const prevButton = document.getElementById(`property_image_prev_btn_${selectionId}`);
+
+      if (prevButton && nextButton) {
+          const prevButtonRect = prevButton.getBoundingClientRect();
+          const nextButtonRect = nextButton.getBoundingClientRect();
+
+          const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
+          const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
+
+          if (!leftButtonConstraint && !rightButtonConstraint) router.push(`/property/${data?.id}`);
+      } else if (!isUnit) {
+        console.log('wetin be this!')
+          router.push(`/property/${data?.id}`);
+      };
+  }
+
   return (
     <MotionBox
-      onClick={handleClick}
+      onClick={navigateToProperty}
       gap="0"
       w={`100%`}
       bg="background.2"
@@ -104,11 +124,13 @@ export const PropertyCard = ({
               >{` per ${data?.stay_duration}`}</Box>
             )}
           </Text>
-          <HStack color={`text.3`} gap={`10px`}>
+          <HStack color={`text.3`} gap={`10px`} alignItems="flex-start">
             <LocationIcon baseColor="text.3" boxSize={`16px`} />
-            <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`120%`} letterSpacing={`0%`}>
-              {data?.address}
-            </Text>
+            <VStack alignItems="flex-start" justifyContent="center" minHeight="16px">
+              <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`120%`} letterSpacing={`0%`}>
+                {data?.address}
+              </Text>
+            </VStack>
           </HStack>
         </Stack>
         <FeaturedAmenities property={data} />
