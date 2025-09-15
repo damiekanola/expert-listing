@@ -58,7 +58,6 @@ export default function GalleryImage({ index, imageSrc, images, selectImage, isG
                 overflow="hidden"
                 borderRadius={`16px`}
                 boxShadow="lg"
-                // The magic happens here: layoutId links the thumbnail to the expanded image
                 layoutId={`image-${index}`}
                 h={`100%`}
                 zIndex={index > 3 ? `0` : `1`}
