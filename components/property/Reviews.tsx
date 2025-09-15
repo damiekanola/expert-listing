@@ -8,7 +8,7 @@ import { LiaAngleDownSolid } from "react-icons/lia";
 export function Reviews() {
 
     return (
-        <Box width="100%" borderX={{ xl: "1px solid", base: "none" }} borderY="1px solid" borderColor="border_color.1" bg={{ xl: "background.2", base: "transparent" }} rounded={{ xl: "16px", base: "0" }}>
+        <Box width="100%" border={{ xl: "1px solid", base: "0 1px 0 1px solid" }} borderColor={{ xl: "border_color.1", base: "border_color.1" }} bg={{ xl: "background.2", base: "transparent" }} rounded={{ xl: "16px", base: "0" }}>
             <Flex flexWrap="wrap" p="24px" justifyContent="space-between" alignItems="center" gap="24px">
                 <Heading fontSize="28px" fontWeight="600" color="#1E1E1E">Reviews</Heading>
                 <HStack flexWrap="wrap" gap="10px">
