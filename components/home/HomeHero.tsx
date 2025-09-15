@@ -2,34 +2,32 @@ import { Box, Center, Heading, Stack, Text, VStack } from "@chakra-ui/react";
 import { ListingTypeToggle } from "./ListingTypeToggle";
 import Image from "next/image";
 import { ListingFilter } from "./ListingFilter";
-import { useContext } from "react";
-import { CustomerContext } from "@/app/context";
 import { HomeMobileFilter } from "./HomeMobileFilter";
 import { IMAGE_BUCKET_URL } from "@/utils/data";
 
 
 export default function HomeHero() {
-    const { type: transactionType, changeCustomerType } = useContext(CustomerContext)
 
     return (
-      <Box position="relative" width="100%" minHeight={{ xl: "768px", base: "363px" }} mt={{ xl: "-88px", base: "-44px" }} display="flex" flexDirection="column" gap="32px">
+      <VStack position="relative" width="100%" minHeight={{ xl: "768px", base: "363px" }} mt={{ xl: "-88px", base: "-44px" }} justifyContent="space-between" gap="32px">
         <Image
           src={`${IMAGE_BUCKET_URL}/home_hero.webp`}
           alt="Hero"
           fill
-          style={{objectFit: `cover`}}
+          style={{ objectFit: `cover`}}
+          priority
         />
         <Box width="100%" flex="1" position="relative" bg={`linear-gradient(360deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 100%)`}>
           <Center
             flexDir={`column`}
-            w="100%"
+            width="100%"
             maxWidth="1360px"
             mx="auto"
             color="White"
             zIndex={`1`}
-            p={{base: `20px`, md: `32px 80px`}}
+            p={{base: `84px 24px 0`, xl: `160px 80px 0`}}
           >
-            <VStack gap={{ xl: "40px", base: "16px" }} pt={{ xl: "124px", base: "84px" }} position={`relative`} zIndex={`1`} textAlign={`center`}>
+            <VStack gap={{ xl: "40px", base: "16px" }} position={`relative`} zIndex={`1`} textAlign={`center`}>
               <Stack gap={{ xl: `24px`, base: "16px" }}>
                 <Heading
                   lineHeight="120%"
@@ -44,15 +42,14 @@ export default function HomeHero() {
                   Real estate made simple — every listing checked, every agent verified.
                 </Text>
               </Stack>
-              <ListingTypeToggle type={transactionType} setType={changeCustomerType} />
+              <ListingTypeToggle />
             </VStack>
           </Center>
         </Box>
-        <Box px={{ xl: "80px", base: "24px" }} pb={{ xl: "0", base: "84px" }} position="relative" w="100%" bg={`linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000AF 100%)`}>
+
+        <Box px={{ xl: "80px", base: "24px" }} pb={{ xl: "96px", base: "84px" }} position="relative" w="100%" bg={`linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000AF 100%)`}>
           <Center
-            flexDir={`column`}
             display={{ xl: "flex", base: "none" }}
-            h={{ xl: "300px", base: "auto" }}
             w={`100%`}
             maxWidth="1360px"
             mx="auto"
@@ -63,6 +60,6 @@ export default function HomeHero() {
             <HomeMobileFilter />
           </Box>
         </Box>
-      </Box>
+      </VStack>
     )
 }
