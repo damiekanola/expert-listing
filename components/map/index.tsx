@@ -109,7 +109,7 @@ function MapComponent({
         width={`100%`}
         {...rest}
       >
-        <Stack position={`absolute`} top={`24px`} right={`24px`} zIndex={`1`} gap={`24px`}>
+        <Stack position={`absolute`} top={`24px`} right={`24px`} zIndex={1} gap={`24px`}>
           <Center
             boxShadow={`3px 4px 8px 0px #0000000F`}
             bg={`background.2`}
@@ -168,7 +168,7 @@ function MapComponent({
             position={`absolute`}
             bottom={`16px`}
             left={`16px`}
-            zIndex={`1`}
+            zIndex={1}
           >
             View On Maps
           </Button>
@@ -211,7 +211,7 @@ const ExpandedMapView = ({
     <Box
       position="fixed"
       inset={0}
-      zIndex={50}
+      zIndex={3}
       display="flex"
       alignItems="center"
       justifyContent="center"
@@ -233,7 +233,7 @@ const ExpandedMapView = ({
 
       <MotionBox
         layoutId={`expandable-map-box`}
-        zIndex={50}
+        zIndex={3}
         maxH="90vh"
         overflowY={`auto`}
         // maxW="90vw"
