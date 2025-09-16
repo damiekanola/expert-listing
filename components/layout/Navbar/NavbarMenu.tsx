@@ -76,7 +76,7 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
         fontWeight={pathname == `/shortlet` ? `600` : `400`}
         _after={pathname == `/shortlet` ? activeLink : underlineAnimation._after}
       >
-        Shortlet
+        Commercial
       </Text>
       <Text
         as={Link}
