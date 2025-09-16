@@ -23,11 +23,9 @@ export async function fetchListingsWithFitlers (pageParam: any, filters: { [key:
             max_bathrooms: filters.max_bathrooms,
             min_bedrooms: filters.min_bedrooms,
             max_bedrooms: filters.max_bedrooms,
-
-            // I commented these fields out, since the Backend hasn't been properly implemented to handle them
-            // longitude: filters.longitude,
-            // latitude: filters.latitude,
-            // location: filters.location
+            longitude: filters.longitude,
+            latitude: filters.latitude,
+            location: filters.location
         };
 
         const query = Object.entries(values).filter(([key, value]) => Boolean(key) && Boolean(value)).map(formatObjectEntriesToQuery).join('&');

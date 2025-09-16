@@ -2,12 +2,10 @@ import {PropertyType} from '@/utils/types/property';
 import {Box, Button, Heading, HStack, Stack} from '@chakra-ui/react';
 import { CarouselPages, ListingsCarousel } from '../home/TrendingProperties';
 import { HiArrowLeft, HiArrowRight } from 'react-icons/hi';
-import { useMemo } from 'react';
 import { useGetScrollPages } from '@/utils/hooks/useGetScrollPages';
 
 export const AvailableUnits = ({properties}: {properties?: PropertyType[]}) => {
-  const { pages, page, nextPage, prevPage, selectPage } = useGetScrollPages('#available-listing-units-container', '#available-listing-units', properties);
-  const translateX = useMemo(() => pages[page], [page, pages]);
+  const { pages, page, nextPage, prevPage, selectPage, translateX, moveCarousel } = useGetScrollPages('#available-listing-units-container', '#available-listing-units', properties);
 
   return (
     <Stack 
@@ -23,7 +21,7 @@ export const AvailableUnits = ({properties}: {properties?: PropertyType[]}) => {
           Available Units
         </Heading>
       </Box>
-      <ListingsCarousel isUnit properties={properties} translateX={translateX} wrapperStyling={{ px: "24px", gap: "16px" }} cardStyling={{ minWidth: "372px" }} containerId='available-listing-units-container' listsId='available-listing-units' />
+      <ListingsCarousel selectPage={selectPage} pages={pages} isUnit properties={properties} translateX={translateX} wrapperStyling={{ px: "24px", gap: "16px" }} cardStyling={{ minWidth: "372px" }} containerId='available-listing-units-container' listsId='available-listing-units' />
       <HStack display={{ xl: "flex", base: "none" }} px="24px" pb="40px" width="100%" justifyContent="flex-end" gap="8px">
         <Button onClick={prevPage} variant="unstyled" width="52px" height="52px" display="flex" alignItems="center" justifyContent="center" rounded="full" border="1px solid" borderColor="border_color.1">
           <HiArrowLeft size={20} />
@@ -33,7 +31,7 @@ export const AvailableUnits = ({properties}: {properties?: PropertyType[]}) => {
         </Button>
       </HStack>
       <Box display={{ xl: "none", base: "block" }} width="100%">
-        <CarouselPages pages={pages} page={page} selectPage={selectPage} />
+        <CarouselPages pages={pages} page={page} selectPage={moveCarousel} />
       </Box>
     </Stack>
   );

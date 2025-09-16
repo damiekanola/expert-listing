@@ -1,5 +1,5 @@
 import { Box, Heading, VStack } from "@chakra-ui/react";
-import { useContext, useEffect, useMemo } from "react";
+import { useContext, useEffect } from "react";
 import { CustomerContext } from "@/app/context";
 import { useQuery } from "@tanstack/react-query";
 import { fetchListings } from "@/app/api/listings";
@@ -15,12 +15,7 @@ export default function PropertiesNewToTheMarket () {
         queryKey: ["listings"],
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
     });
-    const { pages, page, selectPage } = useGetScrollPages('#new-to-the-market-container', '#new-to-the-market', transactionType, isLoading, data);
-    const translateX = useMemo(() => pages[page], [page, pages]);
-
-    const selectTranslation = (index: number) => {
-        selectPage(index);
-    };
+    const { pages, page, selectPage, translateX, moveCarousel } = useGetScrollPages('#new-to-the-market-container', '#new-to-the-market', transactionType, isLoading, data);
 
     useEffect(() => {
         refetch();
@@ -31,8 +26,8 @@ export default function PropertiesNewToTheMarket () {
             <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
                 <Heading fontSize={{ xl: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">New to the market</Heading>
                 <VStack width="100%" alignItems="flex-start" gap="24px">
-                    <ListingsCarousel properties={data?.results} isLoading={isLoading} translateX={translateX} containerId="new-to-the-market-container" listsId="new-to-the-market" />
-                    <CarouselPages pages={pages} page={page} selectPage={selectTranslation} />
+                    <ListingsCarousel selectPage={selectPage} pages={pages} properties={data?.results} isLoading={isLoading} translateX={translateX} containerId="new-to-the-market-container" listsId="new-to-the-market" />
+                    <CarouselPages pages={pages} page={page} selectPage={moveCarousel} />
                 </VStack>
             </VStack>
         </Box>

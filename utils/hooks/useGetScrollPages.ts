@@ -5,17 +5,22 @@ import { useEffect, useState } from "react";
 export function useGetScrollPages(container: HTMLElement | string, target: HTMLElement | string, ...dependencies: any[]) {
     const [page, setPage] = useState(0);
     const [pages, setPages] = useState<number[]>([]);
+    const [translateX, setTranslateX] = useState(0);
 
     const selectPage = (index: number) => {
         if (index >= pages.length || index < 0) return;
-        setPage(page)
+        setPage(index);
     };
     const nextPage = () => {
         selectPage(page + 1);
     };
     const prevPage = () => {
         selectPage(page - 1);
-    }
+    };
+    const moveCarousel = (index: number) => {
+        if (index >= pages.length || index < 0) return;
+        setTranslateX(pages[index]);
+    };
 
     useEffect(() => {
         setPage(0);
@@ -42,7 +47,9 @@ export function useGetScrollPages(container: HTMLElement | string, target: HTMLE
         pages,
         selectPage,
         nextPage,
-        prevPage
+        prevPage,
+        translateX,
+        moveCarousel
     };
 };
 
