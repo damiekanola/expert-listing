@@ -8,12 +8,12 @@ import {
   useMediaQuery,
   VStack,
 } from '@chakra-ui/react';
-import FirstComp from './first-comp';
 import {useState} from 'react';
-import SecondComp from './second-comp';
-import ThirdComp from './third-comp';
-import FourthComp from './fourth-comp';
-import FifthComp from './fifth-comp';
+import BookingFirstComp from './first-comp';
+import BookingSecondComp from './second-comp';
+import BookingThirdComp from './third-comp';
+import BookingFourthComp from './fourth-comp';
+import BookingFifthComp from './fifth-comp';
 
 type Props = {
   isOpen: boolean;
@@ -29,11 +29,11 @@ const BookingModal = ({disclosure}: {disclosure: Props}) => {
   const [step, setStep] = useState<Steps>('first');
 
   const comps = {
-    first: <FirstComp onClose={disclosure.onClose} setStep={setStep} />,
-    second: <SecondComp onClose={disclosure.onClose} setStep={setStep} />,
-    third: <ThirdComp onClose={disclosure.onClose} setStep={setStep} />,
-    fourth: <FourthComp onClose={disclosure.onClose} setStep={setStep} />,
-    fifth: <FifthComp onClose={disclosure.onClose} setStep={setStep} />,
+    first: <BookingFirstComp onClose={disclosure.onClose} setStep={setStep} />,
+    second: <BookingSecondComp onClose={disclosure.onClose} setStep={setStep} />,
+    third: <BookingThirdComp onClose={disclosure.onClose} setStep={setStep} />,
+    fourth: <BookingFourthComp onClose={disclosure.onClose} setStep={setStep} />,
+    fifth: <BookingFifthComp onClose={disclosure.onClose} setStep={setStep} />,
   };
 
   return isNotMobile ? (

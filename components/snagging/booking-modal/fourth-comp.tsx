@@ -4,7 +4,7 @@ import type {Steps} from './index';
 import {RotatingLines} from 'react-loader-spinner';
 import {CheckCircleIcon, CloseIcon} from '@chakra-ui/icons';
 
-const FourthComp = ({
+const BookingFourthComp = ({
   setStep,
   onClose,
 }: {
@@ -165,4 +165,4 @@ const FourthComp = ({
   );
 };
 
-export default FourthComp;
+export default BookingFourthComp;

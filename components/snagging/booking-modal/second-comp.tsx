@@ -11,7 +11,7 @@ const propertyType = [
   {icon: <SnaggingDetach />, text: 'Detached'},
 ];
 
-const SecondComp = ({
+const BookingSecondComp = ({
   setStep,
   onClose,
 }: {
@@ -228,4 +228,4 @@ const SecondComp = ({
   );
 };
 
-export default SecondComp;
+export default BookingSecondComp;

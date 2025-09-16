@@ -3,13 +3,7 @@
 import {Box, Flex, HStack, Image, Text, VStack} from '@chakra-ui/react';
 import React from 'react';
 import {sfProRounded} from '@/app/style/fonts';
-
-const descs = [
-  {path: '/images/snagging/end-to-end1.png', text: 'I am a Homebuyer'},
-  {path: '/images/snagging/end-to-end2.png', text: 'I am a Homeseller'},
-  {path: '/images/snagging/end-to-end3.png', text: 'I am a Homerenter'},
-  {path: '/images/snagging/end-to-end4.png', text: 'Real Estate Professional'},
-];
+import endToEndDescriptions from '@/constants/endToEndDescription';
 
 const SnaggingEndToEnd = () => {
   return (
@@ -51,7 +45,7 @@ const SnaggingEndToEnd = () => {
           mt={{base: '32px', md: '120px'}}
           divider={<Box h="200px" borderLeft={'1.35px solid #E4E4E7'} />}
         >
-          {descs.map(desc => (
+          {endToEndDescriptions.map(desc => (
             <VStack
               key={desc.text}
               w="full"
@@ -82,7 +76,7 @@ const SnaggingEndToEnd = () => {
           mt={{base: '32px', md: '120px'}}
           borderTop={'1.35px solid #E4E4E7'}
         >
-          {descs.map(desc => (
+          {endToEndDescriptions.map(desc => (
             <Flex key={desc.text} align={'center'} w="full" maxW={'320px'} h="90px" gap={'32.41px'}>
               <Image alt="path" boxSize={'72px'} src={desc.path} />
               <Text

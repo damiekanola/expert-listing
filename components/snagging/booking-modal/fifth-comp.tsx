@@ -15,7 +15,7 @@ const details = [
   {key: 'Location', value: '123 Banana Street, Lekki,  Lagos, Nigeria'},
 ];
 
-const FifthComp = ({
+const BookingFifthComp = ({
   setStep,
   onClose,
 }: {
@@ -178,4 +178,4 @@ const FifthComp = ({
   );
 };
 
-export default FifthComp;
+export default BookingFifthComp;

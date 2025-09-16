@@ -5,7 +5,7 @@ import type {Steps} from './index';
 import {RotatingLines} from 'react-loader-spinner';
 import {CheckCircleIcon, CloseIcon} from '@chakra-ui/icons';
 
-const ThirdComp = ({
+const BookingThirdComp = ({
   setStep,
   onClose,
 }: {
@@ -176,4 +176,4 @@ const ThirdComp = ({
   );
 };
 
-export default ThirdComp;
+export default BookingThirdComp;
