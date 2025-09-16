@@ -1,8 +1,4 @@
-import dynamic from 'next/dynamic';
-
-const DynamicComponent = dynamic(() => import('@/components/property/PropertyPageComponent'), {
-  ssr: false
-});
+import PropertyPageComponent from '@/components/property/PropertyPageComponent';
 
 export default function PropertyPage({
   params,
@@ -10,5 +6,5 @@ export default function PropertyPage({
   params: {id: string};
   searchParams: {[key: string]: string | string[] | undefined};
 }) {
-  return <DynamicComponent propertyId={String(params.id)}/>;
+  return <PropertyPageComponent propertyId={String(params.id)}/>;
 }

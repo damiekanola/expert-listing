@@ -3,7 +3,7 @@
 import React from 'react';
 import {SimpleGrid, Skeleton} from '@chakra-ui/react';
 import {motion, AnimatePresence} from 'framer-motion';
-import {PropertyCard} from './card';
+import PropertyCard from './card/PropertyCard';
 import {PropertyOccupationType, PropertyType} from '@/utils/types/property';
 
 const MotionGrid = motion(SimpleGrid);
@@ -41,7 +41,7 @@ export const PropertyGrid = ({properties, columns, isLoading}: PropertyGridProps
 
   return (
     <AnimatePresence>
-      <MotionGrid columns={columns || {base: 1, md: 2, lg: 3}} gap={`40px 24px`}>
+      <MotionGrid columns={columns || {base: 1, md: 2, lg: 3}} gap={"24px 16px"}>
         {
           isLoading ?
             [1, 2, 3, 4, 5, 6].map((item) => <Skeleton key={item} height="320px" rounded="20px" />) :

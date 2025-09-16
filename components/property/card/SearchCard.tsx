@@ -1,6 +1,5 @@
 import { PropertyType } from "@/utils/types/property";
 import { Box, Button, Center, Flex, HStack, Icon, Text, VStack } from "@chakra-ui/react";
-import Link from "next/link";
 import { ImageSlider } from "@/components/gallery/ImageSlider";
 import Image from "next/image";
 import { dateOrTimeAgo } from "@/utils/formatting/date";
@@ -9,9 +8,31 @@ import { formatToCurrency } from "@/utils/formatting/amount";
 import { FaStar } from "react-icons/fa6";
 import { AiOutlineHeart } from "react-icons/ai";
 import { FeaturedAmenities } from "./FeaturedAmenities";
+import { useMemo } from "react";
+import { useRouter } from "next/navigation";
 
 
 export function SearchListingCard({ data }: { data: PropertyType }) {
+  const route = useRouter();
+    const selectionId = useMemo(() => `${data?.id}_${Date.now}`, [data]);
+
+  const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
+      const nextButton = document.getElementById(`property_image_next_btn_${selectionId}`);
+      const prevButton = document.getElementById(`property_image_prev_btn_${selectionId}`);
+
+      if (prevButton && nextButton) {
+          const prevButtonRect = prevButton.getBoundingClientRect();
+          const nextButtonRect = nextButton.getBoundingClientRect();
+
+          const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
+          const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
+
+          if (!leftButtonConstraint && !rightButtonConstraint) route.push(`/property/${data?.id}`);
+      } else {
+          route.push(`/property/${data?.id}`);
+      };
+  }
+
   return (
     <Box
       w="100%"
@@ -20,9 +41,8 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
       overflow="hidden"
       border="1px solid"
       borderColor="border_color.1"
-      as={Link}
-      href={`/property/${data.id}`}
       boxShadow="0 8px 16px -6px #18274B14"
+      onClick={navigateToProperty}
     >
       <Flex width="100%" justifyContent="flex-start" direction={{ xl: "row", base: "column" }}>
         <Center
@@ -93,7 +113,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
                     null
                 }
               </Text>
-              <HStack width="100%" color="Grey.20" gap={`8px`}>
+              <HStack width="100%" color="Grey.20" gap={`8px`} alignItems="flex-start">
                 <LocationIcon baseColor="Grey.20" boxSize={`20px`} />
                 <Box position="relative" flex="1" height={{ xl: "20px", base: "18px" }}>
                   <Text position="absolute" left="0" top="50%" width="100%" height="100%" transform="translateY(-50%)" isTruncated fontWeight={`400`} fontSize={{ xl: "16px", base: "14px" }} lineHeight={`120%`} letterSpacing={`0%`}>

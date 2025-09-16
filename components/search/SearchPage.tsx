@@ -111,7 +111,7 @@ export const SearchPage = ({}) => {
                   color="#1E1E1E"
                 >
                   <Text as="span">Properties</Text>
-                  <Text as="span" textTransform="capitalize">{transactionType === 'sale' ? ' to Buy ' : `for ${transactionType}`}</Text>
+                  <Text as="span" textTransform="capitalize"> for {transactionType || 'Sale'} </Text>
                   <Text as="span"> {filters.location ? `in ${filters.location}` : "everywhere"} </Text>
                   <Text as={`span`} color={`Grey.19`}>
                     {
@@ -178,7 +178,7 @@ function ListingsAndMap({ filters, listingsRef, isLoading, properties }: {listin
         <Box 
           id="listings-container" 
           flex="1"
-          p={{ xl: "24px 0 24px 24px ", base: "0 20px 100px" }}
+          p={{ xl: "0 24px 0 0", base: "0 20px 100px" }}
           display={{ xl: "block", base: isDisplayingMobileMap ? "none" : "block" }}
           minHeight={`${mapDimensions.height}px`}
         >
@@ -213,7 +213,7 @@ function ListingsAndMap({ filters, listingsRef, isLoading, properties }: {listin
                     ))
                   }
                 </Box> :
-                <Center width="100%" height={`${mapDimensions.height}px`}>
+                <Center width="100%" pt="80px" height={`${mapDimensions.height}px`}>
                   <EmptyListing width="100%" height="100%" />
                 </Center>
           }
@@ -242,7 +242,21 @@ function ListingsAndMap({ filters, listingsRef, isLoading, properties }: {listin
           />
         </Box>
         <HStack border="1px solid" position="sticky" bottom="0" alignItems="flex-end" zIndex={11} display={{ xl: "none", base: "flex" }} maxHeight="0">
-          <Center position="relative" top="-45px" role="button" onClick={isDisplayingMobileMap ? hideMap : displayMap} height="48px" mx="auto" my="" width="fit-content" bg="Green.2" color="White" rounded="full" px="24px" gap="6px">
+          <Center 
+            position="relative" 
+            top="-45px" 
+            role="button" 
+            onClick={isDisplayingMobileMap ? hideMap : displayMap} 
+            height="48px" 
+            mx="auto" 
+            my="" 
+            width="fit-content" 
+            bg="Green.2" 
+            color="White" 
+            rounded="full" 
+            px="24px" 
+            gap="6px"
+          >
             {
               isDisplayingMobileMap ?
                 <ListIcon boxSize="20px" baseColor="White" color="White" /> :

@@ -5,7 +5,7 @@ import {Flex, HStack, Text} from '@chakra-ui/react';
 export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
   const amenities = [
     { Icon: BedsIcon, value: property?.beds || property?.bedrooms, metric: ` Bed${property?.beds == '1' || property?.bedrooms == '1' ? '' : 's'}`},
-    { Icon: BathsIcon, value: property?.baths || property?.bathrooms, metric: ` Baths${property?.baths == '1' || property?.bathrooms == '1' ? '' : 's'}`},
+    { Icon: BathsIcon, value: property?.baths || property?.bathrooms, metric: ` Bath${property?.baths == '1' || property?.bathrooms == '1' ? '' : 's'}`},
     { Icon: PropertySizeIcon, value: property?.size, metric: "" },
   ];
 

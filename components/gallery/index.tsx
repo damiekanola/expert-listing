@@ -1,11 +1,11 @@
 'use client';
 
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {Box, SimpleGrid, GridItem, BoxProps, Button, Skeleton, ListItem, List, Center, Icon, Text} from '@chakra-ui/react';
+import {Box, SimpleGrid, BoxProps, ListItem, List, Center, Icon, Text} from '@chakra-ui/react';
 import {CiCamera} from "react-icons/ci";
 import {motion, AnimatePresence} from 'framer-motion';
-import {FiCamera} from 'react-icons/fi';
 import Image from 'next/image';
+import GalleryImage from './GalleryImage';
 
 type ExpandedViewProps = {
   selectedImageId: number;
@@ -27,13 +27,11 @@ const ExpandedBox: React.FC<ExpandedBoxProps> = Box;
 const MotionImage = motion.create(Image);
 const MotionBox = motion.create(ExpandedBox);
 const MotionGrid = motion.create(SimpleGrid);
-const MotionGridItem = motion.create(GridItem);
-const MotionButton = motion.create(Button);
 
 const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, images}) => {
-  const image = images.find((_, index) => index === selectedImageId);
+  const image = images.find((imageSrc, index) => imageSrc && index === selectedImageId);
 
-  if (!image) return null;
+  if (!image) return;
 
   return (
     <Box
@@ -62,7 +60,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, 
         src={image}
         width={1240}
         height={1240}
-        alt={`image ${selectedImageId}`}
+        alt={`property image ${selectedImageId + 1} / ${images?.length}`}
         layoutId={`image-${selectedImageId}`}
         style={{
           zIndex: 50,
@@ -99,79 +97,40 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
             `repeat(${Math.ceil(images?.length / 3)}, 325px)`
         }
       >
-        {images.map((image, index) => {
-          const imgLength = images.length;
-          const columnSpan =
-            imgLength == 1 ? 30 : imgLength == 2 ? 15: 
-            expandGallery ? 6 : index == 0 ? 18 : index == 1 ||  (index == 2 &&  imgLength == 3) ? 12 : 6;
-
-          const rowSpan = expandGallery || imgLength < 3 ? 1 : index == 0 ? 2 : 1;
-
-          return (
-            <MotionGridItem
-              key={index}
-              colSpan={columnSpan}
-              rowSpan={rowSpan}
-              position={`relative`}
-              display={!expandGallery && index > 3 ? `none` : `block`}
-            >
-              <MotionBox
-                key={index}
-                onClick={() => setSelectedImageId(index)}
-                cursor="pointer"
-                overflow="hidden"
-                borderRadius={`16px`}
-                boxShadow="lg"
-                // The magic happens here: layoutId links the thumbnail to the expanded image
-                layoutId={`image-${index}`}
-                h={`100%`}
-                zIndex={index > 3 ? `0` : `1`}
-              >
-                  <Skeleton position="absolute" top="0" left="0" width="100%" height="100%" rounded="16px" />
-                  <Image src={image} alt={`${image} ${index + 1}`} style={{ objectFit: "cover", borderRadius: "16px" }} fill />
-                  {
-                    ((expandGallery && index + 1 === images?.length)//show this on the last button if gallery expanded
-                    || (!expandGallery && index == 3)) //show this on the 4th button if gallery collapsed
-                    && !fullGallery && images?.length > 4 //show this if there are at least 5 images and it isnt expanded by default
-                      ? (
-                        <MotionButton
-                          variant={`glass`}
-                          zIndex={`1`}
-                          position={`absolute`}
-                          right={`10px`}
-                          bottom={`10px`}
-                          onClick={e => {
-                            e.stopPropagation();
-                            setExpandGallery(!expandGallery);
-                          }}
-                          leftIcon={<FiCamera fontSize={`18px`} />}
-                        >
-                          {expandGallery ? `Collapse Gallery` : `See all ${images?.length} photos`}
-                        </MotionButton>
-                      ) : null
-                  }
-              </MotionBox>
-            </MotionGridItem>
-          );
-        })}
+        {images.map((image, index) => (
+            <GalleryImage
+              key={index} 
+              index={index} 
+              imageSrc={image} 
+              images={images} 
+              isGalleryExpanded={expandGallery} 
+              selectImage={(index: number) => setSelectedImageId(index)}
+              expandGallery={() => setExpandGallery(true)}
+              collapseGallery={() => setExpandGallery(false)}
+              isShowingFullGallery={fullGallery} 
+            />
+          ))
+        }
       </MotionGrid>
 
       {/* AnimatePresence handles the mounting and unmounting of the ExpandedView */}
       <AnimatePresence>
-        {selectedImageId && (
+        {
+          typeof selectedImageId === 'number' && selectedImageId >= 0 ? 
           <ExpandedView
-            selectedImageId={selectedImageId}
+            selectedImageId={Number(selectedImageId)}
             onDismiss={() => setSelectedImageId(null)}
             images={images}
-          />
-        )}
+          /> :
+          null
+        }
       </AnimatePresence>
-      <MobileGrid photos={images} />
+      <MobileGrid photos={images} selectImage={(index: number) => setSelectedImageId(index === selectedImageId ? null : index)} />
     </MotionBox>
   );
 };
 
-export function MobileGrid({ photos }: { photos?: string[] }) {
+export function MobileGrid({ photos, selectImage }: { photos?: string[], selectImage: (index: number) => void }) {
   const containerRef = useRef<HTMLUListElement>(null);
   const [containerDimensions, setContainerDimensions] = useState({ absoluteWidth: 0, leftConstraint: 0 });
   const [windowWidth, setWindowWidth] = useState<string|number>("100vw");
@@ -200,7 +159,7 @@ export function MobileGrid({ photos }: { photos?: string[] }) {
           {
             photos?.map((imageSrc, index) => (
               <ListItem key={index} width={windowWidthString} height="100%" position="relative">
-                <Image src={imageSrc} alt={`Gallery image - ${index + 1}`} fill style={{ objectFit: "cover" }} />
+                <Image src={imageSrc} alt={`Gallery image - ${index + 1}`} fill style={{ objectFit: "cover" }} onClick={() => selectImage(index)} />
               </ListItem>
             ))
           }

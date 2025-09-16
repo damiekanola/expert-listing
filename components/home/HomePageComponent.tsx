@@ -12,6 +12,7 @@ import HomeHeader from './HomeHeader';
 import MapPoweredProprtySection from './MapPoweredPropertySection';
 import PropertiesNewToTheMarket from './PropertiesNewToTheMarket';
 import WhyExpertListingMobile from './WhyExpertListingMobile';
+import FeaturedProperties from './FeaturedProperties';
 
 export default function HomePageComponent() {
   const [stickyNav, setStickyNav] = useState(false);
@@ -36,6 +37,7 @@ export default function HomePageComponent() {
       <HomeHeader stickyNav={stickyNav} />
       <HomeHero />
       <ListingsYoullLove />
+      <FeaturedProperties />
       <MapPoweredProprtySection />
       <PropertiesNewToTheMarket />
       <WhyExpertListingMobile />
