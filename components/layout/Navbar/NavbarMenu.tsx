@@ -80,10 +80,10 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
       </Text>
       <Text
         as={Link}
-        href={`#`}
+        href={`/snagging`}
         {...underlineAnimation}
-        fontWeight={pathname == `/shortlet` ? `600` : `400`}
-        _after={pathname == `/shortlet` ? activeLink : underlineAnimation._after}
+        fontWeight={pathname == `/snagging` ? `600` : `400`}
+        _after={pathname == `/snagging` ? activeLink : underlineAnimation._after}
       >
         Snagging
       </Text>
