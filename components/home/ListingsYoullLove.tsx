@@ -123,8 +123,7 @@ export function ListingsYoullLove() {
     const { type: customerType } = useContext(CustomerContext);
 
     const filters = useMemo(() => customerType === "sale" ? FILTERS_1 : FILTERS_2, [customerType]);
-    const { page, pages, nextPage, prevPage, selectPage } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters);
-    const translateX = useMemo(() => pages[page], [page]);
+    const { page, pages, nextPage, prevPage, selectPage, moveCarousel, translateX } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters);
     
     const handleDragEnd = (event: Event, info: PanInfo) => {
         if (!event) return;
@@ -145,7 +144,7 @@ export function ListingsYoullLove() {
                     position="absolute" 
                     top="50%"
                     left="-12px"
-                    zIndex="2"
+                    zIndex={1}
                     minWidth="24px" 
                     height="24px" 
                     display={{ xl: page <= 0 ? "none" : "flex", base: "none" }}
@@ -166,7 +165,7 @@ export function ListingsYoullLove() {
                     position="absolute" 
                     top="50%"
                     right="-12px"
-                    zIndex="2"
+                    zIndex={1}
                     minWidth="24px" 
                     height="24px" 
                     display={{ xl: page >= (pages.length - 1) ? "none" : "flex", base: "none" }}
@@ -189,7 +188,7 @@ export function ListingsYoullLove() {
                             pages.map((_, index) => (
                                 <MotionBox 
                                     key={index}
-                                    onClick={() => selectPage(index)}
+                                    onClick={() => moveCarousel(index)}
                                     layout
                                     role="button"
                                     display="block"
@@ -266,11 +265,13 @@ function FiltersGrid({ filterItems, translateX, handleDragEnd }: { filterItems: 
                                     as={Link}
                                     className="group"
                                     href={`/search/?${filter}`}
+                                    zIndex={0}
                                 >
-                                    <Box position="absolute" top="0" left="0" width="100%" height="100%"  _groupHover={{ transform: "scale(1.05)" }} transition="0.3s">
+                                    <Box position="absolute" top="0" left="0" zIndex={0} width="100%" height="100%"  _groupHover={{ transform: "scale(1.05)" }} transition="0.3s">
                                         <Image src={image} alt={`${title} background`} objectFit="cover" fill />
                                     </Box>
                                     <VStack
+                                        zIndex={0}
                                         position="relative"
                                         height="100%"
                                         width="100%"
