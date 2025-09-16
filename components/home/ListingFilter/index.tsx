@@ -18,9 +18,13 @@ import MobileFilter, { AllFilters } from './MobileFilter';
 interface PlacePrediction {
     place_id: string;
     description: string;
+};
+
+interface ListingFilterProps {
+  isSearchFilter?: boolean;
 }
 
-export const ListingsFilterWithoutSuspense = () => {
+export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterProps) => {
   const router = useRouter();
   const filterParams = useGetFilterParams();
   const { type: transactionType } = useContext(CustomerContext);
@@ -109,6 +113,7 @@ export const ListingsFilterWithoutSuspense = () => {
       .entries(values)
       .filter(([key, value]) => Boolean(key) && Boolean(value))
       .map(formatObjectEntriesToQuery)
+      .filter((value) => Boolean(value))
       .join("&");
     router.push(`/search?${query}`);
   }
@@ -127,74 +132,99 @@ export const ListingsFilterWithoutSuspense = () => {
 
   return (
     <>
-    <Box
-      id={`listings-filter`}
-      maxWidth="100%"
-      w={`100%`}
-      margin={`0px auto`}
-      background={`background.2`}
-      padding="28px 24px"
-      position={`relative`}
-      zIndex={`4`}
-      borderRadius="24px"
-      transition={`.5s`}
-      display={{ xl: "block", base: "none" }}
-    >
-      <HStack
-        gap="12px"
-        transition={`.2s`}
-        color={`Grey.2`}
-        maxHeight="116px"
-        divider={
-          <Divider
-            orientation="vertical"
-            borderColor={`border_color.2 !important`}
-            margin={`0px !important`}
-            minH={`60px`}
-            display="block"
+    {
+      isSearchFilter ?
+        <HStack width="100%" gap="2px">
+          <ListingTypeFilter
+            isSearchFilter
+            isDisabled={false}
+            value={listingTypes}
+            selectListingType={selectListingType}
           />
-        }
-      >
-        <AddressAutocomplete
-          removeLocation={removeLocation}
-          inputValue={address}
-          coordinates={coordinates}
-          setInputValue={setAddress}
-          onPlaceSelect={handlePlaceSelect}
-        />
-        <PropertyTypeFilter
-          value={propertyType}
-          selectPropertyTypes={selectPropertyType}
-        />
-        <BedsAndBathsFilter
-          beds={bedrooms}
-          selectBedrooms={selectBedrooms}
-          bathrooms={bathrooms}
-          selectBathrooms={selectBathrooms}
-        />
-
-        <ListingTypeFilter
-          value={listingTypes}
-          selectListingType={selectListingType}
-        />
-        <PriceFilter
-          selectPrice={selectPrice}
-          price={prices}
-        />
-
-        <Center
+          <PropertyTypeFilter
+            isSearchFilter
+            value={propertyType}
+            selectPropertyTypes={selectPropertyType}
+          />
+          <BedsAndBathsFilter
+            isSearchFilter
+            beds={bedrooms}
+            selectBedrooms={selectBedrooms}
+            bathrooms={bathrooms}
+            selectBathrooms={selectBathrooms}
+          />
+          <PriceFilter
+            isSearchFilter
+            selectPrice={selectPrice}
+            price={prices}
+          />
+        </HStack> :
+        <Box
+          id={`listings-filter`}
+          width={`100%`}
+          margin={`0px auto`}
+          background={`background.2`}
+          padding="28px 24px"
+          borderRadius="24px"
           transition={`.5s`}
-          cursor={`pointer`}
-          boxSize="55px"
-          minW="55px"
-          bg={`brand_color`}
-          borderRadius={`50%`}
-          onClick={handleSubmit}
+          display={{ xl: "block", base: "none" }}
         >
-          <FiSearch fontSize="24px" />
-        </Center>
-      </HStack>
-    </Box>
+          <HStack
+            gap="12px"
+            transition={`.2s`}
+            color={`Grey.2`}
+            maxHeight="116px"
+            divider={
+              <Divider
+                orientation="vertical"
+                borderColor={`border_color.2 !important`}
+                margin={`0px !important`}
+                minH={`60px`}
+                display="block"
+              />
+            }
+          >
+            <AddressAutocomplete
+              removeLocation={removeLocation}
+              inputValue={address}
+              coordinates={coordinates}
+              setInputValue={setAddress}
+              onPlaceSelect={handlePlaceSelect}
+            />
+            <PropertyTypeFilter
+              value={propertyType}
+              selectPropertyTypes={selectPropertyType}
+            />
+            <BedsAndBathsFilter
+              beds={bedrooms}
+              selectBedrooms={selectBedrooms}
+              bathrooms={bathrooms}
+              selectBathrooms={selectBathrooms}
+            />
+
+            <ListingTypeFilter
+              value={listingTypes}
+              selectListingType={selectListingType}
+            />
+            <PriceFilter
+              selectPrice={selectPrice}
+              price={prices}
+            />
+
+            <Center
+              transition={`.5s`}
+              cursor={`pointer`}
+              boxSize="55px"
+              minW="55px"
+              bg={`brand_color`}
+              borderRadius={`50%`}
+              onClick={handleSubmit}
+            >
+              <FiSearch fontSize="24px" />
+            </Center>
+          </HStack>
+        </Box>
+    }
     <MobileFilter 
       inputValue={address}
       setInputValue={setAddress}
@@ -223,11 +253,11 @@ export const ListingsFilterWithoutSuspense = () => {
   );
 };
 
-export const ListingFilter = () => {
+export const ListingFilter = ({ isSearchFilter }: ListingFilterProps) => {
 
   return (
     <Suspense>
-      <ListingsFilterWithoutSuspense />
+      <ListingsFilterWithoutSuspense isSearchFilter={isSearchFilter} />
     </Suspense>
   )
 };
