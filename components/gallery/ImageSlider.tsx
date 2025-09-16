@@ -1,53 +1,40 @@
 'use client';
 
-import React, {MouseEventHandler, useEffect, useRef, useState} from 'react';
+import React, {useMemo, useRef, useState} from 'react';
 import {Box, Flex, Center, BoxProps, FlexProps, VStack, HStack} from '@chakra-ui/react';
 import Image from 'next/image';
 import {IoChevronBack, IoChevronForward} from 'react-icons/io5';
+import { motion } from 'framer-motion';
 
 interface ImageSliderProps extends BoxProps {
   images?: string[];
   property_id?: string | number;
   arrowPositionStyle?: FlexProps;
-}
+};
 
-export const ImageSlider = ({images, height, property_id, width, ...rest}: ImageSliderProps) => {
+const MotionFlexBox = motion.create(Flex);
+
+export const ImageSlider = ({images, height = "260px", property_id, width = "100%", ...rest}: ImageSliderProps) => {
   const galleryRef = useRef();
-  const [imageIndex, setImageIndex] = useState(1);
+  const [imageIndex, setImageIndex] = useState(0);
+  const translateX = useMemo(() => `-${imageIndex * 100}%`, [imageIndex]);
 
-  useEffect(() => {
-    if (images?.length === 1) return;
-  }, []);
-
-  const next_slide: MouseEventHandler<HTMLDivElement> = e => {
-    e.stopPropagation();
+  const nextSlide = () => {
     const slider = document.getElementById(`image_slider-${property_id}`);
     if (slider) {
-      if (imageIndex == images?.length) {
-        setImageIndex(1);
-
-        slider.scrollTo(0, 0);
-      } else {
-        setImageIndex(imageIndex + 1);
-        slider?.scrollBy(slider?.clientWidth || 1000, 0);
-      }
+      if (imageIndex >= (Number(images?.length) - 1)) return;
+      setImageIndex(imageIndex + 1);
     }
   };
-  const previous_slide: MouseEventHandler<HTMLDivElement> = e => {
-    e.stopPropagation();
+  const previousSlide = () => {
     const slider = document.getElementById(`image_slider-${property_id}`);
     if (slider) {
-      if (imageIndex == 1) {
-        setImageIndex(images?.length || 0);
-
-        slider?.scrollTo(slider?.clientWidth * (images?.length || 1), 0);
-      } else {
-        setImageIndex(imageIndex - 1);
-        slider?.scrollBy(-slider?.clientWidth || 1000, 0);
-      }
+      if (imageIndex <= 0) return;
+      setImageIndex(imageIndex - 1);
     }
   };
-  const select_slide = (index: number) => {
+
+  const selectSlide = (index: number) => {
     const slider = document.getElementById(`image_slider-${property_id}`);
     if (slider) {
       setImageIndex(index);
@@ -61,32 +48,34 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
 
   return (
     <>
-      <Center bg={`red`} width={`100%`} {...rest}>
+      <Center className="group" bg={`red`} width={`100%`} {...rest}>
         <Box
-          w={width || '100%'}
-          overflowX={`hidden`}
-          overflowY={`hidden`}
-          height={height || {base: `520px`, md: '596px'}}
-          position={'relative'}
-          css={{
-            '::-webkit-scrollbar': {
-              display: 'none',
-            },
-          }}
+          width={width}
+          overflow="hidden"
+          position="relative"
           id={`image_slider-${property_id}`}
-          scrollBehavior={`smooth`}
-          scrollSnapType={`x mandatory`}
           bg={`rgba(0,0,0,.8)`}
           ref={galleryRef}
+          display="flex"
           {...rest}
         >
-          <Flex w={`${images?.length}00%`} position={'relative'}>
+          <MotionFlexBox 
+            flex="1" 
+            gap="0" 
+            position="relative"
+            alignItems="stretch"
+            justifyContent="flex-start"
+            height={height}
+            width={Boolean(images?.length) ? `${100 * Number(images?.length)}` : '100%'}
+            animate={{ x: translateX }}
+          >
             {images?.map((slideImage, i) => (
               <Box
                 key={i}
-                w="full"
-                h={height || {base: `520px`, md: '596px'}}
-                position={`relative`}
+                minWidth="100%"
+                height="100%"
+                flex="1"
+                position="relative"
                 scrollSnapAlign={`start`}
                 cursor={'pointer'}
                 bg={`background.1`}
@@ -95,12 +84,11 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
                   fill
                   style={{objectFit: `cover`}}
                   src={slideImage}
-                  alt={`Image`}
-                  // priority
+                  alt={`property image`}
                 />
               </Box>
             ))}
-          </Flex>
+          </MotionFlexBox>
         </Box>
         <VStack
           justifyContent={`center`}
@@ -110,13 +98,18 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
           bottom={`0px`}
           left={`0px`}
           p={`16px`}
+          transition="0.3s"
+          opacity={0}
+          _groupHover={{ opacity: 1 }}
         >
           <Center
+            role="button"
+            id={`property_image_prev_btn_${property_id}`}
             boxSize={`32px`}
             bg={`background.1`}
             color={`text.1`}
             opacity={`.75`}
-            onClick={previous_slide}
+            onClick={previousSlide}
             transition={`.5s`}
             borderRadius={`full`}
             overflow={`hidden`}
@@ -132,13 +125,18 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
           bottom={`0px`}
           right={`0px`}
           p={`16px`}
+          transition="0.3s"
+          opacity={0}
+          _groupHover={{ opacity: 1 }}
         >
           <Center
+            role="button"
+            id={`property_image_next_btn_${property_id}`}
             boxSize={`32px`}
             bg={`background.1`}
             color={`text.1`}
             opacity={`.75`}
-            onClick={next_slide}
+            onClick={nextSlide}
             transition={`.5s`}
             borderRadius={`full`}
             overflow={`hidden`}
@@ -146,7 +144,6 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
             <IoChevronForward fontSize={`20px`} cursor={`pointer`} />
           </Center>
         </VStack>
-
         {
           Number(images?.length) > 1 ? 
             <HStack
@@ -160,19 +157,19 @@ export const ImageSlider = ({images, height, property_id, width, ...rest}: Image
               zIndex={`1`}
               w={`100%`}
             >
-              {images?.map((image, i) => (
+              {images?.map((image, index) => (
                 <Box
-                  key={i}
+                  key={image}
                   boxSize={`10px`}
                   borderRadius={`full`}
                   cursor={`pointer`}
-                  bg={imageIndex === i + 1 ? `Grey.15` : `Grey.4`}
+                  bg={imageIndex === index ? `Grey.15` : `Grey.4`}
                   onClick={e => {
-                    e.stopPropagation();
-                    select_slide(i + 1);
+                    e.preventDefault();
+                    selectSlide(index + 1);
                   }}
                   transition={`.3s`}
-                  opacity={imageIndex === i + 1 ? `1` : `.7`}
+                  opacity={imageIndex === index + 1 ? `1` : `.7`}
                 />
               ))}
             </HStack> :

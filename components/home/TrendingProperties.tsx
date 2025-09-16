@@ -8,9 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchListings } from "@/app/api/listings";
 import PropertyCard from "../property/card/PropertyCard";
 import EmptyListing from "../property/EmptyListings";
-
-
-const MotionBox = motion(HStack);
+import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 
 type ListingsCarouselProps = { 
     translateX?: number;
@@ -22,45 +20,31 @@ type ListingsCarouselProps = {
     isLoading?: boolean;
     isError?: boolean;
     isUnit?: boolean;
+    containerId?: string;
+    listsId?: string;
 };
 
+
+const MotionBox = motion(HStack);
 
 
 export default function TrendingProperties () {
     const { type: transactionType } = useContext(CustomerContext);
-    const [pages, setPages] = useState<number[]>([]);
-    const [page, setPage] = useState(0);
-    const translateX = useMemo(() => pages[page], [page, pages]);
-
     const { isLoading, data, refetch } = useQuery({
         queryKey: ["listings"],
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
     });
 
+    const { pages, page, selectPage } = useGetScrollPages('#property-cards-container', '#property-cards', isLoading, data, transactionType);
+    const translateX = useMemo(() => pages[page], [page, pages]);
+
     const selectTranslation = (index: number) => {
-        setPage(index);
+        selectPage(index);
     };
 
     useEffect(() => {
         refetch();
     }, [transactionType]);
-
-    useEffect(() => {
-        const container = document.getElementById('property-cards-container');
-        const propertyCardsElement = document.getElementById("property-cards");
-
-        if (!container || !propertyCardsElement) return;
-
-        const containerWidth = container.offsetWidth;
-        const propertiesWidth = propertyCardsElement.offsetWidth;
-
-        if (propertiesWidth <= containerWidth) return;
-        const widths = Array.from({ length: Math.ceil(propertiesWidth / containerWidth) }, () => containerWidth);
-        widths[widths.length - 1] = propertiesWidth % containerWidth || containerWidth;
-        widths[0] = 0;
-        const carouselPages = widths.reduce((arr, a, i) => [...arr, -a + arr[i]], [0]).slice(1,)
-        setPages(carouselPages);
-    }, [data, isLoading, transactionType]);
 
     return (
         <Box bg="#F4F4F4" width="100%" padding={{ xl: "64px 80px", base: "60px 15px 44px" }}>
@@ -75,29 +59,49 @@ export default function TrendingProperties () {
     );
 };
 
-export function ListingsCarousel({ isLoading, isUnit, properties, translateX = 0, cardStyling = {}, wrapperStyling = {}, loaderWrapperStyling={} }: ListingsCarouselProps) {
+export function ListingsCarousel({ isLoading, isUnit, properties, translateX = 0, cardStyling = {}, wrapperStyling = {}, loaderWrapperStyling={}, containerId = "property-cards-container", listsId = "property-cards" }: ListingsCarouselProps) {
     const propertiesList = properties || dummy_properties;
     const [containerWidth, setContainerWidth] = useState(0);
+    const [leftConstraint, setLeftConstraint] = useState(0);
 
     useEffect(() => {
-        const container = document.getElementById('property-cards-container');
+        const container = document.getElementById(containerId);
 
         if (!container) return;
         setContainerWidth(container.offsetWidth);
     }, []);
 
+    useEffect(() => {
+        const propertiesContainerElement = document.getElementById(containerId);
+        const propertiesElement = document.getElementById(listsId);
+
+        if(!propertiesContainerElement || !propertiesElement) return;
+
+        setLeftConstraint(Math.min(0, (propertiesContainerElement.offsetWidth - propertiesElement.offsetWidth)));
+    }, [isLoading, properties]);
+
     return (
-        <Box id="property-cards-container" width={`${containerWidth}px`} minWidth="100%" overflow="hidden">
+        <Box id={containerId} width={`${containerWidth}px`} minWidth="100%" overflow="hidden">
             {
                 isLoading ?
-                    <HStack gap="12px" width="100%" height="400px" {...loaderWrapperStyling}>
+                    <HStack gap="12px" width="100%" height="360px" {...loaderWrapperStyling}>
                         {
                             [1, 2, 3, 4].map((item) => <Skeleton flex="1" minWidth="340px" minHeight="100%" key={item} rounded="24px" />)
                         }
                     </HStack> :
                     Boolean(propertiesList.length) ?
                         <Box {...wrapperStyling}>
-                            <MotionBox id="property-cards" width="fit-content" animate={{ translateX }} gap="16px" justifyContent="flex-start" alignItems="stretch" as="ul">
+                            <MotionBox 
+                                id={listsId}
+                                width="fit-content" 
+                                drag="x" 
+                                dragConstraints={{ right: 0, left: leftConstraint }}
+                                animate={{ translateX }}
+                                gap="16px" 
+                                justifyContent="flex-start" 
+                                alignItems="stretch" 
+                                as="ul"
+                            >
                                 {
                                     propertiesList.map((data) => (
                                         <PropertyCard key={data.id} data={data} isUnit={isUnit} {...cardStyling} />

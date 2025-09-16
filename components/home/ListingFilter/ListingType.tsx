@@ -29,6 +29,7 @@ type ListingTypeFilterProps = {
     value: string[];
     selectListingType: (value: string[]) => void;
     setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
+    setHandleSubmit?: (key: string, callback: () => void) => void;
     isMobileFilter?: boolean;
 };
 
@@ -74,7 +75,7 @@ export default function ListingTypeFilter({ value, selectListingType }: ListingT
     )
 };
 
-export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType, setHandlePopoverClose }: ListingTypeFilterProps) {
+export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType, setHandlePopoverClose, setHandleSubmit }: ListingTypeFilterProps) {
     const containerRef = useRef<HTMLUListElement>(null);
     const [initialValues, setInitialValues] = useState<string[]>([]);
     const [isShowingOptions, setIsShowingOptions] = useState(false);
@@ -101,6 +102,9 @@ export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType
     useEffect(() => {
         if (setHandlePopoverClose) setHandlePopoverClose(revert);
     }, []);
+    useEffect(() => {
+        if (setHandleSubmit) setHandleSubmit('listing_type', () => selectListingType(initialValues));
+    }, [setHandleSubmit, initialValues])
 
     return (
         <MotionBox layout as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>

@@ -101,26 +101,32 @@ export const dateOrTimeAgo = (time: string, extra?: string) => {
   const nowTs = Math.floor(d.getTime() / 1000); // getTime() returns milliseconds, and we need seconds, hence the Math.floor and division by 1000
   const seconds = nowTs - ts;
 
-  // more that two days
-  if (seconds >= 2 * 24 * 3600) {
-    return changeDateFormat(time, extra);
+  if (seconds >= 365 * 24 * 3600) {
+    return `${Math.round(seconds / (365 * 24 * 3600))} year${Math.round(seconds / (365 * 24 * 3600)) == 1 ? '' : 's'}`;
   }
-  // a day
-  if (seconds > 24 * 3600) {
+  else if (seconds >= 30 * 24 * 3600) {
+    return `${Math.round(seconds / (30 * 24 * 3600))} year${Math.round(seconds / (30 * 24 * 3600)) == 1 ? '' : 's'}`;
+  }
+  else if (seconds >= 7 * 24 * 3600) {
+    return `${Math.round(seconds / (365 * 24 * 3600))} week${Math.round(seconds / (7 * 24 * 3600)) == 1 ? '' : 's'}`;
+  }
+  else if (seconds > 24 * 3600) {
     return 'yesterday';
   }
-
-  if (seconds > 3600) {
+  else if (seconds > 3600) {
     const h = seconds / 3600;
-    return `${Math.floor(h)} hour${Math.floor(h) == 1 ? '' : 's'} ago`;
+    return `${Math.round(h)} hour${Math.round(h) == 1 ? '' : 's'} ago`;
   }
 
-  if (seconds > 60) {
+  else if (seconds > 60) {
     const m = seconds / 60;
-    return `${Math.floor(m)} minute${Math.floor(m) == 1 ? '' : 's'} ago`;
+    return `${Math.round(m)} minute${Math.round(m) == 1 ? '' : 's'} ago`;
   }
-  if (seconds < 60) {
+  else if (seconds < 60) {
     return `now`;
+  }
+  else {
+    return changeDateFormat(time, extra)
   }
 };
 

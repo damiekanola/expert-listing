@@ -45,6 +45,7 @@ type BedsAndBathFilterProps = {
     selectBedrooms: (min?: number, max?: number) => void; 
     selectBathrooms: (min?: number, max?: number) => void;
     setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
+    setHandleSubmit?: (key: string, callback: () => void) => void;
     isMobileFilter?: boolean;
 };
 
@@ -89,7 +90,7 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
     )
 };
 
-export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, setHandlePopoverClose, isMobileFilter }: BedsAndBathFilterProps) {
+export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, setHandlePopoverClose, setHandleSubmit, isMobileFilter }: BedsAndBathFilterProps) {
     const [initialBedValues, setInitialBedValues] = useState<Filter>({ min: 0, max: 0 })
     const [initialBathValues, setInitialBathValues] = useState<Filter>({ min: 0, max: 0 });
 
@@ -125,7 +126,13 @@ export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bath
 
     useEffect(() => {
         if(setHandlePopoverClose) setHandlePopoverClose(reset);
-    }, [setHandlePopoverClose])
+    }, [setHandlePopoverClose]);
+    useEffect(() => {
+        if (setHandleSubmit) setHandleSubmit('bad_and_bath', () => {
+            selectBathrooms(initialBathValues.min, initialBathValues.max);
+            selectBedrooms(initialBedValues.min, initialBedValues.max);
+        })
+    }, [setHandleSubmit, initialBedValues, initialBathValues])
 
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>

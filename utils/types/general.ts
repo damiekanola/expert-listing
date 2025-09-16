@@ -4,6 +4,13 @@ export interface MobileFilterProps {
     isShowingAllFilters: boolean;
     displayAllFilters: () => void;
     hideAllFilters: () => void;
+};
+
+export interface MobileFilterPropsWithLocation extends MobileFilterProps {
+    inputValue: string;
+    setInputValue: React.Dispatch<string>;
+    onPlaceSelect: (place: {place_id: string; description: string}) => void;
+    removeLocation: () => void;
 }
 
 export interface MobileAllFilterProps extends MobileFilterProps {

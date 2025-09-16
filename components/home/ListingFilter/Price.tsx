@@ -62,10 +62,11 @@ type PriceFiltersFormProps = {
     price: { min: number; max: number; }; 
     selectPrice: (min: number, max: number) => void; 
     setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
+    setSubmitFunction?: (field: string, callback: () => void) => void;
     isMobileFilter?: boolean;
 };
 
-export function PriceFiltersForm({ price, selectPrice, setHandlePopoverClose, isMobileFilter }: PriceFiltersFormProps) {
+export function PriceFiltersForm({ price, selectPrice, setHandlePopoverClose, isMobileFilter, setSubmitFunction }: PriceFiltersFormProps) {
     const [paymentType, setPaymentType] = useState("list-price");
 
     const [initialValue, setInitialValue] = useState({ min: 0, max: 0 });
@@ -93,7 +94,7 @@ export function PriceFiltersForm({ price, selectPrice, setHandlePopoverClose, is
         setFinalValue({ min: minValue, max: maxValue });
     };
     const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
-        event.preventDefault();
+        event?.preventDefault();
         selectPrice(finalValue.min, finalValue.max);
     };
     const revert = () => {
@@ -108,6 +109,12 @@ export function PriceFiltersForm({ price, selectPrice, setHandlePopoverClose, is
     useEffect(() => {
         if (setHandlePopoverClose) setHandlePopoverClose(revert);
     }, [setHandlePopoverClose]);
+
+    useEffect(() => {
+        if (setSubmitFunction) setSubmitFunction('price', () => {
+            selectPrice(finalValue.min, finalValue.max);
+        });
+    }, [finalValue]);
     
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>

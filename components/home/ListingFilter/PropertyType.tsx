@@ -35,6 +35,7 @@ type PropertyTypeFilter = {
     value: string[];
     selectPropertyTypes: (value: string[]) => void;
     setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
+    setSubmitFunction?: (field: string, callback: () => void) => void;
     isMobileFilter?: boolean;
 }
 
@@ -71,7 +72,7 @@ export default function PropertyTypeFilter({ value, selectPropertyTypes }: Prope
     )
 };
 
-export function PropertyTypeFilterForm({ value, selectPropertyTypes, setHandlePopoverClose, isMobileFilter }: PropertyTypeFilter) {
+export function PropertyTypeFilterForm({ value, selectPropertyTypes, setHandlePopoverClose, isMobileFilter, setSubmitFunction }: PropertyTypeFilter) {
     const [initialValues, setInitialValues] = useState<string[]>([]);
 
     const selectValue = (value: string) => {
@@ -88,7 +89,10 @@ export function PropertyTypeFilterForm({ value, selectPropertyTypes, setHandlePo
 
     useEffect(() => {
         if (setHandlePopoverClose) setHandlePopoverClose(revert);
-    }, [setHandlePopoverClose])
+    }, [setHandlePopoverClose]);
+    useEffect(() => {
+        if (setSubmitFunction) setSubmitFunction('property_types', () => selectPropertyTypes(initialValues));
+    }, [setSubmitFunction, initialValues]);
 
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
@@ -109,7 +113,18 @@ export function PropertyTypeFilterForm({ value, selectPropertyTypes, setHandlePo
                         {
                             FILTERS.map(({ id, title, imageSrc, value }) => (
                                 <ListItem key={id} flex="1" position="relative">
-                                    <Checkbox onChange={() => selectValue(value)} isChecked={initialValues.includes(value)} id={id} className="peer" value={value} position="absolute" width="100%" height="100%" display="block" opacity="0" />
+                                    <Checkbox 
+                                        id={id} 
+                                        value={value} 
+                                        onChange={() => selectValue(value)} 
+                                        isChecked={initialValues.includes(value)} 
+                                        className="peer" 
+                                        position="absolute" 
+                                        width="100%" 
+                                        height="100%" 
+                                        display="block" 
+                                        opacity="0" 
+                                    />
                                     <Center
                                         as="label" 
                                         htmlFor={id} 

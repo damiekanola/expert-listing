@@ -28,19 +28,18 @@ export const Footer = ({}) => {
       <Stack w="full" maxWidth="1360px" mx="auto" gap={`40px`}>
         <Flex
           direction={{base: `column`, xl: `row`}}
-          justify={`space-between`}
-          alignItems={{xl: "center", base: "flex-start"}}
+          justify="space-between"
+          alignItems="flex-start"
           fontWeight={`400`}
           fontSize={`19px`}
           lineHeight={`130%`}
           letterSpacing={`0%`}
           gap={{ xl: "20px", base: "24px" }}
-          align={{base: `center`, xl: `flex-start`}}
         >
           <ExpertListingLogo height={{ xl: "33px", base: "20px" }} width={{ xl: `250px`, base: "auto" }} />
           <HStack
             width={{ base: "100%", xl: "fit-content" }}
-            align={{base: `flex-start`, xl: `center`}}
+            align="flex-start"
             justify="stretch"
             gap={{base: `22px`, xl: `80px`}}
           >
