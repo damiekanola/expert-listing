@@ -25,3 +25,17 @@ export const formatNumAbbrev = (amount: number): string => {
     return amount.toString();
   }
 };
+
+
+export const cleanNumberString = (value: string): [number, string] => {
+  const suffix = value.match(/[^0-9]+$/ig)?.[0] || '';
+  const stringWithoutSuffix = value
+    .replace(/[^0-9]+$/ig, '')
+    .replace(/^[^0-9]+/ig, '')
+    .replace(',', '');
+  const convertedString = !isNaN(Number(stringWithoutSuffix)) ? 
+    Number(stringWithoutSuffix) : 
+    0;
+
+  return [convertedString, suffix];
+}
