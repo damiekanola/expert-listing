@@ -34,45 +34,68 @@ const FILTERS = [
 type PropertyTypeFilter = {
     value: string[];
     selectPropertyTypes: (value: string[]) => void;
-    setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
-    setSubmitFunction?: (field: string, callback: () => void) => void;
+    isSubmitting?: boolean;
+    stopSubmitting?: () => void;
+    startSubmitting?: () => void;
     isMobileFilter?: boolean;
+    isResetting?: boolean;
+    startReset?: () => void;
+    stopReset?: () => void;
+    isSearchFilter?: boolean;
 }
 
-export default function PropertyTypeFilter({ value, selectPropertyTypes }: PropertyTypeFilter) {
+export default function PropertyTypeFilter({ value, selectPropertyTypes, isSearchFilter }: PropertyTypeFilter) {
     const propertyType = FILTERS.filter((filter) => value.includes(filter.value)).map(({ title }) =>  title).join(", ") || "Apartment";
 
-    const handleClose = () => {};
-    const [handlePopoverClose, setHandlePopoverClose] = useState(() => handleClose);
+    const [isResetting, setIsResetting] = useState(false);
+    const startReset = () => {
+        setIsResetting(true);
+    };
+    const stopReset = () => {
+        setIsResetting(false);
+    }
 
     return (
         <FilterInput
-            handleOpen={handlePopoverClose}
+            handleOpen={startReset}
             Trigger={
-                <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
-                    <Stack width="100%" height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Property Type</Text>
-                        <Button variant="unstyled" display="flex" width="100%" height="24px" alignItems="center" justifyContent="center" gap={`8px`}>
+                <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        {!isSearchFilter ? <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Property Type</Text> : null}
+                        <Button 
+                            variant="unstyled" 
+                            display="flex" 
+                            width="100%" 
+                            bg={isSearchFilter ? "background.2" : "transparent"}
+                            height={isSearchFilter ? "50px" : "24px"} 
+                            rounded={isSearchFilter ? "8px" : "none"} 
+                            border={isSearchFilter ? "1px solid" : "none"} 
+                            borderColor={isSearchFilter ? "border_color.1" : "transparent"}
+                            alignItems="center" 
+                            justifyContent="center" 
+                            gap={isSearchFilter ? "4px" : `8px`}
+                            px={isSearchFilter ? "12px" : "0"}
+                        >
                             <PropertyTypeIcon boxSize="24px" color="text.2" />
-                                <Box position="relative" flex="1">
-                                    <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                        <Text display="block" width="100%" isTruncated fontWeight="400" fontSize="19px" textAlign="left">
-                                            {propertyType}
-                                        </Text>
-                                    </Box>
+                            <Box position="relative" flex="1">
+                                <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
+                                    <Text display="block" width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : "19px"} textAlign="left">
+                                        {propertyType}
+                                    </Text>
                                 </Box>
-                            <FiChevronDown />
+                            </Box>
+                            <FiChevronDown size={18} width="18px" />
                         </Button>
                     </Stack>
                 </Box>
             }
             >
-            <PropertyTypeFilterForm value={value} selectPropertyTypes={selectPropertyTypes} setHandlePopoverClose={setHandlePopoverClose} />
+            <PropertyTypeFilterForm value={value} selectPropertyTypes={selectPropertyTypes} isResetting={isResetting} stopReset={stopReset} />
         </FilterInput>
     )
 };
 
-export function PropertyTypeFilterForm({ value, selectPropertyTypes, setHandlePopoverClose, isMobileFilter, setSubmitFunction }: PropertyTypeFilter) {
+export function PropertyTypeFilterForm({ value, selectPropertyTypes, isResetting, stopReset, isMobileFilter, isSubmitting, stopSubmitting }: PropertyTypeFilter) {
     const [initialValues, setInitialValues] = useState<string[]>([]);
 
     const selectValue = (value: string) => {
@@ -88,11 +111,17 @@ export function PropertyTypeFilterForm({ value, selectPropertyTypes, setHandlePo
     };
 
     useEffect(() => {
-        if (setHandlePopoverClose) setHandlePopoverClose(revert);
-    }, [setHandlePopoverClose]);
+        if (isResetting && stopReset) {
+            revert();
+            stopReset();
+        };
+    }, [isResetting, stopReset, value, revert]);
     useEffect(() => {
-        if (setSubmitFunction) setSubmitFunction('property_types', () => selectPropertyTypes(initialValues));
-    }, [setSubmitFunction, initialValues]);
+        if (isSubmitting && stopSubmitting) {
+            selectPropertyTypes(initialValues);
+            stopSubmitting();
+        }
+    }, [isSubmitting, selectPropertyTypes, initialValues]);
 
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
