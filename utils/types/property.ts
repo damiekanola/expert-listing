@@ -32,6 +32,7 @@ export interface PropertyType {
   single_unit: boolean;
   
   stay_duration: string;
+  units?: PropertyType[];
 };
 
 export interface PropertyMoreType extends PropertyType {
@@ -49,7 +50,6 @@ export interface PropertyMoreType extends PropertyType {
   outdoor_features?: {[key: string]: string};
   videos?: string[];
   amenities: string[];
-  units?: PropertyType[];
   contact_person_phone_number?: string | null;
   contact_person_country_code?: string | null;
   contact_whatsapp_number?: string | null;
