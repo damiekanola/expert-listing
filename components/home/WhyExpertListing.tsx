@@ -52,10 +52,10 @@ const ITEMS = [
 export default function WhyExpertListing() {
 
     return (
-        <Box width="100%" padding="80px" paddingBottom="111.1px" bg="#FDFFFA" display={{ xl: "block", base: "none" }}>
+        <Box width="100%" padding={{ xl: "80px", lg: "80px 40px", base: "48px 24px" }} paddingBottom={{ xl: "111.1px", base: "48px" }} bg="#FDFFFA" display={{ md: "block", base: "none" }}>
             <VStack width="100%" maxWidth="1360px" mx="auto" gap="64px" alignItems="flex-start">
-                <Heading color="Grey.2" fontSize="48px" fontWeight="600">Why Expert Listing?</Heading>
-                <List as="ul" width="100%" display="flex" gap="23.06px">
+                <Heading color="Grey.2" fontSize={{ xl: "48px", base: "32px" }} fontWeight="600">Why Expert Listing?</Heading>
+                <List as="ul" width="100%" display="flex" gap={{ xl: "23.06px", base: "12px" }}>
                     {
                         ITEMS.map(({ title, description, backgroundColor, textColor, backgroundImages, Component}) => (
                             <ListItem 
@@ -63,7 +63,7 @@ export default function WhyExpertListing() {
                                 background={backgroundColor} 
                                 color={textColor} 
                                 as="li" 
-                                padding="30.75px 23.06px 33.79px" 
+                                padding={{ lg: "30.75px 23.06px 33.79px", base: "16px 12px 20px" }}
                                 borderRadius="15.38px" 
                                 display="flex" 
                                 flexDirection="column" 
@@ -90,8 +90,8 @@ export default function WhyExpertListing() {
                                             null
                                     }
                                     <VStack width="100%" alignItems="flex-start" gap="23.06px">
-                                        <Text fontSize="26.91px" fontWeight="800" lineHeight="100%">{title}</Text>
-                                        <Text fontSize="15.38px" lineHeight="140%">{description}</Text>
+                                        <Text fontSize={{ xl: "26.91px", base: "14.71px" }} fontWeight="800" lineHeight="100%">{title}</Text>
+                                        <Text fontSize={{ xl: "15.38px", base: "8.41px" }} lineHeight="140%">{description}</Text>
                                     </VStack>
                                 </VStack>
                             </ListItem>
@@ -142,8 +142,8 @@ function FirstAnimatedImage() {
 export function SecondAnimatedImage() {
 
     return (
-        <Box position="relative" width="100%" aspectRatio={{ xl: "1.258", base: "auto" }} borderRadius="9.27px" display="flex" gap="23.06px" flexDirection={{ xl: "column", base: "column-reverse" }}>
-            <Box position="relative" width="100%" minHeight={{ xl: "auto", base: "380px" }} flex="1" display="flex" alignItems="flex-end" rounded="9.27px" overflow="hidden">
+        <Box position="relative" width="100%" aspectRatio={{ md: "1.258", base: "auto" }} borderRadius="9.27px" display="flex" gap="23.06px" flexDirection={{ xl: "column", base: "column-reverse" }}>
+            <Box position="relative" width="100%" minHeight={{ md: "auto", base: "380px" }} flex="1" display="flex" alignItems="flex-end" rounded="9.27px" overflow="hidden">
                 <Image src={`${IMAGE_BUCKET_URL}/snagging-image-2-1.png`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
                 <MotionBox whileInView={{ y: "0" }} initial={{ y: "100%" }} transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }} position="relative" width="100%" p="12px 6px">
                     <Image src={`${IMAGE_BUCKET_URL}/Container.png`} alt="notification image" width="100%" height="auto" />
