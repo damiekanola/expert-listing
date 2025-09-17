@@ -35,12 +35,12 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearc
 
     return (
         <FilterInput
-            placement="bottom-start"
+            placement={isSearchFilter ? "bottom-end" : "bottom-start"}
             handleOpen={startReset}
             Trigger={
                 <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
                     <Stack width="100%"  height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        {!isSearchFilter ? <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Price</Text> : null}
+                        {!isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Price</Text> : null}
                         <Button 
                             variant="unstyled" 
                             display="flex" 
@@ -54,16 +54,16 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearc
                             border={isSearchFilter ? "1px solid" : "none"} 
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
 
-                            gap={isSearchFilter ? "4px" : `8px`}
+                            gap={isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
                             px={isSearchFilter ? "12px" : "0"}
                         >
-                            <PriceIcon boxSize="24px" color="text.2" />
+                            <PriceIcon boxSize={{ xl: "24px", base: "16px" }} color="text.2" />
                             <Box 
                                 position="relative" 
                                 flex="1"
                             >
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text position="absolute" display="block" width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : "19px"} textAlign="left">
+                                    <Text position="absolute" display="block" width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
                                         {price.min && !price.max && price.max <= ABS_MAX_PRICE ? `Above ${shortenPrice(price.min)}` : ''}
                                         {price.max && price.max <= ABS_MAX_PRICE && !price.min ? `Below ${shortenPrice(price.max)}` : ''}
                                         {price.max && price.max <= ABS_MAX_PRICE && price.min ? `${shortenPrice(price.min)} - ${shortenPrice(price.max)}` : ''}

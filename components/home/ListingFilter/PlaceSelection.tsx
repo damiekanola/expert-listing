@@ -1,9 +1,9 @@
 
 import React, {useState, useEffect, useCallback, useRef} from 'react';
 import {Input, List, ListItem, Box, Text, useOutsideClick, Stack, HStack, Center, ChakraProps} from '@chakra-ui/react';
-import { IoMdClose } from "react-icons/io";
 import {useMapsLibrary} from '@vis.gl/react-google-maps';
 import { LocationIcon } from '@/components/assets/home/filter';
+import { IoCloseCircleOutline } from 'react-icons/io5';
 
 interface PlacePrediction {
     place_id: string;
@@ -45,14 +45,14 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
                 children ?
                     children :
                     <Stack height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Location</Text>
-                        <HStack height="fit-content" gap={`8px`}>
-                            <LocationIcon />
+                        <Text fontSize={{ lg: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Location</Text>
+                        <HStack height="fit-content" gap={{ xl: "8px", base: "4px" }}>
+                            <LocationIcon  width={{ xl: "24px", base: "16px" }} />
                             <Input
                                 variant="unstyled"
                                 border="0" 
                                 p="0"
-                                fontSize="19px"
+                                fontSize={{ xl: "19px", base: "14px" }}
                                 fontWeight="400"
                                 color="Gray.2"
                                 bg="transparent"
@@ -67,7 +67,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
                             {
                                 typeof coordinates?.lng === 'number' && typeof coordinates?.lat === 'number' ?
                                     <Center role="button" onClick={removeLocation} width="24px" height="24px" rounded="full" _hover={{ bg: "background.1" }}>
-                                        <IoMdClose size={20} />
+                                        <IoCloseCircleOutline size={20} />
                                     </Center> :
                                     null
                             }

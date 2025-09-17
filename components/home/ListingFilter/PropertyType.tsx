@@ -61,7 +61,7 @@ export default function PropertyTypeFilter({ value, selectPropertyTypes, isSearc
             Trigger={
                 <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
                     <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        {!isSearchFilter ? <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Property Type</Text> : null}
+                        {!isSearchFilter ? <Text fontSize={{ lg: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Property Type</Text> : null}
                         <Button 
                             variant="unstyled" 
                             display="flex" 
@@ -73,13 +73,13 @@ export default function PropertyTypeFilter({ value, selectPropertyTypes, isSearc
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
                             alignItems="center" 
                             justifyContent="center" 
-                            gap={isSearchFilter ? "4px" : `8px`}
+                            gap={isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
                             px={isSearchFilter ? "12px" : "0"}
                         >
-                            <PropertyTypeIcon boxSize="24px" color="text.2" />
+                            <PropertyTypeIcon boxSize={{ xl: "24px", base: "16px" }} color="text.2" />
                             <Box position="relative" flex="1">
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text display="block" width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : "19px"} textAlign="left">
+                                    <Text display="block" width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
                                         {propertyType}
                                     </Text>
                                 </Box>
