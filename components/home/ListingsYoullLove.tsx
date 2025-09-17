@@ -3,7 +3,7 @@ import { CustomerContext } from "@/app/context";
 import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 import { Box, Button, Heading, Text, VStack } from "@chakra-ui/react";
-import { motion, PanInfo } from "framer-motion";
+import { motion, ResolvedValues } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useContext, useEffect, useMemo, useState } from "react";
@@ -123,22 +123,12 @@ export function ListingsYoullLove() {
     const { type: customerType } = useContext(CustomerContext);
 
     const filters = useMemo(() => customerType === "sale" ? FILTERS_1 : FILTERS_2, [customerType]);
-    const { page, pages, nextPage, prevPage, selectPage, moveCarousel, translateX } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters);
-    
-    const handleDragEnd = (event: Event, info: PanInfo) => {
-        if (!event) return;
-
-        const absPages = pages.map((page) => Math.abs(page))
-        const xValue = Math.max(0, Math.min(pages[pages.length -1 ], Math.abs(Number(info.point.x))));
-        const currentPageIndex = absPages.findIndex((page, index) => (xValue >= (absPages[index - 1] || 0)) && xValue <= page)
-
-        selectPage(currentPageIndex);
-    }
+    const { page, pages, nextPage, prevPage, moveCarousel, translateX, handleDragUpdate } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters);
 
     return (
-        <Box padding={{ xl: "74.3px 80px", base: "40px 15px 54px" }} bg="#F4F4F4">
-            <VStack width="100%" mx="auto" maxWidth="1360px" position="relative" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
-                <Heading fontSize={{ xl: "48px", base: "23px" }} fontWeight="600" color="Grey.2">{"Listings You'll Love"}</Heading>
+        <Box padding={{ xl: "74.3px 80px", md: "78px 24px", base: "40px 15px 54px" }} bg="#F4F4F4">
+            <VStack width="100%" mx="auto" maxWidth="1360px" position="relative" alignItems="flex-start" gap={{ xl: "40px", md: "26px", base: "24px" }}>
+                <Heading fontSize={{ xl: "48px", md: "32px", base: "23px" }} fontWeight="600" color="Grey.2">{"Listings You'll Love"}</Heading>
                 <Button 
                     variant="unstyled" 
                     position="absolute" 
@@ -182,7 +172,7 @@ export function ListingsYoullLove() {
                     <LiaAngleRightSolid size={12} width="12px" />
                 </Button>
                 <VStack id="listing-filter-grid-container" alignItems="flex-start" width="100%" overflow="hidden" gap={{ xl: "24px", base: "12px" }}>
-                    <FiltersGrid filterItems={filters} translateX={translateX} handleDragEnd={handleDragEnd} />
+                    <FiltersGrid filterItems={filters} translateX={translateX} handleDragUpdate={handleDragUpdate} />
                     <Box width="100%" display="flex" flexWrap="wrap" alignItems="center" justifyContent="center" gap="4px">
                         {
                             pages.map((_, index) => (
@@ -208,7 +198,7 @@ export function ListingsYoullLove() {
 
 const MotionBox = motion(Box)
 
-function FiltersGrid({ filterItems, translateX, handleDragEnd }: { filterItems: FilterType[][], translateX: number, handleDragEnd: (Event: Event, info: PanInfo) => void }) {
+function FiltersGrid({ filterItems, translateX, handleDragUpdate }: { filterItems: FilterType[][], translateX: number, handleDragUpdate: (latest: ResolvedValues) => void }) {
     const [sliderLeftConstraint, setSliderLeftConstraint] = useState(0);
 
     useEffect(() => {
@@ -248,7 +238,7 @@ function FiltersGrid({ filterItems, translateX, handleDragEnd }: { filterItems: 
             drag="x" 
             dragConstraints={{ left: sliderLeftConstraint, right: 0 }}
             animate={{ x: translateX }}
-            onDragEnd={handleDragEnd}
+            onUpdate={handleDragUpdate}
         >
             {
                 filterItems.map((filters, index) => (
@@ -275,7 +265,7 @@ function FiltersGrid({ filterItems, translateX, handleDragEnd }: { filterItems: 
                                         position="relative"
                                         height="100%"
                                         width="100%"
-                                        padding="28.71px 14.35px"
+                                        padding={{ xl: "28.71px 14.35px", base: "21px 10px" }}
                                         justifyContent="flex-end"
                                         alignItems="flex-start"
                                         bg="rgba(0,0,0,0.3)"
@@ -289,7 +279,7 @@ function FiltersGrid({ filterItems, translateX, handleDragEnd }: { filterItems: 
                                             background: "linear-gradient(rgba(0,0,0,0.5),transparent)"
                                         }}
                                     >
-                                        <Text position="relative" color="White" fontSize={{ xl: "22.73px", base: "19px" }} lineHeight="130$" fontWeight="600">{title}</Text>
+                                        <Text position="relative" color="White" fontSize={{ xl: "22.73px", md: "15px", base: "19px" }} lineHeight="130$" fontWeight="600">{title}</Text>
                                     </VStack>
                                 </Box>
                             ))
