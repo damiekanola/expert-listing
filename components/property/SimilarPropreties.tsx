@@ -15,10 +15,10 @@ export default function SimilarProperties({ propertyId }: { propertyId: string }
     });
 
     return (
-        <Stack width="100%" alignItems="flex-start" pt={{ xl: "80px", base: "40px" }} px={{ xl: "0", base: "20px" }} pb="50px" gap={{ xl: "40px", base: "24px" }}>
+        <Stack width="100%" alignItems="flex-start" pt={{ md: "80px", base: "40px" }} px={{ md: "0", base: "20px" }} pb="50px" gap={{ md: "40px", base: "24px" }}>
         <Heading
             fontWeight={`600`}
-            fontSize={{ xl: "40px", base: "20px" }}
+            fontSize={{ lg: "40px", md: "32px", base: "20px" }}
             lineHeight={`130%`}
             letterSpacing={`0%`}
             textAlign={`center`}
