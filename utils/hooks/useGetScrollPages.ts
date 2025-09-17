@@ -1,3 +1,4 @@
+import { ResolvedValues } from "framer-motion";
 import { useEffect, useState } from "react";
 
 
@@ -21,6 +22,16 @@ export function useGetScrollPages(container: HTMLElement | string, target: HTMLE
         if (index >= pages.length || index < 0) return;
         setTranslateX(pages[index]);
     };
+        
+    const handleDragUpdate = (latest: ResolvedValues) => {
+        const absPages = pages.map((page) => Math.abs(page))
+        const xValue = Math.max(0, Math.min(absPages[pages.length -1 ], Math.abs(Number(latest.x))));
+        const currentPageIndex = absPages.findIndex((page) => xValue <= page);
+
+        console.log(absPages, xValue, latest.x, currentPageIndex)
+
+        selectPage(currentPageIndex >= 0 ? currentPageIndex : 0);
+    }
 
     useEffect(() => {
         setPage(0);
@@ -49,7 +60,8 @@ export function useGetScrollPages(container: HTMLElement | string, target: HTMLE
         nextPage,
         prevPage,
         translateX,
-        moveCarousel
+        moveCarousel,
+        handleDragUpdate
     };
 };
 
