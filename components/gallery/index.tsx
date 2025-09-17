@@ -83,11 +83,11 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery, zIndex = 3
   const [expandGallery, setExpandGallery] = useState(fullGallery || false);
 
   return (
-    <MotionBox width="100$">
+    <MotionBox width="100%">
       <MotionGrid
-        display={{ xl: "grid", base: "hidden" }}
+        display={{ lg: "grid", base: "none" }}
         columns={{base: expandGallery ? 18 : 30}}
-        gap={`20px`}
+        gap={{ xl: "20px", base: "12px" }}
         width="full"
         templateRows={
           images.length < 3 ? 
@@ -149,11 +149,11 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
   }, [windowWidth, photos]);
 
   return (
-    <Box width="100%" maxWidth={windowWidthString} overflow="hidden" display={{ xl: "none", base: "block" }}>
+    <Box width="100%" maxWidth={windowWidthString} overflow="hidden" rounded={{ md: "16px", base: "none" }} display={{ lg: "none", base: "block" }}>
       <MotionBox 
         minWidth="100%" 
         width="fit-content" 
-        height="348px" 
+        height={{ md: "515px", base: "348px" }}
         gap="0" 
         drag="x"
         dragConstraints={{ left: containerDimensions.leftConstraint, right: 0 }}

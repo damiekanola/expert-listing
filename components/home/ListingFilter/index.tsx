@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Center, Divider, HStack} from '@chakra-ui/react';
+import {Box, Center, Divider, HStack, Icon} from '@chakra-ui/react';
 import {Suspense, useCallback, useContext, useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import AddressAutocomplete from './PlaceSelection';
@@ -134,7 +134,7 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
     <>
     {
       isSearchFilter ?
-        <HStack width="100%" gap="2px">
+        <HStack width="100%" gap="2px" display={{ md: "flex", base: "none" }}>
           <ListingTypeFilter
             isSearchFilter
             isDisabled={false}
@@ -160,26 +160,26 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
           />
         </HStack> :
         <Box
-          id={`listings-filter`}
+          id="listings-filter"
           width={`100%`}
           margin={`0px auto`}
-          background={`background.2`}
-          padding="28px 24px"
-          borderRadius="24px"
-          transition={`.5s`}
-          display={{ xl: "block", base: "none" }}
+          bg={`background.2`}
+          padding={{ lg: "28px 24px", base: "12px" }}
+          borderRadius={{ lg: "24px", base: "12px" }}
+          transition=".5s"
+          display={{ md: "block", base: "none" }}
         >
           <HStack
             gap="12px"
             transition={`.2s`}
             color={`Grey.2`}
-            maxHeight="116px"
+            maxHeight={{ lg: "116px", md: "68px" }}
             divider={
               <Divider
                 orientation="vertical"
                 borderColor={`border_color.2 !important`}
                 margin={`0px !important`}
-                minH={`60px`}
+                minH={{ xl: "60px", base: "48px" }}
                 display="block"
               />
             }
@@ -214,13 +214,13 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
             <Center
               transition={`.5s`}
               cursor={`pointer`}
-              boxSize="55px"
-              minW="55px"
+              boxSize={{ lg: "55px", base: "40px" }}
+              minW={{ lg: "55px", base: "40px" }}
               bg={`brand_color`}
               borderRadius={`50%`}
               onClick={handleSubmit}
             >
-              <FiSearch fontSize="24px" />
+              <Icon as={FiSearch} fontSize={{ lg: "24px", base: "16px" }} />
             </Center>
           </HStack>
         </Box>

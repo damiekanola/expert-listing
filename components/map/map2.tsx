@@ -9,7 +9,7 @@ import { PropertyType } from '@/utils/types/property';
 
 export const MotionBox = motion(Box);
 
-export default function MyMap ({properties, location, defaultZoom = 5, ...rest}: { location?: {lat: number; lng:number}; properties: PropertyType[]; defaultZoom?: number; [key: string]: any }) {
+export default function MyMap ({properties, location, handleExpand, isMapExpanded, defaultZoom = 5, ...rest}: { location?: {lat: number; lng:number}; properties: PropertyType[]; isMapExpanded?: boolean; handleExpand?: () => void; defaultZoom?: number; [key: string]: any }) {
 
   return (
     <MotionBox
@@ -39,7 +39,7 @@ export default function MyMap ({properties, location, defaultZoom = 5, ...rest}:
       {...rest}
     >
       <Map mapId="Map_id" defaultCenter={properties?.length < 1 ? location : undefined} defaultZoom={defaultZoom} gestureHandling={'greedy'} disableDefaultUI={true}>
-        <MapContent places={properties} />
+        <MapContent isMapExpanded={isMapExpanded} handleExpand={handleExpand} places={properties} />
       </Map>
     </MotionBox>
   );

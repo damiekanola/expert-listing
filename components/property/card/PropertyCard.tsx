@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 
 
 
-export default function PropertyCard({ data, isUnit, ...rest }: { data: PropertyType; isUnit?: boolean; [key: string]: any }) {
+export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }: { data: PropertyType; isMapInfoWindow?: boolean; isUnit?: boolean; [key: string]: any }) {
     const route = useRouter();
     const { type: customerType } = useContext(CustomerContext);
     const selectionId = useMemo(() => `${data?.id}_${Date.now}`, [data]);
@@ -44,11 +44,16 @@ export default function PropertyCard({ data, isUnit, ...rest }: { data: Property
             minWidth="341px"
             minHeight="100%"
             overflow="hidden"
-            rounded="16px"
+            rounded={isMapInfoWindow ? "11.6px" : "16px"}
             border="1px solid"
             bg="background.2"
             borderColor="border_color.1"
             onClick={navigateToProperty}
+            boxShadow={
+                isMapInfoWindow ?
+                    `0px 20px 20px -10px rgba(0, 0, 0, 0.04), 0px 40px 50px -10px rgba(0, 0, 0, 0.1)` :
+                    undefined
+            }
             {...rest}
         >
             <Center
@@ -97,9 +102,9 @@ export default function PropertyCard({ data, isUnit, ...rest }: { data: Property
                     />
                 )}
             </Center>
-            <Flex flex="1" alignItems="flex-start" direction={`column`} gap={`12px`} p="16px" roundedBottom="10px">
-                <Stack gap={`8px`}>
-                    <Text fontWeight={`700`} fontSize={`24px`} lineHeight={`140%`} letterSpacing={`0%`}>
+            <Flex flex="1" alignItems="flex-start" direction={`column`} gap={isMapInfoWindow ? "8px" : `12px`} p={isMapInfoWindow ? '12px' : "16px"} roundedBottom="10px">
+                <Stack gap={isMapInfoWindow ? '4px' : `8px`}>
+                    <Text fontWeight={`700`} fontSize={isMapInfoWindow ? "21px" : `24px`} lineHeight={`140%`} letterSpacing={`0%`}>
                     {formatToCurrency({currency: data?.currency, amount: Number(data?.price) || 0})}{!data?.single_unit ? '+' : ''}
                     {
                         customerType === "rent" && data?.stay_duration ? 
@@ -107,23 +112,23 @@ export default function PropertyCard({ data, isUnit, ...rest }: { data: Property
                                 as={`span`}
                                 color={`#52525B`}
                                 fontWeight={`400`}
-                                fontSize={`18px`}
+                                fontSize={isMapInfoWindow ? "12px" : `18px`}
                             >{` per ${data?.stay_duration}`}</Text> :
                             null
                     }
                     </Text>
                     <HStack color={`text.3`} gap={`10px`} alignItems="flex-start">
                         <Center height="20px" width="16px">
-                            <LocationIcon baseColor="text.3" boxSize={`16px`} />
+                            <LocationIcon baseColor="text.3" boxSize={isMapInfoWindow ? "12px" : `16px`} />
                         </Center>
                         <VStack alignItems="flex-start" justifyContent="center" minHeight="16px">
-                            <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`120%`} letterSpacing={`0%`}>
+                            <Text fontWeight={`400`} fontSize={isMapInfoWindow ? "11.86px" : `16px`} lineHeight={`120%`} letterSpacing={`0%`}>
                                 {data?.address}
                             </Text>
                         </VStack>
                     </HStack>
                 </Stack>
-                <FeaturedAmenities property={data} />
+                <FeaturedAmenities isMapInfoWindow={isMapInfoWindow} property={data} />
             </Flex>
         </Box>
     );
