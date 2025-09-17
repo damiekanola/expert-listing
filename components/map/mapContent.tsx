@@ -1,14 +1,59 @@
 'use client';
 
-import {useEffect} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {useMap} from '@vis.gl/react-google-maps';
 
 import CustomMarker from './customMarker';
 import CustomZoom from './customZoom';
 import { PropertyType } from '@/utils/types/property';
+import CustomInfoWindow from './customInfoWindow';
 
-export default function MapContent ({places}: { places?: PropertyType[]; }) {
+export default function MapContent ({places, isMapExpanded, handleExpand}: { places?: PropertyType[]; isMapExpanded?: boolean; handleExpand?: () => void }) {
   const map = useMap();
+
+  const [selectedPlace, setSelectedPlace] = useState<PropertyType | null>(null);
+  const [infoWindowPosition, setInfoWindowPosition] = useState<{x: number; y: number} | null>(null);  
+  
+  const updateInfoWindowPosition = useCallback(() => {
+    if (!map || !selectedPlace) {
+      setInfoWindowPosition(null);
+      return;
+    }
+
+    try {
+      const projection = map.getProjection();
+      if (!projection) return;
+
+      const pixelPosition = projection.fromLatLngToPoint(
+        new google.maps.LatLng(selectedPlace.latitude, selectedPlace.longitude)
+      );
+
+      if (pixelPosition) {
+        const bounds = map.getBounds();
+        const zoom = map.getZoom();
+
+        if (bounds && zoom !== undefined) {
+          const scale = Math.pow(2, zoom);
+          const mapDiv = map.getDiv();
+          const mapBounds = mapDiv?.getBoundingClientRect();
+
+          if (mapBounds) {
+            const x =
+              pixelPosition.x * scale -
+              projection.fromLatLngToPoint(bounds.getSouthWest())!.x * scale;
+            const y =
+              pixelPosition.y * scale -
+              projection.fromLatLngToPoint(bounds.getNorthEast())!.y * scale;
+
+            setInfoWindowPosition({x, y});
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error updating InfoWindow position:', error);
+    }
+  }, [map, selectedPlace]);
+
 
   const handleFitBounds = () => {
     if (!map || places?.length === 0) return;
@@ -22,11 +67,14 @@ export default function MapContent ({places}: { places?: PropertyType[]; }) {
     map.fitBounds(bounds, 100);
   };
 
-  useEffect(() => {
-    if (map) {
-      handleFitBounds();
-    }
-  }, [map, places]);
+  const handleMarkerClick = (place: PropertyType) => {
+    setSelectedPlace(place);
+  };
+
+  const handleCloseInfoWindow = () => {
+    setSelectedPlace(null);
+    setInfoWindowPosition(null);
+  };
 
   const handleZoomIn = () => {
     if (!map) return;
@@ -44,17 +92,46 @@ export default function MapContent ({places}: { places?: PropertyType[]; }) {
     }
   };
 
+  useEffect(() => {
+    if (map) {
+      handleFitBounds();
+    }
+  }, [map, places]);
+
+  useEffect(() => {
+    if (!map || !selectedPlace) {
+      setInfoWindowPosition(null);
+      return;
+    }
+
+    updateInfoWindowPosition();
+
+    const idleListener = map.addListener('idle', updateInfoWindowPosition);
+    const zoomChangedListener = map.addListener('zoom_changed', updateInfoWindowPosition);
+
+    return () => {
+      google.maps.event.removeListener(idleListener);
+      google.maps.event.removeListener(zoomChangedListener);
+    };
+  }, [map, selectedPlace, updateInfoWindowPosition]);
+
   return (
     <>
       {places?.map((place, index) => (
-        <>
             <CustomMarker
-                key={index}
-                {...place}
+              key={index}
+              onMouseEnter={() => handleMarkerClick(place)}
+              onMouseLeave={handleCloseInfoWindow}
+              property={place}
             />
-        </>
+              
       ))}
-      <CustomZoom handleZoomIn={handleZoomIn} handleZoomOut={handleZoomOut} />
+      {
+        (selectedPlace && infoWindowPosition) ?
+          <CustomInfoWindow property={selectedPlace} position={infoWindowPosition} /> :
+          null
+      }
+      <CustomZoom isMapExpanded={isMapExpanded} handleExpand={handleExpand} handleZoomIn={handleZoomIn} handleZoomOut={handleZoomOut} />
     </>
   );
 };
