@@ -62,7 +62,7 @@ export default function PropertyCard({ data, isUnit, ...rest }: { data: Property
                     left={`0px`}
                     w={`100%`}
                     background={`linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)`}
-                    zIndex={`1`}
+                    zIndex={0}
                     p={`15.82px 12px`}
                     color="White"
                     pointerEvents="none"

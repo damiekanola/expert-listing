@@ -44,45 +44,45 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
             </HStack>
             <HStack display={{ xl: "flex", base: "none" }} justifyContent="flex-start" gap="16px">
                 {
-                [
-                    {title: "0902 019 2100", Icon: <FaPhone size={18} width="18px" />, color: "Grey.2" }, 
-                    {title: "Chat on WhatsApp", Icon: <Image src="/images/icons/Whatsapp.svg" alt="Whatsapp icon" width={18} height={18} objectFit="contain" />, color: "Green.2"}
-                ].map(({ title, Icon, color }) => (
-                    <Center fontSize={{ xl: "16px", base: "13px" }} key={title} gap="4px" color={color}>
-                    {Icon}
-                    <Text>{title}</Text>
-                    </Center>
-                ))
+                    [
+                        {title: "0902 019 2100", Icon: <FaPhone size={18} width="18px" />, color: "Grey.2" }, 
+                        {title: "Chat on WhatsApp", Icon: <Image src="/images/icons/Whatsapp.svg" alt="Whatsapp icon" width={18} height={18} objectFit="contain" />, color: "Green.2"}
+                    ].map(({ title, Icon, color }) => (
+                        <Center fontSize={{ xl: "16px", base: "13px" }} key={title} gap="4px" color={color}>
+                            {Icon}
+                            <Text>{title}</Text>
+                        </Center>
+                    ))
                 }
             </HStack>
             </VStack>
 
             {
-            property?.longitude && property?.latitude ?
-                <VStack display={{ xl: "none", base: "flex" }} width="100%" alignItems="flex-start" gap="16px" p="24px" borderTop="1px solid" borderColor="border_color.1">
-                <Heading fontSize="20px" fontWeight="500" lineHeight="130%" color="text.1">Visit the property</Heading>
-                <Stack width="100%" rounded="16px" border="1px solid" overflow="hidden" bg="background.2" borderColor="border_color.1">
-                    <MyMap 
-                    width="100%" 
-                    roundedTop="16px" 
-                    roundedBottom="0" 
-                    height="134px" 
-                    properties={[property]}
-                    />
-                    <VStack alignItems="flex-start" width="100%" gap="8px" p="16px" pt="12px">
-                    <Text color="#191E3B" fontWeight={`500`} fontSize={{ xl: "15px", base: "14px" }} lineHeight="18px" letterSpacing={`0%`}>
-                        {property.address}
-                    </Text>
-                    <Button variant="unstyled" display="flex" alignItems="center" justifyContent="center">
-                        <Text fontSize="14px" lineHeight="18px" color="#1668E3" fontWeight="500">View in a map</Text>
-                        <Center width="18px" height="18px">
-                        <FaAngleRight size={10} />
-                        </Center>
-                    </Button>
-                    </VStack>
-                </Stack>
-                </VStack> :
-                null
+                property?.longitude && property?.latitude ?
+                    <VStack display={{ xl: "none", base: "flex" }} width="100%" alignItems="flex-start" gap="16px" p="24px" borderTop="1px solid" borderColor="border_color.1">
+                    <Heading fontSize="20px" fontWeight="500" lineHeight="130%" color="text.1">Visit the property</Heading>
+                    <Stack width="100%" rounded="16px" border="1px solid" overflow="hidden" bg="background.2" borderColor="border_color.1">
+                        <MyMap 
+                        width="100%" 
+                        roundedTop="16px" 
+                        roundedBottom="0" 
+                        height="134px" 
+                        properties={[property]}
+                        />
+                        <VStack alignItems="flex-start" width="100%" gap="8px" p="16px" pt="12px">
+                        <Text color="#191E3B" fontWeight={`500`} fontSize={{ xl: "15px", base: "14px" }} lineHeight="18px" letterSpacing={`0%`}>
+                            {property.address}
+                        </Text>
+                        <Button variant="unstyled" display="flex" alignItems="center" justifyContent="center">
+                            <Text fontSize="14px" lineHeight="18px" color="#1668E3" fontWeight="500">View in a map</Text>
+                            <Center width="18px" height="18px">
+                            <FaAngleRight size={10} />
+                            </Center>
+                        </Button>
+                        </VStack>
+                    </Stack>
+                    </VStack> :
+                    null
             }
 
             <Stack 
@@ -192,111 +192,113 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
 
         <Stack display={{ xl: "flex", base: "none" }} flex="1" maxWidth="522px" position="sticky" top="100px">
             <Flex
-            padding={`24px`}
-            gap={`20px`}
-            borderRadius={`24px`}
-            border={`1px solid`}
-            borderColor={`border_color.1`}
-            bg="background.2"
-            cursor={`pointer`}
-            >
-            <HStack flex={`1`} gap={`8px`} w={`100%`}>
-                <Center
-                boxSize={`60px`}
-                minW={`60px`}
-                borderRadius={`50%`}
-                position={`relative`}
-                overflow={`hidden`}
+                padding={`24px`}
+                gap={`20px`}
+                borderRadius={`24px`}
                 border={`1px solid`}
-                borderColor={!property?.published_by ? 'Green.2' : `border_color.1`}
-                bg={!property?.developer_image ? 'Green.2' : ''}
-                as={`a`}
-                href={property?.developer_website ? property.developer_website : ``}
-                target="_blank"
-                rel="norefferer noopener"
-                >
-                <Image
-                    src={property?.developer_image || "/images/expert_listing_icon.svg"}
-                    alt={property?.published_by || "Direct developer logo"}
-                    fill
-                    style={{objectFit: `cover`}}
-                />
-                </Center>
-                <Stack lineHeight={`100%`} gap={`12px`} flex={`1`}>
-                <HStack justifyContent="flex-start" gap="6px">
-                    <Text
+                borderColor={`border_color.1`}
+                bg="background.2"
+                cursor={`pointer`}
+            >
+            <HStack flex="1" gap={`8px`} w={`100%`}>
+                <Center
+                    boxSize="60px"
+                    minW="60px"
+                    borderRadius={`50%`}
+                    position={`relative`}
+                    overflow={`hidden`}
+                    border={`1px solid`}
+                    borderColor={!property?.published_by ? 'Green.2' : `border_color.1`}
+                    bg={!property?.developer_image ? 'Green.2' : ''}
                     as={`a`}
                     href={property?.developer_website ? property.developer_website : ``}
                     target="_blank"
                     rel="norefferer noopener"
-                    fontWeight={`500`}
-                    fontSize={`16px`}
-                    letterSpacing={`0%`}
-                    isTruncated
-                    color="#1E1E1E"
-                    >
-                    {property?.published_by || "Direct to developer"}
-                    </Text>
+                >
+                    <Image
+                        src={property?.developer_image || "/images/expert_listing_icon.svg"}
+                        alt={property?.published_by || "Direct developer logo"}
+                        width={60}
+                        height={60}
+                        style={{
+                            objectFit: "cover", 
+                            width: property?.developer_image ? "60px" : "40px",
+                            height: property?.developer_image ? "60px" : "40px" 
+                        }}
+                    />
+                </Center>
+                <Stack lineHeight={`100%`} gap={`12px`} flex={`1`}>
+                    <HStack justifyContent="flex-start" gap="6px">
+                            <Text
+                            as={`a`}
+                            href={property?.developer_website ? property.developer_website : `#`}
+                            target="_blank"
+                            rel="norefferer noopener"
+                            fontWeight={`500`}
+                            fontSize={`16px`}
+                            letterSpacing={`0%`}
+                            isTruncated
+                            color="#1E1E1E"
+                        >
+                        {property?.published_by || "Direct to developer"}
+                        </Text>
+                        {
+                        property?.published_by && property?.developer_image && property?.developer_website ?
+                            <>
+                                <Icon as={FaCircle} size={6} boxSize="6px" color="#A1A1AA" />
+                                <Text lineHeight="100%" fontSize="16px" fontWeight="500" color="Grey.2">Developer</Text>
+                            </> :
+                            null
+                        }
+                    </HStack>
                     {
-                    property?.published_by && property?.developer_image && property?.developer_website ?
-                        <>
-                        <Icon as={FaCircle} size={6} boxSize="6px" color="#A1A1AA" />
-                        <Text lineHeight="100%" fontSize="16px" fontWeight="500" color="Grey.2">Developer</Text>
-                        </> :
+                        Boolean(property?.published_by) && property?.developer_image && property?.developer_website ?
+                        <HStack justifyContent="flex-start">
+                            <Text mt="2px" fontWeight="400" fontSize="14px" lineHeight="100%" color="Grey.20">5.0</Text>
+                            <HStack gap="2px">
+                            {[1, 2, 3, 4, 5].map((item) => <Icon key={item} as={FaStar} size={16} boxSize="16px" color="Green.2" />)}
+                            </HStack>
+                            <Text fontWeight="400" fontSize="14px" lineHeight="100%" color="Grey.20" textDecoration="underline">(9,310 reviews)</Text>
+                        </HStack> :
                         null
                     }
-                </HStack>
-                {
-                    Boolean(property?.published_by) && property?.developer_image && property?.developer_website ?
-                    <HStack justifyContent="flex-start">
-                        <Text mt="2px" fontWeight="400" fontSize="14px" lineHeight="100%" color="Grey.20">5.0</Text>
-                        <HStack gap="2px">
-                        {[1, 2, 3, 4, 5].map((item) => <Icon key={item} as={FaStar} size={16} boxSize="16px" color="Green.2" />)}
-                        </HStack>
-                        <Text fontWeight="400" fontSize="14px" lineHeight="100%" color="Grey.20" textDecoration="underline">(9,310 reviews)</Text>
-                    </HStack> :
-                    null
-                }
                 </Stack>
             </HStack>
-            <HStack gap={`8px`}>
-                {
+            {
                 property?.contact_person_phone_number ?
-                    <Center
-                    as={`a`}
-                    href={`tel:${property.contact_person_phone_number}`}
-                    target="_blank"
-                    rel="norefferer noopener"
-                    boxSize={`52px`}
-                    minW={`52px`}
-                    borderRadius={`50%`}
-                    border={`1px solid`}
-                    borderColor={`border_color.1`}
-                    cursor={`pointer`}
-                    >
-                    <PhoneCallIcon />
-                    </Center> :
+                    <HStack gap={`8px`}>
+                        <Center
+                            as={`a`}
+                            href={`tel:${property.contact_person_phone_number}`}
+                            target="_blank"
+                            rel="norefferer noopener"
+                            boxSize={`52px`}
+                            minW={`52px`}
+                            borderRadius={`50%`}
+                            border={`1px solid`}
+                            borderColor={`border_color.1`}
+                            cursor={`pointer`}
+                        >
+                            <PhoneCallIcon />
+                        </Center>
+                        <Center
+                            as={`a`}
+                            href={property.contact_whatsapp_number || `tel:${property.contact_person_phone_number}`}
+                            target="_blank"
+                            rel="norefferer noopener"
+                            boxSize={`52px`}
+                            minW={`52px`}
+                            borderRadius={`50%`}
+                            border={`1px solid`}
+                            borderColor={`border_color.1`}
+                            cursor={`pointer`}
+                        >
+                            <WhatsappIcon />
+                        </Center>
+                    </HStack> :
                     null
-                }
-                {
-                property?.contact_whatsapp_number ? 
-                    <Center
-                    as={`a`}
-                    href={property.contact_whatsapp_number}
-                    target="_blank"
-                    rel="norefferer noopener"
-                    boxSize={`52px`}
-                    minW={`52px`}
-                    borderRadius={`50%`}
-                    border={`1px solid`}
-                    borderColor={`border_color.1`}
-                    cursor={`pointer`}
-                    >
-                    <WhatsappIcon />
-                    </Center> :
-                    null
-                }
-            </HStack>
+                        
+            }
             </Flex>
             {property?.longitude && property?.latitude ? (
             <Stack rounded="16px" border="1px solid" bg="background.2" borderColor="border_color.1">

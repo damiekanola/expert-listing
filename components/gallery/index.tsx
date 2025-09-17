@@ -1,7 +1,7 @@
 'use client';
 
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {Box, SimpleGrid, BoxProps, ListItem, List, Center, Icon, Text} from '@chakra-ui/react';
+import {Box, SimpleGrid, BoxProps, ListItem, List, Center, Icon, Text, Flex} from '@chakra-ui/react';
 import {CiCamera} from "react-icons/ci";
 import {motion, AnimatePresence} from 'framer-motion';
 import Image from 'next/image';
@@ -11,11 +11,13 @@ type ExpandedViewProps = {
   selectedImageId: number;
   onDismiss: () => void;
   images: string[];
+  zIndex?: number;
 };
 
 type GalleryProps = {
   images: string[];
   fullGallery?: boolean;
+  zIndex?: number;
 };
 
 interface ExpandedBoxProps extends BoxProps {
@@ -28,7 +30,7 @@ const MotionImage = motion.create(Image);
 const MotionBox = motion.create(ExpandedBox);
 const MotionGrid = motion.create(SimpleGrid);
 
-const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, images}) => {
+const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, images, zIndex}) => {
   const image = images.find((imageSrc, index) => imageSrc && index === selectedImageId);
 
   if (!image) return;
@@ -37,7 +39,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, 
     <Box
       position="fixed"
       inset={0}
-      zIndex={50}
+      zIndex={zIndex}
       display="flex"
       alignItems="center"
       justifyContent="center"
@@ -63,7 +65,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, 
         alt={`property image ${selectedImageId + 1} / ${images?.length}`}
         layoutId={`image-${selectedImageId}`}
         style={{
-          zIndex: 50,
+          zIndex,
           width: "auto",
           height: "auto",
           maxHeight: "90vh",
@@ -76,7 +78,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, 
   );
 };
 
-export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
+export const Gallery: React.FC<GalleryProps> = ({images, fullGallery, zIndex = 3}) => {
   const [selectedImageId, setSelectedImageId] = useState<number | null>(null);
   const [expandGallery, setExpandGallery] = useState(fullGallery || false);
 
@@ -118,6 +120,7 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery}) => {
         {
           typeof selectedImageId === 'number' && selectedImageId >= 0 ? 
           <ExpandedView
+            zIndex={zIndex}
             selectedImageId={Number(selectedImageId)}
             onDismiss={() => setSelectedImageId(null)}
             images={images}
@@ -146,7 +149,7 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
   }, [windowWidth, photos]);
 
   return (
-    <Box width="100%" position="relative" maxWidth={windowWidthString} overflow="hidden" display={{ xl: "none", base: "block" }}>
+    <Box width="100%" maxWidth={windowWidthString} overflow="hidden" display={{ xl: "none", base: "block" }}>
       <MotionBox 
         minWidth="100%" 
         width="fit-content" 
@@ -158,29 +161,32 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
         <List ref={containerRef} width="fit-content" height="100%" display="flex" alignItems="stretch" gap="0">
           {
             photos?.map((imageSrc, index) => (
-              <ListItem key={index} width={windowWidthString} height="100%" position="relative">
-                <Image src={imageSrc} alt={`Gallery image - ${index + 1}`} fill style={{ objectFit: "cover" }} onClick={() => selectImage(index)} />
+              <ListItem key={index} width={windowWidthString} height="100%" >
+                <Image src={imageSrc} alt={`Gallery image - ${index + 1}`} width={640} height={640} style={{ objectFit: "cover", width: "100%", height: "100%" }} onClick={() => selectImage(index)} />
               </ListItem>
             ))
           }
         </List>
       </MotionBox>
-      <Center
-        position="absolute"
-        bottom="16px"
-        right="16px"
-        height="28px"
-        px="8px"
-        gap="4px"
-        border="1px solid"
-        borderColor="rgba(0, 0, 0, 0.2)"
-        bg="rgba(0, 0, 0, 0.37)"
-        color="White"
-        rounded="full"
-      >
-        <Icon as={CiCamera} width="16px" size={16} />
-        <Text fontSize="13px" fontWeight="400" lineHeight="150%">1/{photos?.length || 0}</Text>
-      </Center>
+      <Flex position="relative" width="100%" height="0" justify="flex-end">
+        <Center
+          position="absolute"
+          right="16px"
+          bottom="16px"
+          height="28px"
+          px="8px"
+          gap="4px"
+          border="1px solid"
+          borderColor="rgba(0, 0, 0, 0.2)"
+          bg="rgba(0, 0, 0, 0.37)"
+          color="White"
+          rounded="full"
+          width="fit-content"
+        >
+          <Icon as={CiCamera} width="16px" size={16} />
+          <Text fontSize="13px" fontWeight="400" lineHeight="150%">1/{photos?.length || 0}</Text>
+        </Center>
+      </Flex>
     </Box>
   );
 };
