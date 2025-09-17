@@ -27,7 +27,7 @@ export const Footer = ({}) => {
     <Box bg={`#0F1010`} color="White" p={{ xl: "80px 80px 32px", base: "32px 24px" }}>
       <Stack w="full" maxWidth="1360px" mx="auto" gap={`40px`}>
         <Flex
-          direction={{base: `column`, xl: `row`}}
+          direction={{base: `column`, md: `row`}}
           justify="space-between"
           alignItems="flex-start"
           fontWeight={`400`}
@@ -38,10 +38,10 @@ export const Footer = ({}) => {
         >
           <ExpertListingLogo height={{ xl: "33px", base: "20px" }} width={{ xl: `250px`, base: "auto" }} />
           <HStack
-            width={{ base: "100%", xl: "fit-content" }}
+            width={{ base: "100%", md: "fit-content" }}
             align="flex-start"
             justify="stretch"
-            gap={{base: `22px`, xl: `80px`}}
+            gap={{base: `22px`, lg: "40px", xl: `80px`}}
           >
             {
               FOOTER_LINKS.map((links, index) => (
@@ -49,7 +49,7 @@ export const Footer = ({}) => {
                   {
                     links.map(({ title, href }) => (
                       <Link key={title} href={href}>
-                        <Text fontSize={{ xl: "16px", base: "13px" }} fontWeight="400" color="#94998D" _hover={{ color: "Grey.22" }}>{title}</Text>
+                        <Text fontSize={{ xl: "16px", base: "13px" }} fontWeight="400" color="#94998D" whiteSpace={{ sm: "nowrap", base: "wrap" }} _hover={{ color: "Grey.22" }}>{title}</Text>
                       </Link>
                     ))
                   }

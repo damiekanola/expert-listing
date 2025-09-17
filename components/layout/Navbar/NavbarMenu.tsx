@@ -1,8 +1,16 @@
 'use client';
 
-import {ChakraProps, HStack, Text, TextProps} from '@chakra-ui/react';
+import {Box, Center, ChakraProps, HStack, List, ListItem, Text, TextProps, VStack} from '@chakra-ui/react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
+
+
+const NAV_LINKS = [
+    { title: "Rent", href: "/" },
+    { title: "Buy", href: "/" },
+    { title: "Commercial", href: "/" },
+    { title: "Snugging", href: "/" },
+];
 
 export const NavbarMenu = ({...rest}: ChakraProps) => {
   const pathname = usePathname();
@@ -90,3 +98,25 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
     </HStack>
   );
 };
+
+
+export function NavbarTabletMenu({ headerHeight, isShowingHeaderMenu, hideHeaderMenu }: { headerHeight?: number; isShowingHeaderMenu: boolean, hideHeaderMenu: () => void; }) {
+  return (
+    <VStack display={{ lg: "none", base: isShowingHeaderMenu ? "flex" : "none" }} alignItems="stretch" width="100%" height={`calc(100dvh - ${headerHeight || 0}px)`} bg="background.2">
+        <List width="100%" flex="1" display="flex" flexDirection="column" gap="24px" py="36px">
+            {
+                NAV_LINKS.map(({ title, href }) => (
+                    <ListItem key={title} width="100%">
+                        <Box as={Link} onClick={hideHeaderMenu} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.2">
+                            <Text fontSize="19px" fontWeight="500" lineHeight="130%">{title}</Text>
+                        </Box>
+                    </ListItem>
+                ))
+            }
+        </List>
+        <HStack justify="space-between" width="100%" gap="24px" p="24px" flexWrap="wrap">
+            <Center h="40px" px="18px" bg={"Green.1"} color={'White'} rounded="full" fontSize="16px" fontWeight="500">Sign in</Center>
+        </HStack>
+    </VStack>
+  )
+}

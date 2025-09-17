@@ -5,7 +5,7 @@ export default function WhyExpertListingMobile() {
 
     return (
         <>
-        <VStack width="100%" padding="32px 15px" paddingBottom="48px" bg="#F3F9EC" display={{ xl: "none", base: "flex" }} gap="24px" alignItems="flex-start">
+        <VStack width="100%" padding="32px 15px" paddingBottom="48px" bg="#F3F9EC" display={{ md: "none", base: "flex" }} gap="24px" alignItems="flex-start">
             <Heading color="Grey.2" fontSize="23px" fontWeight="600" lineHeight="130%">Why Expert Listing?</Heading>
             <Box 
                 background="Green.14"
@@ -29,7 +29,7 @@ export default function WhyExpertListingMobile() {
                 </VStack>
             </Box>
         </VStack>
-        <VStack width="100%" alignItems="flex-start" gap="24px" p="64px 15px 48px" bg="#E4E4E7" display={{ xl: "none", base: "flex" }}>
+        <VStack width="100%" alignItems="flex-start" gap="24px" p="64px 15px 48px" bg="#E4E4E7" display={{ md: "none", base: "flex" }}>
             <SecondAnimatedImage />
             <Text fontSize="24px" fontWeight="800" lineHeight="100%">Get pre-qualified for Rental Loan</Text>
             <Text fontSize="16px" fontWeight="400" lineHeight="140%">Explore listings geographically with Google Map integration</Text>
