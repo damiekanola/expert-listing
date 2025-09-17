@@ -2,7 +2,7 @@ import {BathsIcon, BedsIcon, PropertySizeIcon} from '@/components/assets/propert
 import {PropertyType} from '@/utils/types/property';
 import {Flex, HStack, Text} from '@chakra-ui/react';
 
-export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
+export const FeaturedAmenities = ({property, isMapInfoWindow}: {property: PropertyType, isMapInfoWindow?: boolean;}) => {
   const amenities = [
     { Icon: BedsIcon, value: property?.beds || property?.bedrooms, metric: ` Bed${property?.beds == '1' || property?.bedrooms == '1' ? '' : 's'}`},
     { Icon: BathsIcon, value: property?.baths || property?.bathrooms, metric: ` Bath${property?.baths == '1' || property?.bathrooms == '1' ? '' : 's'}`},
@@ -18,7 +18,7 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
       fontSize={`13px`}
       lineHeight={`100%`}
       letterSpacing={`2%`}
-      gap={`8px`}
+      gap={isMapInfoWindow ? "4px" : `8px`}
     >
       {
         amenities.map(({ Icon, value, metric }, index) => (
@@ -30,10 +30,10 @@ export const FeaturedAmenities = ({property}: {property: PropertyType}) => {
               borderRadius={`6px`}
               border="1px solid"
               borderColor="border_color.1"
-              minHeight="28px"
+              minHeight={isMapInfoWindow ? "20px" : "28px"}
             >
               <Icon baseColor={`text.3`} />
-              <Text whiteSpace="nowrap">
+              <Text whiteSpace="nowrap" fontSize={isMapInfoWindow ? "12px" : "13px"} fontWeight="400" lineHeight="150%">
                 {value}{metric}
               </Text>
             </HStack> :
