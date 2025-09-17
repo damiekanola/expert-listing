@@ -4,7 +4,7 @@ import { AmenityIcon } from "./AmenityIcon";
 
 export default function ListingAmenities({ amenities }: { amenities?: string[] }) {
     return (
-        <Grid gridTemplateColumns={{ xl: "repeat(2, 1fr)", base: "1fr" }} width="100%" columnGap="20px" rowGap="24px">
+        <Grid gridTemplateColumns={{ md: "repeat(2, 1fr)", base: "1fr" }} width="100%" columnGap="20px" rowGap="24px">
             {
                 amenities?.map((value) => (
                     <GridItem key={value} gap="8px" display="flex" justifyContent="flex-start" alignItems="center" color="Grey.20">
