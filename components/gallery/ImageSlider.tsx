@@ -57,6 +57,7 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
           bg={`rgba(0,0,0,.8)`}
           ref={galleryRef}
           display="flex"
+          height={height}
           {...rest}
         >
           <MotionFlexBox 

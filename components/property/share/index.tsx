@@ -40,7 +40,7 @@ const ExpandedShareView = ({
     <Box
       position="fixed"
       inset={0}
-      zIndex={50}
+      zIndex={4}
       display="flex"
       alignItems="center"
       justifyContent="center"
@@ -60,7 +60,7 @@ const ExpandedShareView = ({
 
       <MotionBox
         layoutId={`share-property-component`}
-        zIndex={50}
+        zIndex={4}
         maxH="90vh"
         overflowY={`auto`}
         maxW={{base: `90vw`, md: `700px`}}

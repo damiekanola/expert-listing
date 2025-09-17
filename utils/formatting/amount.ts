@@ -1,3 +1,5 @@
+import { cleanNumberString } from "./number";
+
 export interface FormatCurrencyProps {
   amount: number | string | null | undefined;
   denominator?: number;
@@ -12,23 +14,19 @@ export const formatToCurrency = ({
   showDecimals = false,
 }: FormatCurrencyProps): string => {
   if (typeof window === 'undefined') return '-';
-
   const defaultCurrency: string | undefined = currency;
 
   const locale: string = defaultCurrency === 'USD' ? 'en-US' : 'en-NG';
-  // : countries.find(item => item.abbreviation === defaultCurrency)?.locale || 'en-US';
 
   try {
-    const cleanedAmount: number =
-      typeof amount === 'string'
-        ? Number(amount.replace(/,/g, '')) / denominator
-        : Number(amount?.toString().replace(/,/g, '')) / denominator || 0; // Default to 0 if amount is null/undefined
+    const [cleanedAmount, suffix] = cleanNumberString(amount?.toString() || '0');
+    const dividedAmount = cleanedAmount/denominator;
 
-    if (isNaN(cleanedAmount)) throw new Error('Invalid amount');
+    if (isNaN(dividedAmount)) throw new Error('Invalid amount');
 
-    const formattedString: string = cleanedAmount.toLocaleString(locale, {
+    const formattedString: string = dividedAmount.toLocaleString(locale, {
       style: 'currency',
-      currency: defaultCurrency ?? '',
+      currency: defaultCurrency ?? 'NGN',
       minimumFractionDigits: showDecimals ? 2 : 0,
       maximumFractionDigits: showDecimals ? 2 : 0,
     });
@@ -36,7 +34,7 @@ export const formatToCurrency = ({
     if (formattedString.includes('NaN')) {
       throw new Error('Formatted as NaN');
     }
-    return formattedString;
+    return formattedString + suffix;
   } catch (error) {
     console.error(error);
     return '-';

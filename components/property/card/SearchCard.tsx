@@ -42,9 +42,10 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
       border="1px solid"
       borderColor="border_color.1"
       boxShadow="0 8px 16px -6px #18274B14"
+      bg="background.2"
       onClick={navigateToProperty}
     >
-      <Flex width="100%" justifyContent="flex-start" direction={{ xl: "row", base: "column" }}>
+      <Flex width="100%" justifyContent="flex-start" cursor="pointer" direction={{ xl: "row", base: "column" }}>
         <Center
           position="relative"
           width="100%"
@@ -57,7 +58,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
               <ImageSlider
                 images={data?.photos}
                 height="100%"
-                property_id={data.id}
+                property_id={selectionId}
               />
             </Center>
           ) : (
@@ -152,38 +153,34 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
             </HStack>
         </VStack>
       </Flex>
-      {
-        data?.published_by && data?.developer_image && data?.developer_website ?
-          <Flex display={{ xl: "flex", base: "none" }} padding="10px" bg="#FAFAFA" borderTop="1px solid" borderColor="border_color.1" gap="24px" alignItems="center" justifyContent="space-between">
-            <HStack gap={`4px`}>
-              <Image
-                src={data?.developer_image || '/images/expert_listing_icon.svg'}
-                alt={data?.published_by ? `${data?.published_by} name` : 'Developer image'}
-                width={40}
-                height={40}
-                style={{ borderRadius: "50%", objectFit: `cover` }}
-              />
-              <Text
-                fontWeight={`400`}
-                fontSize={`14px`}
-                lineHeight={`150%`}
-                letterSpacing={`2%`}
-                color="Grey.20"
-              >
-                {data?.published_by ? data.published_by : "Direct to Developer"}
-              </Text>
-            </HStack>
-              <HStack gap="8px">
-                <Button title="Phone Call" variant="unstyled" display="flex" alignItems="center" justifyContent="center" px="16px" border="1px solid" borderColor="Grey.14" bg="background.2" rounded="full">
-                  <Image src="/images/icons/PhoneCall.svg" alt="Phone icon" width={20} height={20} objectFit='cover' />
-                </Button>
-                <Button title="WhatsApp" variant="unstyled" display="flex" alignItems="center" justifyContent="center" px="16px" border="1px solid" borderColor="Grey.14" bg="background.2" rounded="full">
-                  <Image src="/images/icons/Whatsapp.svg" alt="WhatsApp icon" width={20} height={20} objectFit='cover' />
-                </Button>
-            </HStack>
-          </Flex> :
-          null
-      }
+      <Flex id={`search_card_${data?.id}`} display={{ xl: "flex", base: "none" }} padding="10px" bg="#FAFAFA" borderTop="1px solid" borderColor="border_color.1" gap="24px" alignItems="center" justifyContent="space-between">
+        <HStack gap={`4px`}>
+          <Image
+            src={data?.developer_image || '/images/expert_listing_icon.svg'}
+            alt={data?.published_by ? `${data?.published_by} name` : 'Developer image'}
+            width={40}
+            height={40}
+            style={{ borderRadius: "50%", objectFit: `cover` }}
+          />
+          <Text
+            fontWeight={`400`}
+            fontSize={`14px`}
+            lineHeight={`150%`}
+            letterSpacing={`2%`}
+            color="Grey.20"
+          >
+            {data?.published_by ? data.published_by : "Direct to Developer"}
+          </Text>
+        </HStack>
+          <HStack gap="8px">
+            <Button title="Phone Call" variant="unstyled" display="flex" alignItems="center" justifyContent="center" px="16px" border="1px solid" borderColor="Grey.14" bg="background.2" rounded="full">
+              <Image src="/images/icons/PhoneCall.svg" alt="Phone icon" width={20} height={20} objectFit='cover' />
+            </Button>
+            <Button title="WhatsApp" variant="unstyled" display="flex" alignItems="center" justifyContent="center" px="16px" border="1px solid" borderColor="Grey.14" bg="background.2" rounded="full">
+              <Image src="/images/icons/Whatsapp.svg" alt="WhatsApp icon" width={20} height={20} objectFit='cover' />
+            </Button>
+        </HStack>
+      </Flex>
     </Box>
   )
 };

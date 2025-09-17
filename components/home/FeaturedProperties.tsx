@@ -1,21 +1,30 @@
 import { Box, Heading, VStack } from "@chakra-ui/react";
 import { PropertyGrid } from "../property/PropertyGrid";
 import { useQuery } from "@tanstack/react-query";
-import { useContext, useMemo } from "react";
+import { useContext, useEffect, useMemo } from "react";
 import { CustomerContext } from "@/app/context";
 import { fetchListings } from "@/app/api/listings";
+import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
+import { CarouselPages, ListingsCarousel } from "./TrendingProperties";
+import { PropertyType } from "@/utils/types/property";
 
 
 
 export default function FeaturedProperties() {
     const { type: transactionType } = useContext(CustomerContext);
-    const { data, isLoading } = useQuery({
+    
+    const { data, isLoading , refetch} = useQuery({
         queryFn: () => fetchListings('', `transaction_type=${transactionType}`),
         queryKey: ['fetch_listings']
     });
     const properties = useMemo(() => data?.results?.slice(0, 6), [data]);
 
+    useEffect(() => {
+        refetch();
+    }, [transactionType]);
+
     return (
+        <>
         <Box display={{ xl: "block", base: "none" }} px="80px" py="64px" bg="#F4F4F4">
             <VStack alignItems="flex-start" gap="40px">
                 <Heading fontSize="48px" fontWeight="600" lineHeight="130%" color="Grey.2">Featured Properties</Heading>
@@ -24,5 +33,24 @@ export default function FeaturedProperties() {
                 </Box>
             </VStack>
         </Box>
+        <MobileFeaturedProperties properties={data?.results} isLoading={isLoading} />
+        </>
     )
+};
+
+
+export function MobileFeaturedProperties({ properties, isLoading }: { properties?: PropertyType[], isLoading?: boolean }) {
+    const { pages, page, translateX, moveCarousel, selectPage } = useGetScrollPages('#featured-properties-container', '#featured-properties', properties, isLoading);
+
+    return (
+        <Box bg="#FCFCFC" width="100%" padding={{ xl: "64px 80px", base: "60px 15px" }} display={{ xl: "none", base: "block" }}>
+            <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap="24px">
+                <Heading fontSize={{ xl: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">Featured Properties</Heading>
+                <VStack width="100%" alignItems="flex-start" gap="24px">
+                    <ListingsCarousel selectPage={selectPage} pages={pages} properties={properties} isLoading={isLoading} translateX={translateX} containerId="featured-properties-container" listsId="featured-properties" />
+                    <CarouselPages pages={pages} page={page} selectPage={moveCarousel} />
+                </VStack>
+            </VStack>
+        </Box>
+    );
 }

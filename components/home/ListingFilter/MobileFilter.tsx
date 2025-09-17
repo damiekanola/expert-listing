@@ -1,7 +1,7 @@
 import { CustomerContext } from "@/app/context";
 import { FilterIcon } from "@/components/assets";
-import { Box, Center, Flex, Grid, Heading, HStack, Input, Switch, Text, VStack } from "@chakra-ui/react";
-import { useContext, useRef } from "react";
+import { Box, Center, Flex, Grid, Heading, HStack, Input, List, ListItem, Switch, Text, VStack } from "@chakra-ui/react";
+import { useContext, useRef, useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import { BiSearch } from "react-icons/bi";
 import { IoCloseCircleOutline } from "react-icons/io5";
@@ -11,25 +11,19 @@ import { BedsAndBathsFilter } from "./BedsAndBaths";
 import { PropertyTypeFilterForm } from "./PropertyType";
 import { ListingTypeFilterForm } from "./ListingType";
 import { PropertyOccupationType } from "@/utils/types/property";
-import AddressAutocomplete from "./PlaceSelection";
+import { useGetAddressAutoComplete } from "./PlaceSelection";
 
 
 export default function MobileFilter({ isShowingAllFilters, displayAllFilters, hideAllFilters, inputValue, setInputValue, onPlaceSelect, removeLocation }: MobileFilterPropsWithLocation) {
-    const inputRef = useRef<HTMLInputElement>(null);
+
+    const wrapRef = useRef<HTMLDivElement>(null);
+    const { error, results, isSugOpen, handleInputChange, handleSuggestionClick,  } = useGetAddressAutoComplete({setInputValue, removeLocation, onPlaceSelect, wrapRef});
 
     return (
-        <AddressAutocomplete
-            inputValue={inputValue}
-            setInputValue={setInputValue}
-            wrapperStyling={{ width: "100%", height: "46px" }}
-            suggestionWrapperStyling={{ width: "100%", borderRadius: "0", border: "0 0 1px solid", boxShadow: "0 10px 10px rgba(0, 0, 0.05)" }}
-            inputRef={inputRef}
-            onPlaceSelect={onPlaceSelect}
-            removeLocation={removeLocation}
-        >
-            <HStack display={{ xl: "none", base: isShowingAllFilters ? "none" : "flex" }} bg="background.2" gap="8px" borderBottom="1px solid" borderColor="border_color.1" px="21px" py="13px">
+        <Box position="relative" width="100%" display={{ xl: "none", base: isShowingAllFilters ? "none" : "flex" }}>
+            <HStack bg="background.2" gap="8px" borderBottom="1px solid" borderColor="border_color.1" px="21px" py="13px">
                 <HStack flex="1" gap="0" px="4px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
-                    <Input ref={inputRef} flex="1" placeholder="Location" value={inputValue} fontSize="16px" px="16px" color="#1E1E1E" bg="transparent" border="none" outline="0" _focus={{ outline: "0" }} />
+                    <Input variant="unstyled" flex="1" placeholder="Location" value={inputValue} onChange={handleInputChange} fontSize="16px" px="16px" color="#1E1E1E" bg="transparent" border="none" outline="0" _focus={{ outline: "0" }} />
                     {
                         inputValue ?
                             <Center onClick={removeLocation} role="button" width="24px" height="24px" mr="12px" color="#343330">
@@ -53,12 +47,68 @@ export default function MobileFilter({ isShowingAllFilters, displayAllFilters, h
                     <FilterIcon boxSize={"18px"} />
                 </Center>
             </HStack>
-        </AddressAutocomplete>
+            <List
+                position="absolute"
+                top="calc(100% + 10px)"
+                left="0"
+                width="100%"
+                maxHeight="400px"
+                overflowX="hidden"
+                overflowY="auto"
+                bg="background.2"
+                shadow="lg"
+                display={error ? "none" : "block"}
+                pointerEvents={isSugOpen ? 'initial' : 'none'}
+                opacity={isSugOpen ? 1 : 0}
+                transform={`translateY(${isSugOpen ? '0px' : '10px'})`}
+                transition="0.3s ease-in-out"
+                zIndex={1}
+                boxShadow="0 10px 16px rgba(0, 0, 0, 0.08)"
+                borderBottom="1px solid"
+                borderColor="border_color.1"
+            >
+                {results.map(place => (
+                    <ListItem
+                        key={place.place_id}
+                        py="8px"
+                        px="24px"
+                        minH="48px"
+                        display="flex"
+                        alignItems="center"
+                        borderTop="1px solid"
+                        borderColor="border_color.1"
+                        _first={{ borderTop: "0" }}
+                        _hover={{bg: 'background.1'}}
+                        color="Grey.2"
+                        cursor="pointer"
+                        onClick={() => handleSuggestionClick(place)}
+                    >
+                        <Text fontSize="13px" fontWeight="500">{place.description}</Text>
+                    </ListItem>
+                ))}
+            </List>
+        </Box>
     );
 };
 
 export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, propertyType, listingType, selectPrice, selectBathrooms, selectBedrooms, selectPropertyTypes, selectListingType, hideAllFilters }: MobileAllFilterProps) {
     const { type: transactionType , changeCustomerType} = useContext(CustomerContext);
+    const [allReset, setAllReset] = useState({ price: false, bathsAndBeds: false, propertyType: false, listingType: false });
+    const [allSubmit, setAllSubmit] = useState({ price: false, bathsAndBeds: false, propertyType: false, listingType: false });
+
+    const startReset = () => {
+        setAllReset({ price: true, bathsAndBeds: true, propertyType: true, listingType: true });
+    };
+    const stopResetByFieldName = (field: string) => {
+        return () => setAllReset((prev) => ({ ...prev, [field]: false }));
+    };
+    const startSubmitting = () => {
+        setAllSubmit({ price: true, bathsAndBeds: true, propertyType: true, listingType: true });
+        closeFilters()
+    };
+    const stopSubmitting = (field: string) => {
+        return () => setAllSubmit((prev) => ({ ...prev, [field]: false }));
+    }
 
     const resetFilters = () => {
         selectPrice(0, 0);
@@ -66,20 +116,19 @@ export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, pr
         selectBedrooms();
         selectPropertyTypes([]);
         selectListingType([]);
-        hideAllFilters();
+        startReset();
     };
 
-    const allFormSubmission = useRef<{[field: string]: () => void}>({});
-    const handleSubmit = () => {
-        for (const submit of Object.values(allFormSubmission.current)) submit();
+    const closeFilters = () => {
         hideAllFilters();
-    };
+        startReset();
+    }
 
     return (
-        <VStack display={{ xl: "none", base: isShowingAllFilters ? "flex" : "none" }} zIndex={100} position="fixed" top="0" left="0" width="100%" height="100dvh" overflowY="auto" bg="background.2">
+        <VStack display={{ xl: "none", base: isShowingAllFilters ? "flex" : "none" }} zIndex={isShowingAllFilters ? 3 : 0} position="fixed" top="0" left="0" width="100%" height="100dvh" overflowY="auto" bg="background.2">
             <Grid width="100%" height="74px" px="24px" py="16px" borderBottom="1px solid" borderColor="border_color.1" gridTemplateColumns="1fr auto 1fr" bg="background.2">
                 <Flex justify="flex-start" align="center">
-                    <Center onClick={hideAllFilters} role="button" width="42px" height="42px" rounded="full" color="Grey.2" border="1px solid" borderColor="border_color.1" dropShadow="2px 3px 12px rgba(0, 0, 0, 0.08)">
+                    <Center onClick={closeFilters} role="button" width="42px" height="42px" rounded="full" color="Grey.2" border="1px solid" borderColor="border_color.1" dropShadow="2px 3px 12px rgba(0, 0, 0, 0.08)">
                         <AiOutlineClose size={12} />
                     </Center>
                 </Flex>
@@ -121,13 +170,13 @@ export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, pr
                     <Text fontSize="16px" fontWeight="500" color="#A1A1AA" lineHeight="140%">Show commercial propertyies only</Text>
                     <Switch size="md" />
                 </HStack>
-                <PriceFiltersForm isMobileFilter price={price} selectPrice={selectPrice} />
-                <BedsAndBathsFilter isMobileFilter bathrooms={bathrooms} beds={bedrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} />
-                <PropertyTypeFilterForm isMobileFilter value={propertyType} selectPropertyTypes={selectPropertyTypes} />
-                <ListingTypeFilterForm isMobileFilter value={listingType} selectListingType={selectListingType} />
+                <PriceFiltersForm isMobileFilter isResetting={allReset.price} stopReset={stopResetByFieldName('price')} price={price} selectPrice={selectPrice} isSubmitting={allSubmit.price} stopSubmitting={stopSubmitting('price')} />
+                <BedsAndBathsFilter isMobileFilter isResetting={allReset.bathsAndBeds} stopReset={stopResetByFieldName('bathsAndBeds')} bathrooms={bathrooms} beds={bedrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isSubmitting={allSubmit.bathsAndBeds} stopSubmitting={stopSubmitting('bathsAndBeds')} />
+                <PropertyTypeFilterForm isMobileFilter isResetting={allReset.propertyType} stopReset={stopResetByFieldName('propertyType')} value={propertyType} selectPropertyTypes={selectPropertyTypes} isSubmitting={allSubmit.propertyType} stopSubmitting={stopSubmitting('propertyType')} />
+                <ListingTypeFilterForm isMobileFilter isResetting={allReset.listingType} stopReset={stopResetByFieldName('listingType')} value={listingType} selectListingType={selectListingType} isSubmitting={allSubmit.listingType} stopSubmitting={stopSubmitting('listingType')} />
             </VStack>
             <HStack position="sticky" bottom="0" left="0" width="100%" p="24px 20px" bg="background.2" borderTop="1px solid" borderColor="border_color.1">
-                <Center role="button" onClick={handleSubmit} width="100%" height="50px" border="1px solid" borderColor="Green.2" bg="Green.2" color="White" px="24px" rounded="full">
+                <Center role="button" onClick={startSubmitting} width="100%" height="50px" border="1px solid" borderColor="Green.2" bg="Green.2" color="White" px="24px" rounded="full">
                     <Text fontSize="16px" fontWeight="600">See 1,200 Homes</Text>
                 </Center>
             </HStack>

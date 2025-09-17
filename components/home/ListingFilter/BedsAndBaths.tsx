@@ -45,26 +45,53 @@ type BedsAndBathFilterProps = {
     selectBedrooms: (min?: number, max?: number) => void; 
     selectBathrooms: (min?: number, max?: number) => void;
     setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
-    setHandleSubmit?: (key: string, callback: () => void) => void;
     isMobileFilter?: boolean;
+    isResetting?: boolean;
+    startReset?: () => void;
+    stopReset?: () => void;
+    isSubmitting?: boolean;
+    startSubmitting?: () => void;
+    stopSubmitting?: () => void;
+    isSearchFilter?: boolean;
 };
 
-export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectBedrooms }: BedsAndBathFilterProps) {
-    const handleClose = () => {};
-    const [handlePopoverClose, setHandlePopoverClose] = useState(() => handleClose);
+export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectBedrooms, isSearchFilter }: BedsAndBathFilterProps) {
+    const [isResetting, setIsResetting] = useState(false);
+    
+    const startReset = () => {
+        setIsResetting(true);
+    };
+    const stopReset = () => {
+        setIsResetting(false);
+    }
 
     return (
         <FilterInput
-            handleOpen={handlePopoverClose}
+            handleOpen={startReset}
             Trigger={
-                <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
-                    <Stack width="100%" height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text>
-                        <Button variant="unstyled" display="flex" width="100%" height="24px" alignItems="center" justifyContent="center" gap={`8px`}>
+                <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        {!isSearchFilter ? <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text> : null}
+                        <Button 
+                            variant="unstyled" 
+                            display="flex" 
+                            width="100%" 
+                            alignItems="center" 
+                            justifyContent="center" 
+
+                            bg={isSearchFilter ? "background.2" : "transparent"}
+                            height={isSearchFilter ? "50px" : "24px"} 
+                            rounded={isSearchFilter ? "8px" : "none"} 
+                            border={isSearchFilter ? "1px solid" : "none"} 
+                            borderColor={isSearchFilter ? "border_color.1" : "transparent"}
+
+                            gap={isSearchFilter ? "4px" : `8px`}
+                            px={isSearchFilter ? "12px" : "0"}
+                        >
                             <BedsIcon boxSize={`24px`} baseColor="text.2" />
                             <Box position="relative" flex="1">
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text width="100%" isTruncated fontWeight="400" fontSize="19px" textAlign="left">
+                                    <Text width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : "19px"} textAlign="left">
                                         {
                                             beds ? 
                                                 getFilterText(beds, 'Bed') : 
@@ -85,12 +112,12 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
                 </Box>
             }
         >
-            <BedsAndBathsFilter beds={beds} bathrooms={bathrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} setHandlePopoverClose={setHandlePopoverClose} />
+            <BedsAndBathsFilter beds={beds} bathrooms={bathrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isResetting={isResetting} stopReset={stopReset} />
         </FilterInput>
     )
 };
 
-export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, setHandlePopoverClose, setHandleSubmit, isMobileFilter }: BedsAndBathFilterProps) {
+export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, isMobileFilter, isResetting, stopReset, isSubmitting, stopSubmitting }: BedsAndBathFilterProps) {
     const [initialBedValues, setInitialBedValues] = useState<Filter>({ min: 0, max: 0 })
     const [initialBathValues, setInitialBathValues] = useState<Filter>({ min: 0, max: 0 });
 
@@ -123,16 +150,19 @@ export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bath
         setInitialBedValues(beds);
         setInitialBathValues(bathrooms);
     };
-
     useEffect(() => {
-        if(setHandlePopoverClose) setHandlePopoverClose(reset);
-    }, [setHandlePopoverClose]);
-    useEffect(() => {
-        if (setHandleSubmit) setHandleSubmit('bad_and_bath', () => {
+        if (isSubmitting && stopSubmitting) {
             selectBathrooms(initialBathValues.min, initialBathValues.max);
             selectBedrooms(initialBedValues.min, initialBedValues.max);
-        })
-    }, [setHandleSubmit, initialBedValues, initialBathValues])
+            stopSubmitting();
+        }
+    }, [isSubmitting, stopSubmitting, selectBathrooms, selectBedrooms, initialBedValues, initialBathValues]);
+    useEffect(() => {
+        if (isResetting && stopReset) {
+            reset();
+            stopReset();
+        }
+    }, [isResetting, beds, bathrooms, stopReset, reset]);
 
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
