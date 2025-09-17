@@ -4,9 +4,9 @@ import { PropertyType } from '@/utils/types/property';
 import {Center, Text, VStack} from '@chakra-ui/react';
 import {AdvancedMarker} from '@vis.gl/react-google-maps';
 
-const CustomMarker = ({longitude, latitude, photos, price}: PropertyType) => {
+const CustomMarker = ({property, onMouseEnter, onMouseLeave}: { property: PropertyType, onMouseEnter: () => void; onMouseLeave: () => void }) => {
   return (
-    <AdvancedMarker position={{lng: longitude, lat: latitude}}>
+    <AdvancedMarker onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} position={{lng: property.longitude, lat: property.latitude}}>
         <VStack 
           gap="0"
           _after={{
@@ -30,7 +30,7 @@ const CustomMarker = ({longitude, latitude, photos, price}: PropertyType) => {
             fontSize="13px"
             color="White"
           >
-            <Text>{photos?.length > 1 ? `${photos?.length > 1 ? photos.length : '3'} unit${photos?.length > 1 ? 's' : ''}` : shortenPrice(Number(price))}</Text>
+            <Text>{!property?.single_unit ? `${Number(property?.units?.length)} unit${Number(property?.units?.length) > 1 ? 's' : ''}` : shortenPrice(Number(property.price))}</Text>
           </Center>
         </VStack>
     </AdvancedMarker>
