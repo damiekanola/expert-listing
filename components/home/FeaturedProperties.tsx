@@ -25,7 +25,7 @@ export default function FeaturedProperties() {
 
     return (
         <>
-        <Box display={{ xl: "block", base: "none" }} px="80px" py="64px" bg="#F4F4F4">
+        <Box display={{ md: "block", base: "none" }} px={{ xl: "80px", lg: "40px", base: "24px" }} pt={{ lg: "64px", base: "32px" }} pb={{ lg: "64px", base: "54px" }} bg="#F4F4F4">
             <VStack alignItems="flex-start" gap="40px">
                 <Heading fontSize="48px" fontWeight="600" lineHeight="130%" color="Grey.2">Featured Properties</Heading>
                 <Box width="100%">
@@ -43,7 +43,7 @@ export function MobileFeaturedProperties({ properties, isLoading }: { properties
     const { pages, page, translateX, moveCarousel, selectPage } = useGetScrollPages('#featured-properties-container', '#featured-properties', properties, isLoading);
 
     return (
-        <Box bg="#FCFCFC" width="100%" padding={{ xl: "64px 80px", base: "60px 15px" }} display={{ xl: "none", base: "block" }}>
+        <Box bg="#FCFCFC" width="100%" padding={{ xl: "64px 80px", base: "60px 15px" }} display={{ md: "none", base: "block" }}>
             <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap="24px">
                 <Heading fontSize={{ xl: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">Featured Properties</Heading>
                 <VStack width="100%" alignItems="flex-start" gap="24px">
