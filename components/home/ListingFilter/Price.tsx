@@ -23,23 +23,47 @@ const ABS_MAX_PRICE = 999_999_999_999;
 const MIN_RANGE_VALUE = 50_000_000;
 const MAX_RANGE_VALUE = 500_000_000;
 
-export default function Price({ price = { min: 0, max: 0 }, selectPrice }: { price: { min: number; max: number }, selectPrice: (min: number, max: number) => void; }) {
-    const handleClose = () => {};
-    const [handlePopoverClose, setHandlePopoverClose] = useState(() => handleClose);
+export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearchFilter }: { price: { min: number; max: number }, isSearchFilter?: boolean; selectPrice: (min: number, max: number) => void; }) {
+    const [isResetting, setIsResetting] = useState(false);
+
+    const startReset = () => {
+        setIsResetting(true);
+    };
+    const stopReset = () => {
+        setIsResetting(false);
+    }
 
     return (
         <FilterInput
             placement="bottom-start"
-            handleOpen={handlePopoverClose}
+            handleOpen={startReset}
             Trigger={
-                <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
-                    <Stack width="100%" height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Price</Text>
-                        <Button variant="unstyled" display="flex" width="100%" height="24px" alignItems="center" justifyContent="center" gap={`8px`}>
+                <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%"  height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        {!isSearchFilter ? <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Price</Text> : null}
+                        <Button 
+                            variant="unstyled" 
+                            display="flex" 
+                            width="100%" 
+                            alignItems="center" 
+                            justifyContent="center" 
+
+                            bg={isSearchFilter ? "background.2" : "transparent"}
+                            height={isSearchFilter ? "50px" : "24px"} 
+                            rounded={isSearchFilter ? "8px" : "none"} 
+                            border={isSearchFilter ? "1px solid" : "none"} 
+                            borderColor={isSearchFilter ? "border_color.1" : "transparent"}
+
+                            gap={isSearchFilter ? "4px" : `8px`}
+                            px={isSearchFilter ? "12px" : "0"}
+                        >
                             <PriceIcon boxSize="24px" color="text.2" />
-                            <Box position="relative" flex="1">
+                            <Box 
+                                position="relative" 
+                                flex="1"
+                            >
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text position="absolute" display="block" width="100%" isTruncated fontWeight="400" fontSize="19px" textAlign="left">
+                                    <Text position="absolute" display="block" width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : "19px"} textAlign="left">
                                         {price.min && !price.max && price.max <= ABS_MAX_PRICE ? `Above ${shortenPrice(price.min)}` : ''}
                                         {price.max && price.max <= ABS_MAX_PRICE && !price.min ? `Below ${shortenPrice(price.max)}` : ''}
                                         {price.max && price.max <= ABS_MAX_PRICE && price.min ? `${shortenPrice(price.min)} - ${shortenPrice(price.max)}` : ''}
@@ -53,7 +77,7 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice }: { pri
                 </Box>
             }
         >
-            <PriceFiltersForm price={price} selectPrice={selectPrice} setHandlePopoverClose={setHandlePopoverClose} />
+            <PriceFiltersForm price={price} selectPrice={selectPrice} isResetting={isResetting} stopReset={stopReset} />
         </FilterInput>
     )
 };
@@ -61,12 +85,16 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice }: { pri
 type PriceFiltersFormProps = { 
     price: { min: number; max: number; }; 
     selectPrice: (min: number, max: number) => void; 
-    setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
-    setSubmitFunction?: (field: string, callback: () => void) => void;
+    isSubmitting?: boolean;
+    stopSubmitting?: () => void;
+    startSubmitting?: () => void;
     isMobileFilter?: boolean;
+    isResetting?: boolean;
+    stopReset?: () => void;
+    startReset?: () => void;
 };
 
-export function PriceFiltersForm({ price, selectPrice, setHandlePopoverClose, isMobileFilter, setSubmitFunction }: PriceFiltersFormProps) {
+export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetting, stopReset, isSubmitting, stopSubmitting }: PriceFiltersFormProps) {
     const [paymentType, setPaymentType] = useState("list-price");
 
     const [initialValue, setInitialValue] = useState({ min: 0, max: 0 });
@@ -83,12 +111,20 @@ export function PriceFiltersForm({ price, selectPrice, setHandlePopoverClose, is
     const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
         if (!event.target) return;
         
-        const numberValue = !isNaN(parseFloat(event.target.value)) ? parseFloat(event.target.value.replace(/[^0-9.]/g, '')) : 0;
+        const numberValue = !isNaN(parseFloat(event.target.value.replace(/[^0-9.]/g, ''))) ? 
+            parseFloat(event.target.value.replace(/[^0-9.]/g, '')) : 
+            0;
+        console.log(numberValue);
         setInitialValue((prev) => ({ ...prev, [event.target.name]: Math.abs(numberValue) }));
     };
     const handleBlur: React.FocusEventHandler<HTMLInputElement> = (event) => {
         if (!event.target) return;
-        choosePrice(Number(event.target.value), event.target.name);
+        
+        const numberValue = !isNaN(parseFloat(event.target.value.replace(/[^0-9.]/g, ''))) ? 
+            parseFloat(event.target.value.replace(/[^0-9.]/g, '')) : 
+            0;
+        
+        choosePrice(numberValue, event.target.name);
     };
     const handleRangeChange = ([minValue, maxValue]: number[]) => {
         setFinalValue({ min: minValue, max: maxValue });
@@ -107,14 +143,18 @@ export function PriceFiltersForm({ price, selectPrice, setHandlePopoverClose, is
     }, [finalValue]);
 
     useEffect(() => {
-        if (setHandlePopoverClose) setHandlePopoverClose(revert);
-    }, [setHandlePopoverClose]);
+        if (isResetting && stopReset) {
+            revert();
+            stopReset();
+        };
+    }, [isResetting, price, revert, stopReset]);
 
     useEffect(() => {
-        if (setSubmitFunction) setSubmitFunction('price', () => {
+        if (isSubmitting && stopSubmitting) {
             selectPrice(finalValue.min, finalValue.max);
-        });
-    }, [finalValue]);
+            stopSubmitting();
+        }
+    }, [finalValue, isSubmitting, stopSubmitting, selectPrice]);
     
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
@@ -225,7 +265,21 @@ export function PriceFiltersForm({ price, selectPrice, setHandlePopoverClose, is
                 {
                     !isMobileFilter ?
                         <Box width="100%" padding="16px 12px">
-                            <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="White" rounded="full">
+                            <PopoverCloseButton 
+                                variant="unstyled" 
+                                type="submit" 
+                                position="relative" 
+                                left="0" 
+                                top="0"
+                                width="100%" 
+                                height="46px" 
+                                display="flex" 
+                                alignItems="center" 
+                                justifyContent="center" 
+                                bg="Green.2" 
+                                color="White" 
+                                rounded="full"
+                            >
                                 <Text fontSize="16px" fontWeight="500">Apply Filter</Text>
                             </PopoverCloseButton>
                         </Box> :

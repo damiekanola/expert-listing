@@ -47,7 +47,7 @@ const ITEMS = [
         textColor: "#04261E",
         Component: ThirdAnimatedImage,
     }
-]
+];
 
 export default function WhyExpertListing() {
 

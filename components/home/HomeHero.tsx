@@ -24,10 +24,9 @@ export default function HomeHero() {
             maxWidth="1360px"
             mx="auto"
             color="White"
-            zIndex={`1`}
             p={{base: `84px 24px 0`, xl: `160px 80px 0`}}
           >
-            <VStack gap={{ xl: "40px", base: "16px" }} position={`relative`} zIndex={`1`} textAlign={`center`}>
+            <VStack gap={{ xl: "40px", base: "16px" }} textAlign={`center`}>
               <Stack gap={{ xl: `24px`, base: "16px" }}>
                 <Heading
                   lineHeight="120%"

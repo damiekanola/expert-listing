@@ -1,18 +1,17 @@
 
 import { useContext, useRef, useState } from "react";
 
-import { Button, HStack, Input } from "@chakra-ui/react";
+import { Box, Button, HStack, Input, List, ListItem, Text } from "@chakra-ui/react";
 import { BiSearch } from "react-icons/bi";
 import { CustomerContext } from "@/app/context";
 import { useRouter } from "next/navigation";
-import AddressAutocomplete from "./ListingFilter/PlaceSelection";
+import { useGetAddressAutoComplete } from "./ListingFilter/PlaceSelection";
 
 
 
 export function HomeMobileFilter() {
     const router = useRouter();
     const { type: transactionType } = useContext(CustomerContext);
-    const inputRef = useRef<HTMLInputElement>(null);
     const [location, setLocation] = useState("");
     const [coordinates, setCoordinates] = useState<{lat: number; lng: number}|null>(null);
 
@@ -24,7 +23,7 @@ export function HomeMobileFilter() {
     const removeLocation = () => {
         setLocation('');
         setCoordinates(null);
-    }
+    };
 
     const selectPlace = async (place: {place_id: string; description: string}) => {
       if (!place.place_id) return;
@@ -54,20 +53,16 @@ export function HomeMobileFilter() {
       }
     };
 
+    const wrapRef = useRef<HTMLDivElement>(null);
+    const { error, results, isSugOpen, handleInputChange, handleSuggestionClick,  } = useGetAddressAutoComplete({setInputValue: setLocation, removeLocation, onPlaceSelect: selectPlace, wrapRef});
+
     return (
-        <AddressAutocomplete
-            inputValue={location}
-            setInputValue={setLocation}
-            wrapperStyling={{ width: "100%", height: "46px" }}
-            suggestionWrapperStyling={{ width: "100%" }}
-            inputRef={inputRef}
-            onPlaceSelect={selectPlace}
-            removeLocation={removeLocation}
-        >
+        <Box width="100%" position="relative">
             <HStack as="form" onSubmit={handleSubmit} w="full" h="46px" rounded="full" bg="background.2" px="8px">
                 <Input 
-                    ref={inputRef}
                     value={location} 
+                    onChange={handleInputChange}
+                    variant="unstyled"
                     flex="1" 
                     px="8px" 
                     fontSize="13px" 
@@ -82,6 +77,48 @@ export function HomeMobileFilter() {
                     <BiSearch size={12} />
                 </Button>
             </HStack>
-        </AddressAutocomplete>
+
+            <List
+                position="absolute"
+                top="calc(100% + 10px)"
+                left="0"
+                width="100%"
+                overflowY="auto"
+                bg="background.2"
+                shadow="lg"
+                display={error ? "none" : "block"}
+                pointerEvents={isSugOpen ? 'initial' : 'none'}
+                opacity={isSugOpen ? 1 : 0}
+                transform={`translateY(${isSugOpen ? '0px' : '10px'})`}
+                transition="0.3s ease-in-out"
+                zIndex={1}
+                boxShadow="md"
+                borderRadius="16px"
+                borderWidth="0.5px"
+                borderColor="border_color.1"
+                overflow="hidden"
+                mt={1}
+            >
+                {results.map(place => (
+                    <ListItem
+                        key={place.place_id}
+                        py="8px"
+                        px="24px"
+                        minH="48px"
+                        display="flex"
+                        alignItems="center"
+                        borderTop="1px solid"
+                        borderColor="border_color.1"
+                        _first={{ borderTop: "0" }}
+                        _hover={{bg: 'background.1'}}
+                        color="Grey.2"
+                        cursor="pointer"
+                        onClick={() => handleSuggestionClick(place)}
+                    >
+                        <Text fontSize="13px" fontWeight="500">{place.description}</Text>
+                    </ListItem>
+                ))}
+            </List>
+        </Box>
     )
 }

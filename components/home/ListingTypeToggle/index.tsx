@@ -17,7 +17,7 @@ const TRANSACTION_TYPES = [
   },
   {
     title: "Commercial",
-    value: "shortlet"
+    value: "commercial"
   }
 ];
 
@@ -69,6 +69,7 @@ export const ListingTypeToggle = () => {
           height="40px"
           rounded="full"
           bg="White"
+          zIndex={0}
           animate={{ width: activeBlockWidths[activeIndex], x: activeBlockWidths.slice(0, activeIndex).reduce((a, b) => a + b, 0), opacity: 1 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
           initial={{ opacity: 0 }}
@@ -77,8 +78,8 @@ export const ListingTypeToggle = () => {
 
         {
           TRANSACTION_TYPES.map(({ title, value }, index) => (
-            <Center key={title} className="transaction_type_selector_btn" role="button" h="40px" minWidth="100px" px="36px" flex={`1`} onClick={() => selectTransactionType(value, index)}>
-              <Text position={`relative`} zIndex={`1`} fontSize="16px" fontWeight="600" lineHeight="150%" color="#0B1933">
+            <Center key={title} display={{ xl: "flex", base: value === "commercial" ? "none" : "flex" }} className="transaction_type_selector_btn" role="button" h="40px" minWidth="100px" px="36px" flex={`1`} onClick={() => selectTransactionType(value, index)}>
+              <Text position="relative" zIndex={0} fontSize="16px" fontWeight="600" lineHeight="150%" color="#0B1933">
                 {title}
               </Text>
             </Center>

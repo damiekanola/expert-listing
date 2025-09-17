@@ -28,38 +28,65 @@ const FILTERS = [
 type ListingTypeFilterProps = {
     value: string[];
     selectListingType: (value: string[]) => void;
-    setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
-    setHandleSubmit?: (key: string, callback: () => void) => void;
+    isResetting?: boolean;
+    stopReset?: () => void;
+    startReset?: () => void;
+    isSubmitting?: boolean;
+    startSubmitting?: () => void;
+    stopSubmitting?: () => void;
     isMobileFilter?: boolean;
+    isSearchFilter?: boolean;
+    isDisabled?: boolean;
 };
 
 const MotionBox = motion.create(Box);
 
-export default function ListingTypeFilter({ value, selectListingType }: ListingTypeFilterProps) {
+export default function ListingTypeFilter({ value, selectListingType, isSearchFilter, isDisabled = true }: ListingTypeFilterProps) {
+    const [isResetting, setIsResetting] = useState(false);
+
     const listingDetail =  FILTERS
         .filter((filter) => filter.value && value.includes(filter.value))
         .map(({ title }) =>  title)
         .join(", ") || 
             "All";
 
-    const handleClose = () => {};
-    const [handlePopoverClose, setHandlePopoverClose] = useState(() => handleClose);
+    const startReset = () => {
+        setIsResetting(true);
+    };
+    const stopReset = () => {
+        setIsResetting(false);
+    }
 
     return (
         <FilterInput
-            isDisabled
-            handleOpen={handlePopoverClose}
+            isDisabled={isDisabled}
+            handleOpen={startReset}
             Trigger={
-                <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center">
-                    <Stack width="100%" height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Listing Type</Text>
-                        <Button variant="unstyled" bg="transparent" display="flex" width="100%" height="24px" alignItems="center" justifyContent="center" gap={`8px`}>
+                <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        {!isSearchFilter ? <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Listing Type</Text> : null}
+                        <Button 
+                            variant="unstyled" 
+                            display="flex" 
+                            width="100%" 
+                            alignItems="center" 
+                            justifyContent="center" 
+
+                            bg={isSearchFilter ? "background.2" : "transparent"}
+                            height={isSearchFilter ? "50px" : "24px"} 
+                            rounded={isSearchFilter ? "8px" : "none"} 
+                            border={isSearchFilter ? "1px solid" : "none"} 
+                            borderColor={isSearchFilter ? "border_color.1" : "transparent"}
+
+                            gap={isSearchFilter ? "4px" : `8px`}
+                            px={isSearchFilter ? "12px" : "0"}
+                        >
                             <Center width="24px" color="text.2">
                                 <PiBuilding size={24} width="24px" />
                             </Center>
                             <Box position="relative" flex="1">
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text width="100%" isTruncated fontWeight="400" fontSize="19px" textAlign="left">
+                                    <Text width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : "19px"} textAlign="left">
                                         {listingDetail}
                                     </Text>
                                 </Box>
@@ -70,12 +97,12 @@ export default function ListingTypeFilter({ value, selectListingType }: ListingT
                 </Box>
             }
         >
-            <ListingTypeFilterForm value={value} selectListingType={selectListingType} setHandlePopoverClose={setHandlePopoverClose} />
+            <ListingTypeFilterForm value={value} selectListingType={selectListingType} isResetting={isResetting} stopReset={stopReset} />
         </FilterInput>
     )
 };
 
-export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType, setHandlePopoverClose, setHandleSubmit }: ListingTypeFilterProps) {
+export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType, isResetting, stopReset, isSubmitting, stopSubmitting }: ListingTypeFilterProps) {
     const containerRef = useRef<HTMLUListElement>(null);
     const [initialValues, setInitialValues] = useState<string[]>([]);
     const [isShowingOptions, setIsShowingOptions] = useState(false);
@@ -100,11 +127,17 @@ export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType
     };
 
     useEffect(() => {
-        if (setHandlePopoverClose) setHandlePopoverClose(revert);
-    }, []);
+        if (isResetting && stopReset) {
+            revert();
+            stopReset();
+        }
+    }, [isResetting, value, stopReset, revert]);
     useEffect(() => {
-        if (setHandleSubmit) setHandleSubmit('listing_type', () => selectListingType(initialValues));
-    }, [setHandleSubmit, initialValues])
+        if (isSubmitting && stopSubmitting) {
+            selectListingType(initialValues);
+            stopSubmitting();
+        };
+    }, [isSubmitting, stopSubmitting, selectListingType, initialValues]);
 
     return (
         <MotionBox layout as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>

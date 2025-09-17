@@ -21,7 +21,6 @@ interface AddressAutocompleteProps {
     wrapperStyling?: ChakraProps;
     suggestionWrapperStyling?: ChakraProps;
     suggestionStyling?: ChakraProps;
-    inputRef?: React.RefObject<HTMLInputElement>;
 }
 
 const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
@@ -34,73 +33,11 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
     wrapperStyling = {},
     suggestionWrapperStyling = {},
     suggestionStyling = {},
-    inputRef
 }) => {
-    const [error, setError] = useState("");
-    const [results, setResults] = useState<PlacePrediction[]>([]);
-    const [isSugOpen, setIsSugOpen] = useState(false);
-    const placesLibrary = useMapsLibrary('places');
-    const [autocompleteService, setAutocompleteService] = useState<google.maps.places.AutocompleteSuggestion | null>(null);
-
-    useEffect(() => {
-        if (placesLibrary) {
-            setAutocompleteService(new placesLibrary.AutocompleteSuggestion());
-        }
-    }, [placesLibrary]);
-
-    const fetchSuggestions = useCallback(
-        async (input: string) => {
-            if (!autocompleteService || input.length < 3) {
-                setResults([]);
-                setIsSugOpen(false);
-                return;
-            }
-            try {
-                const {AutocompleteSuggestion} = await (window as any).google.maps.importLibrary('places');
-                const request: google.maps.places.AutocompletionRequest = {input};
-
-                const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
-                const transformedResults: PlacePrediction[] = suggestions.map((suggestion: any) => ({
-                    place_id: suggestion.placePrediction.placeId,
-                    description: suggestion.placePrediction.text.text,
-                }));
-
-                setResults(transformedResults);
-                setIsSugOpen(true);
-            } catch (error) {
-                setError((error as Error).message);
-                setResults([]);
-                setIsSugOpen(false);
-            }
-        },
-        [autocompleteService]
-    );
-
-    const handleInputChange: React.ChangeEventHandler<HTMLInputElement> & ((event: Event) => void) = (event) => {
-        const value = (event?.target as HTMLInputElement)?.value || '';
-        setInputValue(value)
-        fetchSuggestions(value);
-        if (!value) removeLocation();
-    };
-
-    const handleSuggestionClick = (place: PlacePrediction) => {
-        setInputValue(place.description);
-        setResults([]);
-        setIsSugOpen(false);
-        onPlaceSelect(place);
-    };
 
     const wrapRef = useRef<HTMLDivElement>(null);
 
-    useOutsideClick({
-        ref: wrapRef,
-        handler: () => setIsSugOpen(false),
-    });
-
-    useEffect(() => {
-        if (!inputRef?.current) return;
-        inputRef.current.addEventListener('change', handleInputChange);
-    }, [inputRef])
+    const { error, results, isSugOpen, handleInputChange, handleSuggestionClick,  } = useGetAddressAutoComplete({setInputValue, removeLocation, onPlaceSelect, wrapRef});
 
     return (
         <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center" {...wrapperStyling}>
@@ -150,7 +87,7 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
                 opacity={isSugOpen ? 1 : 0}
                 transform={`translateY(${isSugOpen ? '0px' : '10px'})`}
                 transition="0.3s ease-in-out"
-                zIndex={2}
+                zIndex={1}
                 boxShadow="md"
                 borderRadius="16px"
                 borderWidth="0.5px"
@@ -185,3 +122,78 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
 };
 
 export default AddressAutocomplete;
+
+export function useGetAddressAutoComplete({
+    setInputValue,
+    removeLocation,
+    onPlaceSelect,
+    wrapRef
+}: { setInputValue: React.Dispatch<string>; removeLocation: () => void; onPlaceSelect: (place: PlacePrediction) => void; wrapRef: React.RefObject<HTMLDivElement> }) {
+
+    const [error, setError] = useState("");
+    const [results, setResults] = useState<PlacePrediction[]>([]);
+    const [isSugOpen, setIsSugOpen] = useState(false);
+    const placesLibrary = useMapsLibrary('places');
+    const [autocompleteService, setAutocompleteService] = useState<google.maps.places.AutocompleteSuggestion | null>(null);
+
+    useEffect(() => {
+        if (placesLibrary) {
+            setAutocompleteService(new placesLibrary.AutocompleteSuggestion());
+        }
+    }, [placesLibrary]);
+
+    const fetchSuggestions = useCallback(
+        async (input: string) => {
+            if (!autocompleteService || input.length < 3) {
+                setResults([]);
+                setIsSugOpen(false);
+                return;
+            }
+            try {
+                const {AutocompleteSuggestion} = await (window as any).google.maps.importLibrary('places');
+                const request: google.maps.places.AutocompletionRequest = {input};
+
+                const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
+                const transformedResults: PlacePrediction[] = suggestions.map((suggestion: any) => ({
+                    place_id: suggestion.placePrediction.placeId,
+                    description: suggestion.placePrediction.text.text,
+                }));
+
+                setResults(transformedResults);
+                setIsSugOpen(true);
+            } catch (error) {
+                setError((error as Error).message);
+                setResults([]);
+                setIsSugOpen(false);
+            }
+        },
+        [autocompleteService]
+    );
+
+    const handleSuggestionClick = (place: PlacePrediction) => {
+        setInputValue(place.description);
+        setResults([]);
+        setIsSugOpen(false);
+        onPlaceSelect(place);
+    };
+
+    const handleInputChange: React.ChangeEventHandler<HTMLInputElement> & ((event: Event) => void) = (event) => {
+        const value = (event?.target as HTMLInputElement)?.value || '';
+        setInputValue(value)
+        fetchSuggestions(value);
+        if (!value) removeLocation();
+    };
+
+    useOutsideClick({
+        ref: wrapRef,
+        handler: () => setIsSugOpen(false),
+    });
+    
+    return {
+        error,
+        results,
+        isSugOpen,
+        handleInputChange,
+        handleSuggestionClick
+    }
+}
