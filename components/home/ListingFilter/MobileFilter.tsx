@@ -20,7 +20,7 @@ export default function MobileFilter({ isShowingAllFilters, displayAllFilters, h
     const { error, results, isSugOpen, handleInputChange, handleSuggestionClick,  } = useGetAddressAutoComplete({setInputValue, removeLocation, onPlaceSelect, wrapRef});
 
     return (
-        <Box position="relative" width="100%" display={{ xl: "none", base: isShowingAllFilters ? "none" : "flex" }}>
+        <Box position="relative" width="100%" display={{ md: "none", base: isShowingAllFilters ? "none" : "flex" }}>
             <HStack bg="background.2" gap="8px" borderBottom="1px solid" borderColor="border_color.1" px="21px" py="13px">
                 <HStack flex="1" gap="0" px="4px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
                     <Input variant="unstyled" flex="1" placeholder="Location" value={inputValue} onChange={handleInputChange} fontSize="16px" px="16px" color="#1E1E1E" bg="transparent" border="none" outline="0" _focus={{ outline: "0" }} />
@@ -125,7 +125,7 @@ export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, pr
     }
 
     return (
-        <VStack display={{ xl: "none", base: isShowingAllFilters ? "flex" : "none" }} zIndex={isShowingAllFilters ? 3 : 0} position="fixed" top="0" left="0" width="100%" height="100dvh" overflowY="auto" bg="background.2">
+        <VStack display={{ md: "none", base: isShowingAllFilters ? "flex" : "none" }} zIndex={isShowingAllFilters ? 3 : 0} position="fixed" top="0" left="0" width="100%" height="100dvh" overflowY="auto" bg="background.2">
             <Grid width="100%" height="74px" px="24px" py="16px" borderBottom="1px solid" borderColor="border_color.1" gridTemplateColumns="1fr auto 1fr" bg="background.2">
                 <Flex justify="flex-start" align="center">
                     <Center onClick={closeFilters} role="button" width="42px" height="42px" rounded="full" color="Grey.2" border="1px solid" borderColor="border_color.1" dropShadow="2px 3px 12px rgba(0, 0, 0, 0.08)">
