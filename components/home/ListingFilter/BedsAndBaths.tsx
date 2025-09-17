@@ -71,7 +71,7 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
             Trigger={
                 <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
                     <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        {!isSearchFilter ? <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text> : null}
+                        {!isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text> : null}
                         <Button 
                             variant="unstyled" 
                             display="flex" 
@@ -85,13 +85,13 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
                             border={isSearchFilter ? "1px solid" : "none"} 
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
 
-                            gap={isSearchFilter ? "4px" : `8px`}
+                            gap={isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
                             px={isSearchFilter ? "12px" : "0"}
                         >
-                            <BedsIcon boxSize={`24px`} baseColor="text.2" />
+                            <BedsIcon boxSize={{ xl: "24px", base: "16px" }} baseColor="text.2" />
                             <Box position="relative" flex="1">
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : "19px"} textAlign="left">
+                                    <Text width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
                                         {
                                             beds ? 
                                                 getFilterText(beds, 'Bed') : 
