@@ -1,4 +1,4 @@
-import { Box, Button, Center, Checkbox, HStack, List, ListItem, PopoverCloseButton, Stack, Text, VStack } from "@chakra-ui/react";
+import { Box, Button, Center, Checkbox, HStack, Icon, List, ListItem, PopoverCloseButton, Stack, Text, VStack } from "@chakra-ui/react";
 import { FiChevronDown } from "react-icons/fi";
 import { PiBuilding } from "react-icons/pi";
 import { FilterInput } from "./FilterInput";
@@ -61,10 +61,11 @@ export default function ListingTypeFilter({ value, selectListingType, isSearchFi
         <FilterInput
             isDisabled={isDisabled}
             handleOpen={startReset}
+            placement={isSearchFilter ? "bottom-start" : "bottom-start"}
             Trigger={
                 <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
                     <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        {!isSearchFilter ? <Text fontSize="13px" fontWeight="400" color="Grey.20" lineHeight="150%">Listing Type</Text> : null}
+                        {!isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Listing Type</Text> : null}
                         <Button 
                             variant="unstyled" 
                             display="flex" 
@@ -78,15 +79,15 @@ export default function ListingTypeFilter({ value, selectListingType, isSearchFi
                             border={isSearchFilter ? "1px solid" : "none"} 
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
 
-                            gap={isSearchFilter ? "4px" : `8px`}
+                            gap={isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
                             px={isSearchFilter ? "12px" : "0"}
                         >
                             <Center width="24px" color="text.2">
-                                <PiBuilding size={24} width="24px" />
+                                <Icon as={PiBuilding} width={{ xl: "24px", base: "16px" }} />
                             </Center>
                             <Box position="relative" flex="1">
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : "19px"} textAlign="left">
+                                    <Text width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
                                         {listingDetail}
                                     </Text>
                                 </Box>
