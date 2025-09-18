@@ -9,6 +9,7 @@ import Image from "next/image";
 import React, { useContext, useMemo } from "react";
 import { FeaturedAmenities } from "./FeaturedAmenities";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 
 
@@ -18,6 +19,7 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
     const selectionId = useMemo(() => `${data?.id}_${Date.now}`, [data]);
 
     const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
+        event.preventDefault();
         const nextButton = document.getElementById(`property_image_next_btn_${selectionId}`);
         const prevButton = document.getElementById(`property_image_prev_btn_${selectionId}`);
 
@@ -36,16 +38,18 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
 
     return (
         <Box
+            as={Link}
+            href={`/property/${data?.id}`}
             className="property-card"
             w="100%"
             cursor="pointer"
             display="flex"
             flexDirection="column"
-            minWidth="341px"
+            minWidth={isMapInfoWindow ? "300px" : "341px"}
             minHeight="100%"
             overflow="hidden"
             rounded={isMapInfoWindow ? "11.6px" : "16px"}
-            border="1px solid"
+            border={isMapInfoWindow ? "none" : "1px solid"}
             bg="background.2"
             borderColor="border_color.1"
             onClick={navigateToProperty}
@@ -59,7 +63,7 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
             <Center
                 position={`relative`}
                 width={`100%`}
-                height="260px"
+                height={isMapInfoWindow ? "200px" : "260px"}
             >
                 <HStack
                     position={`absolute`}
@@ -89,7 +93,7 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
                         <ImageSlider
                             images={data?.photos}
                             width="100%"
-                            height="260px"
+                            height={isMapInfoWindow ? "200px" : "260px"}
                             property_id={selectionId}
                         />
                     </Center>

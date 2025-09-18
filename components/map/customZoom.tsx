@@ -50,10 +50,10 @@ const CustomZoom = ({handleZoomOut, handleZoomIn, isMapExpanded, handleExpand}: 
         rounded="full" 
         bg="background.2"
         boxShadow="3px 4px 8.17px rgba(0,0,0,0.06)"
-        display={{ xl: "flex", base: "none" }}
+        display={{ lg: handleExpand ? "flex" : "none", base: "none" }}
         onClick={handleExpand}
       >
-        <Icon as={isMapExpanded  ? CgArrowsExpandRight : BsArrowsAngleContract} color="#1E1E1E" boxSize="20px" />
+        <Icon as={!isMapExpanded  ? CgArrowsExpandRight : BsArrowsAngleContract} color="#1E1E1E" boxSize="20px" />
       </Center>
     </Stack>
   );
