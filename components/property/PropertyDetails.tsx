@@ -191,9 +191,9 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                             }}
                         />
                     </Center>
-                    <Stack lineHeight={`100%`} gap={`12px`} flex={`1`}>
-                        <HStack justifyContent="flex-start" gap="6px" divider={<Icon as={FaCircle} size={6} boxSize="6px" color="Grey.20" />}>
-                                <Text
+                    <Stack flex="1" lineHeight={`100%`} gap={`12px`}>
+                        <HStack width="100%" justifyContent="flex-start" gap="6px" divider={<Icon as={FaCircle} size={6} boxSize="6px" color="Grey.20" />}>
+                            <Text
                                 as={`a`}
                                 href={property?.developer_website ? property.developer_website : `#`}
                                 target="_blank"
@@ -201,15 +201,14 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                                 fontWeight={`500`}
                                 fontSize={`16px`}
                                 letterSpacing={`0%`}
-                                isTruncated
                                 color="#1E1E1E"
                             >
-                            {property?.published_by || "Direct to developer"}
+                                {property?.published_by || "Direct to developer"}
                             </Text>
                             {
-                            property?.published_by && property?.developer_image && property?.developer_website ?
-                                <Text lineHeight="100%" fontSize="16px" fontWeight="500" color="Grey.2">Developer</Text> :
-                                null
+                                property?.published_by && property?.developer_image && property?.developer_website ?
+                                    <Text lineHeight="100%" fontSize="16px" fontWeight="500" color="Grey.2">Developer</Text> :
+                                    null
                             }
                         </HStack>
                         {
