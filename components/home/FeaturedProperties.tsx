@@ -26,7 +26,7 @@ export default function FeaturedProperties() {
     return (
         <>
         <Box display={{ md: "block", base: "none" }} px={{ xl: "80px", lg: "40px", base: "24px" }} pt={{ lg: "64px", base: "32px" }} pb={{ lg: "64px", base: "54px" }} bg="#F4F4F4">
-            <VStack alignItems="flex-start" width="100%" maxWidth="1360px" gap="40px">
+            <VStack alignItems="flex-start" width="100%" mx="auto" maxWidth="1360px" gap="40px">
                 <Heading fontSize="48px" fontWeight="600" lineHeight="130%" color="Grey.2">Featured Properties</Heading>
                 <Box width="100%">
                     <PropertyGrid properties={properties} isLoading={isFetching} />
