@@ -117,7 +117,7 @@ export const SearchPage = ({}) => {
                       }
                     </Text>
                   </Text>
-                  <Center width="fit-content" minHeight="24px">
+                  <Center width="fit-content" minHeight="26px">
                     <Sort />
                   </Center>
                 </HStack> :
@@ -166,7 +166,7 @@ type ListingsAndMapProps = {
 function ListingsAndMap({ filters, expandMap, collapseMap, isMapExpanded, listingsRef, isLoading, properties, dimensions }: ListingsAndMapProps) {
 
   return (
-    <Box as="div" ref={listingsRef} transition="0.3s" width="100%" height="100%" padding={isMapExpanded ? "0" : { xl: "0 80px", lg: "0 40px", base: "0" }} bg="#FAFAFA">
+    <Box as="div" ref={listingsRef} transition="0.3s" width="100%" height="100%" overflowX="clip" padding={isMapExpanded ? "0" : { xl: "0 80px", lg: "0 40px", base: "0" }} bg="#FAFAFA">
       <Stack flexDirection={{ lg: "row", base: "column" }} justifyContent="flex-start" width="100%" gap="0" mx="auto" maxWidth={isMapExpanded ? "none" : "1360px"}>
         <Box 
           id="listings-container" 
