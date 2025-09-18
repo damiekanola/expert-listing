@@ -66,7 +66,7 @@ export const SearchPage = ({}) => {
     } else {
       setDimensions((prev) => ({ ...prev, mapHeight, mapWidth, height, filterWidth: prev.filterWidth ? prev.filterWidth : filterWidth, stickyTop }));
     };
-  }, [listingsRef, isMapExpanded]);
+  }, [listingsRef, isMapExpanded, properties, isFetching]);
 
   return (
     <Box width="100%" bg="#FAFAFA">
@@ -81,9 +81,9 @@ export const SearchPage = ({}) => {
         bg="#FAFAFA" 
         borderBottom="1px solid" 
         borderColor="border_color.1"
-        position={{ lg: "relative", base: "sticky" }}
-        top={{ lg: "0", base: "88px" }}
-        zIndex={{ lg: isMapExpanded ? 2 : 1, base: 2 }}
+        position={ isMapExpanded ? undefined : "sticky" }
+        top={{ lg: "85.1px", md: "83px", base: "88px" }}
+        zIndex={1}
       >
         <Flex width="100%" maxWidth="1360px" mx="auto" justify="flex-start" alignItems="flex-start">
           <VStack 
@@ -109,7 +109,7 @@ export const SearchPage = ({}) => {
                     <Text as="span">Properties</Text>
                     <Text as="span" textTransform="capitalize"> for {transactionType || 'Sale'} </Text>
                     <Text as="span"> {filters.location ? `in ${filters.location}` : "everywhere"} </Text>
-                    <Text as={`span`} color={`Grey.19`}>
+                    <Text as={`span`} color={`Grey.19`} whiteSpace="nowrap">
                       {
                         Boolean(properties?.length) ?
                           `(${properties.length} ${properties?.length > 1 ? 'properties' : 'property'})` :
@@ -117,7 +117,7 @@ export const SearchPage = ({}) => {
                       }
                     </Text>
                   </Text>
-                  <Center width="fit-content" minHeight="26px">
+                  <Center width="fit-content" minHeight={{ xl: "26px", base: "22px" }}>
                     <Sort />
                   </Center>
                 </HStack> :
