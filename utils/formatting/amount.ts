@@ -10,11 +10,10 @@ export interface FormatCurrencyProps {
 export const formatToCurrency = ({
   amount,
   denominator = 1,
-  currency = `NGN`,
   showDecimals = false,
 }: FormatCurrencyProps): string => {
   if (typeof window === 'undefined') return '-';
-  const defaultCurrency: string | undefined = currency;
+  const defaultCurrency: string | undefined = "NGN";
 
   const locale: string = defaultCurrency === 'USD' ? 'en-US' : 'en-NG';
 
