@@ -53,16 +53,25 @@ type BedsAndBathFilterProps = {
     startSubmitting?: () => void;
     stopSubmitting?: () => void;
     isSearchFilter?: boolean;
+    isSubmittingAllFilters?: boolean;
+    submitAllFilters?: () => void;
 };
 
-export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectBedrooms, isSearchFilter }: BedsAndBathFilterProps) {
+export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectBedrooms, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: BedsAndBathFilterProps) {
     const [isResetting, setIsResetting] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     
     const startReset = () => {
         setIsResetting(true);
     };
     const stopReset = () => {
         setIsResetting(false);
+    };
+    const startSubmitting = () => {
+        setIsSubmitting(true);
+    }
+    const stopSubmitting = () => {
+        setIsSubmitting(false);
     }
 
     return (
@@ -112,12 +121,12 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
                 </Box>
             }
         >
-            <BedsAndBathsFilter beds={beds} bathrooms={bathrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isResetting={isResetting} stopReset={stopReset} />
+            <BedsAndBathsFilter beds={beds} bathrooms={bathrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isResetting={isResetting} stopReset={stopReset} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
         </FilterInput>
     )
 };
 
-export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, isMobileFilter, isResetting, stopReset, isSubmitting, stopSubmitting }: BedsAndBathFilterProps) {
+export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, isMobileFilter, isResetting, stopReset, isSubmitting, startSubmitting, stopSubmitting, isSubmittingAllFilters, submitAllFilters }: BedsAndBathFilterProps) {
     const [initialBedValues, setInitialBedValues] = useState<Filter>({ min: 0, max: 0 })
     const [initialBathValues, setInitialBathValues] = useState<Filter>({ min: 0, max: 0 });
 
@@ -142,8 +151,7 @@ export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bath
 
     const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
         event.preventDefault();
-        selectBathrooms(initialBathValues.min, initialBathValues.max);
-        selectBedrooms(initialBedValues.min, initialBedValues.max);
+        if (startSubmitting) startSubmitting();
     };
 
     const reset = () => {
@@ -155,8 +163,9 @@ export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bath
             selectBathrooms(initialBathValues.min, initialBathValues.max);
             selectBedrooms(initialBedValues.min, initialBedValues.max);
             stopSubmitting();
+            if (isSubmittingAllFilters && submitAllFilters) submitAllFilters();
         }
-    }, [isSubmitting, stopSubmitting, selectBathrooms, selectBedrooms, initialBedValues, initialBathValues]);
+    }, [isSubmitting, stopSubmitting, selectBathrooms, selectBedrooms, initialBedValues, initialBathValues, isSubmittingAllFilters, submitAllFilters]);
     useEffect(() => {
         if (isResetting && stopReset) {
             reset();
