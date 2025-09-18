@@ -34,7 +34,7 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
     };
 
     return (
-        <Box width="100%" position="sticky" top="0" left="0" height="88px" zIndex={isDisplayingMenu ? 4 : 0}>
+        <Box width="100%" position="sticky" top="0" left="0" height="88px" zIndex={isDisplayingMenu ? 4 : 2}>
             <Box
                 color={isDisplayingMenu ? "Grey.2" : "White"}
                 zIndex={2}
