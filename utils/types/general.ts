@@ -11,6 +11,7 @@ export interface MobileFilterPropsWithLocation extends MobileFilterProps {
     setInputValue: React.Dispatch<string>;
     onPlaceSelect: (place: {place_id: string; description: string}) => void;
     removeLocation: () => void;
+    submitFilters: () => void;
 }
 
 export interface MobileAllFilterProps extends MobileFilterProps {
@@ -25,3 +26,14 @@ export interface MobileAllFilterProps extends MobileFilterProps {
     selectPropertyTypes: (value: string[]) => void;
     selectListingType: (value: string[]) => void;
 };
+
+export interface Filters {
+    transactionType?: string;
+    location?: string;
+    coordinates?: { lng: number; lat: number }|null;
+    prices?: { min: number; max: number; };
+    bedrooms?: { min?: number|string; max?: number|string };
+    bathrooms?: { min?: number|string; max?: number|string };
+    listingTypes?: string[];
+    propertyTypes?: string[];
+}
