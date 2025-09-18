@@ -2,7 +2,7 @@
 
 import {Box, Center, Divider, HStack, Icon} from '@chakra-ui/react';
 import React, {Suspense, useCallback, useContext, useEffect, useState} from 'react';
-import {useRouter} from 'next/navigation';
+import {usePathname, useRouter} from 'next/navigation';
 import AddressAutocomplete from './PlaceSelection';
 import ListingTypeFilter from './ListingType';
 import PropertyTypeFilter from './PropertyType';
@@ -28,6 +28,7 @@ interface ListingFilterProps {
 }
 
 export const ListingsFilterWithoutSuspense = ({ isSearchFilter, refetch, filterRef }: ListingFilterProps) => {
+  const pathname = usePathname();
   const router = useRouter();
   const filterParams = useGetFilterParams();
   const { type: transactionType } = useContext(CustomerContext);
@@ -73,39 +74,35 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter, refetch, filterR
     setBathrooms({ min: minValue, max: maxValue });
   };
   const handlePlaceSelect = useCallback(async (place: PlacePrediction) => {
-      if (!place.place_id) return;
+    if (!place.place_id) return;
 
-      try {
-        const {Place} = (await google.maps.importLibrary('places')) as google.maps.PlacesLibrary;
+    try {
+      const {Place} = (await google.maps.importLibrary('places')) as google.maps.PlacesLibrary;
 
-        const placeInstance = new Place({
-            id: place.place_id,
-            requestedLanguage: 'en',
-        });
+      const placeInstance = new Place({
+          id: place.place_id,
+          requestedLanguage: 'en',
+      });
 
-        await placeInstance.fetchFields({
-            fields: ['location', 'displayName'],
-        });
+      await placeInstance.fetchFields({
+          fields: ['location', 'displayName'],
+      });
 
-        if (placeInstance.location) {
-            const lat = placeInstance.location.lat();
-            const lng = placeInstance.location.lng();
-            setCoordinates({lat, lng});
-            setAddress(place.description);
-        } else {
-            console.error('No location data found for place');
-        }
-      } catch (error) {
-        console.error('Error with new Places API:', error);
+      if (placeInstance.location) {
+          const lat = placeInstance.location.lat();
+          const lng = placeInstance.location.lng();
+          setCoordinates({lat, lng});
+          setAddress(place.description);
+      } else {
+          console.error('No location data found for place');
       }
+    } catch (error) {
+      console.error('Error with new Places API:', error);
+    }
   }, []);
   const removeLocation = () => {
     setAddress("");
     setCoordinates(null);
-  };
-
-  const submit = () => {
-    startSubmitting();
   };
 
   const submitFilters = () => {
@@ -131,11 +128,11 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter, refetch, filterR
       .filter((value) => Boolean(value))
       .join("&");
     router.push(`/search?${query}`);
-
-    if (refetch) refetch();
   };
   
   useEffect(() => {
+    if (!pathname.includes("/search")) return;
+
     const { maxPrice, minPrice, longitude, latitude, location, min_beds, max_beds, min_baths, max_baths, listingType, propertyType } = filterParams;
     
     selectPrice(minPrice, maxPrice);
@@ -145,7 +142,9 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter, refetch, filterR
     selectBathrooms(min_baths, max_baths);
     selectListingType(listingType);
     selectPropertyType(propertyType);
-  }, []);
+
+    startSubmitting();
+  }, [router, pathname]);
 
   useEffect(() => {
     if (!filterRef?.current) return;
@@ -156,8 +155,12 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter, refetch, filterR
     if (isSubmitting) {
       submitFilters();
       stopSubmitting();
+      
+      if (refetch) {
+        refetch();
+      }
     }
-  }, [isSubmitting, stopSubmitting, submit, address, coordinates, prices, bathrooms, bedrooms, listingTypes, propertyTypes, transactionType])
+  }, [isSubmitting, stopSubmitting, refetch, address, coordinates, prices, bathrooms, bedrooms, listingTypes, propertyTypes, transactionType]);
 
   return (
     <>
