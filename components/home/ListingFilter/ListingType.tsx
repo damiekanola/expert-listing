@@ -37,12 +37,15 @@ type ListingTypeFilterProps = {
     isMobileFilter?: boolean;
     isSearchFilter?: boolean;
     isDisabled?: boolean;
+    isSubmittingAllFilters?: boolean;
+    submitAllFilters?: () => void;
 };
 
 const MotionBox = motion.create(Box);
 
-export default function ListingTypeFilter({ value, selectListingType, isSearchFilter, isDisabled = true }: ListingTypeFilterProps) {
+export default function ListingTypeFilter({ value, selectListingType, isSearchFilter, isDisabled = true, isSubmittingAllFilters, submitAllFilters }: ListingTypeFilterProps) {
     const [isResetting, setIsResetting] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const listingDetail =  FILTERS
         .filter((filter) => filter.value && value.includes(filter.value))
@@ -55,6 +58,13 @@ export default function ListingTypeFilter({ value, selectListingType, isSearchFi
     };
     const stopReset = () => {
         setIsResetting(false);
+    };
+
+    const startSubmitting = () => {
+        setIsSubmitting(true);
+    };
+    const stopSubmitting = () => {
+        setIsSubmitting(false);
     }
 
     return (
@@ -98,12 +108,12 @@ export default function ListingTypeFilter({ value, selectListingType, isSearchFi
                 </Box>
             }
         >
-            <ListingTypeFilterForm value={value} selectListingType={selectListingType} isResetting={isResetting} stopReset={stopReset} />
+            <ListingTypeFilterForm value={value} selectListingType={selectListingType} isResetting={isResetting} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} stopReset={stopReset} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
         </FilterInput>
     )
 };
 
-export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType, isResetting, stopReset, isSubmitting, stopSubmitting }: ListingTypeFilterProps) {
+export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType, isResetting, stopReset, isSubmitting, stopSubmitting, startSubmitting, isSubmittingAllFilters, submitAllFilters}: ListingTypeFilterProps) {
     const containerRef = useRef<HTMLUListElement>(null);
     const [initialValues, setInitialValues] = useState<string[]>([]);
     const [isShowingOptions, setIsShowingOptions] = useState(false);
@@ -121,7 +131,7 @@ export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType
     };
     const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
         event.preventDefault();
-        selectListingType(initialValues);
+        if (startSubmitting) startSubmitting();
     };
     const revert = () => {
         setInitialValues(value);
@@ -137,8 +147,10 @@ export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType
         if (isSubmitting && stopSubmitting) {
             selectListingType(initialValues);
             stopSubmitting();
+
+            if (isSubmittingAllFilters && submitAllFilters) submitAllFilters();
         };
-    }, [isSubmitting, stopSubmitting, selectListingType, initialValues]);
+    }, [isSubmitting, stopSubmitting, selectListingType, initialValues, isSubmittingAllFilters, submitAllFilters]);
 
     return (
         <MotionBox layout as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>

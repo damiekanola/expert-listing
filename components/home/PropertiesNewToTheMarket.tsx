@@ -11,11 +11,11 @@ import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 export default function PropertiesNewToTheMarket () {
     const { type: transactionType } = useContext(CustomerContext);
 
-    const { isLoading, data, refetch } = useQuery({
+    const { isFetching, data, refetch } = useQuery({
         queryKey: ["listings"],
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
     });
-    const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#new-to-the-market-container', '#new-to-the-market', transactionType, isLoading, data);
+    const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#new-to-the-market-container', '#new-to-the-market', transactionType, isFetching, data);
 
     useEffect(() => {
         refetch();
@@ -26,7 +26,7 @@ export default function PropertiesNewToTheMarket () {
             <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
                 <Heading fontSize={{ xl: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">New to the market</Heading>
                 <VStack width="100%" alignItems="flex-start" gap="24px">
-                    <ListingsCarousel handleDragUpdate={handleDragUpdate} pages={pages} properties={data?.results} isLoading={isLoading} translateX={translateX} containerId="new-to-the-market-container" listsId="new-to-the-market" />
+                    <ListingsCarousel handleDragUpdate={handleDragUpdate} pages={pages} properties={data?.results} isLoading={isFetching} translateX={translateX} containerId="new-to-the-market-container" listsId="new-to-the-market" />
                     <CarouselPages pages={pages} page={page} selectPage={moveCarousel} />
                 </VStack>
             </VStack>

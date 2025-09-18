@@ -8,7 +8,7 @@ import CustomZoom from './customZoom';
 import { PropertyType } from '@/utils/types/property';
 import CustomInfoWindow from './customInfoWindow';
 
-export default function MapContent ({places, isMapExpanded, handleExpand}: { places?: PropertyType[]; isMapExpanded?: boolean; handleExpand?: () => void }) {
+export default function MapContent ({places, isMapExpanded, isShowingJustMarker, handleExpand}: { places?: PropertyType[]; isShowingJustMarker?: boolean; isMapExpanded?: boolean; handleExpand?: () => void }) {
   const map = useMap();
 
   const [selectedPlace, setSelectedPlace] = useState<PropertyType | null>(null);
@@ -119,6 +119,7 @@ export default function MapContent ({places, isMapExpanded, handleExpand}: { pla
     <>
       {places?.map((place, index) => (
             <CustomMarker
+              isShowingJustMarker={isShowingJustMarker}
               key={index}
               onMouseEnter={() => handleMarkerClick(place)}
               onMouseLeave={handleCloseInfoWindow}

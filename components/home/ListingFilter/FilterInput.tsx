@@ -1,11 +1,9 @@
 'use client';
 
 import {
-  Box,
   Button,
   PlacementWithLogical,
   Popover,
-  PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
   useDisclosure,
@@ -46,10 +44,7 @@ export const FilterInput = ({children, Trigger, handleOpen, placement = "bottom-
         placement={placement}
       >
         <PopoverTrigger>{Trigger}</PopoverTrigger>
-        <PopoverAnchor>
-          <Box />
-        </PopoverAnchor>
-        <PopoverContent width="fit-content" border="0" mt="8" bg="transparent">
+        <PopoverContent zIndex={2} boxShadow="none" dropShadow="none" width="fit-content" border="0" bg="transparent">
           {children}
         </PopoverContent>
       </Popover>

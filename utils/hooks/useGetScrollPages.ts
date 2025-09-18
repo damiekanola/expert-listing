@@ -8,15 +8,17 @@ export function useGetScrollPages(container: HTMLElement | string, target: HTMLE
     const [pages, setPages] = useState<number[]>([]);
     const [translateX, setTranslateX] = useState(0);
 
-    const selectPage = (index: number) => {
+    const selectPage = (index: number, isMovingPage?: boolean) => {
         if (index >= pages.length || index < 0) return;
         setPage(index);
+
+        if (isMovingPage) moveCarousel(index);
     };
     const nextPage = () => {
-        selectPage(page + 1);
+        selectPage(page + 1, true);
     };
     const prevPage = () => {
-        selectPage(page - 1);
+        selectPage(page - 1, true);
     };
     const moveCarousel = (index: number) => {
         if (index >= pages.length || index < 0) return;
@@ -27,9 +29,6 @@ export function useGetScrollPages(container: HTMLElement | string, target: HTMLE
         const absPages = pages.map((page) => Math.abs(page))
         const xValue = Math.max(0, Math.min(absPages[pages.length -1 ], Math.abs(Number(latest.x))));
         const currentPageIndex = absPages.findIndex((page) => xValue <= page);
-
-        console.log(absPages, xValue, latest.x, currentPageIndex)
-
         selectPage(currentPageIndex >= 0 ? currentPageIndex : 0);
     }
 

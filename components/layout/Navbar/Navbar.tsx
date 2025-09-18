@@ -10,13 +10,19 @@ import { useGetAddressAutoComplete } from '@/components/home/ListingFilter/Place
 import { LuMenu } from 'react-icons/lu';
 import { NavbarTabletMenu } from './NavbarMenu';
 import { IoMdClose } from 'react-icons/io';
+import { formatObjectEntriesToQuery } from '@/utils/formatting/string';
+import { Filters } from '@/utils/types/general';
 
 interface NavbarProps {
   isSticky?: boolean;
-}
+  refetch?: () => void;
+  filters?: React.MutableRefObject<Filters>;
+};
 
 export const Navbar = ({
-  isSticky = false
+  isSticky = false,
+  refetch,
+  filters
 }: NavbarProps) => {
 
   const router = useRouter();
@@ -30,11 +36,40 @@ export const Navbar = ({
   };
   const closeMenu = () => {
     setIsDisplayingMenu(false);
-  }
+  };
 
+  const clearLocation = () => {
+    setLocation("");
+    setCoordinates(null);
+  };
+  
   const handleSubmit: React.FormEventHandler<HTMLElement> = (event) => {
     event.preventDefault();
-    router.push(`/search/?location=${location || ''}&longitude=${coordinates?.lng || ''}&latitude=${coordinates?.lat || ''}&transaction_type=${transactionType}`);
+    
+    const values = {
+      location,
+      longitude: coordinates?.lng,
+      latitude: coordinates?.lat,
+      transaction_type: transactionType,
+      min_price: filters?.current?.prices?.min,
+      max_price: filters?.current?.prices?.max,
+      min_bedrooms: filters?.current?.bedrooms?.min,
+      max_bedrooms: filters?.current?.bedrooms?.max,
+      min_bathrooms: filters?.current?.bathrooms?.min,
+      max_bathrooms: filters?.current?.bathrooms?.max,
+      listing_type: filters?.current?.listingTypes,
+      property_type: filters?.current?.propertyTypes
+    };
+
+    const query = Object
+      .entries(values)
+      .filter(([key, value]) => Boolean(key) && Boolean(value))
+      .map(formatObjectEntriesToQuery)
+      .filter((value) => Boolean(value))
+      .join("&");
+    router.push(`/search?${query}`);
+
+    if (refetch) refetch();
   };
 
   const removeLocation = () => {
@@ -71,10 +106,18 @@ export const Navbar = ({
   };
 
   const wrapRef = useRef<HTMLDivElement>(null);
-  const { error, results, isSugOpen, handleInputChange, handleSuggestionClick,  } = useGetAddressAutoComplete({setInputValue: setLocation, removeLocation, onPlaceSelect: selectPlace, wrapRef});
+  const { error, results, isSugOpen, handleInputChange, handleSuggestionClick } = useGetAddressAutoComplete({setInputValue: setLocation, removeLocation, onPlaceSelect: selectPlace, wrapRef});
 
   const headerRef = useRef<HTMLDivElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
+
+  useEffect(() => {
+    if (!filters?.current) return;
+    const { coordinates, location: address = "" } = filters.current;
+    
+    setCoordinates(typeof coordinates?.lng === 'number' && typeof coordinates?.lat === 'number' ? coordinates : null);
+    setLocation(address);
+  }, [router, filters]);
 
   useEffect(() => {
     if (!headerRef.current) return;
@@ -84,17 +127,21 @@ export const Navbar = ({
   return (
     <Box width="100%" zIndex={isDisplayingMenu ? 4 : isSticky ? 2 : 1} position={isDisplayingMenu || isSticky ? "sticky" : "relative"} maxHeight={`${headerHeight}px`} top="0">
       <Box ref={headerRef} width="100%" bg="background.2" borderBottom="1px solid" borderColor="border_color.1" px={{ xl: "80px", lg: "40px", base: "24px" }} py="20px" zIndex={2} display={{ md: "block", base: "none" }}>
-        <HStack width="100%" maxWidth="1360px" gap="24px" justifyContent="space-between">
+        <HStack width="100%" maxWidth="1360px" mx="auto" gap="24px" justifyContent="space-between">
           <HStack flex="1" justify="flex-start" gap={{ xl: "40px", base: "24px" }}>
             <Center as={Link} href="/">
               <ExpertListingLogo color="Green.2" height="22px" width="auto" />
             </Center>
             <Box position="relative" flex="1" maxWidth="360px">
-              <HStack as="form" onSubmit={handleSubmit} flex="1" gap="0" px="4px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
+              <HStack as="form" onSubmit={handleSubmit} flex="1" gap="0" pl="3px" pr="2px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
                 <Input onChange={handleInputChange} value={location} variant="unstyled" flex="1" placeholder="Location" fontSize="16px" px="16px" color="#1E1E1E" bg="transparent" border="none" outline="0" _focus={{ outline: "0" }} />
-                  <Center role="button" width="24px" height="24px" mr="12px" color="#343330">
-                    <IoCloseCircleOutline size={20} />
-                  </Center>
+                  {
+                    location || coordinates?.lng || coordinates?.lat ?
+                      <Button onClick={clearLocation} display="flex" variant="unstyled" alignItems="center" justifyContent="center" type="button" minWidth="24px" width="24px" height="24px" mr="12px" color="#343330">
+                        <IoCloseCircleOutline size={20} />
+                      </Button> :
+                    null
+                  }
                 <Button variant="unstyled" type="submit" display="flex" alignItems="center" justifyContent="center" minWidth="36px" width="36px" height="36px" rounded="full" bg="Green.2" color="White">
                   <BiSearch size={20} width="20px" />
                 </Button>

@@ -82,8 +82,8 @@ export function Reviews() {
                 </Text>
                 <Text mt="8px" fontSize="13px" fontWeight="500" color="text.1" lineHeight="100%">Date Visited: August 2025</Text>
             </VStack>
-            <Box width="100%" px={{ lg: "48px", md: "24px", base: "0" }} borderTop="1px solid" borderColor="border_color.1">
-                <Text mx={{ md: "0", base: "24px" }} py="16px" borderBottom="1px solid" borderColor="border_color.1" fontSize="13px" fontWeight="500" color="Grey.2">{`This review reflects the personal opinion of the individual user and does not represent the views of Expert Listing or its partners. All reviews are subject to checks under our industry-leading trust and safety standards.`}</Text>
+            <Box width="100%" px={{ lg: "48px", md: "24px", base: "0" }} borderBottom="1px solid" borderColor="border_color.1">
+                <Text mx={{ md: "0", base: "24px" }} py="16px" borderTop="1px solid" borderColor="border_color.1" fontSize="13px" fontWeight="500" color="Grey.2">{`This review reflects the personal opinion of the individual user and does not represent the views of Expert Listing or its partners. All reviews are subject to checks under our industry-leading trust and safety standards.`}</Text>
             </Box>
             <HStack width="100%" padding={{ md: "16px 48px", base: "16px 24px" }} gap="8px" justifyContent="flex-start" alignItems="flex-start" borderBottom="1px solid" borderColor="border_color.1">
                 <Image src="/images/listings/review-profile-pic-2.jpg" alt="Review admin profile pic" width="50px" height="50px" rounded="full" objectFit="cover" />
@@ -94,7 +94,9 @@ export function Reviews() {
                     <Text width="100%" fontSize="16px" fontWeight="400" lineHeight="20px" color="Grey.20">{`I recently inspected this apartment and it was truly impressive! As soon as my daughters and I arrived, we were captivated. They exclaimed, "It feels like we stepped into a fairytale, this can't be real!" The apartment was tastefully decorated and had all the amenities we could need. I would..`}</Text>
                 </VStack>
             </HStack>
-            <Text padding={{ lg: "16px 48px 24px", base: "16px 24px" }} fontSize="13px" fontWeight="500" lineHeight="20px" color="Grey.2" >The views expressed in this response are solely those of the management representative and do not reflect the official position of Expert Listing</Text>
+            <Box width="100%" padding={{ lg: "16px 48px 24px", base: "16px 24px" }}>
+                <Text fontSize="13px" fontWeight="500" lineHeight="20px" color="Grey.2" >The views expressed in this response are solely those of the management representative and do not reflect the official position of Expert Listing</Text>
+            </Box>
         </Box>
     )
 }

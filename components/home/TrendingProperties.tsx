@@ -33,12 +33,12 @@ const MotionBox = motion(HStack);
 
 export default function TrendingProperties () {
     const { type: transactionType } = useContext(CustomerContext);
-    const { isLoading, data, refetch } = useQuery({
+    const { isFetching, data, refetch } = useQuery({
         queryKey: ["listings"],
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
     });
 
-    const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#property-cards-container', '#property-cards', isLoading, data, transactionType);
+    const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#property-cards-container', '#property-cards', isFetching, data, transactionType);
 
     useEffect(() => {
         refetch();
@@ -49,7 +49,7 @@ export default function TrendingProperties () {
             <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
                 <Heading fontSize={{ md: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">Trending Properties</Heading>
                 <VStack width="100%" alignItems="flex-start" gap="24px">
-                    <ListingsCarousel handleDragUpdate={handleDragUpdate} pages={pages} properties={data?.results} isLoading={isLoading} translateX={translateX} />
+                    <ListingsCarousel handleDragUpdate={handleDragUpdate} pages={pages} properties={data?.results} isLoading={isFetching} translateX={translateX} />
                     <CarouselPages pages={pages} page={page} selectPage={moveCarousel} />
                 </VStack>
             </VStack>

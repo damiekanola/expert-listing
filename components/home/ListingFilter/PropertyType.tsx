@@ -42,17 +42,27 @@ type PropertyTypeFilter = {
     startReset?: () => void;
     stopReset?: () => void;
     isSearchFilter?: boolean;
+    isSubmittingAllFilters?: boolean;
+    submitAllFilters?: () => void;
 }
 
-export default function PropertyTypeFilter({ value, selectPropertyTypes, isSearchFilter }: PropertyTypeFilter) {
+export default function PropertyTypeFilter({ value, selectPropertyTypes, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PropertyTypeFilter) {
     const propertyType = FILTERS.filter((filter) => value.includes(filter.value)).map(({ title }) =>  title).join(", ") || "Apartment";
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [isResetting, setIsResetting] = useState(false);
+
     const startReset = () => {
         setIsResetting(true);
     };
     const stopReset = () => {
         setIsResetting(false);
+    };
+    const startSubmitting = () => {
+        setIsSubmitting(true);
+    };
+    const stopSubmitting = () => {
+        setIsSubmitting(false);
     }
 
     return (
@@ -90,12 +100,12 @@ export default function PropertyTypeFilter({ value, selectPropertyTypes, isSearc
                 </Box>
             }
             >
-            <PropertyTypeFilterForm value={value} selectPropertyTypes={selectPropertyTypes} isResetting={isResetting} stopReset={stopReset} />
+            <PropertyTypeFilterForm value={value} selectPropertyTypes={selectPropertyTypes} isResetting={isResetting} stopReset={stopReset} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} />
         </FilterInput>
     )
 };
 
-export function PropertyTypeFilterForm({ value, selectPropertyTypes, isResetting, stopReset, isMobileFilter, isSubmitting, stopSubmitting }: PropertyTypeFilter) {
+export function PropertyTypeFilterForm({ value, selectPropertyTypes, isResetting, stopReset, isMobileFilter, isSubmitting, startSubmitting, stopSubmitting, isSubmittingAllFilters, submitAllFilters }: PropertyTypeFilter) {
     const [initialValues, setInitialValues] = useState<string[]>([]);
 
     const selectValue = (value: string) => {
@@ -104,7 +114,7 @@ export function PropertyTypeFilterForm({ value, selectPropertyTypes, isResetting
     };
     const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
         event.preventDefault();
-        selectPropertyTypes(initialValues);
+        if (startSubmitting) startSubmitting();
     };
     const revert = () => {
         setInitialValues(value);
@@ -117,11 +127,13 @@ export function PropertyTypeFilterForm({ value, selectPropertyTypes, isResetting
         };
     }, [isResetting, stopReset, value, revert]);
     useEffect(() => {
-        if (isSubmitting && stopSubmitting) {
+        if (isSubmitting) {
             selectPropertyTypes(initialValues);
-            stopSubmitting();
+            if (stopSubmitting) stopSubmitting();
+
+            if (isSubmittingAllFilters && submitAllFilters) submitAllFilters();
         }
-    }, [isSubmitting, selectPropertyTypes, initialValues]);
+    }, [isSubmitting, selectPropertyTypes, initialValues, isSubmittingAllFilters, submitAllFilters]);
 
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>

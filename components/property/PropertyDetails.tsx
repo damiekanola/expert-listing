@@ -26,11 +26,12 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                             <Heading fontSize="20px" fontWeight="500" lineHeight="130%" color="text.1">Visit the property</Heading>
                             <Stack width="100%" rounded="16px" border="1px solid" overflow="hidden" bg="background.2" borderColor="border_color.1">
                                 <MyMap 
-                                width="100%" 
-                                roundedTop="16px" 
-                                roundedBottom="0" 
-                                height="134px" 
-                                properties={[property]}
+                                    width="100%" 
+                                    roundedTop="16px" 
+                                    roundedBottom="0" 
+                                    height="134px" 
+                                    properties={[property]}
+                                    isShowingJustMarker
                                 />
                                 <VStack alignItems="flex-start" width="100%" gap="8px" p="16px" pt="12px">
                                 <Text color="#191E3B" fontWeight={`500`} fontSize={{ md: "15px", base: "14px" }} lineHeight="18px" letterSpacing={`0%`}>
@@ -109,7 +110,7 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                 </Box>
                 </Stack>
                 {
-                    Boolean(property?.units?.length) ?
+                    Boolean(property?.units?.length) && Number(property?.units?.length) > 1 ?
                         <AvailableUnits properties={property?.units?.map((item) => ({ ...item, address: property.address, single_unit: true }))} /> :
                         null
                 }
@@ -153,7 +154,7 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                 <Reviews />
             </Stack>
 
-            <Stack display={{ md: "flex", base: "none" }} flex="1" maxWidth={{ lg: "522px", base: "auto" }} position={{ lg: "sticky", base: "relative" }} top={{ lg: "100px", base: "0" }} gap="24px">
+            <Stack display={{ md: "flex", base: "none" }} flex="2" maxWidth={{ lg: "522px", base: "auto" }} position={{ lg: "sticky", base: "relative" }} top={{ lg: "100px", base: "0" }} gap="24px">
                 <Flex
                     padding={`24px`}
                     gap={`20px`}
@@ -171,22 +172,22 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                         position={`relative`}
                         overflow={`hidden`}
                         border={`1px solid`}
-                        borderColor={!property?.published_by ? 'Green.2' : `border_color.1`}
-                        bg={!property?.developer_image ? 'Green.2' : ''}
+                        borderColor={!property?.published_by ? 'brand_color' : `border_color.1`}
+                        bg={!property?.developer_image ? 'brand_color' : ''}
                         as={`a`}
                         href={property?.developer_website ? property.developer_website : ``}
                         target="_blank"
                         rel="norefferer noopener"
                     >
                         <Image
-                            src={property?.developer_image || "/images/expert_listing_icon.svg"}
+                            src={property?.developer_image || "/images/developer-logo-search-card.png"}
                             alt={property?.published_by || "Direct developer logo"}
                             width={60}
                             height={60}
                             style={{
                                 objectFit: "cover", 
-                                width: property?.developer_image ? "60px" : "40px",
-                                height: property?.developer_image ? "60px" : "40px" 
+                                width: property?.developer_image ? "60px" : "28px",
+                                height: property?.developer_image ? "60px" : "28px" 
                             }}
                         />
                     </Center>
@@ -269,6 +270,7 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                                 roundedBottom="0" 
                                 height="224px" 
                                 properties={[property]}
+                                isShowingJustMarker
                             />
                             <VStack alignItems="flex-start" width="100%" gap="8px" p="16px" pt="12px">
                                 <Text color="#191E3B" fontWeight={`500`} fontSize={`15px`} lineHeight="18px" letterSpacing={`0%`}>
@@ -312,11 +314,11 @@ function PriceAndNumbers({ property, ...rest }: PriceAndNumbersProps) {
             </Text>
             <HStack gap="12px" color="Grey.20" divider={<FaCircle size={6} width="6px" />}>
                 {
-                [{ title: "Beds", value: property?.bedrooms || property?.beds }, { title: "Baths", value: property?.bathrooms || property?.beds }, { title: "", value: property?.size }].map(({ title, value }, index) => (
-                    value ?
-                    <Text key={index} color="Grey.2" fontSize={{ md: "16px", base: "13px" }}><Text as="span" fontWeight="600">{value}</Text> {title}</Text> :
-                    null
-                ))
+                    [{ title: "Beds", value: property?.bedrooms || property?.beds }, { title: "Baths", value: property?.bathrooms || property?.beds }, { title: "", value: property?.size }].map(({ title, value }, index) => (
+                        value ?
+                        <Text key={index} color="Grey.2" fontSize={{ md: "16px", base: "13px" }}><Text as="span" fontWeight="600">{value}</Text> {title}</Text> :
+                        null
+                    ))
                 }
             </HStack>
             <HStack display={{ md: "flex", base: "none" }} justifyContent="flex-start" gap="16px">

@@ -10,6 +10,7 @@ import { AiOutlineHeart } from "react-icons/ai";
 import { FeaturedAmenities } from "./FeaturedAmenities";
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 
 export function SearchListingCard({ data }: { data: PropertyType }) {
@@ -17,27 +18,30 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
     const selectionId = useMemo(() => `${data?.id}_${Date.now}`, [data]);
 
   const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
-      const nextButton = document.getElementById(`property_image_next_btn_${selectionId}`);
-      const prevButton = document.getElementById(`property_image_prev_btn_${selectionId}`);
+    event.preventDefault();
+    const nextButton = document.getElementById(`property_image_next_btn_${selectionId}`);
+    const prevButton = document.getElementById(`property_image_prev_btn_${selectionId}`);
 
-      if (prevButton && nextButton) {
-          const prevButtonRect = prevButton.getBoundingClientRect();
-          const nextButtonRect = nextButton.getBoundingClientRect();
+    if (prevButton && nextButton) {
+        const prevButtonRect = prevButton.getBoundingClientRect();
+        const nextButtonRect = nextButton.getBoundingClientRect();
 
-          const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
-          const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
+        const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
+        const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
 
-          if (!leftButtonConstraint && !rightButtonConstraint) route.push(`/property/${data?.id}`);
-      } else {
-          route.push(`/property/${data?.id}`);
-      };
+        if (!leftButtonConstraint && !rightButtonConstraint) route.push(`/property/${data?.id}`);
+    } else {
+        route.push(`/property/${data?.id}`);
+    };
   }
 
   return (
     <Box
+      as={Link}
+      href={`/property/${data?.id}`}
       w="100%"
       display="block"
-      rounded={{ xl: "24px", base: "16px" }}
+      rounded={{ md: "24px", base: "16px" }}
       overflow="hidden"
       border="1px solid"
       borderColor="border_color.1"
@@ -45,12 +49,12 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
       bg="background.2"
       onClick={navigateToProperty}
     >
-      <Flex width="100%" justifyContent="flex-start" cursor="pointer" direction={{ xl: "row", base: "column" }}>
+      <Flex width="100%" justifyContent="flex-start" cursor="pointer" direction={{ md: "row", base: "column" }}>
         <Center
           position="relative"
           width="100%"
-          maxWidth={{ xl: "266px", base: "auto" }}
-          minHeight={{ xl: "200px", base: "258px" }}
+          maxWidth={{ md: "266px", base: "auto" }}
+          minHeight={{ md: "200px", base: "258px" }}
           overflow="hidden"
         > 
           {data?.photos?.length > 1 ? (
@@ -98,10 +102,10 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
             </Box>
           </HStack>
         </Center>
-        <VStack flex="1" alignItems="flex-start" justifyContent="space-between" gap={{ xl: "24px", base: "16px" }} padding="16px">
+        <VStack flex="1" alignItems="flex-start" justifyContent="space-between" gap={{ md: "24px", base: "16px" }} padding="16px">
           <HStack width="100%" justifyContent="space-between" alignItems="flex-start" gap="16px">
-            <VStack alignItems="flex-start" width="100%" gap={{ xl: "10px", base: "6px" }}>
-              <Text color="Grey.5" lineHeight="140%" fontWeight={{ xl: "700", base: "600" }} fontSize={{ xl: "32.78px", base: "22.35px" }}>
+            <VStack alignItems="flex-start" width="100%" gap={{ md: "10px", base: "6px" }}>
+              <Text color="Grey.5" lineHeight="140%" fontWeight={{ lg: "700", base: "600" }} fontSize={{ lg: "32.78px", base: "22.35px" }}>
                 <Text as="span">{formatToCurrency({amount: Number(data?.price) || 0})}{data?.photos?.length > 1 ? '+' : ''}</Text>
                 {
                   data?.stay_duration ? 
@@ -109,23 +113,23 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
                         as="span"
                         color="#52525B"
                         fontWeight="400"
-                        fontSize={{ xl: "18px", base: "16px" }}
+                        fontSize={{ lg: "18px", base: "16px" }}
                     >{` per ${data?.stay_duration}`}</Text> :
                     null
                 }
               </Text>
               <HStack width="100%" color="Grey.20" gap={`8px`} alignItems="flex-start">
                 <LocationIcon baseColor="Grey.20" boxSize={`20px`} />
-                <Box position="relative" flex="1" height={{ xl: "20px", base: "18px" }}>
-                  <Text position="absolute" left="0" top="50%" width="100%" height="100%" transform="translateY(-50%)" isTruncated fontWeight={`400`} fontSize={{ xl: "16px", base: "14px" }} lineHeight={`120%`} letterSpacing={`0%`}>
+                <Box position="relative" flex="1" height={{ md: "20px", base: "18px" }}>
+                  <Text position="absolute" left="0" top="50%" width="100%" height="100%" transform="translateY(-50%)" isTruncated fontWeight={`400`} fontSize={{ lg: "16px", base: "14px" }} lineHeight={`120%`} letterSpacing={`0%`}>
                     {data?.address}
                   </Text>
                 </Box>
               </HStack>
               {
                 data?.published_by && data?.developer_image && data?.developer_website ?
-                  <HStack mt={{ xl: "0", base: "8px" }}>
-                    <Text mt={{ xl: "4px", base: "2px" }} fontSize="14px" fontWeight="400" lineHeight="100%" color="Grey.20">5.0</Text>
+                  <HStack mt={{ md: "0", base: "8px" }}>
+                    <Text mt={{ md: "4px", base: "2px" }} fontSize="14px" fontWeight="400" lineHeight="100%" color="Grey.20">5.0</Text>
                     <HStack justifyContent="flex-start" alignItems="center" gap="2px" color="Green.2">{[1, 2, 3, 4, 5].map((index) => <Icon as={FaStar} key={index} size={16} width="16px" />)}</HStack>
                     <Text fontSize="14px" fontWeight="400" color="Grey.20" textDecoration="underline">(9,210 reviews)</Text>
                   </HStack> :
@@ -134,7 +138,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
             </VStack>
             <Center
               role="button" 
-              margin={{ xl: "9px 12px", base: "0" }}
+              margin={{ md: "9px 12px", base: "0" }}
               px="11px"
               height="32px"
               minWidth="24px"
@@ -148,20 +152,22 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
             </Center>
           </HStack>
           <FeaturedAmenities property={data} />
-            <HStack mt="4px" display={{ xl: "none", base: "flex" }} justifyContent="flex-start" width="100%">
+            <HStack mt="4px" display={{ md: "none", base: "flex" }} justifyContent="flex-start" width="100%">
               <Text fontSize="14px" fontWeight="400" color="Grey.20" lineHeight="150%">DIRECT TO DEVELOPER</Text>
             </HStack>
         </VStack>
       </Flex>
-      <Flex id={`search_card_${data?.id}`} display={{ xl: "flex", base: "none" }} padding="10px" bg="#FAFAFA" borderTop="1px solid" borderColor="border_color.1" gap="24px" alignItems="center" justifyContent="space-between">
+      <Flex id={`search_card_${data?.id}`} display={{ md: "flex", base: "none" }} padding="10px" bg="#FAFAFA" borderTop="1px solid" borderColor="border_color.1" gap="24px" alignItems="center" justifyContent="space-between">
         <HStack gap={`4px`}>
-          <Image
-            src={data?.developer_image || '/images/expert_listing_icon.svg'}
-            alt={data?.published_by ? `${data?.published_by} name` : 'Developer image'}
-            width={40}
-            height={40}
-            style={{ borderRadius: "50%", objectFit: `cover` }}
-          />
+          <Flex width="32px" height="32px" align="center" justify="center">
+            <Image
+              src={data?.developer_image || '/images/developer-logo-search-card.png'}
+              alt={data?.published_by ? `${data?.published_by} name` : 'Developer image'}
+              width={32}
+              height={32}
+              style={{ borderRadius: "50%", objectFit: `cover`, width: data?.developer_image ? "32px" : "22px", height: data?.developer_image ? "32px" : "22px" }}
+            />
+          </Flex>
           <Text
             fontWeight={`400`}
             fontSize={`14px`}

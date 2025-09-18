@@ -1,7 +1,7 @@
 'use client';
 
 import {Box, Center, Divider, HStack, Icon} from '@chakra-ui/react';
-import {Suspense, useCallback, useContext, useEffect, useState} from 'react';
+import React, {Suspense, useCallback, useContext, useEffect, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import AddressAutocomplete from './PlaceSelection';
 import ListingTypeFilter from './ListingType';
@@ -14,30 +14,41 @@ import { CustomerContext } from '@/app/context';
 
 import { formatObjectEntriesToQuery } from '@/utils/formatting/string';
 import MobileFilter, { AllFilters } from './MobileFilter';
+import { Filters } from '@/utils/types/general';
 
 interface PlacePrediction {
-    place_id: string;
-    description: string;
+  place_id: string;
+  description: string;
 };
 
 interface ListingFilterProps {
   isSearchFilter?: boolean;
+  refetch?: () => void;
+  filterRef?: React.MutableRefObject<Filters>
 }
 
-export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterProps) => {
+export const ListingsFilterWithoutSuspense = ({ isSearchFilter, refetch, filterRef }: ListingFilterProps) => {
   const router = useRouter();
   const filterParams = useGetFilterParams();
   const { type: transactionType } = useContext(CustomerContext);
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isShowingAllFilters, setIsShowingAllFilters] = useState(false);
 
   const [coordinates, setCoordinates] = useState<{lng: number; lat: number}|null>({lng: 3.406448, lat: 6.465422});
   const [address, setAddress] = useState("Lagos");
   const [listingTypes, setListingTypes] = useState<string[]>([]);
-  const [propertyType, setPropertyType] = useState<string[]>([]);
+  const [propertyTypes, setPropertyTypes] = useState<string[]>([]);
   const [prices, setPrices] = useState({ min: 0, max: 0 });
   const [bedrooms, setBedrooms] = useState<{min?: number; max?: number;}>({ min: undefined, max: undefined });
   const [bathrooms, setBathrooms] = useState<{min?: number; max?: number;}>({ min: undefined, max: undefined });
+
+  const startSubmitting = () => {
+    setIsSubmitting(true);
+  }
+  const stopSubmitting = () => {
+    setIsSubmitting(false);
+  }
 
   const displayAllFilters = () => {
     setIsShowingAllFilters(true);
@@ -47,7 +58,7 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
   }
 
   const selectPropertyType = (value: string[]) => {
-    setPropertyType(value);
+    setPropertyTypes(value);
   };
   const selectListingType = (value: string[]) => {
     setListingTypes(value);
@@ -65,35 +76,39 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
       if (!place.place_id) return;
 
       try {
-      const {Place} = (await google.maps.importLibrary('places')) as google.maps.PlacesLibrary;
+        const {Place} = (await google.maps.importLibrary('places')) as google.maps.PlacesLibrary;
 
-      const placeInstance = new Place({
-          id: place.place_id,
-          requestedLanguage: 'en',
-      });
+        const placeInstance = new Place({
+            id: place.place_id,
+            requestedLanguage: 'en',
+        });
 
-      await placeInstance.fetchFields({
-          fields: ['location', 'displayName'],
-      });
+        await placeInstance.fetchFields({
+            fields: ['location', 'displayName'],
+        });
 
-      if (placeInstance.location) {
-          const lat = placeInstance.location.lat();
-          const lng = placeInstance.location.lng();
-          setCoordinates({lat, lng});
-          setAddress(place.description);
-      } else {
-          console.error('No location data found for place');
-      }
+        if (placeInstance.location) {
+            const lat = placeInstance.location.lat();
+            const lng = placeInstance.location.lng();
+            setCoordinates({lat, lng});
+            setAddress(place.description);
+        } else {
+            console.error('No location data found for place');
+        }
       } catch (error) {
-      console.error('Error with new Places API:', error);
+        console.error('Error with new Places API:', error);
       }
   }, []);
   const removeLocation = () => {
     setAddress("");
     setCoordinates(null);
-  }
+  };
 
-  const handleSubmit = () => {
+  const submit = () => {
+    startSubmitting();
+  };
+
+  const submitFilters = () => {
     const values = {
       min_price: prices.min,
       max_price: prices.max,
@@ -106,7 +121,7 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
       max_bathrooms: bathrooms.max,
       listing_type: listingTypes,
       transaction_type: transactionType,
-      property_type: propertyType
+      property_type: propertyTypes
     };
 
     const query = Object
@@ -116,8 +131,10 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
       .filter((value) => Boolean(value))
       .join("&");
     router.push(`/search?${query}`);
-  }
 
+    if (refetch) refetch();
+  };
+  
   useEffect(() => {
     const { maxPrice, minPrice, longitude, latitude, location, min_beds, max_beds, min_baths, max_baths, listingType, propertyType } = filterParams;
     
@@ -128,25 +145,43 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
     selectBathrooms(min_baths, max_baths);
     selectListingType(listingType);
     selectPropertyType(propertyType);
-  }, [router]);
+  }, []);
+
+  useEffect(() => {
+    if (!filterRef?.current) return;
+    filterRef.current = { transactionType, location: address, coordinates, prices, bathrooms, bedrooms, listingTypes, propertyTypes };
+  }, [address, coordinates, prices, bathrooms, bedrooms, listingTypes, propertyTypes, transactionType]);
+
+  useEffect(() => {
+    if (isSubmitting) {
+      submitFilters();
+      stopSubmitting();
+    }
+  }, [isSubmitting, stopSubmitting, submit, address, coordinates, prices, bathrooms, bedrooms, listingTypes, propertyTypes, transactionType])
 
   return (
     <>
     {
       isSearchFilter ?
-        <HStack width="100%" gap="2px" display={{ md: "flex", base: "none" }}>
+        <HStack width="100%" gap="12px" display={{ md: "flex", base: "none" }}>
           <ListingTypeFilter
+            submitAllFilters={startSubmitting}
+            isSubmittingAllFilters
             isSearchFilter
             isDisabled={false}
             value={listingTypes}
             selectListingType={selectListingType}
           />
           <PropertyTypeFilter
+            submitAllFilters={startSubmitting}
+            isSubmittingAllFilters
             isSearchFilter
-            value={propertyType}
+            value={propertyTypes}
             selectPropertyTypes={selectPropertyType}
           />
           <BedsAndBathsFilter
+            submitAllFilters={startSubmitting}
+            isSubmittingAllFilters
             isSearchFilter
             beds={bedrooms}
             selectBedrooms={selectBedrooms}
@@ -154,6 +189,8 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
             selectBathrooms={selectBathrooms}
           />
           <PriceFilter
+            submitAllFilters={startSubmitting}
+            isSubmittingAllFilters
             isSearchFilter
             selectPrice={selectPrice}
             price={prices}
@@ -192,7 +229,7 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
               onPlaceSelect={handlePlaceSelect}
             />
             <PropertyTypeFilter
-              value={propertyType}
+              value={propertyTypes}
               selectPropertyTypes={selectPropertyType}
             />
             <BedsAndBathsFilter
@@ -218,7 +255,7 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
               minW={{ lg: "55px", base: "40px" }}
               bg={`brand_color`}
               borderRadius={`50%`}
-              onClick={handleSubmit}
+              onClick={startSubmitting}
             >
               <Icon as={FiSearch} fontSize={{ lg: "24px", base: "16px" }} />
             </Center>
@@ -226,6 +263,7 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
         </Box>
     }
     <MobileFilter 
+      submitFilters={startSubmitting}
       inputValue={address}
       setInputValue={setAddress}
       onPlaceSelect={handlePlaceSelect}
@@ -239,7 +277,7 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
       displayAllFilters={displayAllFilters}
       hideAllFilters={hideAllFilters}
       price={prices}
-      propertyType={propertyType}
+      propertyType={propertyTypes}
       bathrooms={bathrooms}
       bedrooms={bedrooms}
       listingType={listingTypes}
@@ -253,11 +291,11 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter }: ListingFilterP
   );
 };
 
-export const ListingFilter = ({ isSearchFilter }: ListingFilterProps) => {
+export const ListingFilter = ({ isSearchFilter, refetch, filterRef }: ListingFilterProps) => {
 
   return (
     <Suspense>
-      <ListingsFilterWithoutSuspense isSearchFilter={isSearchFilter} />
+      <ListingsFilterWithoutSuspense isSearchFilter={isSearchFilter} refetch={refetch} filterRef={filterRef} />
     </Suspense>
   )
 };
