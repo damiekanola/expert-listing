@@ -6,7 +6,6 @@ import {usePathname} from 'next/navigation';
 
 export const NavbarMenu = ({...rest}: ChakraProps) => {
   const pathname = usePathname();
-  console.log(pathname);
 
   const underlineAnimation: TextProps = {
     display: `inline-block`,

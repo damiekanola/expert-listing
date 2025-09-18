@@ -13,7 +13,7 @@ export async function fetchListings(url?: string, query?: string) {
     }
 }
 
-export async function fetchListingsWithFitlers (pageParam: any, filters: { [key: string]: number | string | string[] }) {
+export async function fetchListingsWithFitlers (pageParam: any, filters: { [key: string]: number | string | undefined | string[] }) {
     try {
         const values = {
             property_type: filters.propertyType,
@@ -29,7 +29,7 @@ export async function fetchListingsWithFitlers (pageParam: any, filters: { [key:
         };
 
         const query = Object.entries(values).filter(([key, value]) => Boolean(key) && Boolean(value)).map(formatObjectEntriesToQuery).join('&');
-        const result = await axios.get(`${pageParam ? pageParam : BASE_URL}/listings/customer/listings/?${query}`);
+        const result = await axios.get(`${pageParam ? pageParam : `${BASE_URL}/listings/customer/listings/`}?${query}`);
         return result.data;
     } catch (error) {
         console.error((error as Error).message);
@@ -47,7 +47,7 @@ export async function fetchListingDetails (propertyId: string) {
     }
 };
 
-export async function fetchSimilarlistings (propertyId: string) {
+export async function fetchSimilarListings (propertyId: string) {
     try {
         const url = `${BASE_URL}/listings/customer/listings/${propertyId}/similar/`;
         const result = await axios.get(url);

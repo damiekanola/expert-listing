@@ -123,7 +123,7 @@ export function ListingsYoullLove() {
     const { type: customerType } = useContext(CustomerContext);
 
     const filters = useMemo(() => customerType === "sale" ? FILTERS_1 : FILTERS_2, [customerType]);
-    const { page, pages, nextPage, prevPage, moveCarousel, translateX, handleDragUpdate } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters);
+    const { page, pages, nextPage, prevPage, moveCarousel, translateX, handleDragUpdate } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters, customerType);
 
     return (
         <Box padding={{ xl: "74.3px 80px", md: "78px 24px", base: "40px 15px 54px" }} bg="#F4F4F4">
