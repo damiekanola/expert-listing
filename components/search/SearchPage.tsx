@@ -9,31 +9,38 @@ import MyMap from '../map/map2';
 import { Footer } from '../layout/Footer';
 import { useGetFilterParams } from '@/utils/hooks/useGetFilterParams';
 
-import { useInfiniteScrollFetch } from '@/utils/hooks/useInfiniteScrollFetch';
 import { CustomerContext } from '@/app/context';
 import { SearchListingCard } from '../property/card/SearchCard';
 import EmptyListing from '../property/EmptyListings';
 import { MobileHeader } from '../home/HomeHeader';
 import { Navbar } from '../layout/Navbar/Navbar';
 import Sort from '../home/ListingFilter/Sort';
+import { useQuery } from '@tanstack/react-query';
+import { fetchListingsWithFitlers } from '@/app/api/listings';
+import { Filters } from '@/utils/types/general';
 
 
 export const SearchPage = ({}) => {
   const listingsRef = useRef<HTMLDivElement>(null);
   const lowerHeaderRef = useRef<HTMLDivElement>(null);
+  const filterRef = useRef<Filters>({} as Filters);
 
   const { type: transactionType } = useContext(CustomerContext);
   const filters = useGetFilterParams();
 
   const [isMapExpanded, setIsMapExpanded] = useState(false);
-  const { isLoading, data, refetch } = useInfiniteScrollFetch({ scrollRef: listingsRef.current, filters });
+  const { isFetching, data, refetch } = useQuery({
+    queryKey: ['listing-with-filters'],
+    queryFn: () => fetchListingsWithFitlers('', filters)
+  });
   const properties = useMemo(() => (
-    data
-      ?.pages
-      ?.reduce((joinedPages, page) => ([
-        ...joinedPages, 
-        ...(Boolean(page?.results?.length) ? page.results : [])
-      ]), ([] as PropertyType[]))
+    data?.results
+    // data
+    //   ?.pages
+    //   ?.reduce((joinedPages, page) => ([
+    //     ...joinedPages, 
+    //     ...(Boolean(page?.results?.length) ? page.results : [])
+    //   ]), ([] as PropertyType[]))
   ), [data, filters]);
   const [dimensions, setDimensions] = useState({ mapWidth: 0, mapHeight: 0, height: 0, filterWidth: 0, stickyTop: 88 });
 
@@ -42,7 +49,7 @@ export const SearchPage = ({}) => {
   };
   const collapseMap = () => {
     setIsMapExpanded(false);
-  }
+  };
 
   useEffect(() => {
     const listingsContainer = document.getElementById('listings-container');
@@ -61,13 +68,9 @@ export const SearchPage = ({}) => {
     };
   }, [listingsRef, isMapExpanded]);
 
-  useEffect(() => {
-    refetch();
-  }, [filters]);
-
   return (
     <Box width="100%" bg="#FAFAFA">
-      <Navbar isSticky />
+      <Navbar filters={filterRef} isSticky />
       <Box
         display={{ md: "flex", base: "none" }} 
         ref={lowerHeaderRef} 
@@ -80,7 +83,7 @@ export const SearchPage = ({}) => {
         borderColor="border_color.1"
         position={{ lg: "relative", base: "sticky" }}
         top={{ lg: "0", base: "88px" }}
-        zIndex={{ lg: 0, base: 2 }}
+        zIndex={{ lg: isMapExpanded ? 2 : 1, base: 2 }}
       >
         <Flex width="100%" maxWidth="1360px" mx="auto" justify="flex-start" alignItems="flex-start">
           <VStack 
@@ -91,10 +94,10 @@ export const SearchPage = ({}) => {
             pr={{ lg: "24px", base: "0" }} 
             justifyContent="center"
           >
-            <ListingFilter isSearchFilter />
+            <ListingFilter filterRef={filterRef} refetch={refetch} isSearchFilter />
             {
               !isMapExpanded ?
-                <HStack id="result-and-sort" width="100%" justify="space-between" align="center" gap="20px" display={{ lg: "flex", base: "none" }}>
+                <HStack id="result-and-sort" width="100%" justify="space-between" align="flex-start" gap="20px" display={{ lg: "flex", base: "none" }}>
                   <Text
                     fontFamily={`var(--font_manrope)`}
                     fontWeight={`600`}
@@ -114,7 +117,9 @@ export const SearchPage = ({}) => {
                       }
                     </Text>
                   </Text>
-                  <Sort />
+                  <Center width="fit-content" minHeight="24px">
+                    <Sort />
+                  </Center>
                 </HStack> :
                 null
             }
@@ -131,10 +136,10 @@ export const SearchPage = ({}) => {
           top="0"
           display={{ md: "none", base: "block" }}
         >
-          <ListingFilter isSearchFilter />
+          <ListingFilter filterRef={filterRef} refetch={refetch} isSearchFilter />
         </Box>
         
-        <ListingsAndMap expandMap={expandMap} collapseMap={collapseMap} isMapExpanded={isMapExpanded} dimensions={dimensions} isLoading={isLoading} properties={properties} filters={filters} listingsRef={listingsRef} />
+        <ListingsAndMap expandMap={expandMap} collapseMap={collapseMap} isMapExpanded={isMapExpanded} dimensions={dimensions} isLoading={isFetching} properties={properties} filters={filters} listingsRef={listingsRef} />
       </Box>
       <Footer />
     </Box>
@@ -213,6 +218,7 @@ function ListingsAndMap({ filters, expandMap, collapseMap, isMapExpanded, listin
           display={{ lg: "flex", base: isMapExpanded ? "flex" : "none" }}
           width={{ lg: "auto", base: "100%" }}
           maxWidth={{ lg: "490px", base: "auto" }}
+          zIndex={1}
           flex="1"
         >
           <Box position={{ lg: isMapExpanded ? "relative" : "absolute", base: 'relative' }} bottom="0" left="0" width={{ lg: `${dimensions.mapWidth}`, base: "100%" }} height={`${dimensions.mapHeight}`}>
@@ -226,8 +232,10 @@ function ListingsAndMap({ filters, expandMap, collapseMap, isMapExpanded, listin
               location={{lat: filters.latitude, lng: filters.longitude}}
               properties={properties || []}
               borderRadius="0"
+              isMapExpanded={isMapExpanded}
               handleExpand={isMapExpanded ? collapseMap : expandMap}
               hideTabsHeader 
+              overflow="visible"
             />
           </Box>
         </Box>

@@ -21,29 +21,27 @@ import { useContext } from 'react';
 import { fetchListingDetails } from '@/app/api/listings';
 import { CustomerContext } from '@/app/context';
 import { MobileHeader } from '../home/HomeHeader';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
-
-const DynamicPropertyDetails = dynamic(() => import("./PropertyDetails"), { ssr: false });
-const DynamicSimilarProperties = dynamic(() => import("./SimilarPropreties"), { ssr: false });
-const DynamicMobileDeveloperDetails = dynamic(() => import('./MobileDeveloperDetails'), { ssr: false });
+import PropertyDetails from './PropertyDetails';
+import SimilarProperties from './SimilarPropreties';
+import MobileDeveloperDetails from './MobileDeveloperDetails';
 
 export default function PropertyPageComponent ({propertyId}: {propertyId: string;}) {
   const { type: transactionType } = useContext(CustomerContext);
 
-  const { isLoading, data: property } = useQuery<PropertyMoreType>({
+  const { isFetching, data: property } = useQuery<PropertyMoreType>({
     queryKey: ["listing_details"],
     queryFn: () => fetchListingDetails(propertyId)
   });
 
-  if (isLoading) return (
+  if (isFetching) return (
     <Center width="100%" height="90dvh">
       <Spinner size={"120px"} />
     </Center>
   );
 
   return (
-    <Box color={`text.1`} background={{ xl: `#FAFAFA`, base: "backgorund.2" }}>
+    <Box color={`text.1`} background={{ xl: `#FAFAFA`, base: "background.2" }}>
       <Navbar isSticky />
       <MobileHeader />
       <Box 
@@ -63,8 +61,9 @@ export default function PropertyPageComponent ({propertyId}: {propertyId: string
               mb="20px"
               width="100%"
             >
-              <HStack display={{ md: "flex", base: "none" }} gap="8px" fontSize={`16px`} fontWeight={`500`} divider={<Icon as ={IoChevronForward} color="Grey.2" boxSize="12px" />}>
+              <HStack display={{ md: "flex", base: "none" }} gap="8px" fontSize={`16px`} fontWeight="500">
                 <Text as={Link} href="/" color="Green.1" textTransform="capitalize">{transactionType === "sale" ? "Buy" : transactionType}</Text>
+                <Icon as ={IoChevronForward} color="Grey.2" boxSize="12px" />
                 <Text color="#1E1E1E">{property?.name}</Text>
               </HStack>
               <Center
@@ -88,9 +87,9 @@ export default function PropertyPageComponent ({propertyId}: {propertyId: string
           </Box>
 
           {property?.photos ? <Gallery images={property.photos} /> : null}
-          <DynamicPropertyDetails property={property} />
-          <DynamicSimilarProperties propertyId={propertyId} />
-          <DynamicMobileDeveloperDetails property={property} />
+          <PropertyDetails property={property} />
+          <SimilarProperties propertyId={propertyId} />
+          <MobileDeveloperDetails property={property} />
         </Stack>
       </Box>
       <Footer />
