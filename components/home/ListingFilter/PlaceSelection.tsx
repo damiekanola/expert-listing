@@ -135,49 +135,34 @@ export function useGetAddressAutoComplete({
     const [results, setResults] = useState<PlacePrediction[]>([]);
     const [isSugOpen, setIsSugOpen] = useState(false);
     const placesLibrary = useMapsLibrary('places');
-    const [autocompleteService, setAutocompleteService] = useState<google.maps.places.AutocompleteService| null>(null);
+    const [autocompleteService, setAutocompleteService] = useState<google.maps.places.AutocompleteSuggestion| null>(null);
 
     useEffect(() => {
         if (placesLibrary) {
-            // setAutocompleteService(new placesLibrary.AutocompleteSuggestion());
-            setAutocompleteService(new placesLibrary.AutocompleteService())
+            setAutocompleteService(new placesLibrary.AutocompleteSuggestion);
         }
     }, [placesLibrary]);
-
+    
     const fetchSuggestions = useCallback(
         async (input: string) => {
             try {
-                if (!autocompleteService || input.length < 3) {
+                if (!autocompleteService || !placesLibrary || input.length < 3) {
                     setResults([]);
                     setIsSugOpen(false);
                     return;
                 }
                 setIsLoading(true);
 
-                // const {AutocompleteSuggestion} = await (window as any).google.maps.importLibrary('places');
-                // const request: google.maps.places.AutocompletionRequest = {input};
+                const {AutocompleteSuggestion} = await (window as any).google.maps.importLibrary('places');
+                const request: google.maps.places.AutocompletionRequest = {input};
 
-                // const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
-                // const transformedResults: PlacePrediction[] = suggestions.map((suggestion: any) => ({
-                //     place_id: suggestion.placePrediction.placeId,
-                //     description: suggestion.placePrediction.text.text,
-                // }));
-
-                // setResults(transformedResults);
-                // setIsSugOpen(true);
-
-                autocompleteService.getPlacePredictions(
-                    { input },
-                    (predictions, status) => {
-                        console.log(status, predictions);
-                        if (status === google.maps.places.PlacesServiceStatus.OK) {
-                            const transformedResults: PlacePrediction[] = predictions?.map(({ description, place_id }) => ({ description, place_id })) || [];
-                            setResults(transformedResults);
-                        } else {
-                            throw new Error(`AutocompleteService failed with status: ${status.toString()}`);
-                        }
-                    }
-                )
+                const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
+                const transformedResults: PlacePrediction[] = suggestions.map((suggestion: any) => ({
+                    place_id: suggestion.placePrediction.placeId,
+                    description: suggestion.placePrediction.text.text,
+                }));
+                setResults(transformedResults);
+                setIsSugOpen(true);
             } catch (error) {
                 console.log((error as Error).message);
                 setError((error as Error).message);
