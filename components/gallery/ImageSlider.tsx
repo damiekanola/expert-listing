@@ -93,7 +93,6 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
         </Box>
         <VStack
           justifyContent={`center`}
-          zIndex={`1`}
           position={`absolute`}
           top={`0px`}
           bottom={`0px`}
@@ -120,7 +119,6 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
         </VStack>
         <VStack
           justifyContent={`center`}
-          zIndex={`1`}
           position={`absolute`}
           top={`0px`}
           bottom={`0px`}
@@ -155,7 +153,6 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
               bottom={`10px`}
               left={`0px`}
               right={`0px`}
-              zIndex={`1`}
               w={`100%`}
             >
               {images?.map((image, index) => (
