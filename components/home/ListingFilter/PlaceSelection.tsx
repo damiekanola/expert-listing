@@ -162,6 +162,7 @@ export function useGetAddressAutoComplete({
                 setResults(transformedResults);
                 setIsSugOpen(true);
             } catch (error) {
+                console.log((error as Error).message);
                 setError((error as Error).message);
                 setResults([]);
                 setIsSugOpen(false);

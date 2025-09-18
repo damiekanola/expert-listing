@@ -1,7 +1,7 @@
 import { CustomerContext } from "@/app/context";
 import { FilterIcon } from "@/components/assets";
 import { Box, Center, Flex, Grid, Heading, HStack, Input, List, ListItem, Switch, Text, VStack } from "@chakra-ui/react";
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import { BiSearch } from "react-icons/bi";
 import { IoCloseCircleOutline } from "react-icons/io5";
@@ -14,7 +14,7 @@ import { PropertyOccupationType } from "@/utils/types/property";
 import { useGetAddressAutoComplete } from "./PlaceSelection";
 
 
-export default function MobileFilter({ isShowingAllFilters, displayAllFilters, hideAllFilters, inputValue, setInputValue, onPlaceSelect, removeLocation }: MobileFilterPropsWithLocation) {
+export default function MobileFilter({ isShowingAllFilters, displayAllFilters, hideAllFilters, inputValue, setInputValue, onPlaceSelect, removeLocation, submitFilters }: MobileFilterPropsWithLocation) {
 
     const wrapRef = useRef<HTMLDivElement>(null);
     const { error, results, isSugOpen, handleInputChange, handleSuggestionClick,  } = useGetAddressAutoComplete({setInputValue, removeLocation, onPlaceSelect, wrapRef});
@@ -22,7 +22,7 @@ export default function MobileFilter({ isShowingAllFilters, displayAllFilters, h
     return (
         <Box position="relative" width="100%" display={{ md: "none", base: isShowingAllFilters ? "none" : "flex" }}>
             <HStack bg="background.2" gap="8px" borderBottom="1px solid" borderColor="border_color.1" px="21px" py="13px">
-                <HStack flex="1" gap="0" px="4px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
+                <HStack flex="1" gap="0" pr="3px" pl="4px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
                     <Input variant="unstyled" flex="1" placeholder="Location" value={inputValue} onChange={handleInputChange} fontSize="16px" px="16px" color="#1E1E1E" bg="transparent" border="none" outline="0" _focus={{ outline: "0" }} />
                     {
                         inputValue ?
@@ -31,7 +31,7 @@ export default function MobileFilter({ isShowingAllFilters, displayAllFilters, h
                             </Center> :
                             null
                     }
-                    <Center role="button" width="36px" height="36px" rounded="full" bg="Green.2" color="White">
+                    <Center onClick={submitFilters} role="button" width="36px" height="36px" rounded="full" bg="Green.2" color="White">
                         <BiSearch size={20} />
                     </Center>
                 </HStack>
@@ -93,19 +93,21 @@ export default function MobileFilter({ isShowingAllFilters, displayAllFilters, h
 
 export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, propertyType, listingType, selectPrice, selectBathrooms, selectBedrooms, selectPropertyTypes, selectListingType, hideAllFilters }: MobileAllFilterProps) {
     const { type: transactionType , changeCustomerType} = useContext(CustomerContext);
-    const [allReset, setAllReset] = useState({ price: false, bathsAndBeds: false, propertyType: false, listingType: false });
-    const [allSubmit, setAllSubmit] = useState({ price: false, bathsAndBeds: false, propertyType: false, listingType: false });
+    const [allReset, setAllReset] = useState({ transactionType: false, price: false, bathsAndBeds: false, propertyType: false, listingType: false });
+    const [allSubmit, setAllSubmit] = useState({ transactionType: false, price: false, bathsAndBeds: false, propertyType: false, listingType: false });
 
     const startReset = () => {
-        setAllReset({ price: true, bathsAndBeds: true, propertyType: true, listingType: true });
+        setAllReset({ transactionType: true, price: true, bathsAndBeds: true, propertyType: true, listingType: true });
     };
     const stopResetByFieldName = (field: string) => {
         return () => setAllReset((prev) => ({ ...prev, [field]: false }));
     };
-    const startSubmitting = () => {
-        setAllSubmit({ price: true, bathsAndBeds: true, propertyType: true, listingType: true });
-        closeFilters()
+    const startSubmitting = (field: string) => {
+        return () => setAllSubmit((prev) => ({ ...prev, [field]: true }));
     };
+    const submitAll = () => {
+        setAllSubmit({ transactionType: true, price: true, bathsAndBeds: true, propertyType: true, listingType: true });
+    }
     const stopSubmitting = (field: string) => {
         return () => setAllSubmit((prev) => ({ ...prev, [field]: false }));
     }
@@ -142,44 +144,69 @@ export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, pr
                 </Flex>
             </Grid>
             <VStack width="100%" flex="1">
-                <Box width="100%" p="16px 20px">
-                    <HStack role="button" p="4px" border="1px solid" borderColor="border_color.1" gap="8px" rounded="full">
-                        {
-                            [
-                                {title: "For sale", value: "sale"},
-                                {title: "For rent", value: "rent"}
-                            ].map(({ title, value }) => (
-                                <Center 
-                                    key={title} 
-                                    flex="1" 
-                                    role="button" 
-                                    height="40px" 
-                                    rounded="full" 
-                                    px="24px" 
-                                    bg={value === transactionType ? "Green.2" : "transparent"} 
-                                    color={value === transactionType ? "White" : "#3F3F46"}
-                                    onClick={() => changeCustomerType((value as PropertyOccupationType))}
-                                >
-                                    <Text fontSize="16px" fontWeight="500" lineHeight="140%">{title}</Text>
-                                </Center>
-                            ))
-                        }
-                    </HStack>
-                </Box>
+                <TransactionTypeFilter transactionType={transactionType} changeTransactionType={changeCustomerType} isResetting={allReset.transactionType} stopReset={stopResetByFieldName('transactionType')} isSubmitting={allSubmit.transactionType} stopSubmitting={stopSubmitting('transactionType')} />
                 <HStack width="100%" justify="space-between" align="center" gap="24px" px="20px" pt="16px" pb="24px">
                     <Text fontSize="16px" fontWeight="500" color="#A1A1AA" lineHeight="140%">Show commercial propertyies only</Text>
                     <Switch size="md" />
                 </HStack>
-                <PriceFiltersForm isMobileFilter isResetting={allReset.price} stopReset={stopResetByFieldName('price')} price={price} selectPrice={selectPrice} isSubmitting={allSubmit.price} stopSubmitting={stopSubmitting('price')} />
-                <BedsAndBathsFilter isMobileFilter isResetting={allReset.bathsAndBeds} stopReset={stopResetByFieldName('bathsAndBeds')} bathrooms={bathrooms} beds={bedrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isSubmitting={allSubmit.bathsAndBeds} stopSubmitting={stopSubmitting('bathsAndBeds')} />
-                <PropertyTypeFilterForm isMobileFilter isResetting={allReset.propertyType} stopReset={stopResetByFieldName('propertyType')} value={propertyType} selectPropertyTypes={selectPropertyTypes} isSubmitting={allSubmit.propertyType} stopSubmitting={stopSubmitting('propertyType')} />
-                <ListingTypeFilterForm isMobileFilter isResetting={allReset.listingType} stopReset={stopResetByFieldName('listingType')} value={listingType} selectListingType={selectListingType} isSubmitting={allSubmit.listingType} stopSubmitting={stopSubmitting('listingType')} />
+                <PriceFiltersForm isMobileFilter isResetting={allReset.price} stopReset={stopResetByFieldName('price')} price={price} selectPrice={selectPrice} isSubmitting={allSubmit.price} startSubmitting={startSubmitting('price')} stopSubmitting={stopSubmitting('price')} />
+                <BedsAndBathsFilter isMobileFilter isResetting={allReset.bathsAndBeds} stopReset={stopResetByFieldName('bathsAndBeds')} bathrooms={bathrooms} beds={bedrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isSubmitting={allSubmit.bathsAndBeds} startSubmitting={startSubmitting('bathsAndBeds')} stopSubmitting={stopSubmitting('bathsAndBeds')} />
+                <PropertyTypeFilterForm isMobileFilter isResetting={allReset.propertyType} stopReset={stopResetByFieldName('propertyType')} value={propertyType} selectPropertyTypes={selectPropertyTypes} isSubmitting={allSubmit.propertyType} startSubmitting={startSubmitting('propertyType')} stopSubmitting={stopSubmitting('propertyType')} />
+                <ListingTypeFilterForm isMobileFilter isResetting={allReset.listingType} stopReset={stopResetByFieldName('listingType')} value={listingType} selectListingType={selectListingType} isSubmitting={allSubmit.listingType} startSubmitting={startSubmitting('listingType')} stopSubmitting={stopSubmitting('listingType')} />
             </VStack>
             <HStack position="sticky" bottom="0" left="0" width="100%" p="24px 20px" bg="background.2" borderTop="1px solid" borderColor="border_color.1">
-                <Center role="button" onClick={startSubmitting} width="100%" height="50px" border="1px solid" borderColor="Green.2" bg="Green.2" color="White" px="24px" rounded="full">
+                <Center role="button" onClick={submitAll} width="100%" height="50px" border="1px solid" borderColor="Green.2" bg="Green.2" color="White" px="24px" rounded="full">
                     <Text fontSize="16px" fontWeight="600">See 1,200 Homes</Text>
                 </Center>
             </HStack>
         </VStack>
+    )
+};
+
+function TransactionTypeFilter({ transactionType, changeTransactionType, isResetting, stopReset, isSubmitting, stopSubmitting }: { transactionType: PropertyOccupationType, changeTransactionType: (value: PropertyOccupationType) => void, isResetting: boolean; stopReset: () => void; isSubmitting: boolean; stopSubmitting: () => void; }) {
+    const [initialTransactionType, setInitialTransactionType] = useState(transactionType);
+    const selectInitialTransactionType = (value: string) => {
+        setInitialTransactionType(value as PropertyOccupationType);
+    }
+
+    useEffect(() => {
+        if (isResetting) {
+            setInitialTransactionType(transactionType)
+            stopReset();
+        };
+    }, [isResetting, stopReset]);
+
+    useEffect(() => {
+        if (isSubmitting) {
+            changeTransactionType(initialTransactionType);
+            stopSubmitting();
+        };
+    }, [isSubmitting, stopSubmitting])
+
+    return (
+        <Box width="100%" p="16px 20px">
+            <HStack role="button" p="4px" border="1px solid" borderColor="border_color.1" gap="8px" rounded="full">
+                {
+                    [
+                        {title: "For sale", value: "sale"},
+                        {title: "For rent", value: "rent"}
+                    ].map(({ title, value }) => (
+                        <Center 
+                            key={title} 
+                            flex="1" 
+                            role="button" 
+                            height="40px" 
+                            rounded="full" 
+                            px="24px" 
+                            bg={value === transactionType ? "Green.2" : "transparent"} 
+                            color={value === transactionType ? "White" : "#3F3F46"}
+                            onClick={() => selectInitialTransactionType(value)}
+                        >
+                            <Text fontSize="16px" fontWeight="500" lineHeight="140%">{title}</Text>
+                        </Center>
+                    ))
+                }
+            </HStack>
+        </Box>
     )
 }

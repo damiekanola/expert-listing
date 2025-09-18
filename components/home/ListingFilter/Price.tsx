@@ -23,15 +23,37 @@ const ABS_MAX_PRICE = 999_999_999_999;
 const MIN_RANGE_VALUE = 50_000_000;
 const MAX_RANGE_VALUE = 500_000_000;
 
-export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearchFilter }: { price: { min: number; max: number }, isSearchFilter?: boolean; selectPrice: (min: number, max: number) => void; }) {
+type PriceFiltersFormProps = { 
+    price: { min: number; max: number; }; 
+    selectPrice: (min: number, max: number) => void; 
+    isSubmitting?: boolean;
+    stopSubmitting?: () => void;
+    startSubmitting?: () => void;
+    isMobileFilter?: boolean;
+    isResetting?: boolean;
+    stopReset?: () => void;
+    startReset?: () => void;
+    isSearchFilter?: boolean;
+    isSubmittingAllFilters?: boolean;
+    submitAllFilters?: () => void;
+};
+
+export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
     const [isResetting, setIsResetting] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const startReset = () => {
         setIsResetting(true);
     };
     const stopReset = () => {
         setIsResetting(false);
-    }
+    };
+    const startSubmitting = () => {
+        setIsSubmitting(true);
+    };
+    const stopSubmitting = () => {
+        setIsSubmitting(false);
+    };
 
     return (
         <FilterInput
@@ -77,24 +99,12 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearc
                 </Box>
             }
         >
-            <PriceFiltersForm price={price} selectPrice={selectPrice} isResetting={isResetting} stopReset={stopReset} />
+            <PriceFiltersForm price={price} selectPrice={selectPrice} isResetting={isResetting} stopReset={stopReset} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
         </FilterInput>
     )
 };
 
-type PriceFiltersFormProps = { 
-    price: { min: number; max: number; }; 
-    selectPrice: (min: number, max: number) => void; 
-    isSubmitting?: boolean;
-    stopSubmitting?: () => void;
-    startSubmitting?: () => void;
-    isMobileFilter?: boolean;
-    isResetting?: boolean;
-    stopReset?: () => void;
-    startReset?: () => void;
-};
-
-export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetting, stopReset, isSubmitting, stopSubmitting }: PriceFiltersFormProps) {
+export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetting, stopReset, isSubmitting, startSubmitting, stopSubmitting, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
     const [paymentType, setPaymentType] = useState("list-price");
 
     const [initialValue, setInitialValue] = useState({ min: 0, max: 0 });
@@ -114,7 +124,6 @@ export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetti
         const numberValue = !isNaN(parseFloat(event.target.value.replace(/[^0-9.]/g, ''))) ? 
             parseFloat(event.target.value.replace(/[^0-9.]/g, '')) : 
             0;
-        console.log(numberValue);
         setInitialValue((prev) => ({ ...prev, [event.target.name]: Math.abs(numberValue) }));
     };
     const handleBlur: React.FocusEventHandler<HTMLInputElement> = (event) => {
@@ -123,7 +132,6 @@ export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetti
         const numberValue = !isNaN(parseFloat(event.target.value.replace(/[^0-9.]/g, ''))) ? 
             parseFloat(event.target.value.replace(/[^0-9.]/g, '')) : 
             0;
-        
         choosePrice(numberValue, event.target.name);
     };
     const handleRangeChange = ([minValue, maxValue]: number[]) => {
@@ -131,7 +139,7 @@ export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetti
     };
     const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
         event?.preventDefault();
-        selectPrice(finalValue.min, finalValue.max);
+        if (startSubmitting) startSubmitting();
     };
     const revert = () => {
         setFinalValue(price);
@@ -153,8 +161,10 @@ export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetti
         if (isSubmitting && stopSubmitting) {
             selectPrice(finalValue.min, finalValue.max);
             stopSubmitting();
+
+            if (isSubmittingAllFilters && submitAllFilters) submitAllFilters();
         }
-    }, [finalValue, isSubmitting, stopSubmitting, selectPrice]);
+    }, [finalValue, isSubmitting, stopSubmitting, selectPrice, isSubmittingAllFilters, submitAllFilters]);
     
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
@@ -247,7 +257,7 @@ export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetti
                                 min={MIN_RANGE_VALUE} 
                                 max={MAX_RANGE_VALUE} 
                                 defaultValue={[MIN_RANGE_VALUE, MAX_RANGE_VALUE]}
-                                value={[Math.max(finalValue.min, MIN_RANGE_VALUE), Math.min(finalValue.max, MAX_RANGE_VALUE )]}
+                                value={[Math.max(finalValue.min, MIN_RANGE_VALUE), (finalValue.max ? Math.min(finalValue.max, MAX_RANGE_VALUE) : MAX_RANGE_VALUE)]}
                             >
                                 <RangeSliderTrack height="6px" bg="background.1">
                                     <RangeSliderFilledTrack bg="Green.2" />
