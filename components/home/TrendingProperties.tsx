@@ -46,7 +46,7 @@ export default function TrendingProperties () {
 
     return (
         <Box bg="#F4F4F4" width="100%" padding={{ md: "64px 80px", base: "60px 15px 44px" }} display={{ md: "none", base: "block" }}>
-            <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
+            <VStack width="100%" maxWidth="2000px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
                 <Heading fontSize={{ md: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">Trending Properties</Heading>
                 <VStack width="100%" alignItems="flex-start" gap="24px">
                     <ListingsCarousel handleDragUpdate={handleDragUpdate} pages={pages} properties={data?.results} isLoading={isFetching} translateX={translateX} />

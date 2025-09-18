@@ -53,7 +53,7 @@ export default function WhyExpertListing() {
 
     return (
         <Box width="100%" padding={{ xl: "80px", lg: "80px 40px", base: "48px 24px" }} paddingBottom={{ xl: "111.1px", base: "48px" }} bg="#FDFFFA" display={{ md: "block", base: "none" }}>
-            <VStack width="100%" maxWidth="1360px" mx="auto" gap="64px" alignItems="flex-start">
+            <VStack width="100%" maxWidth="2000px" mx="auto" gap="64px" alignItems="flex-start">
                 <Heading color="Grey.2" fontSize={{ xl: "48px", base: "32px" }} fontWeight="600">Why Expert Listing?</Heading>
                 <List as="ul" width="100%" display="flex" gap={{ xl: "23.06px", base: "12px" }}>
                     {

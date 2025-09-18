@@ -51,7 +51,7 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
                 }
             >
                 <Grid
-                    maxWidth="1360px"
+                    maxWidth="2000px"
                     my="0"
                     mx="auto"
                     w="100%"
