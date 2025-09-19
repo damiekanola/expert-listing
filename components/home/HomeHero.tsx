@@ -21,7 +21,7 @@ export default function HomeHero() {
           <Center
             flexDir={`column`}
             width="100%"
-            maxWidth="1360px"
+            maxWidth="2000px"
             mx="auto"
             color="White"
             p={{base: `84px 24px 0`, md: "140px 32px 0", lg: "160px 40px 0", xl: `160px 80px 0`}}
@@ -56,7 +56,7 @@ export default function HomeHero() {
           <Center
             display={{ md: "flex", base: "none" }}
             w={`100%`}
-            maxWidth="1360px"
+            maxWidth="2000px"
             mx="auto"
           >
             <ListingFilter />

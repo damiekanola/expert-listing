@@ -52,7 +52,7 @@ export const SnaggingServiceCard = () => {
       <Box
         flex={`1`}
         width="100%"
-        maxWidth="1360px"
+        maxWidth="2000px"
         mx="auto"
         bg="Green.2"
         height={{ xl: "618px", base: "auto" }}

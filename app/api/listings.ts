@@ -25,7 +25,6 @@ export async function fetchListingsWithFitlers (pageParam: any, filters: { [key:
             max_bedrooms: filters.max_bedrooms,
             longitude: filters.longitude,
             latitude: filters.latitude,
-            location: filters.location
         };
 
         const query = Object.entries(values).filter(([key, value]) => Boolean(key) && Boolean(value)).map(formatObjectEntriesToQuery).join('&');
