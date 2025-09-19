@@ -1,16 +1,22 @@
 import {Box, Button, Center, HStack, Input, Select, Text, VStack} from '@chakra-ui/react';
 import {Dispatch, SetStateAction} from 'react';
-import type {Steps} from './index';
-import {RotatingLines} from 'react-loader-spinner';
+import type {FormValues, Steps} from './index';
 import {CheckCircleIcon, CloseIcon} from '@chakra-ui/icons';
+import {FormikProps} from 'formik';
 
 const BookingFourthComp = ({
+  formik,
   setStep,
   onClose,
 }: {
+  formik: FormikProps<FormValues>;
   setStep: Dispatch<SetStateAction<Steps>>;
   onClose: () => void;
 }) => {
+  const {region_and_state, street_name_and_number, address, date, time} = formik.values;
+
+  const valid = region_and_state && street_name_and_number && date && time;
+
   return (
     <>
       <Box w="full">
@@ -29,16 +35,7 @@ const BookingFourthComp = ({
           >
             {[1, 2, 3, 4, 5].map(num => (
               <>
-                {num === 4 ? (
-                  <RotatingLines
-                    visible={true}
-                    width="32px"
-                    strokeColor="#105B48"
-                    strokeWidth="3"
-                    animationDuration="0.75"
-                    ariaLabel="rotating-lines-loading"
-                  />
-                ) : num < 4 ? (
+                {num < 4 ? (
                   <CheckCircleIcon color={'#039855'} fontSize={'30px'} />
                 ) : (
                   <Center
@@ -80,6 +77,8 @@ const BookingFourthComp = ({
           }}
         >
           <Select
+            value={region_and_state}
+            onChange={formik.handleChange('region_and_state')}
             h="51px"
             placeholder="State / Region"
             borderRadius={'8px'}
@@ -95,6 +94,8 @@ const BookingFourthComp = ({
           </Select>
 
           <Input
+            value={street_name_and_number}
+            onChange={formik.handleChange('street_name_and_number')}
             h="51px"
             placeholder="Street Name & Number"
             borderRadius={'8px'}
@@ -105,6 +106,22 @@ const BookingFourthComp = ({
           />
 
           <Input
+            value={address}
+            onChange={formik.handleChange('address')}
+            h="51px"
+            placeholder="Address"
+            borderRadius={'8px'}
+            border={'1px solid #D4D4D8'}
+            bg="#FAFAFA"
+            boxShadow={' 0 1px 2px 0 rgba(16, 24, 40, 0.05)'}
+            p="20px 12px"
+          />
+
+          <Input
+            value={date}
+            onChange={formik.handleChange('date')}
+            type="date"
+            min={new Date().toISOString().split('T')[0]}
             h="51px"
             placeholder="Date (DD/MM/YYYY)"
             borderRadius={'8px'}
@@ -114,20 +131,18 @@ const BookingFourthComp = ({
             p="20px 12px"
           />
 
-          <Select
+          <Input
+            value={time}
+            onChange={formik.handleChange('time')}
+            type="time"
             h="51px"
             placeholder="Preferred Time"
             borderRadius={'8px'}
             border={'1px solid #D4D4D8'}
             bg="#FAFAFA"
             boxShadow={' 0 1px 2px 0 rgba(16, 24, 40, 0.05)'}
-            // p="20px 12px"
-          >
-            <option>Lagos</option>
-            <option>Abuja</option>
-            <option>Ibadan</option>
-            <option>PH</option>
-          </Select>
+            p="20px 12px"
+          />
         </VStack>
       </Box>
 
@@ -148,6 +163,7 @@ const BookingFourthComp = ({
         </Button>
 
         <Button
+          isDisabled={!valid}
           onClick={() => setStep('fifth')}
           h={'48px'}
           bg="#105B48"

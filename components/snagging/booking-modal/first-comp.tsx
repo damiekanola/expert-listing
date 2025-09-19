@@ -12,17 +12,36 @@ import {
 } from '@chakra-ui/react';
 import {Dispatch, SetStateAction} from 'react';
 import {SnaggingInfoIcon} from '../../assets/snagging';
-import type {Steps} from './index';
-import {RotatingLines} from 'react-loader-spinner';
+import type {FormValues, Steps} from './index';
 import {CheckCircleIcon, CloseIcon} from '@chakra-ui/icons';
+import {FormikProps} from 'formik';
 
 const BookingFirstComp = ({
+  formik,
   setStep,
   onClose,
 }: {
+  formik: FormikProps<FormValues>;
   setStep: Dispatch<SetStateAction<Steps>>;
   onClose: () => void;
 }) => {
+  const {
+    full_name,
+    email,
+    phone_number_country_code,
+    phone_number,
+    whatsapp_country_code,
+    whatsapp_number,
+  } = formik.values;
+
+  const valid =
+    full_name &&
+    email &&
+    phone_number &&
+    phone_number_country_code &&
+    whatsapp_country_code &&
+    whatsapp_number;
+
   return (
     <>
       <Box w="full">
@@ -41,16 +60,7 @@ const BookingFirstComp = ({
           >
             {[1, 2, 3, 4, 5].map(num => (
               <>
-                {num === 1 ? (
-                  <RotatingLines
-                    visible={true}
-                    width="32px"
-                    strokeColor="#105B48"
-                    strokeWidth="3"
-                    animationDuration="0.75"
-                    ariaLabel="rotating-lines-loading"
-                  />
-                ) : num < 1 ? (
+                {num < 1 ? (
                   <CheckCircleIcon color={'#039855'} fontSize={'30px'} />
                 ) : (
                   <Center
@@ -92,6 +102,8 @@ const BookingFirstComp = ({
           }}
         >
           <Input
+            value={full_name}
+            onChange={formik.handleChange('full_name')}
             h="51px"
             placeholder="Full Name"
             borderRadius={'8px'}
@@ -102,16 +114,8 @@ const BookingFirstComp = ({
           />
 
           <Input
-            h="51px"
-            placeholder="Full Name"
-            borderRadius={'8px'}
-            border={'1px solid #D4D4D8'}
-            bg="#FAFAFA"
-            boxShadow={' 0 1px 2px 0 rgba(16, 24, 40, 0.05)'}
-            p="20px 12px"
-          />
-
-          <Input
+            value={email}
+            onChange={formik.handleChange('email')}
             h="51px"
             placeholder="Email"
             borderRadius={'8px'}
@@ -132,16 +136,25 @@ const BookingFirstComp = ({
                 p="0 !important"
                 w="90px"
               >
-                <Select px="10px" w="90px" h="50px" variant="unstyled">
+                <Select
+                  value={phone_number_country_code}
+                  onChange={formik.handleChange('phone_number_country_code')}
+                  px="10px"
+                  w="90px"
+                  h="50px"
+                  variant="unstyled"
+                >
                   <option>+234</option>
                   <option>+1</option>
                   <option>+44</option>
                 </Select>
               </InputLeftAddon>
               <Input
+                value={phone_number}
+                onChange={formik.handleChange('phone_number')}
                 type="tel"
                 h="51px"
-                placeholder="Phone Number"
+                placeholder="Whatsapp Number"
                 borderRadius={'8px'}
                 border={'1px solid #D4D4D8'}
                 bg="#FAFAFA"
@@ -173,16 +186,25 @@ const BookingFirstComp = ({
               p="0 !important"
               w="90px"
             >
-              <Select px="10px" w="90px" h="50px" variant="unstyled">
+              <Select
+                value={whatsapp_country_code}
+                onChange={formik.handleChange('whatsapp_country_code')}
+                px="10px"
+                w="90px"
+                h="50px"
+                variant="unstyled"
+              >
                 <option>+234</option>
                 <option>+1</option>
                 <option>+44</option>
               </Select>
             </InputLeftAddon>
             <Input
+              value={whatsapp_number}
+              onChange={formik.handleChange('whatsapp_number')}
               type="tel"
               h="51px"
-              placeholder="Alternate Phone Number"
+              placeholder="Phone Number"
               borderRadius={'8px'}
               border={'1px solid #D4D4D8'}
               bg="#FAFAFA"
@@ -195,6 +217,7 @@ const BookingFirstComp = ({
 
       <Box p="24px" pb="32px" w="full" borderTop={'1px solid #F4F4F5'}>
         <Button
+          isDisabled={!valid}
           onClick={() => setStep('second')}
           h={'48px'}
           bg="#105B48"

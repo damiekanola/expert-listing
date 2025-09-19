@@ -1,28 +1,43 @@
 import {Box, Button, Center, HStack, Text, VStack} from '@chakra-ui/react';
 import {Dispatch, SetStateAction, useState} from 'react';
-import type {Steps} from './index';
+import type {FormValues, Steps} from './index';
 import {RotatingLines} from 'react-loader-spinner';
 import {CheckCircleIcon, CloseIcon} from '@chakra-ui/icons';
-
-const details = [
-  {key: 'Property Type', value: '2 Bedroom Apartment'},
-  {key: 'Building Type', value: '300 Sqm'},
-  {key: 'No. of Bedroom', value: '4 Bedroom'},
-  {key: 'No. of Bathroom', value: '4 Baths'},
-  {key: 'Age of Building', value: '5 Years'},
-  {key: 'Inspection Date', value: 'June 30, 2025'},
-  {key: 'Time Slot', value: '09:30AM - 11:00AM'},
-  {key: 'Location', value: '123 Banana Street, Lekki,  Lagos, Nigeria'},
-];
+import {FormikProps} from 'formik';
+import {changeDateFormat, formatTimeToAMPM} from '@/utils/formatting/date';
 
 const BookingFifthComp = ({
+  formik,
   setStep,
   onClose,
+  sending,
 }: {
+  formik: FormikProps<FormValues>;
   setStep: Dispatch<SetStateAction<Steps>>;
   onClose: () => void;
+  sending: boolean;
 }) => {
+  const {
+    property_type,
+    no_of_bedrooms,
+    no_of_bathrooms,
+    age_of_building,
+    region_and_state,
+    street_name_and_number,
+    date,
+    time,
+  } = formik.values;
   const [isChecked, setIsChecked] = useState(false);
+
+  const details = [
+    {key: 'Property Type', value: property_type},
+    {key: 'No. of Bedroom', value: no_of_bedrooms},
+    {key: 'No. of Bathroom', value: no_of_bathrooms},
+    {key: 'Age of Building', value: ` ${age_of_building} Years`},
+    {key: 'Inspection Date', value: changeDateFormat(date)},
+    {key: 'Time Slot', value: formatTimeToAMPM(time)},
+    {key: 'Location', value: `${street_name_and_number} ${region_and_state}`},
+  ];
 
   return (
     <>
@@ -42,7 +57,7 @@ const BookingFifthComp = ({
           >
             {[1, 2, 3, 4, 5].map(num => (
               <>
-                {num === 5 ? (
+                {num === 5 && sending ? (
                   <RotatingLines
                     visible={true}
                     width="32px"
@@ -82,14 +97,14 @@ const BookingFifthComp = ({
           py="32px"
           align={'stretch'}
           spacing={'29px'}
-          maxH={{base: '400px', md: '300px'}}
+          maxH={{base: '60dvh', md: '300px'}}
           overflowY={'scroll'}
           sx={{
             '&::-webkit-scrollbar': {
               display: 'none',
             },
-            '-ms-overflow-style': 'none', // IE and Edge
-            'scrollbar-width': 'none', // Firefox
+            '-ms-overflow-style': 'none',
+            'scrollbar-width': 'none',
           }}
         >
           {details.map(detail => (
@@ -147,7 +162,7 @@ const BookingFifthComp = ({
         <HStack mt="16px" spacing={'16px'}>
           <Button
             border={'1px solid #E4E4E7'}
-            onClick={() => setStep('third')}
+            onClick={() => setStep('fourth')}
             h={'48px'}
             bg="#fff"
             fontSize={'16px'}
@@ -161,6 +176,9 @@ const BookingFifthComp = ({
           </Button>
 
           <Button
+            isLoading={sending}
+            isDisabled={!isChecked}
+            onClick={() => formik.handleSubmit()}
             h={'48px'}
             bg="#105B48"
             fontSize={'16px'}
