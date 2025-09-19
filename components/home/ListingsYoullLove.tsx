@@ -127,7 +127,7 @@ export function ListingsYoullLove() {
 
     return (
         <Box padding={{ xl: "74.3px 80px", md: "78px 24px", base: "40px 15px 54px" }} bg="#F4F4F4">
-            <VStack width="100%" mx="auto" maxWidth="1360px" position="relative" alignItems="flex-start" gap={{ xl: "40px", md: "26px", base: "24px" }}>
+            <VStack width="100%" mx="auto" maxWidth="2000px" position="relative" alignItems="flex-start" gap={{ xl: "40px", md: "26px", base: "24px" }}>
                 <Heading fontSize={{ xl: "48px", md: "32px", base: "23px" }} fontWeight="600" color="Grey.2">{"Listings You'll Love"}</Heading>
                 <Button 
                     variant="unstyled" 

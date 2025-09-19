@@ -149,7 +149,7 @@ export const ListingsFilterWithoutSuspense = ({ isSearchFilter, refetch, filterR
   useEffect(() => {
     if (!filterRef?.current) return;
     filterRef.current = { transactionType, location: address, coordinates, prices, bathrooms, bedrooms, listingTypes, propertyTypes };
-  }, [address, coordinates, prices, bathrooms, bedrooms, listingTypes, propertyTypes, transactionType]);
+  }, [filterRef, address, coordinates, prices, bathrooms, bedrooms, listingTypes, propertyTypes, transactionType]);
 
   useEffect(() => {
     if (isSubmitting) {

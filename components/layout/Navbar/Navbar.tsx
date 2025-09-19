@@ -17,9 +17,11 @@ interface NavbarProps {
   isSticky?: boolean;
   refetch?: () => void;
   filters?: React.MutableRefObject<Filters>;
+  id?: string;
 };
 
 export const Navbar = ({
+  id,
   isSticky = false,
   refetch,
   filters
@@ -113,7 +115,7 @@ export const Navbar = ({
 
   useEffect(() => {
     if (!filters?.current) return;
-    const { coordinates, location: address = "" } = filters.current;
+    const { coordinates, location: address = "Lagos" } = filters.current;
     
     setCoordinates(typeof coordinates?.lng === 'number' && typeof coordinates?.lat === 'number' ? coordinates : null);
     setLocation(address);
@@ -125,9 +127,9 @@ export const Navbar = ({
   }, []);
 
   return (
-    <Box width="100%" zIndex={isDisplayingMenu ? 4 : isSticky ? 2 : 1} position={isDisplayingMenu || isSticky ? "sticky" : "relative"} maxHeight={`${headerHeight}px`} top="0">
+    <Box id={id} width="100%" zIndex={isDisplayingMenu ? 4 : isSticky ? 2 : 1} position={isDisplayingMenu || isSticky ? "sticky" : "relative"} maxHeight={`${headerHeight}px`} top="0">
       <Box ref={headerRef} width="100%" bg="background.2" borderBottom="1px solid" borderColor="border_color.1" px={{ xl: "80px", lg: "40px", base: "24px" }} py="20px" zIndex={2} display={{ md: "block", base: "none" }}>
-        <HStack width="100%" maxWidth="1360px" mx="auto" gap="24px" justifyContent="space-between">
+        <HStack width="100%" maxWidth="2000px" mx="auto" gap="24px" justifyContent="space-between">
           <HStack flex="1" justify="flex-start" gap={{ xl: "40px", base: "24px" }}>
             <Center as={Link} href="/">
               <ExpertListingLogo color="Green.2" height="22px" width="auto" />

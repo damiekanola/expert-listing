@@ -18,12 +18,18 @@ import Sort from '../home/ListingFilter/Sort';
 import { useQuery } from '@tanstack/react-query';
 import { fetchListingsWithFitlers } from '@/app/api/listings';
 import { Filters } from '@/utils/types/general';
+import { motion } from 'framer-motion';
 
+
+const MotionBox = motion.create(Box);
 
 export const SearchPage = ({}) => {
   const listingsRef = useRef<HTMLDivElement>(null);
   const lowerHeaderRef = useRef<HTMLDivElement>(null);
   const filterRef = useRef<Filters>({} as Filters);
+  const prevScroll = useRef(0);
+
+  const [translateY, setTranslateY] = useState("0");
 
   const { type: transactionType } = useContext(CustomerContext);
   const filters = useGetFilterParams();
@@ -53,81 +59,99 @@ export const SearchPage = ({}) => {
 
   useEffect(() => {
     const listingsContainer = document.getElementById('listings-container');
-    if (!listingsContainer || !lowerHeaderRef.current) return;
+    const searchNavBar = document.getElementById('search-nav-bar');
 
+    if (!listingsContainer || !searchNavBar || !lowerHeaderRef.current) return;
+    
+    const stickyTop = searchNavBar.offsetHeight + (lowerHeaderRef.current?.offsetHeight || 80);
     const mapWidth = window.innerWidth - (listingsContainer.offsetLeft + listingsContainer.offsetWidth);
     const height = window.innerHeight - (listingsContainer.offsetTop || 88);
-    const mapHeight = window.innerHeight - lowerHeaderRef?.current?.offsetTop;
+    const mapHeight = window.innerHeight - (searchNavBar.offsetHeight);
     const filterWidth = listingsContainer.offsetWidth;
-    const stickyTop = listingsContainer.offsetTop;
 
     if (isMapExpanded) {
-      setDimensions((prev) => ({ ...prev, mapHeight: window.innerHeight - ((lowerHeaderRef.current?.offsetTop || 40) + (lowerHeaderRef.current?.offsetHeight || 40)), mapWidth: window.innerWidth }));
+      setDimensions((prev) => ({ ...prev, mapHeight: window.innerHeight - ((searchNavBar.offsetHeight || 40) + (lowerHeaderRef.current?.offsetHeight || 40)), mapWidth: window.innerWidth }));
     } else {
       setDimensions((prev) => ({ ...prev, mapHeight, mapWidth, height, filterWidth: prev.filterWidth ? prev.filterWidth : filterWidth, stickyTop }));
     };
   }, [listingsRef, isMapExpanded, properties, isFetching]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY < 160 || prevScroll.current > window.scrollY) {
+        setTranslateY("0%")
+      } else {
+        setTranslateY("-100%")
+      }
+      prevScroll.current = window.scrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [])
+
   return (
     <Box width="100%" bg="#FAFAFA">
-      <Navbar filters={filterRef} isSticky />
-      <Box
-        display={{ md: "flex", base: "none" }} 
-        ref={lowerHeaderRef} 
-        transition="0.3s" 
-        gap="0" 
-        px={{ xl: "80px", lg: "40px", base: "24px" }} 
-        width="100%" 
-        bg="#FAFAFA" 
-        borderBottom="1px solid" 
-        borderColor="border_color.1"
-        position={ isMapExpanded ? undefined : "sticky" }
-        top={{ lg: "85.1px", md: "83px", base: "88px" }}
-        zIndex={1}
-      >
-        <Flex width="100%" maxWidth="1360px" mx="auto" justify="flex-start" alignItems="flex-start">
-          <VStack 
-            width={{ lg: `${dimensions.filterWidth}px`, base: "100%", }} 
-            id="filters-and-result" 
-            minHeight={{ lg: isMapExpanded ? "fit-content" : "150px", base: "fit-content" }} 
-            gap="24px" py={{ lg: "12px", base: "16px" }} 
-            pr={{ lg: "24px", base: "0" }} 
-            justifyContent="center"
-          >
-            <ListingFilter filterRef={filterRef} refetch={refetch} isSearchFilter />
-            {
-              !isMapExpanded ?
-                <HStack id="result-and-sort" width="100%" justify="space-between" align="flex-start" gap="20px" display={{ lg: "flex", base: "none" }}>
-                  <Text
-                    fontFamily={`var(--font_manrope)`}
-                    fontWeight={`600`}
-                    fontSize={`20px`}
-                    lineHeight={`150%`}
-                    letterSpacing={`0%`}
-                    color="#1E1E1E"
-                  >
-                    <Text as="span">Properties</Text>
-                    <Text as="span" textTransform="capitalize"> for {transactionType || 'Sale'} </Text>
-                    <Text as="span"> {filters.location ? `in ${filters.location}` : "everywhere"} </Text>
-                    <Text as={`span`} color={`Grey.19`} whiteSpace="nowrap">
-                      {
-                        Boolean(properties?.length) ?
-                          `(${properties.length} ${properties?.length > 1 ? 'properties' : 'property'})` :
-                          '(0)'
-                      }
-                    </Text>
-                  </Text>
-                  <Center width="fit-content" minHeight={{ xl: "26px", base: "22px" }}>
-                    <Sort />
-                  </Center>
-                </HStack> :
-                null
-            }
-          </VStack>
-        </Flex>
-      </Box>
+      <Navbar id="search-nav-bar" refetch={refetch} filters={filterRef} isSticky />
 
-      <Box color={`text.1`}flexDirection="column" width="100%" background={`background.2`}>
+      <Box color={`text.1`} flexDirection="column" width="100%" background={`background.2`}>
+        <MotionBox
+          ref={lowerHeaderRef}
+          animate={{ y: translateY }}
+          transform={{ lg: isMapExpanded ? "" : `translateY(${translateY})` }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+          display={{ md: "flex", base: "none" }}
+          gap="0" 
+          px={{ xl: "80px", lg: "40px", base: "24px" }} 
+          width="100%" 
+          bg="#FAFAFA" 
+          borderBottom="1px solid" 
+          borderColor="border_color.1"
+          position={ isMapExpanded ? undefined : "sticky" }
+          top={{ lg: "85.1px", md: "83px", base: "88px" }}
+          zIndex={1}
+        >
+          <Flex width="100%" maxWidth="2000px" mx="auto" justify="flex-start" alignItems="flex-start">
+            <VStack 
+              width={{ lg: `${dimensions.filterWidth}px`, base: "100%", }} 
+              id="filters-and-result" 
+              minHeight={{ lg: isMapExpanded ? "fit-content" : "150px", base: "fit-content" }} 
+              gap="24px" py={{ lg: "12px", base: "16px" }} 
+              pr={{ lg: "24px", base: "0" }} 
+              justifyContent="center"
+            >
+              <ListingFilter filterRef={filterRef} refetch={refetch} isSearchFilter />
+              {
+                !isMapExpanded ?
+                  <HStack id="result-and-sort" width="100%" justify="space-between" align="flex-start" gap="20px" display={{ lg: "flex", base: "none" }}>
+                    <Text
+                      fontFamily={`var(--font_manrope)`}
+                      fontWeight={`600`}
+                      fontSize={`20px`}
+                      lineHeight={`150%`}
+                      letterSpacing={`0%`}
+                      color="#1E1E1E"
+                    >
+                      <Text as="span">Properties</Text>
+                      <Text as="span" textTransform="capitalize"> for {transactionType || 'Sale'} </Text>
+                      <Text as="span"> {filters.location ? `in ${filters.location}` : "everywhere"} </Text>
+                      <Text as={`span`} color={`Grey.19`} whiteSpace="nowrap">
+                        {
+                          Boolean(properties?.length) ?
+                            `(${properties.length} ${properties?.length > 1 ? 'properties' : 'property'})` :
+                            '(0)'
+                        }
+                      </Text>
+                    </Text>
+                    <Center width="fit-content" minHeight={{ xl: "26px", base: "22px" }}>
+                      <Sort />
+                    </Center>
+                  </HStack> :
+                  null
+              }
+            </VStack>
+          </Flex>
+        </MotionBox>
         <MobileHeader />
         <Box 
           width="100%" 
@@ -167,10 +191,11 @@ function ListingsAndMap({ filters, expandMap, collapseMap, isMapExpanded, listin
 
   return (
     <Box as="div" ref={listingsRef} transition="0.3s" width="100%" height="100%" overflowX="clip" padding={isMapExpanded ? "0" : { xl: "0 80px", lg: "0 40px", base: "0" }} bg="#FAFAFA">
-      <Stack flexDirection={{ lg: "row", base: "column" }} justifyContent="flex-start" width="100%" gap="0" mx="auto" maxWidth={isMapExpanded ? "none" : "1360px"}>
+      <Stack flexDirection={{ lg: "row", base: "column" }} justifyContent="flex-start" width="100%" gap="0" mx="auto" maxWidth={isMapExpanded ? "none" : "2000px"}>
         <Box 
           id="listings-container" 
           flex="1"
+          minWidth={{ xl: "820px", base: "auto" }}
           p={isMapExpanded ? "0" : { lg: "24px 24px 24px 0", base: "0 20px 100px" }}
           display={isMapExpanded ? "none" : "block"}
           minHeight={`${dimensions.height}px`}
@@ -217,11 +242,19 @@ function ListingsAndMap({ filters, expandMap, collapseMap, isMapExpanded, listin
           height={isMapExpanded ? "fit-content" : `${dimensions.height}px`}
           display={{ lg: "flex", base: isMapExpanded ? "flex" : "none" }}
           width={{ lg: "auto", base: "100%" }}
-          maxWidth={{ lg: "490px", base: "auto" }}
+          minWidth={{ xl: "auto", lg: "490px", base: "auto" }}
+          borderLeft={{ lg: isMapExpanded ? "3px outset" : "0" }}
+          borderColor={{ lg: isMapExpanded ? "border_color.1" : "transparent" }}
           zIndex={1}
           flex="1"
         >
-          <Box position={{ lg: isMapExpanded ? "relative" : "absolute", base: 'relative' }} bottom="0" left="0" width={{ lg: `${dimensions.mapWidth}`, base: "100%" }} height={`${dimensions.mapHeight}`}>
+          <Box 
+            bottom="0" 
+            left="0" 
+            height={`${dimensions.mapHeight}`}
+            width={{ lg: `${dimensions.mapWidth}`, base: "100%" }} 
+            position={{ lg: isMapExpanded ? "relative" : "absolute", base: 'relative' }}
+          >
             <MyMap 
               width={{ lg: `${dimensions.mapWidth}px`, base: "100%" }}
               minWidth={{ lg: `${dimensions.mapWidth}px`, base: "none" }}

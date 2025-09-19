@@ -49,7 +49,7 @@ export default function PropertyPageComponent ({propertyId}: {propertyId: string
         pt={{ xl: "20px", md: "24px", base: "0" }} 
         px={{ xl: "80px", lg: "40px", md: "24px", base: "0" }}
       >
-        <Stack gap="0" width="100%" maxWidth="1360px" mx="auto">
+        <Stack gap="0" width="100%" maxWidth="2000px" mx="auto">
           <Box width="100%" maxHeight={{ md: "max-content", base: "0" }} height={{ md: "max-content", base: "0" }}>
             <HStack 
               padding={{ md: "0", base: "16px 24px" }} 
