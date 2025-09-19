@@ -15,7 +15,7 @@ const BookingFourthComp = ({
 }) => {
   const {region_and_state, street_name_and_number, address, date, time} = formik.values;
 
-  const valid = region_and_state && street_name_and_number && date && time;
+  const valid = region_and_state && street_name_and_number && address && date && time;
 
   return (
     <>
