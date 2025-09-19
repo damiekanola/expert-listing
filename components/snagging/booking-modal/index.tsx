@@ -6,6 +6,7 @@ import {
   ModalContent,
   ModalOverlay,
   useMediaQuery,
+  useToast,
   VStack,
 } from '@chakra-ui/react';
 import {useState} from 'react';
@@ -53,6 +54,7 @@ const BookingModal = ({disclosure, plan}: {disclosure: disclosureProps; plan?: P
   const [isNotMobile] = useMediaQuery('(min-width: 768px)');
   const [step, setStep] = useState<Steps>('first');
   const [sending, setSending] = useState(false);
+  const toast = useToast();
 
   const formik = useFormik<FormValues>({
     initialValues: {
@@ -90,8 +92,21 @@ const BookingModal = ({disclosure, plan}: {disclosure: disclosureProps; plan?: P
           const response = await axios.post(`${BaseURL_ONE}/snagging/request/`, dataToSubmit);
           const data = response?.data;
           console.log('data', data);
+          toast({
+            description: 'Request submitted successfully',
+            status: 'success',
+            duration: 3000,
+            position: 'top-right',
+          });
+          disclosure?.onClose();
         } catch (err) {
           console.log('err', err);
+          toast({
+            description: 'An error occurred',
+            status: 'error',
+            duration: 3000,
+            position: 'top-right',
+          });
         } finally {
           setSending(false);
         }
