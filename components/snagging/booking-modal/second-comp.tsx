@@ -1,9 +1,9 @@
 import {Box, Button, Center, HStack, Text, VStack} from '@chakra-ui/react';
-import {Dispatch, SetStateAction, useState} from 'react';
+import {Dispatch, SetStateAction} from 'react';
 import {SnaggingApartment, SnaggingDetach, SnaggingHouse} from '../../assets/snagging';
-import type {Steps} from './index';
-import {RotatingLines} from 'react-loader-spinner';
+import type {FormValues, Steps} from './index';
 import {CheckCircleIcon, CloseIcon} from '@chakra-ui/icons';
+import {FormikProps} from 'formik';
 
 const propertyType = [
   {icon: <SnaggingHouse />, text: 'House'},
@@ -12,14 +12,17 @@ const propertyType = [
 ];
 
 const BookingSecondComp = ({
+  formik,
   setStep,
   onClose,
 }: {
+  formik: FormikProps<FormValues>;
   setStep: Dispatch<SetStateAction<Steps>>;
   onClose: () => void;
 }) => {
-  const [beds, setBeds] = useState('1');
-  const [baths, setBaths] = useState('1');
+  const {property_type, no_of_bedrooms, no_of_bathrooms} = formik.values;
+
+  const valid = property_type && no_of_bedrooms && no_of_bathrooms;
 
   return (
     <>
@@ -39,16 +42,7 @@ const BookingSecondComp = ({
           >
             {[1, 2, 3, 4, 5].map(num => (
               <>
-                {num === 2 ? (
-                  <RotatingLines
-                    visible={true}
-                    width="32px"
-                    strokeColor="#105B48"
-                    strokeWidth="3"
-                    animationDuration="0.75"
-                    ariaLabel="rotating-lines-loading"
-                  />
-                ) : num < 2 ? (
+                {num < 2 ? (
                   <CheckCircleIcon color={'#039855'} fontSize={'30px'} />
                 ) : (
                   <Center
@@ -95,11 +89,15 @@ const BookingSecondComp = ({
             <HStack mt="8px" py="4px" justify={'space-between'} gap={'8px'}>
               {propertyType.map((type, i) => (
                 <Center
+                  onClick={() => formik.setFieldValue('property_type', type.text)}
+                  border={'1px solid'}
+                  borderColor={property_type === type.text ? '#105B48' : '#E4E4E7'}
+                  bg={property_type === type.text ? 'rgba(16, 91, 72, 0.20)' : 'transparent'}
+                  cursor={'pointer'}
                   key={i}
                   h="89px"
                   w="full"
                   flexDir={'column'}
-                  border={'1px solid #E4E4E7'}
                   borderRadius={'8px'}
                   gap="8px"
                 >
@@ -133,13 +131,13 @@ const BookingSecondComp = ({
                 {['1', '2', '3', '4', '5+'].map((num, i) => (
                   <Center
                     cursor={'pointer'}
-                    onClick={() => setBeds(num)}
+                    onClick={() => formik.setFieldValue('no_of_bedrooms', num)}
                     key={i}
                     w={'full'}
                     h="39px"
                     border={'1px solid'}
-                    borderColor={beds === num ? '#105B48' : 'transparent'}
-                    bg={beds === num ? 'rgba(16, 91, 72, 0.20)' : 'transparent'}
+                    borderColor={no_of_bedrooms === num ? '#105B48' : 'transparent'}
+                    bg={no_of_bedrooms === num ? 'rgba(16, 91, 72, 0.20)' : 'transparent'}
                     borderRadius={'8px'}
                   >
                     <Text
@@ -169,13 +167,13 @@ const BookingSecondComp = ({
                 {['1', '2', '3', '4', '5+'].map((num, i) => (
                   <Center
                     cursor={'pointer'}
-                    onClick={() => setBaths(num)}
+                    onClick={() => formik.setFieldValue('no_of_bathrooms', num)}
                     key={i}
                     w={'full'}
                     h="39px"
                     border={'1px solid'}
-                    borderColor={baths === num ? '#105B48' : 'transparent'}
-                    bg={baths === num ? 'rgba(16, 91, 72, 0.20)' : 'transparent'}
+                    borderColor={no_of_bathrooms === num ? '#105B48' : 'transparent'}
+                    bg={no_of_bathrooms === num ? 'rgba(16, 91, 72, 0.20)' : 'transparent'}
                     borderRadius={'8px'}
                   >
                     <Text
@@ -211,6 +209,7 @@ const BookingSecondComp = ({
         </Button>
 
         <Button
+          isDisabled={!valid}
           onClick={() => setStep('third')}
           h={'48px'}
           bg="#105B48"

@@ -30,7 +30,7 @@ const labelStyles: StackProps = {
 
 const SnaggingHero = () => {
   return (
-    <Box position={'relative'} w="100%" h={{base: '894px', md: '100vh'}}>
+    <Box position={'relative'} w="100%" h={{base: '894px', md: '100dvh'}}>
       <SnaggingTopLeft
         display={{base: 'none', md: 'block'}}
         top="0"
@@ -66,7 +66,7 @@ const SnaggingHero = () => {
       <Box
         position={'absolute'}
         inset={0}
-        h={{base: 'fit-content', md: '100vh'}}
+        h={{base: 'fit-content', md: '100dvh'}}
         bg="#105B48"
         className={sfProRounded.className}
         px={{base: '24px', md: '80px'}}
@@ -78,7 +78,7 @@ const SnaggingHero = () => {
           pt={{base: 'calc(63px + 60px)', md: '83px'}}
           pb={{base: '60px', md: 'unset'}}
           justify={'space-between'}
-          h={{base: 'fit-content', md: '100vh'}}
+          h={{base: 'fit-content', md: '100dvh'}}
           maxW={'2000px'}
           w="100%"
           mx="auto"

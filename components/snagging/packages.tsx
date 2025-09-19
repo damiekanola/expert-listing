@@ -10,58 +10,15 @@ import {
   useDisclosure,
   VStack,
 } from '@chakra-ui/react';
-import React from 'react';
+import React, {useState} from 'react';
 import {SnaggingPackageIcon} from '../assets/snagging';
 import {sfProRounded} from '@/app/style/fonts';
 import BookingModal from './booking-modal';
-
-const plans = [
-  {
-    title: 'Basic - ₦100,000.00',
-    desc: 'Budget-friendly option covering the fundamentals with fast turnaround time',
-    benefits: [
-      'Internal Walls',
-      'Windows & Doors',
-      'Basic Plumbing',
-      'Carpentry & Joinery',
-      '24 to 48hrs turn around time',
-    ],
-    color: '#0D4029',
-    bg: '#DFEBCE',
-  },
-
-  {
-    title: 'Standard - ₦200,000.00',
-    desc: 'Thorough inspection of major systems with detailed documentation and professional recommendations',
-    benefits: [
-      'All features in Basic',
-      'Electrical Systems',
-      'Ceiling Integrity',
-      'Detailed Plumbing',
-      '2 - 4 days  turn around time',
-    ],
-    color: '#105B48',
-    bg: '#CFE5C3',
-  },
-
-  {
-    title: 'Premium - ₦400,000.00',
-    desc: 'Ultimate protection with cutting-edge inspection methods and premium documentation.',
-    benefits: [
-      'All features in Standard',
-      'Thermal Imaging',
-      'Fire Protection',
-      'A/C & Ventilation',
-      'Appliance Check',
-      'Pool Inspection',
-    ],
-    color: '#0D4029',
-    bg: '#CDFC97',
-  },
-];
+import {PlanProps, plans} from '@/constants/plans';
 
 const SnaggingPackages = () => {
   const disclosure = useDisclosure();
+  const [planSelect, setPlanSelect] = useState<PlanProps | undefined>(undefined);
 
   return (
     <Box
@@ -106,7 +63,7 @@ const SnaggingPackages = () => {
             <VStack
               key={plan.title}
               w="full"
-              h="508px"
+              minH="528px"
               justify={'space-between'}
               align={'stretch'}
               borderRadius={'16px'}
@@ -155,7 +112,10 @@ const SnaggingPackages = () => {
                 </UnorderedList>
               </Box>
               <Button
-                onClick={disclosure.onOpen}
+                onClick={() => {
+                  setPlanSelect(plan);
+                  disclosure.onOpen();
+                }}
                 _hover={{opacity: 1}}
                 _focusVisible={{opacity: 1}}
                 _active={{opacity: 1}}
@@ -174,7 +134,7 @@ const SnaggingPackages = () => {
           ))}
         </Flex>
       </Box>
-      <BookingModal disclosure={disclosure} />
+      <BookingModal plan={planSelect} disclosure={disclosure} />
     </Box>
   );
 };

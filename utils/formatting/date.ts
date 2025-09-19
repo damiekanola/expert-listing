@@ -102,31 +102,29 @@ export const dateOrTimeAgo = (time: string, extra?: string) => {
   const seconds = nowTs - ts;
 
   if (seconds >= 365 * 24 * 3600) {
-    return `${Math.round(seconds / (365 * 24 * 3600))} year${Math.round(seconds / (365 * 24 * 3600)) == 1 ? '' : 's'}`;
-  }
-  else if (seconds >= 30 * 24 * 3600) {
-    return `${Math.round(seconds / (30 * 24 * 3600))} year${Math.round(seconds / (30 * 24 * 3600)) == 1 ? '' : 's'}`;
-  }
-  else if (seconds >= 7 * 24 * 3600) {
-    return `${Math.round(seconds / (365 * 24 * 3600))} week${Math.round(seconds / (7 * 24 * 3600)) == 1 ? '' : 's'}`;
-  }
-  else if (seconds > 24 * 3600) {
+    return `${Math.round(seconds / (365 * 24 * 3600))} year${
+      Math.round(seconds / (365 * 24 * 3600)) == 1 ? '' : 's'
+    }`;
+  } else if (seconds >= 30 * 24 * 3600) {
+    return `${Math.round(seconds / (30 * 24 * 3600))} year${
+      Math.round(seconds / (30 * 24 * 3600)) == 1 ? '' : 's'
+    }`;
+  } else if (seconds >= 7 * 24 * 3600) {
+    return `${Math.round(seconds / (365 * 24 * 3600))} week${
+      Math.round(seconds / (7 * 24 * 3600)) == 1 ? '' : 's'
+    }`;
+  } else if (seconds > 24 * 3600) {
     return 'yesterday';
-  }
-  else if (seconds > 3600) {
+  } else if (seconds > 3600) {
     const h = seconds / 3600;
     return `${Math.round(h)} hour${Math.round(h) == 1 ? '' : 's'} ago`;
-  }
-
-  else if (seconds > 60) {
+  } else if (seconds > 60) {
     const m = seconds / 60;
     return `${Math.round(m)} minute${Math.round(m) == 1 ? '' : 's'} ago`;
-  }
-  else if (seconds < 60) {
+  } else if (seconds < 60) {
     return `now`;
-  }
-  else {
-    return changeDateFormat(time, extra)
+  } else {
+    return changeDateFormat(time, extra);
   }
 };
 
@@ -149,4 +147,14 @@ export const formatDateStringDayFirst = (numericValue: string) => {
   }
 
   return formattedDate;
+};
+
+export const formatTimeToAMPM = (time24: string) => {
+  const [hourStr, minute] = time24.split(':');
+  let hour = parseInt(hourStr, 10);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+
+  hour = hour % 12 || 12; // convert 0 -> 12, 13 -> 1, etc.
+
+  return `${hour}:${minute}${ampm}`;
 };

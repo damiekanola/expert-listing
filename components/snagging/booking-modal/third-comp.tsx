@@ -1,18 +1,57 @@
-import {Box, Button, Center, HStack, Text, VStack} from '@chakra-ui/react';
-import {Dispatch, SetStateAction, useState} from 'react';
+import {Box, Button, Center, Flex, HStack, Image, Text, VStack} from '@chakra-ui/react';
+import {Dispatch, SetStateAction} from 'react';
 import {SnaggingUpload} from '../../assets/snagging';
-import type {Steps} from './index';
-import {RotatingLines} from 'react-loader-spinner';
+import type {FormValues, Steps} from './index';
 import {CheckCircleIcon, CloseIcon} from '@chakra-ui/icons';
+import {FormikProps} from 'formik';
+import {BaseURL_ONE} from '@/constants/routes';
+import axios from 'axios';
+import {useDropzone} from 'react-dropzone';
+
+export interface UploadResponse {
+  data: {
+    url: string;
+    file_url: string;
+    // Add other fields if your backend returns them, e.g., filename: string;
+  };
+  file_url: string;
+}
 
 const BookingThirdComp = ({
+  formik,
   setStep,
   onClose,
 }: {
+  formik: FormikProps<FormValues>;
   setStep: Dispatch<SetStateAction<Steps>>;
   onClose: () => void;
 }) => {
-  const [age, setAge] = useState('1');
+  const {age_of_building, images} = formik.values;
+
+  const valid = age_of_building;
+
+  const {getInputProps, getRootProps} = useDropzone({
+    // maxSize: 2 * 1024 * 1024,
+    onDrop: async acceptedFiles => {
+      for (const file of acceptedFiles) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await axios.post<UploadResponse>(
+          `${BaseURL_ONE}/storage/upload/`,
+          formData,
+          {
+            headers: {
+              'Content-Type': 'multipart/form-data',
+            },
+          }
+        );
+
+        const link = response.data?.file_url;
+        formik.setFieldValue('images', [...formik.values.images, link]);
+      }
+    },
+  });
 
   return (
     <>
@@ -32,16 +71,7 @@ const BookingThirdComp = ({
           >
             {[1, 2, 3, 4, 5].map(num => (
               <>
-                {num === 3 ? (
-                  <RotatingLines
-                    visible={true}
-                    width="32px"
-                    strokeColor="#105B48"
-                    strokeWidth="3"
-                    animationDuration="0.75"
-                    ariaLabel="rotating-lines-loading"
-                  />
-                ) : num < 3 ? (
+                {num < 3 ? (
                   <CheckCircleIcon color={'#039855'} fontSize={'30px'} />
                 ) : (
                   <Center
@@ -94,13 +124,13 @@ const BookingThirdComp = ({
               {['1', '2', '3', '4', '5', '6', '7+'].map((num, i) => (
                 <Center
                   cursor={'pointer'}
-                  onClick={() => setAge(num)}
+                  onClick={() => formik.setFieldValue('age_of_building', num)}
                   key={i}
                   w={'full'}
                   h="39px"
                   border={'1px solid'}
-                  borderColor={age === num ? '#105B48' : 'transparent'}
-                  bg={age === num ? 'rgba(16, 91, 72, 0.20)' : 'transparent'}
+                  borderColor={age_of_building === num ? '#105B48' : 'transparent'}
+                  bg={age_of_building === num ? 'rgba(16, 91, 72, 0.20)' : 'transparent'}
                   borderRadius={'8px'}
                 >
                   <Text fontSize={'16px'} fontWeight={500} lineHeight={'22.4px'} color={'#105B48'}>
@@ -111,7 +141,8 @@ const BookingThirdComp = ({
             </HStack>
           </Box>
 
-          <Box px="20px" py="24px" w="full" borderTop={'1px solid #E4E4E7'}>
+          <Box px="20px" py="24px" w="full" borderTop={'1px solid #E4E4E7'} {...getRootProps()}>
+            <input accept="image/*" {...getInputProps()} />
             <Center
               w="full"
               flexDir={'column'}
@@ -139,6 +170,42 @@ const BookingThirdComp = ({
               </Text>
             </Center>
           </Box>
+
+          <Flex px="20px" my="20px" flexWrap={'wrap'} gap="20px">
+            {images?.map((image, i) => (
+              <Box borderRadius={'8px'} key={i} h="70px" w="23%" position={'relative'}>
+                <Center
+                  position={'absolute'}
+                  top={'-15px'}
+                  right={'-15px'}
+                  w="32px"
+                  h="32px"
+                  borderRadius={'full'}
+                  bg="blackAlpha.500"
+                  zIndex={'2'}
+                  cursor={'pointer'}
+                  onClick={() => {
+                    const newArr = images?.filter((_, index) => i !== index);
+                    formik.setFieldValue('images', newArr);
+                  }}
+                >
+                  <CloseIcon fontSize={'14px'} color={'#DC2626'} />
+                </Center>
+                <Image
+                  borderRadius={'8px'}
+                  objectFit={'cover'}
+                  objectPosition={'center'}
+                  alt="icon"
+                  position={'absolute'}
+                  inset={0}
+                  h="full"
+                  w="full"
+                  src={image}
+                  key={i}
+                />
+              </Box>
+            ))}
+          </Flex>
         </VStack>
       </Box>
 
@@ -159,6 +226,7 @@ const BookingThirdComp = ({
         </Button>
 
         <Button
+          isDisabled={!valid}
           onClick={() => setStep('fourth')}
           h={'48px'}
           bg="#105B48"
