@@ -5,14 +5,14 @@ import { NavbarMenu, NavbarTabletMenu } from "../layout/Navbar/NavbarMenu";
 import { useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import Link from "next/link";
-
+import SignInAuth from "../auth";
 
 const NAV_LINKS = [
-    { title: "Rent", href: "/" },
-    { title: "Buy", href: "/" },
-    { title: "Commercial", href: "/" },
-    { title: "Snugging", href: "/" },
-]
+    { title: "Rent", value: "rent", href: "/search" },
+    { title: "Buy", value: "sale", href: "/search" },
+    { title: "Commercial", value: "commercial", href: "/search" },
+    { title: "Snugging", value: "snagging", href: "/#snagging-card" },
+];
 
 export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
 
@@ -47,7 +47,7 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
                         "background.2" :
                         stickyNav
                             ? `Green.1`
-                            : 'linear-gradient(360deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%)'
+                            : 'transparent'
                 }
             >
                 <Grid
@@ -62,14 +62,14 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
                     gridTemplateColumns={{ lg: "1fr auto 1fr", base: "repeat(2, 1fr)" }}
                 >
                     <GridItem display="flex" alignItems="center" justifyContent="flex-start">
-                        <ExpertListingLogo height={{ lg: "17px", base: "22px" }} />
+                        <ExpertListingLogo height={{ lg: "22px", base: "17px" }} />
                     </GridItem>
                     <GridItem display={{ lg: "flex", base: "none" }} alignItems="center" justifyContent="center">
                         <NavbarMenu />
                     </GridItem>
                     <GridItem display={{ lg: "flex", base: "none "}} alignItems="center" justifyContent="flex-end">
                         <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500">List your Property</Center>
-                        <Center h="40px" px="18px" bg={stickyNav ? 'White' : 'Green.1'} color={stickyNav ? 'Green.1' : 'White'} rounded="full" fontSize="16px" fontWeight="500">Sign in</Center>
+                        <SignInAuth buttonStyling={{ bg: stickyNav ? "White" : "Green.1", color: stickyNav ? "Green.1" : "White" }} />
                     </GridItem>
                     <GridItem display={{ lg: "none", base: "flex" }} alignItems="center" justifyContent="flex-end" gap="8px">
                         <Center height="40px" color={isDisplayingMenu ? "Grey.2" : "White"} fontSize="16px" fontWeight="500" lineHeight="140%">List your Property</Center>

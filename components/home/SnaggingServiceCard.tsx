@@ -42,6 +42,7 @@ const SNAGS = [
 export const SnaggingServiceCard = () => {
   return (
     <Flex
+      id="snagging-card"
       width="100%"
       bg="#F4F4F4"
       color={`Grey.15`}

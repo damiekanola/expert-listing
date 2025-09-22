@@ -11,6 +11,7 @@ import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { Reviews } from "./Reviews";
 import Image from "next/image";
 import { PhoneCallIcon, WhatsappIcon } from "../assets/property";
+import { ExpertListingIcon } from "../assets";
 
 
 export default function PropertyDetails({ property }: { property?: PropertyMoreType}) {
@@ -179,17 +180,21 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                         target="_blank"
                         rel="norefferer noopener"
                     >
-                        <Image
-                            src={property?.developer_image || "/images/developer-logo-search-card.png"}
-                            alt={property?.published_by || "Direct developer logo"}
-                            width={60}
-                            height={60}
-                            style={{
-                                objectFit: "cover", 
-                                width: property?.developer_image ? "60px" : "28px",
-                                height: property?.developer_image ? "60px" : "28px" 
-                            }}
-                        />
+                        {
+                            property?.developer_image ?
+                                <Image
+                                src={property?.developer_image}
+                                alt={property?.published_by || "Direct developer logo"}
+                                width={60}
+                                height={60}
+                                style={{
+                                    objectFit: "cover", 
+                                    width: "60px",
+                                    height: "60px"
+                                }}
+                            /> :
+                            <ExpertListingIcon boxSize='28px' baseColor="Green.2" />
+                        }
                     </Center>
                     <Stack flex="1" lineHeight={`100%`} gap={`12px`}>
                         <HStack width="100%" justifyContent="flex-start" gap="6px" divider={<Icon as={FaCircle} size={6} boxSize="6px" color="Grey.20" />}>

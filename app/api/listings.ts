@@ -1,4 +1,3 @@
-import { formatObjectEntriesToQuery } from "@/utils/formatting/string";
 import axios from "axios";
 
 const BASE_URL = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1";
@@ -13,22 +12,9 @@ export async function fetchListings(url?: string, query?: string) {
     }
 }
 
-export async function fetchListingsWithFitlers (pageParam: any, filters: { [key: string]: number | string | undefined | string[] }) {
+export async function fetchListingsWithFitlers (url: string) {
     try {
-        const values = {
-            property_type: filters.propertyType,
-            min_price: filters.minPrice,
-            max_price: filters.maxPrice,
-            min_bathrooms: filters.min_bathrooms,
-            max_bathrooms: filters.max_bathrooms,
-            min_bedrooms: filters.min_bedrooms,
-            max_bedrooms: filters.max_bedrooms,
-            longitude: filters.longitude,
-            latitude: filters.latitude,
-        };
-
-        const query = Object.entries(values).filter(([key, value]) => Boolean(key) && Boolean(value)).map(formatObjectEntriesToQuery).join('&');
-        const result = await axios.get(`${pageParam ? pageParam : `${BASE_URL}/listings/customer/listings/`}?${query}`);
+        const result = await axios.get(url);
         return result.data;
     } catch (error) {
         console.error((error as Error).message);
