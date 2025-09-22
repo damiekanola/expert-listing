@@ -1,19 +1,24 @@
 'use client';
 
+import { CustomerContext } from '@/app/context';
+import { PropertyOccupationType } from '@/utils/types/property';
 import {Box, Center, ChakraProps, HStack, List, ListItem, Text, TextProps, VStack} from '@chakra-ui/react';
 import Link from 'next/link';
-import {usePathname} from 'next/navigation';
+import {useRouter} from 'next/navigation';
+import { useContext } from 'react';
 
 
 const NAV_LINKS = [
-    { title: "Rent", href: "/" },
-    { title: "Buy", href: "/" },
-    { title: "Commercial", href: "/" },
-    { title: "Snugging", href: "/" },
+    { title: "Rent", value: "rent", href: "/search" },
+    { title: "Buy", value: "sale", href: "/search" },
+    { title: "Commercial", value: "commercial", href: "/search" },
+    { title: "Snugging", value: "snagging", href: "/#snagging-card" },
 ];
 
 export const NavbarMenu = ({...rest}: ChakraProps) => {
-  const pathname = usePathname();
+  const router = useRouter();
+
+  const { type: transactionType, changeCustomerType } = useContext(CustomerContext)
 
   const underlineAnimation: TextProps = {
     display: `inline-block`,
@@ -47,6 +52,13 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
     transformOrigin: `bottom center`,
   };
 
+  const navigateToLink: React.MouseEventHandler<HTMLElement> = (event) => {
+    event.preventDefault();
+    const value = (event.target as HTMLAnchorElement).dataset.value;
+    changeCustomerType((value || "sale")as PropertyOccupationType);
+    router.push((event.target as HTMLAnchorElement).href);
+  }
+
   return (
     <HStack
       maxW={`max-content`}
@@ -59,42 +71,22 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
       color={`inherit`}
       {...rest}
     >
-      <Text
-        as={Link}
-        href={`#`}
-        {...underlineAnimation}
-        fontWeight={pathname == `/rent` ? `600` : `400`}
-        _after={pathname == `/rent` ? activeLink : underlineAnimation._after}
-      >
-        Rent
-      </Text>
-      <Text
-        as={Link}
-        href={`#`}
-        {...underlineAnimation}
-        fontWeight={pathname == `/buy` ? `600` : `400`}
-        _after={pathname == `/buy` ? activeLink : underlineAnimation._after}
-      >
-        Buy
-      </Text>
-      <Text
-        as={Link}
-        href={`#`}
-        {...underlineAnimation}
-        fontWeight={pathname == `/shortlet` ? `600` : `400`}
-        _after={pathname == `/shortlet` ? activeLink : underlineAnimation._after}
-      >
-        Commercial
-      </Text>
-      <Text
-        as={Link}
-        href={`/snagging`}
-        {...underlineAnimation}
-        fontWeight={pathname == `/snagging` ? `600` : `400`}
-        _after={pathname == `/snagging` ? activeLink : underlineAnimation._after}
-      >
-        Snagging
-      </Text>
+      {
+        NAV_LINKS.map(({ title, href, value }) => (
+          <Text
+            key={title}
+            as={Link}
+            onClick={navigateToLink}
+            data-value={value}
+            href={href}
+            {...underlineAnimation}
+            fontWeight={transactionType === value ? `600` : `400`}
+            _after={transactionType === value ? activeLink : underlineAnimation._after}
+          >
+            {title}
+          </Text>
+        ))
+      }
     </HStack>
   );
 };

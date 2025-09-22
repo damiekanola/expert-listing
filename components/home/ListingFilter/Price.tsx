@@ -20,7 +20,7 @@ const PRICE_TYPES = [
 const MIN_PRICE = 0;
 const MAX_PRICE = 999_999_999;
 const ABS_MAX_PRICE = 999_999_999_999;
-const MIN_RANGE_VALUE = 50_000_000;
+const MIN_RANGE_VALUE = 0;
 const MAX_RANGE_VALUE = 500_000_000;
 
 type PriceFiltersFormProps = { 
@@ -48,12 +48,13 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearc
     const stopReset = () => {
         setIsResetting(false);
     };
+
     const startSubmitting = () => {
         setIsSubmitting(true);
     };
     const stopSubmitting = () => {
         setIsSubmitting(false);
-    };
+    }
 
     return (
         <FilterInput
@@ -104,7 +105,7 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearc
     )
 };
 
-export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetting, stopReset, isSubmitting, startSubmitting, stopSubmitting, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
+export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetting, stopReset, isSubmitting, stopSubmitting, startSubmitting, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
     const [paymentType, setPaymentType] = useState("list-price");
 
     const [initialValue, setInitialValue] = useState({ min: 0, max: 0 });
@@ -113,10 +114,14 @@ export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetti
     const { minValue, maxValue } = useMemo(() => formatPricesFilter(initialValue), [initialValue]);
 
     const choosePrice = (value: number, key: string) => {
-        const newValue = key === "min" ?
-            Math.abs(Math.max(Math.min(Number(value), finalValue.max), MIN_PRICE)) :
-            Math.abs(Math.min(Math.max(Number(value), finalValue.min), MAX_PRICE));
-        setFinalValue((prev) => ({ ...prev, [key]: newValue }))
+        if ((key === "min" && finalValue.max) || (key === "max" && finalValue.min)) {
+            const newValue = key === "min" ?
+                Math.abs(Math.max(Math.min(Number(value), finalValue.max), MIN_PRICE)) :
+                Math.abs(Math.min(Math.max(Number(value), finalValue.min), MAX_PRICE));
+            setFinalValue({ ...finalValue, [key]: newValue });
+        } else {
+            setFinalValue({ ...finalValue, [key]: Math.abs(Number(value)) });
+        }
     }
     const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
         if (!event.target) return;

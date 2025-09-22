@@ -1,7 +1,7 @@
 import { CustomerContext } from "@/app/context";
 import { FilterIcon } from "@/components/assets";
 import { Box, Center, Flex, Grid, Heading, HStack, Input, List, ListItem, Switch, Text, VStack } from "@chakra-ui/react";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import { BiSearch } from "react-icons/bi";
 import { IoCloseCircleOutline } from "react-icons/io5";
@@ -11,13 +11,8 @@ import { BedsAndBathsFilter } from "./BedsAndBaths";
 import { PropertyTypeFilterForm } from "./PropertyType";
 import { ListingTypeFilterForm } from "./ListingType";
 import { PropertyOccupationType } from "@/utils/types/property";
-import { useGetAddressAutoComplete } from "./PlaceSelection";
 
-
-export default function MobileFilter({ isShowingAllFilters, displayAllFilters, hideAllFilters, inputValue, setInputValue, onPlaceSelect, removeLocation, submitFilters }: MobileFilterPropsWithLocation) {
-
-    const wrapRef = useRef<HTMLDivElement>(null);
-    const { error, results, isSugOpen, handleInputChange, handleSuggestionClick,  } = useGetAddressAutoComplete({setInputValue, removeLocation, onPlaceSelect, wrapRef});
+export default function MobileFilter({ isShowingAllFilters, displayAllFilters, hideAllFilters, inputValue, error, results, isSugOpen, handleInputChange, removeLocation, handleSuggestionClick, submitFilters }: MobileFilterPropsWithLocation) {
 
     return (
         <Box position="relative" width="100%" display={{ md: "none", base: isShowingAllFilters ? "none" : "flex" }}>
