@@ -15,7 +15,7 @@ import { MobileHeader } from '../home/HomeHeader';
 import { Navbar } from '../layout/Navbar/Navbar';
 import Sort from '../home/ListingFilter/Sort';
 import { useQuery } from '@tanstack/react-query';
-import { fetchListingsWithFitlers } from '@/app/api/listings';
+import { fetchListingsWithFilters } from '@/app/api/listings';
 import { motion } from 'framer-motion';
 import { useFilters } from '@/utils/hooks/useFilters';
 
@@ -57,11 +57,12 @@ export const SearchPage = ({}) => {
     isLoadingSuggestions,
     handleSuggestionClick,
     handleLocationInputChange
-  } = useFilters({ wrapperRef })
+  } = useFilters({ wrapperRef });
 
   const { isFetching, data } = useQuery({
-    queryKey: ['listing-with-filters'],
-    queryFn: () => fetchListingsWithFitlers(fetchUrl)
+    queryKey: ['listing-with-filters', fetchUrl],
+    queryFn: () => fetchListingsWithFilters(fetchUrl),
+    enabled: Boolean(fetchUrl.length)
   });
   const properties = useMemo(() => (
     data?.results
@@ -189,9 +190,11 @@ export const SearchPage = ({}) => {
                       <Text as="span"> {finalLocation ? `in ${finalLocation?.slice(0, finalLocation?.length > 16 ? 14 : undefined)}${finalLocation.length > 16 ? '...' : ''}` : "everywhere"} </Text>
                       <Text as={`span`} color={`Grey.19`} whiteSpace="nowrap">
                         {
-                          Boolean(properties?.length) ?
-                            `(${properties.length} ${properties?.length > 1 ? 'properties' : 'property'})` :
-                            '(0)'
+                          isFetching ?
+                            "Loading..." :
+                            Boolean(properties?.length) ?
+                              `(${properties.length} ${properties?.length > 1 ? 'properties' : 'property'})` :
+                              '(0)'
                         }
                       </Text>
                     </Text>
