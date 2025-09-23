@@ -6,6 +6,7 @@ import { useState } from "react";
 import { BsCircle } from "react-icons/bs";
 import { FaStar } from "react-icons/fa6";
 import { PhoneCallIcon, WhatsappIcon } from "../assets/property";
+import { ExpertListingIcon } from "../assets";
 
 
 const MotionBox = motion.create(Box);
@@ -55,18 +56,22 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                             <VStack width="100%" p="16px" bg="background.2" borderRadius="16px" gap="12px">
                                 <HStack width="100%" gap="12px">
                                     <Flex align="center" justify="center" width="50px" height="50px" rounded="full" bg={property?.developer_image ? "" : "brand_color"}>
-                                        <Image
-                                            src={property?.developer_image || "/images/developer-logo-search-card.png"} 
-                                            alt={property?.published_by || "Direct developer logo"} 
-                                            width={50} 
-                                            height={50} 
-                                            style={{
-                                                objectFit: "cover",
-                                                width: property?.developer_image ? "50px" : "24px",
-                                                height: property?.developer_image ? "50px" : "24px",
-                                                borderRadius: "50%"
-                                            }}
-                                        />
+                                        {
+                                            property?.developer_image ?
+                                                <Image
+                                                    src={property.developer_image} 
+                                                    alt={property?.published_by || "Direct developer logo"} 
+                                                    width={50} 
+                                                    height={50} 
+                                                    style={{
+                                                        objectFit: "cover",
+                                                        width: "50px",
+                                                        height: "50px",
+                                                        borderRadius: "50%"
+                                                    }}
+                                                /> :
+                                                <ExpertListingIcon boxSize={"24px"} baseColor="Green.2" />
+                                        }
                                     </Flex>
                                     <VStack width="100%" gap="8px">
                                         <HStack justifyContent="flex-start" gap="6px" divider={<Icon as={BsCircle} size={6} width="6px" color="Grey.2" />}>
@@ -119,14 +124,18 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
             </AnimatePresence>
             <Center position="relative" onClick={isDisplayingFullDetails ? hideFullDetails : displayFullDetails} as="button" p="4px" border="1px solid" borderColor="border_color.1" bg="background.2" rounded="full">
                 <Flex align="center" justify="center" width="60px" height="60px" rounded="full" bg={property?.developer_image ? "" : "brand_color"}>
-                    <Image 
-                        src={property?.developer_image || "/images/expert_listing_icon.svg"} 
-                        alt={property?.published_by || "Direct developer logo"} 
-                        width={60} 
-                        height={60} 
-                        objectFit="cover" 
-                        style={{ objectFit: "cover", borderRadius: "50%", width: property?.developer_image ? "60px" : "28px", height: property?.developer_image ? "60px" : "28px" }} 
-                    />
+                    {
+                        property?.developer_image ?
+                            <Image 
+                                src={property?.developer_image} 
+                                alt={property?.published_by || "Direct developer logo"} 
+                                width={60} 
+                                height={60} 
+                                objectFit="cover" 
+                                style={{ objectFit: "cover", borderRadius: "50%", width: "60px", height: "60px" }} 
+                            /> :
+                            <ExpertListingIcon boxSize="28px" baseColor="Green.2" />
+                    }
                 </Flex>
             </Center>
         </VStack>

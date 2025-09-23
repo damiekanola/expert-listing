@@ -17,7 +17,7 @@ import {IoChevronForward} from 'react-icons/io5';
 import {Navbar} from '../layout/Navbar/Navbar';
 import { GoArrowLeft } from "react-icons/go";
 import { useQuery } from '@tanstack/react-query';
-import { useContext } from 'react';
+import { useContext, useRef } from 'react';
 import { fetchListingDetails } from '@/app/api/listings';
 import { CustomerContext } from '@/app/context';
 import { MobileHeader } from '../home/HomeHeader';
@@ -25,14 +25,28 @@ import Link from 'next/link';
 import PropertyDetails from './PropertyDetails';
 import SimilarProperties from './SimilarPropreties';
 import MobileDeveloperDetails from './MobileDeveloperDetails';
+import { useFilters } from '@/utils/hooks/useFilters';
 
 export default function PropertyPageComponent ({propertyId}: {propertyId: string;}) {
+  const wrapperRef = useRef<HTMLElement>(null);
   const { type: transactionType } = useContext(CustomerContext);
 
   const { isFetching, data: property } = useQuery<PropertyMoreType>({
     queryKey: ["listing_details"],
     queryFn: () => fetchListingDetails(propertyId)
   });
+
+  const {
+    coordinates,
+    location,
+    locationSuggestions,
+    isSuggestionsOpen,
+    suggestionFetchError,
+    handleSuggestionClick,
+    handleLocationInputChange,
+    removeLocation,
+    submitFilters
+  } = useFilters({ wrapperRef });
 
   if (isFetching) return (
     <Center width="100%" height="90dvh">
@@ -42,7 +56,19 @@ export default function PropertyPageComponent ({propertyId}: {propertyId: string
 
   return (
     <Box color={`text.1`} background={{ xl: `#FAFAFA`, base: "background.2" }}>
-      <Navbar isSticky />
+      <Navbar 
+        id="property-page-navbar" 
+        isSticky
+        coordinates={coordinates}
+        location={location}
+        suggestions={locationSuggestions}
+        isSuggestionsOpen={isSuggestionsOpen}
+        errorFetchingSuggestions={suggestionFetchError}
+        handleSuggestionClick={handleSuggestionClick}
+        handleLocationChange={handleLocationInputChange}
+        removeLocation={removeLocation}
+        submitFilters={submitFilters}
+      />
       <MobileHeader />
       <Box 
         width="100%" 

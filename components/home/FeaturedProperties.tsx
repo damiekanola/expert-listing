@@ -7,6 +7,7 @@ import { fetchListings } from "@/app/api/listings";
 import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 import { CarouselPages, ListingsCarousel } from "./TrendingProperties";
 import { PropertyType } from "@/utils/types/property";
+import { retrieveSavedProperties, savePropertiesToLocalStorage } from "./PropertiesNewToTheMarket";
 
 
 
@@ -17,7 +18,13 @@ export default function FeaturedProperties() {
         queryFn: () => fetchListings('', `transaction_type=${transactionType}`),
         queryKey: ['fetch_listings']
     });
-    const properties = useMemo(() => data?.results?.slice(0, 6), [data]);
+        const properties = useMemo(() => {
+            if (!data || !data?.results?.length) return retrieveSavedProperties(`featuredProperties${transactionType}`);
+            else {
+                savePropertiesToLocalStorage(data.results?.slice(0, 6), `featuredProperties${transactionType}`);
+                return data.results?.slice(0, 6);
+            }
+        }, [data]);
 
     useEffect(() => {
         refetch();
@@ -29,11 +36,11 @@ export default function FeaturedProperties() {
             <VStack alignItems="flex-start" width="100%" mx="auto" maxWidth="2000px" gap="40px">
                 <Heading fontSize="48px" fontWeight="600" lineHeight="130%" color="Grey.2">Featured Properties</Heading>
                 <Box width="100%">
-                    <PropertyGrid properties={properties} isLoading={isFetching} />
+                    <PropertyGrid properties={properties} isLoading={isFetching && !Boolean(properties.lengh)} />
                 </Box>
             </VStack>
         </Box>
-        <MobileFeaturedProperties properties={data?.results} isLoading={isFetching} />
+        <MobileFeaturedProperties properties={data?.results} isLoading={isFetching && !Boolean(properties.length)} />
         </>
     )
 };

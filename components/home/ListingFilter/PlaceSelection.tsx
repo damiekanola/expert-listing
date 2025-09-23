@@ -1,5 +1,5 @@
 
-import React, {useState, useEffect, useCallback, useRef} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import {Input, List, ListItem, Box, Text, useOutsideClick, Stack, HStack, Center, ChakraProps} from '@chakra-ui/react';
 import {useMapsLibrary} from '@vis.gl/react-google-maps';
 import { LocationIcon } from '@/components/assets/home/filter';
@@ -11,33 +11,35 @@ interface PlacePrediction {
 }
 
 interface AddressAutocompleteProps {
-    onPlaceSelect: (place: PlacePrediction) => void;
-    handleAddress?: (val: string) => void;
-    removeLocation: () => void;
     coordinates?: { lat: number; lng: number } | null;
     inputValue: string;
-    setInputValue: React.Dispatch<string>;
     children?: JSX.Element;
     wrapperStyling?: ChakraProps;
     suggestionWrapperStyling?: ChakraProps;
     suggestionStyling?: ChakraProps;
+    isLoading?: boolean;
+    error: string;
+    results: PlacePrediction[];
+    isSugOpen: boolean; 
+    handleInputChange: React.ChangeEventHandler<HTMLInputElement>;
+    removeLocation: () => void;
+    handleSuggestionClick: (place: PlacePrediction) => void;
 }
 
 const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
     inputValue,
     coordinates,
-    setInputValue,
-    onPlaceSelect,
+    error,
+    results,
+    isSugOpen,
+    handleInputChange,
     removeLocation,
+    handleSuggestionClick,
     children,
     wrapperStyling = {},
     suggestionWrapperStyling = {},
     suggestionStyling = {},
 }) => {
-
-    const wrapRef = useRef<HTMLDivElement>(null);
-
-    const { error, results, isSugOpen, handleInputChange, handleSuggestionClick } = useGetAddressAutoComplete({setInputValue, removeLocation, onPlaceSelect, wrapRef});
 
     return (
         <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center" {...wrapperStyling}>
@@ -124,11 +126,10 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
 export default AddressAutocomplete;
 
 export function useGetAddressAutoComplete({
-    setInputValue,
-    removeLocation,
-    onPlaceSelect,
+    selectLocation,
+    selectCoordinates,
     wrapRef
-}: { setInputValue: React.Dispatch<string>; removeLocation: () => void; onPlaceSelect: (place: PlacePrediction) => void; wrapRef: React.RefObject<HTMLDivElement> }) {
+}: { selectLocation: (value: string) => void; selectCoordinates: (value: {lat: number; lng: number;}|null) => void; wrapRef: React.RefObject<HTMLElement> }) {
 
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
@@ -174,17 +175,50 @@ export function useGetAddressAutoComplete({
         },
         [autocompleteService]
     );
+    
+    const handlePlaceSelect = useCallback(async (place: PlacePrediction) => {
+        if (!place.place_id) return;
+
+        try {
+        const {Place} = (await google.maps.importLibrary('places')) as google.maps.PlacesLibrary;
+
+        const placeInstance = new Place({
+            id: place.place_id,
+            requestedLanguage: 'en',
+        });
+
+        await placeInstance.fetchFields({
+            fields: ['location', 'displayName'],
+        });
+
+        if (placeInstance.location) {
+            const lat = placeInstance.location.lat();
+            const lng = placeInstance.location.lng();
+            selectCoordinates({lat, lng});
+            selectLocation(place.description);
+        } else {
+            console.error('No location data found for place');
+        }
+        } catch (error) {
+        console.error('Error with new Places API:', error);
+        }
+    }, []);
+
+    const removeLocation = () => {
+        selectLocation("");
+        selectCoordinates(null);
+    };
 
     const handleSuggestionClick = (place: PlacePrediction) => {
-        setInputValue(place.description);
+        selectLocation(place.description);
         setResults([]);
         setIsSugOpen(false);
-        onPlaceSelect(place);
+        handlePlaceSelect(place);
     };
 
     const handleInputChange: React.ChangeEventHandler<HTMLInputElement> & ((event: Event) => void) = (event) => {
         const value = (event?.target as HTMLInputElement)?.value || '';
-        setInputValue(value)
+        selectLocation(value)
         fetchSuggestions(value);
         if (!value) removeLocation();
     };
@@ -200,6 +234,7 @@ export function useGetAddressAutoComplete({
         isSugOpen,
         handleInputChange,
         handleSuggestionClick,
+        removeLocation,
         isLoading
     }
 }

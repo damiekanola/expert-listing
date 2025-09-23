@@ -3,34 +3,40 @@ import {Box, Button, Center, HStack, Icon, Input, List, ListItem, Text} from '@c
 import Link from 'next/link';
 import { IoCloseCircleOutline } from 'react-icons/io5';
 import { BiSearch } from 'react-icons/bi';
-import { useRouter } from 'next/navigation';
-import { useContext, useEffect, useRef, useState } from 'react';
-import { CustomerContext } from '@/app/context';
-import { useGetAddressAutoComplete } from '@/components/home/ListingFilter/PlaceSelection';
+import { useEffect, useRef, useState } from 'react';
 import { LuMenu } from 'react-icons/lu';
 import { NavbarTabletMenu } from './NavbarMenu';
 import { IoMdClose } from 'react-icons/io';
-import { formatObjectEntriesToQuery } from '@/utils/formatting/string';
-import { Filters } from '@/utils/types/general';
+import SignInAuth from '@/components/auth';
 
 interface NavbarProps {
   isSticky?: boolean;
-  refetch?: () => void;
-  filters?: React.MutableRefObject<Filters>;
   id?: string;
+  location: string;
+  coordinates: {lng: number; lat: number;} | null;
+  suggestions: {place_id: string; description: string}[];
+  isSuggestionsOpen: boolean;
+  errorFetchingSuggestions: string;
+  handleSuggestionClick: (place: {place_id: string; description: string}) => void;
+  removeLocation: () => void;
+  handleLocationChange: React.ChangeEventHandler<HTMLInputElement>;
+  submitFilters: () => void;
 };
 
 export const Navbar = ({
   id,
   isSticky = false,
-  refetch,
-  filters
+  coordinates,
+  location,
+  suggestions,
+  isSuggestionsOpen,
+  errorFetchingSuggestions,
+  handleSuggestionClick,
+  handleLocationChange,
+  removeLocation,
+  submitFilters
 }: NavbarProps) => {
 
-  const router = useRouter();
-  const { type: transactionType } = useContext(CustomerContext);
-  const [location, setLocation] = useState("");
-  const [coordinates, setCoordinates] = useState<{lat: number; lng: number}|null>(null);
   const [isDisplayingMenu, setIsDisplayingMenu] = useState(false);
 
   const openMenu = () => {
@@ -39,87 +45,14 @@ export const Navbar = ({
   const closeMenu = () => {
     setIsDisplayingMenu(false);
   };
-
-  const clearLocation = () => {
-    setLocation("");
-    setCoordinates(null);
-  };
   
   const handleSubmit: React.FormEventHandler<HTMLElement> = (event) => {
     event.preventDefault();
-    
-    const values = {
-      location,
-      longitude: coordinates?.lng,
-      latitude: coordinates?.lat,
-      transaction_type: transactionType,
-      min_price: filters?.current?.prices?.min,
-      max_price: filters?.current?.prices?.max,
-      min_bedrooms: filters?.current?.bedrooms?.min,
-      max_bedrooms: filters?.current?.bedrooms?.max,
-      min_bathrooms: filters?.current?.bathrooms?.min,
-      max_bathrooms: filters?.current?.bathrooms?.max,
-      listing_type: filters?.current?.listingTypes,
-      property_type: filters?.current?.propertyTypes
-    };
-
-    const query = Object
-      .entries(values)
-      .filter(([key, value]) => Boolean(key) && Boolean(value))
-      .map(formatObjectEntriesToQuery)
-      .filter((value) => Boolean(value))
-      .join("&");
-    router.push(`/search?${query}`);
-
-    if (refetch) refetch();
+    submitFilters();
   };
-
-  const removeLocation = () => {
-    setLocation('');
-    setCoordinates(null);
-  };
-
-  const selectPlace = async (place: {place_id: string; description: string}) => {
-    if (!place.place_id) return;
-
-    try {
-    const {Place} = (await google.maps.importLibrary('places')) as google.maps.PlacesLibrary;
-
-      const placeInstance = new Place({
-        id: place.place_id,
-        requestedLanguage: 'en',
-      });
-
-      await placeInstance.fetchFields({
-        fields: ['location', 'displayName'],
-      });
-
-      if (placeInstance.location) {
-        const lat = placeInstance.location.lat();
-        const lng = placeInstance.location.lng();
-        setCoordinates({lat, lng});
-        setLocation(place.description);
-      } else {
-        console.error('No location data found for place');
-      }
-    } catch (error) {
-      console.error('Error with new Places API:', error);
-    }
-  };
-
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const { error, results, isSugOpen, handleInputChange, handleSuggestionClick } = useGetAddressAutoComplete({setInputValue: setLocation, removeLocation, onPlaceSelect: selectPlace, wrapRef});
 
   const headerRef = useRef<HTMLDivElement>(null);
   const [headerHeight, setHeaderHeight] = useState(88);
-
-  useEffect(() => {
-    if (!filters?.current) return;
-    const { coordinates, location: address = "Lagos" } = filters.current;
-    
-    setCoordinates(typeof coordinates?.lng === 'number' && typeof coordinates?.lat === 'number' ? coordinates : null);
-    setLocation(address);
-  }, [router, filters]);
 
   useEffect(() => {
     if (!headerRef.current) return;
@@ -132,17 +65,17 @@ export const Navbar = ({
         <HStack width="100%" maxWidth="2000px" mx="auto" gap="24px" justifyContent="space-between">
           <HStack flex="1" justify="flex-start" gap={{ xl: "40px", base: "24px" }}>
             <Center as={Link} href="/">
-              <ExpertListingLogo color="Green.2" height="22px" width="auto" />
+              <ExpertListingLogo baseColor="Green.2" height="22px" width="auto" />
             </Center>
             <Box position="relative" flex="1" maxWidth="360px">
               <HStack as="form" onSubmit={handleSubmit} flex="1" gap="0" pl="3px" pr="2px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
-                <Input onChange={handleInputChange} value={location} variant="unstyled" flex="1" placeholder="Location" fontSize="16px" px="16px" color="#1E1E1E" bg="transparent" border="none" outline="0" _focus={{ outline: "0" }} />
+                <Input onChange={handleLocationChange} value={location} variant="unstyled" flex="1" placeholder="Location" fontSize="16px" px="16px" color="#1E1E1E" bg="transparent" border="none" outline="0" _focus={{ outline: "0" }} />
                   {
                     location || coordinates?.lng || coordinates?.lat ?
-                      <Button onClick={clearLocation} display="flex" variant="unstyled" alignItems="center" justifyContent="center" type="button" minWidth="24px" width="24px" height="24px" mr="12px" color="#343330">
+                      <Button onClick={removeLocation} display="flex" variant="unstyled" alignItems="center" justifyContent="center" type="button" minWidth="24px" width="24px" height="24px" mr="12px" color="#343330">
                         <IoCloseCircleOutline size={20} />
                       </Button> :
-                    null
+                      null
                   }
                 <Button variant="unstyled" type="submit" display="flex" alignItems="center" justifyContent="center" minWidth="36px" width="36px" height="36px" rounded="full" bg="Green.2" color="White">
                   <BiSearch size={20} width="20px" />
@@ -156,10 +89,10 @@ export const Navbar = ({
                 overflowY="auto"
                 bg="background.2"
                 shadow="lg"
-                display={error ? "none" : "block"}
-                pointerEvents={isSugOpen ? 'initial' : 'none'}
-                opacity={isSugOpen ? 1 : 0}
-                transform={`translateY(${isSugOpen ? '0px' : '10px'})`}
+                display={errorFetchingSuggestions ? "none" : "block"}
+                pointerEvents={isSuggestionsOpen ? 'initial' : 'none'}
+                opacity={isSuggestionsOpen ? 1 : 0}
+                transform={`translateY(${isSuggestionsOpen ? '0px' : '10px'})`}
                 transition="0.3s ease-in-out"
                 zIndex={1}
                 boxShadow="md"
@@ -170,7 +103,7 @@ export const Navbar = ({
                 mt={1}
               >
                 {
-                  results.map(place => (
+                  suggestions.map(place => (
                     <ListItem
                       key={place.place_id}
                       py="8px"
@@ -204,9 +137,7 @@ export const Navbar = ({
                 ))
               }
             </HStack>
-            <Center height="40px" px="18px" bg="Green.2" color="White" rounded="full">
-              <Text fontSize="16px" fontWeight="500" lineHeight="140%">Sign In</Text>
-            </Center>
+            <SignInAuth />
           </HStack>
 
           <HStack display={{ lg: "none", base: "flex" }} justifyContent="flex-end" gap="8px">

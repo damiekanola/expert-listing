@@ -125,9 +125,9 @@ function FirstAnimatedImage() {
                             aspectRatio="1" 
                             rounded="full" 
                             bg="#6393F2" 
-                            initial={{scale: 0, opacity: 1}} 
-                            animate={{scale: 2, opacity: 0}} 
-                            transition={{duration: 1, repeat: Infinity, ease: "easeInOut"}}
+                            initial={{scale: 0, opacity: 0}} 
+                            animate={{scale: 2, opacity: [0, 1, 0]}} 
+                            transition={{duration: 1, repeat: Infinity, ease: "linear" }}
                         />
                         <Center width="23.06px" aspectRatio="1" bg="White" rounded="full" border="1px solid" borderColor="#6393F2" dropShadow="md">
                             <Box width="16px" aspectRatio="1" bg="#6393F2" rounded="full" />
@@ -165,6 +165,7 @@ export function ThirdAnimatedImage() {
         `${IMAGE_BUCKET_URL}/profile_5.png`
     ];
     
+    const containerRef = useRef<HTMLDivElement>(null);
     const interval = useRef<NodeJS.Timeout|null>(null);
 
     const [imageHeight, setImageHeight] = useState(0);
@@ -173,9 +174,9 @@ export function ThirdAnimatedImage() {
     const cards = useMemo(() => [CARDS[sliceStart%CARDS.length], CARDS[(sliceStart + 1)%CARDS.length], CARDS[(sliceStart + 2)%CARDS.length]], [sliceStart]);
 
     useEffect(() => {
-        const profileImage = (document.querySelector('.animated-profile-image') as HTMLImageElement);
-        setImageHeight(profileImage?.offsetHeight || 88);
-    }, [])
+        if (!containerRef.current) return;
+        setImageHeight((containerRef.current?.offsetHeight - 32) / 3 || 88);
+    }, []);
 
     useEffect(() => {
         if (interval.current) clearInterval(interval.current);
@@ -187,19 +188,20 @@ export function ThirdAnimatedImage() {
     }, [interval]);
 
     return (
-        <MotionBox layout p="8px 8px" rounded="16px" bg="#F4F4F5" display="flex" flexDirection="column" width="100%" aspectRatio="1.258" gap="8px" overflow="hidden">
+        <MotionBox ref={containerRef} layout p="8px 8px" rounded="16px" bg="#F4F4F5" display="flex" flexDirection="column" justifyContent="stretch" width="100%" aspectRatio="1.258" gap="8px" overflow="hidden">
             <AnimatePresence>
                 {
                     cards.map((card) => (
                             <MotionBox key={card}
                                 position="relative"
-                                width="100%" 
+                                width="100%"
+                                height="fit-content"
                                 exit={{ height: 0, translateY: '-88px', opacity: 0, scale: 0.8 }} 
                                 animate={{ height: imageHeight, translateY: '0', opacity: 1, scale: 1 }} 
                                 initial={{ height: 0, translateY: '0', opacity: 0, scale: 0.8 }}
                                 transition={{ duration: 0.3, ease: "easeInOut" }}
                             >
-                                <Image className="animated-profile-image" position="absolute" top="0" left="0" src={card} width="100%" height="auto" objectFit="contain" />
+                                <Image className="animated-profile-image" position="relative" top="0" left="0" src={card} width="100%" height="auto" objectFit="contain" />
                             </MotionBox>
                     ))
                 }

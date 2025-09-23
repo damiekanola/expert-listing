@@ -7,7 +7,6 @@ import {ListingFilter} from '../home/ListingFilter';
 import { PropertyType } from '@/utils/types/property';
 import MyMap from '../map/map2';
 import { Footer } from '../layout/Footer';
-import { useGetFilterParams } from '@/utils/hooks/useGetFilterParams';
 
 import { CustomerContext } from '@/app/context';
 import { SearchListingCard } from '../property/card/SearchCard';
@@ -16,38 +15,58 @@ import { MobileHeader } from '../home/HomeHeader';
 import { Navbar } from '../layout/Navbar/Navbar';
 import Sort from '../home/ListingFilter/Sort';
 import { useQuery } from '@tanstack/react-query';
-import { fetchListingsWithFitlers } from '@/app/api/listings';
-import { Filters } from '@/utils/types/general';
+import { fetchListingsWithFilters } from '@/app/api/listings';
 import { motion } from 'framer-motion';
+import { useFilters } from '@/utils/hooks/useFilters';
 
 
 const MotionBox = motion.create(Box);
 
 export const SearchPage = ({}) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const listingsRef = useRef<HTMLDivElement>(null);
   const lowerHeaderRef = useRef<HTMLDivElement>(null);
-  const filterRef = useRef<Filters>({} as Filters);
   const prevScroll = useRef(0);
 
   const [translateY, setTranslateY] = useState("0");
 
   const { type: transactionType } = useContext(CustomerContext);
-  const filters = useGetFilterParams();
 
   const [isMapExpanded, setIsMapExpanded] = useState(false);
-  const { isFetching, data, refetch } = useQuery({
-    queryKey: ['listing-with-filters'],
-    queryFn: () => fetchListingsWithFitlers('', filters)
+
+  const {
+    fetchUrl,
+    location,
+    finalLocation,
+    coordinates,
+    listingTypes,
+    propertyTypes,
+    prices,
+    bedrooms,
+    bathrooms,
+    selectPropertyType,
+    selectListingType,
+    selectPrice,
+    selectBathrooms,
+    selectBedrooms,
+    submitFilters,
+    isSuggestionsOpen,
+    removeLocation,
+    suggestionFetchError,
+    locationSuggestions,
+    isLoadingSuggestions,
+    handleSuggestionClick,
+    handleLocationInputChange
+  } = useFilters({ wrapperRef });
+
+  const { isFetching, data } = useQuery({
+    queryKey: ['listing-with-filters', fetchUrl],
+    queryFn: () => fetchListingsWithFilters(fetchUrl),
+    enabled: Boolean(fetchUrl.length)
   });
   const properties = useMemo(() => (
     data?.results
-    // data
-    //   ?.pages
-    //   ?.reduce((joinedPages, page) => ([
-    //     ...joinedPages, 
-    //     ...(Boolean(page?.results?.length) ? page.results : [])
-    //   ]), ([] as PropertyType[]))
-  ), [data, filters]);
+  ), [data])
   const [dimensions, setDimensions] = useState({ mapWidth: 0, mapHeight: 0, height: 0, filterWidth: 0, stickyTop: 88 });
 
   const expandMap = () => {
@@ -92,7 +111,19 @@ export const SearchPage = ({}) => {
 
   return (
     <Box width="100%" bg="#FAFAFA">
-      <Navbar id="search-nav-bar" refetch={refetch} filters={filterRef} isSticky />
+      <Navbar 
+        id="search-nav-bar" 
+        isSticky 
+        coordinates={coordinates}
+        location={location}
+        suggestions={locationSuggestions}
+        isSuggestionsOpen={isSuggestionsOpen}
+        errorFetchingSuggestions={suggestionFetchError}
+        handleSuggestionClick={handleSuggestionClick}
+        handleLocationChange={handleLocationInputChange}
+        removeLocation={removeLocation}
+        submitFilters={submitFilters}
+      />
 
       <Box color={`text.1`} flexDirection="column" width="100%" background={`background.2`}>
         <MotionBox
@@ -120,7 +151,29 @@ export const SearchPage = ({}) => {
               pr={{ lg: "24px", base: "0" }} 
               justifyContent="center"
             >
-              <ListingFilter filterRef={filterRef} refetch={refetch} isSearchFilter />
+              <ListingFilter 
+                isSearchFilter
+                location={location}
+                coordinates={coordinates}
+                listingTypes={listingTypes}
+                propertyTypes={propertyTypes}
+                prices={prices}
+                bedrooms={bedrooms}
+                bathrooms={bathrooms}
+                selectPropertyType={selectPropertyType}
+                selectListingType={selectListingType}
+                selectPrice={selectPrice}
+                selectBathrooms={selectBathrooms}
+                selectBedrooms={selectBedrooms}
+                submitFilters={submitFilters}
+                isSuggestionsOpen={isSuggestionsOpen}
+                removeLocation={removeLocation}
+                suggestionFetchError={suggestionFetchError}
+                locationSuggestions={locationSuggestions}
+                isLoadingSuggestions={isLoadingSuggestions}
+                handleSuggestionClick={handleSuggestionClick}
+                handleLocationInputChange={handleLocationInputChange}
+              />
               {
                 !isMapExpanded ?
                   <HStack id="result-and-sort" width="100%" justify="space-between" align="flex-start" gap="20px" display={{ lg: "flex", base: "none" }}>
@@ -134,16 +187,18 @@ export const SearchPage = ({}) => {
                     >
                       <Text as="span">Properties</Text>
                       <Text as="span" textTransform="capitalize"> for {transactionType || 'Sale'} </Text>
-                      <Text as="span"> {filters.location ? `in ${filters.location}` : "everywhere"} </Text>
+                      <Text as="span"> {finalLocation ? `in ${finalLocation?.slice(0, finalLocation?.length > 16 ? 14 : undefined)}${finalLocation.length > 16 ? '...' : ''}` : "everywhere"} </Text>
                       <Text as={`span`} color={`Grey.19`} whiteSpace="nowrap">
                         {
-                          Boolean(properties?.length) ?
-                            `(${properties.length} ${properties?.length > 1 ? 'properties' : 'property'})` :
-                            '(0)'
+                          isFetching ?
+                            "Loading..." :
+                            Boolean(properties?.length) ?
+                              `(${properties.length} ${properties?.length > 1 ? 'properties' : 'property'})` :
+                              '(0)'
                         }
                       </Text>
                     </Text>
-                    <Center width="fit-content" minHeight={{ xl: "26px", base: "22px" }}>
+                    <Center width="fit-content" minHeight={{ xl: "28px", base: "22px" }}>
                       <Sort />
                     </Center>
                   </HStack> :
@@ -156,14 +211,47 @@ export const SearchPage = ({}) => {
         <Box 
           width="100%" 
           position="sticky" 
-          zIndex={3} 
+          zIndex={3}
           top="0"
           display={{ md: "none", base: "block" }}
         >
-          <ListingFilter filterRef={filterRef} refetch={refetch} isSearchFilter />
+          <ListingFilter
+            isSearchFilter
+            location={location}
+            coordinates={coordinates}
+            listingTypes={listingTypes}
+            propertyTypes={propertyTypes}
+            prices={prices}
+            bedrooms={bedrooms}
+            bathrooms={bathrooms}
+            selectPropertyType={selectPropertyType}
+            selectListingType={selectListingType}
+            selectPrice={selectPrice}
+            selectBathrooms={selectBathrooms}
+            selectBedrooms={selectBedrooms}
+            submitFilters={submitFilters}
+            isSuggestionsOpen={isSuggestionsOpen}
+            removeLocation={removeLocation}
+            suggestionFetchError={suggestionFetchError}
+            locationSuggestions={locationSuggestions}
+            isLoadingSuggestions={isLoadingSuggestions}
+            handleSuggestionClick={handleSuggestionClick}
+            handleLocationInputChange={handleLocationInputChange}
+          />
         </Box>
         
-        <ListingsAndMap expandMap={expandMap} collapseMap={collapseMap} isMapExpanded={isMapExpanded} dimensions={dimensions} isLoading={isFetching} properties={properties} filters={filters} listingsRef={listingsRef} />
+        <ListingsAndMap 
+          expandMap={expandMap} 
+          collapseMap={collapseMap} 
+          isMapExpanded={isMapExpanded} 
+          dimensions={dimensions} 
+          isLoading={isFetching} 
+          finalLocation={finalLocation}
+          properties={properties} 
+          listingsRef={listingsRef} 
+          transactionType={transactionType} 
+          coordinates={coordinates} 
+        />
       </Box>
       <Footer />
     </Box>
@@ -181,13 +269,15 @@ type ListingsAndMapProps = {
   }; 
   isLoading: boolean;
   properties?: PropertyType[];
-  filters: any;
+  transactionType: string;
+  coordinates: { lat: number; lng: number; }|null;
   expandMap: () => void;
   collapseMap: () => void;
   isMapExpanded: boolean;
+  finalLocation: string;
 }
 
-function ListingsAndMap({ filters, expandMap, collapseMap, isMapExpanded, listingsRef, isLoading, properties, dimensions }: ListingsAndMapProps) {
+function ListingsAndMap({ transactionType, coordinates, expandMap, collapseMap, isMapExpanded, listingsRef, isLoading, properties, dimensions, finalLocation }: ListingsAndMapProps) {
 
   return (
     <Box as="div" ref={listingsRef} transition="0.3s" width="100%" height="100%" overflowX="clip" padding={isMapExpanded ? "0" : { xl: "0 80px", lg: "0 40px", base: "0" }} bg="#FAFAFA">
@@ -201,14 +291,14 @@ function ListingsAndMap({ filters, expandMap, collapseMap, isMapExpanded, listin
           minHeight={`${dimensions.height}px`}
         >
           <VStack display={{ lg: "none", base: isLoading ? "none" : "flex" }} mb="24px" width="100%" alignItems="flex-start" gap="16px" pt="24px" pb="0">
-            <Text fontSize="20px" fontWeight="500" lineHeight="130%" color="#1E1E1E">Properties for <Text as="span" textTransform="capitalize">{filters?.propertyType || "Sale"}</Text> in Lagos</Text>
+            <Text fontSize="20px" fontWeight="500" lineHeight="130%" color="#1E1E1E">Properties for <Text as="span" textTransform="capitalize">{transactionType || "Sale"}</Text> in <Text as="span">{finalLocation ? ` in ${finalLocation?.slice(0, finalLocation?.length > 16 ? 14 : undefined)}${finalLocation.length > 16 ? '...' : ''}` : "everywhere"} </Text></Text>
             <HStack flexWrap="wrap" width="100%" justifyContent="space-between" gap="16px">
               <Text fontSize="16px" fontWeight="500" color='Grey.20'>
                 {
                   Boolean(properties?.length) ?
                     `${properties?.length} ${Number(properties?.length) > 1 ? 'properties' : 'property'} ` :
                     '0'
-                } for {filters?.propertType || "sale"}
+                } for {transactionType || "sale"}
                 </Text>
                 <Sort />
             </HStack>
@@ -262,7 +352,7 @@ function ListingsAndMap({ filters, expandMap, collapseMap, isMapExpanded, listin
               minHeight={`${dimensions.mapHeight}px`}
               maxHeight={`${dimensions.mapHeight}px`}
               border="none"
-              location={{lat: filters.latitude, lng: filters.longitude}}
+              location={coordinates ? coordinates : undefined}
               properties={properties || []}
               borderRadius="0"
               isMapExpanded={isMapExpanded}

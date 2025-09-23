@@ -8,25 +8,25 @@ const FILTERS = [
     {
         id: "house-label",
         title: "House",
-        value: "house",
+        value: "mixed_use",
         imageSrc: "/images/icons/HouseLine.svg"
     },
     {
         id: "apartment-label",
         title: "Apartment",
-        value: "apartment",
+        value: "apartment_complex",
         imageSrc: "/images/icons/Warehouse.svg"
     },
     {
         id: "detached-label",
         title: "Detached",
-        value: "terraces",
+        value: "detached",
         imageSrc: "/images/icons/Buildings-2.svg"
     },
     {
         id: "land-label",
         title: "Land",
-        value: "parcel_of_land",
+        value: "land",
         imageSrc: "/images/icons/MapPin.svg"
     },
 ];

@@ -11,6 +11,7 @@ import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { Reviews } from "./Reviews";
 import Image from "next/image";
 import { PhoneCallIcon, WhatsappIcon } from "../assets/property";
+import { ExpertListingIcon } from "../assets";
 
 
 export default function PropertyDetails({ property }: { property?: PropertyMoreType}) {
@@ -85,9 +86,8 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                     [
                         {iconSrc: "/images/icons/Buildings.svg", title: "Property Type", value: property?.property_type?.replace(/[^a-z]/ig, ' ')},
                         {iconSrc: "/images/icons/Hammer.svg", title: "Year Built", value: property?.construction_end_year},
-                        !property?.stay_duration ? {iconSrc: "/images/icons/Clock.svg", title: "Month Built", value: property?.construction_end_month} : {},
                         {iconSrc: "/images/icons/Buildings-1.svg", title: "Size", value: property?.size },
-                        {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: property?.stay_duration ? property.stay_duration : null }
+                        {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: property?.stay_duration }
                     ].map(({ iconSrc, title, value }) => (
                         value ? 
                         <GridItem key={title} display="flex" alignItems="flex-start" justifyContent="flex-start" gap="12px" padding="15px 12px">
@@ -179,17 +179,21 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                         target="_blank"
                         rel="norefferer noopener"
                     >
-                        <Image
-                            src={property?.developer_image || "/images/developer-logo-search-card.png"}
-                            alt={property?.published_by || "Direct developer logo"}
-                            width={60}
-                            height={60}
-                            style={{
-                                objectFit: "cover", 
-                                width: property?.developer_image ? "60px" : "28px",
-                                height: property?.developer_image ? "60px" : "28px" 
-                            }}
-                        />
+                        {
+                            property?.developer_image ?
+                                <Image
+                                src={property?.developer_image}
+                                alt={property?.published_by || "Direct developer logo"}
+                                width={60}
+                                height={60}
+                                style={{
+                                    objectFit: "cover", 
+                                    width: "60px",
+                                    height: "60px"
+                                }}
+                            /> :
+                            <ExpertListingIcon boxSize='28px' baseColor="Green.2" />
+                        }
                     </Center>
                     <Stack flex="1" lineHeight={`100%`} gap={`12px`}>
                         <HStack width="100%" justifyContent="flex-start" gap="6px" divider={<Icon as={FaCircle} size={6} boxSize="6px" color="Grey.20" />}>
@@ -243,7 +247,7 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                             </Center>
                             <Center
                                 as={`a`}
-                                href={property.contact_whatsapp_number || `tel:${property.contact_person_phone_number}`}
+                                href={property.contact_whatsapp_number ? `https://wa.me/${property.contact_whatsapp_number}` : `https://wa.me/${property.contact_person_phone_number}`}
                                 target="_blank"
                                 rel="norefferer noopener"
                                 boxSize={`52px`}

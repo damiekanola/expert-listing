@@ -102,20 +102,18 @@ export const dateOrTimeAgo = (time: string, extra?: string) => {
   const seconds = nowTs - ts;
 
   if (seconds >= 365 * 24 * 3600) {
-    return `${Math.round(seconds / (365 * 24 * 3600))} year${
-      Math.round(seconds / (365 * 24 * 3600)) == 1 ? '' : 's'
-    }`;
-  } else if (seconds >= 30 * 24 * 3600) {
-    return `${Math.round(seconds / (30 * 24 * 3600))} year${
-      Math.round(seconds / (30 * 24 * 3600)) == 1 ? '' : 's'
-    }`;
-  } else if (seconds >= 7 * 24 * 3600) {
-    return `${Math.round(seconds / (365 * 24 * 3600))} week${
-      Math.round(seconds / (7 * 24 * 3600)) == 1 ? '' : 's'
-    }`;
-  } else if (seconds > 24 * 3600) {
-    return 'yesterday';
-  } else if (seconds > 3600) {
+    return `${Math.round(seconds / (365 * 24 * 3600))} year${Math.round(seconds / (365 * 24 * 3600)) == 1 ? '' : 's'} ago`;
+  }
+  else if (seconds >= 30 * 24 * 3600) {
+    return `${Math.round(seconds / (30 * 24 * 3600))} months${Math.round(seconds / (30 * 24 * 3600)) == 1 ? '' : 's'} ago`;
+  }
+  else if (seconds >= 7 * 24 * 3600) {
+    return `${Math.round(seconds / (7 * 24 * 3600))} week${Math.round(seconds / (7 * 24 * 3600)) == 1 ? '' : 's'} ago`;
+  }
+  else if (seconds > 24 * 3600) {
+    return 'Yesterday';
+  }
+  else if (seconds > 3600) {
     const h = seconds / 3600;
     return `${Math.round(h)} hour${Math.round(h) == 1 ? '' : 's'} ago`;
   } else if (seconds > 60) {

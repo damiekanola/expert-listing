@@ -8,15 +8,13 @@ import { Box, Center, Flex, HStack, Stack, Text, VStack } from "@chakra-ui/react
 import Image from "next/image";
 import React, { useContext, useMemo } from "react";
 import { FeaturedAmenities } from "./FeaturedAmenities";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 
 
 export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }: { data: PropertyType; isMapInfoWindow?: boolean; isUnit?: boolean; [key: string]: any }) {
-    const route = useRouter();
     const { type: customerType } = useContext(CustomerContext);
-    const selectionId = useMemo(() => `${data?.id}_${Date.now}`, [data]);
+    const selectionId = useMemo(() => `${data?.id}_${Date.now()}`, [data]);
 
     const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
         event.preventDefault();
@@ -30,9 +28,9 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
             const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
             const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
 
-            if (!leftButtonConstraint && !rightButtonConstraint) route.push(`/property/${data?.id}`);
+            if (!leftButtonConstraint && !rightButtonConstraint) location.href = `/property/${data?.id}`;
         } else if (!isUnit) {
-            route.push(`/property/${data?.id}`);
+            location.href = `/property/${data?.id}`;
         };
     }
 
@@ -40,7 +38,7 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
         <Box
             as={Link}
             href={`/property/${data?.id}`}
-            className="property-card"
+            className="property-card group"
             w="100%"
             cursor="pointer"
             display="flex"
@@ -65,29 +63,6 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
                 width={`100%`}
                 height={isMapInfoWindow ? "200px" : "260px"}
             >
-                <HStack
-                    position={`absolute`}
-                    top={`0px`}
-                    left={`0px`}
-                    w={`100%`}
-                    background={`linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)`}
-                    zIndex={0}
-                    p={`15.82px 12px`}
-                    color="White"
-                    pointerEvents="none"
-                >
-                    <Box
-                        p={`7.5px 8px`}
-                        fontWeight={`500`}
-                        fontSize={`13px`}
-                        lineHeight={`100%`}
-                        letterSpacing={`2%`}
-                        background={`#0000007A`}
-                        borderRadius={`full`}
-                    >
-                        Listed {dateOrTimeAgo(data.created_at)}
-                    </Box>
-                </HStack>
                 {data?.photos?.length > 1 ? (
                     <Center width="100%" height="100%" position="relative">
                         <ImageSlider
@@ -105,6 +80,28 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
                         style={{objectFit: `cover`}}
                     />
                 )}
+                <HStack
+                    position={`absolute`}
+                    top={`0px`}
+                    left={`0px`}
+                    w={`100%`}
+                    background={`linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)`}
+                    p={`15.82px 12px`}
+                    color="White"
+                    pointerEvents="none"
+                >
+                    <Box
+                        p={`7.5px 8px`}
+                        fontWeight={`500`}
+                        fontSize={`13px`}
+                        lineHeight={`100%`}
+                        letterSpacing={`2%`}
+                        background={`#0000007A`}
+                        borderRadius={`full`}
+                    >
+                        Listed {dateOrTimeAgo(data.created_at)}
+                    </Box>
+                </HStack>
             </Center>
             <Flex flex="1" alignItems="flex-start" direction={`column`} gap={isMapInfoWindow ? "8px" : `12px`} p={isMapInfoWindow ? '12px' : "16px"} roundedBottom="10px">
                 <Stack gap={isMapInfoWindow ? '4px' : `8px`}>

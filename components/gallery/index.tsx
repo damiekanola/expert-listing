@@ -66,12 +66,9 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, 
         layoutId={`image-${selectedImageId}`}
         style={{
           zIndex,
-          width: "auto",
-          height: "auto",
-          maxHeight: "90vh",
-          maxWidth: "90vw",
-          borderRadius: "16px",
-          boxShadow: "4px 8px 20px rgba(0, 0, 0, 0.08)"
+          width: "90vh",
+          height: "90vw",
+          objectFit: "contain",
         }}
       />
     </Box>

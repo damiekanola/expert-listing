@@ -1,17 +1,19 @@
 
-
 export interface MobileFilterProps {
     isShowingAllFilters: boolean;
     displayAllFilters: () => void;
     hideAllFilters: () => void;
+    submitFilters: () => void;
 };
 
 export interface MobileFilterPropsWithLocation extends MobileFilterProps {
     inputValue: string;
-    setInputValue: React.Dispatch<string>;
-    onPlaceSelect: (place: {place_id: string; description: string}) => void;
+    error: string;
+    results: {place_id: string; description: string}[];
+    isSugOpen: boolean;
+    handleInputChange: React.ChangeEventHandler<HTMLInputElement>;
     removeLocation: () => void;
-    submitFilters: () => void;
+    handleSuggestionClick: (place: { place_id: string; description: string }) => void;
 }
 
 export interface MobileAllFilterProps extends MobileFilterProps {
@@ -36,4 +38,11 @@ export interface Filters {
     bathrooms?: { min?: number|string; max?: number|string };
     listingTypes?: string[];
     propertyTypes?: string[];
-}
+};
+
+
+
+export interface AuthScreensProps {
+    selectScreen: (scrn: string) => () => void;
+    handleGlobalScreen: (scrn: string) => () => void;
+};
