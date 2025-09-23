@@ -6,6 +6,7 @@ import UserAuth from "./User";
 import ProfessionalAuth from "./Professional";
 import DevelopmentCompanyAuth from "./DevelopmentCompany";
 import AgentAuth from "./Agent";
+import BrokerageCompanyAuth from "./BrokerageCompany";
 
 
 export default function Authentications({ buttonStyling = {}, actionAfterButtonClick }: { actionAfterButtonClick?: () => void; buttonStyling?: ChakraProps }) {
@@ -37,6 +38,7 @@ export default function Authentications({ buttonStyling = {}, actionAfterButtonC
             <ProfessionalAuth isOpen={isOpen && screen == "professional"} onClose={onClose} handleScreen={handleScreen} />
             <DevelopmentCompanyAuth isOpen={isOpen && screen == "development-company"} onClose={onClose} handleScreen={handleScreen} />
             <AgentAuth isOpen={isOpen && screen == "agent"} onClose={onClose} handleScreen={handleScreen} />
+            <BrokerageCompanyAuth isOpen={isOpen && screen == "brokerage-company"} onClose={onClose} handleScreen={handleScreen} />
         </>
     );
 };
