@@ -1,4 +1,5 @@
-import { fetchListingsWithFitlers } from "@/app/api/listings";
+
+import { fetchListingsWithFilters } from "@/app/api/listings";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 
@@ -20,7 +21,7 @@ export function useInfiniteScrollFetch({ scrollRef }: { scrollRef: HTMLElement |
   } = useInfiniteQuery({
     queryKey: ['infiniteListingsFetch'],
     initialPageParam: 0,
-    queryFn: ({ pageParam }) => fetchListingsWithFitlers(pageParam),
+    queryFn: ({ pageParam }) => fetchListingsWithFilters(pageParam),
     getNextPageParam: (lastPage: any) => {
       return lastPage?.next
     },
