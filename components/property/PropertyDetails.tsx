@@ -12,6 +12,7 @@ import { Reviews } from "./Reviews";
 import Image from "next/image";
 import { PhoneCallIcon, WhatsappIcon } from "../assets/property";
 import { ExpertListingIcon } from "../assets";
+import { formatListingCreatedAtDate } from "@/utils/formatting/date";
 
 
 export default function PropertyDetails({ property }: { property?: PropertyMoreType}) {
@@ -87,7 +88,7 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                         {iconSrc: "/images/icons/Buildings.svg", title: "Property Type", value: property?.property_type?.replace(/[^a-z]/ig, ' ')},
                         {iconSrc: "/images/icons/Hammer.svg", title: "Year Built", value: property?.construction_end_year},
                         {iconSrc: "/images/icons/Buildings-1.svg", title: "Size", value: property?.size },
-                        {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: property?.stay_duration }
+                        {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: formatListingCreatedAtDate(property?.created_at) }
                     ].map(({ iconSrc, title, value }) => (
                         value ? 
                         <GridItem key={title} display="flex" alignItems="flex-start" justifyContent="flex-start" gap="12px" padding="15px 12px">
@@ -327,10 +328,10 @@ function PriceAndNumbers({ property, ...rest }: PriceAndNumbersProps) {
             <HStack display={{ md: "flex", base: "none" }} justifyContent="flex-start" gap="16px">
                 {
                     [
-                        {title: "0902 019 2100", Icon: <FaPhone size={18} width="18px" />, color: "Grey.2" }, 
-                        {title: "Chat on WhatsApp", Icon: <Image src="/images/icons/Whatsapp.svg" alt="Whatsapp icon" width={18} height={18} objectFit="contain" />, color: "Green.2"}
-                    ].map(({ title, Icon, color }) => (
-                        <Center fontSize={{ md: "16px", base: "13px" }} key={title} gap="4px" color={color}>
+                        {title: formatPhoneNumber(property?.contact_person_country_code, property?.contact_person_phone_number || property?.contact_whatsapp_number), value: `tel:${property?.contact_person_phone_number || property?.contact_whatsapp_number}`, Icon: <FaPhone size={16} width="16px" />, color: "Grey.2" }, 
+                        {title: "Chat on WhatsApp", value: `https://wa.me/${property?.contact_whatsapp_number || property?.contact_person_phone_number}`, Icon: <Image src="/images/icons/Whatsapp.svg" alt="Whatsapp icon" width={18} height={18} objectFit="contain" />, color: "Green.2"}
+                    ].map(({ title, Icon, value, color }) => (
+                        <Center as="a" display="flex" href={value} target="_blank" fontSize={{ md: "16px", base: "13px" }} key={title} gap="4px" color={color}>
                             {Icon}
                             <Text>{title}</Text>
                         </Center>
@@ -339,4 +340,11 @@ function PriceAndNumbers({ property, ...rest }: PriceAndNumbersProps) {
             </HStack>
         </VStack>
     );
+};
+
+function formatPhoneNumber(countryCode?: string | null, value?: string | null) {
+    if (!value) return "";
+    const numberString = /^0/.test(String(value)) ? String(value) : `0${value}`;
+    const result = `+${countryCode || "234"} ${numberString.slice(1, 4)} ${numberString.slice(4, 7)} ${numberString.slice(7, 11)}`;
+    return result;
 }
