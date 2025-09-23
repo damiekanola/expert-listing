@@ -1,5 +1,5 @@
 import { PropertyType } from "@/utils/types/property";
-import { Box, Button, Center, Flex, HStack, Icon, Text, VStack } from "@chakra-ui/react";
+import { Box, Center, Flex, HStack, Icon, Text, VStack } from "@chakra-ui/react";
 import { ImageSlider } from "@/components/gallery/ImageSlider";
 import Image from "next/image";
 import { dateOrTimeAgo } from "@/utils/formatting/date";
@@ -9,31 +9,37 @@ import { FaStar } from "react-icons/fa6";
 import { AiOutlineHeart } from "react-icons/ai";
 import { FeaturedAmenities } from "./FeaturedAmenities";
 import { useMemo } from "react";
-import { useRouter } from "next/navigation";
+import { ExpertListingIcon } from "@/components/assets";
 import Link from "next/link";
 
 
 export function SearchListingCard({ data }: { data: PropertyType }) {
-  const route = useRouter();
-    const selectionId = useMemo(() => `${data?.id}_${Date.now}`, [data]);
+  const selectionId = useMemo(() => `${data?.id}_${Date.now()}`, [data]);
 
   const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
     event.preventDefault();
-    const nextButton = document.getElementById(`property_image_next_btn_${selectionId}`);
-    const prevButton = document.getElementById(`property_image_prev_btn_${selectionId}`);
-
-    if (prevButton && nextButton) {
-        const prevButtonRect = prevButton.getBoundingClientRect();
-        const nextButtonRect = nextButton.getBoundingClientRect();
-
-        const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
-        const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
-
-        if (!leftButtonConstraint && !rightButtonConstraint) route.push(`/property/${data?.id}`);
-    } else {
-        route.push(`/property/${data?.id}`);
+    let isGoingToNavigate = true;
+    const buttons = {
+      nextButton: document.getElementById(`property_image_next_btn_${selectionId}`),
+      prevButton: document.getElementById(`property_image_prev_btn_${selectionId}`),
+      phoneButton: document.getElementById(`${selectionId}_make_phone_call`),
+      whatsAppButton: document.getElementById(`${selectionId}_make_whatsapp_call`)
     };
-  }
+
+    for (const [key, element] of Object.entries(buttons)) {
+      if (!element) continue;
+      const buttonRect = element.getBoundingClientRect();
+      const leftConstraint = event.clientX >= buttonRect.left && event.clientX <= (buttonRect.left + buttonRect.width);
+      const rightConstraint = event.clientY >= buttonRect.top && event.clientY <= (buttonRect.top + buttonRect.height);
+
+      if (!leftConstraint || !rightConstraint) continue;
+      if (key === "phoneButton" || key === "whatsAppButton") window.open((element as HTMLButtonElement).value, "_blank");
+      isGoingToNavigate = false;
+      break;
+    }
+
+    if (isGoingToNavigate) location.href = `/property/${data?.id}`;
+  };
 
   return (
     <Box
@@ -47,6 +53,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
       borderColor="border_color.1"
       boxShadow="0 8px 16px -6px #18274B14"
       bg="background.2"
+      className="group"
       onClick={navigateToProperty}
     >
       <Flex width="100%" justifyContent="flex-start" cursor="pointer" direction={{ md: "row", base: "column" }}>
@@ -62,6 +69,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
               <ImageSlider
                 images={data?.photos}
                 height="100%"
+                minHeight={{ md: "200px", base: "258px" }}
                 property_id={selectionId}
               />
             </Center>
@@ -84,6 +92,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
             alignItems="flex-start"
             p="16px"
             color="White"
+            pointerEvents="none"
           >
             <Box
               height="24px"
@@ -160,13 +169,17 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
       <Flex id={`search_card_${data?.id}`} display={{ md: "flex", base: "none" }} padding="10px" bg="#FAFAFA" borderTop="1px solid" borderColor="border_color.1" gap="24px" alignItems="center" justifyContent="space-between">
         <HStack gap={`4px`}>
           <Flex width="32px" height="32px" align="center" justify="center">
-            <Image
-              src={data?.developer_image || '/images/developer-logo-search-card.png'}
-              alt={data?.published_by ? `${data?.published_by} name` : 'Developer image'}
-              width={32}
-              height={32}
-              style={{ borderRadius: "50%", objectFit: `cover`, width: data?.developer_image ? "32px" : "22px", height: data?.developer_image ? "32px" : "22px" }}
-            />
+            {
+              data?.developer_image ?
+                <Image
+                  src={data?.developer_image}
+                  alt={data?.published_by ? `${data?.published_by} image` : 'Developer image'}
+                  width={32}
+                  height={32}
+                  style={{ borderRadius: "50%", objectFit: `cover`, width: "32px", height: "32px" }}
+                /> :
+                <ExpertListingIcon boxSize="32px" baseColor="Green.2" />
+            }
           </Flex>
           <Text
             fontWeight={`400`}
@@ -179,12 +192,12 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
           </Text>
         </HStack>
           <HStack gap="8px">
-            <Button title="Phone Call" variant="unstyled" display="flex" alignItems="center" justifyContent="center" px="16px" border="1px solid" borderColor="Grey.14" bg="background.2" rounded="full">
+            <Center as="button" display="flex" height="36px" id={`${selectionId}_make_phone_call`} title="Phone Call" value={`tel:${data.contact_person_phone_number || data.contact_whatsapp_number}`} px="16px" border="1px solid" borderColor="Grey.14" bg="background.2" rounded="full">
               <Image src="/images/icons/PhoneCall.svg" alt="Phone icon" width={20} height={20} objectFit='cover' />
-            </Button>
-            <Button title="WhatsApp" variant="unstyled" display="flex" alignItems="center" justifyContent="center" px="16px" border="1px solid" borderColor="Grey.14" bg="background.2" rounded="full">
+            </Center>
+            <Center as="button" display="flex" height="36px" id={`${selectionId}_make_whatsapp_call`} title="WhatsApp" value={data.contact_whatsapp_number ? `https://wa.me/${data.contact_whatsapp_number}` : `https://wa.me/${data.contact_person_phone_number}`} px="16px" border="1px solid" borderColor="Grey.14" bg="background.2" rounded="full">
               <Image src="/images/icons/Whatsapp.svg" alt="WhatsApp icon" width={20} height={20} objectFit='cover' />
-            </Button>
+            </Center>
         </HStack>
       </Flex>
     </Box>
