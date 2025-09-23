@@ -25,7 +25,7 @@ const INDUSTRY_OPTIONS = [
     {
         title: "Brokerage Company",
         value: "brokerage-company",
-        id: "brokerage-company-radio-option",
+        id: "brokerage-company-radio-opt",
         name: "industry",
         Icon: CraneIcon
     },
