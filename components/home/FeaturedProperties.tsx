@@ -19,9 +19,9 @@ export default function FeaturedProperties() {
         queryKey: ['fetch_listings']
     });
         const properties = useMemo(() => {
-            if (!data || !data?.results?.length) return retrieveSavedProperties("featuredProperties");
+            if (!data || !data?.results?.length) return retrieveSavedProperties(`featuredProperties${transactionType}`);
             else {
-                savePropertiesToLocalStorage(data.results?.slice(0, 6), "featuredProperties");
+                savePropertiesToLocalStorage(data.results?.slice(0, 6), `featuredProperties${transactionType}`);
                 return data.results?.slice(0, 6);
             }
         }, [data]);

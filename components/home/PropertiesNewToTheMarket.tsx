@@ -17,9 +17,9 @@ export default function PropertiesNewToTheMarket () {
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
     });
     const properties = useMemo(() => {
-        if (!data || !data?.results?.length) return retrieveSavedProperties("propertiesNewToTheMarket");
+        if (!data || !data?.results?.length) return retrieveSavedProperties(`propertiesNewToTheMarket${transactionType}`);
         else {
-            savePropertiesToLocalStorage(data.results, "propertiesNewToTheMarket");
+            savePropertiesToLocalStorage(data.results, `propertiesNewToTheMarket${transactionType}`);
             return data.results
         }
     }, [data]);
