@@ -39,9 +39,9 @@ export default function TrendingProperties () {
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
     });
         const properties = useMemo(() => {
-            if (!data || !data?.results?.length) return retrieveSavedProperties("trendingProperties");
+            if (!data || !data?.results?.length) return retrieveSavedProperties(`trendingProperties${transactionType}`);
             else {
-                savePropertiesToLocalStorage(data.results, "trendingProperties");
+                savePropertiesToLocalStorage(data.results, `trendingProperties${transactionType}`);
                 return data.results
             }
         }, [data]);
