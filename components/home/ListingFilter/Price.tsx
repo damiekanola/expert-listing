@@ -24,6 +24,7 @@ const MIN_RANGE_VALUE = 0;
 const MAX_RANGE_VALUE = 500_000_000;
 
 type PriceFiltersFormProps = { 
+    id?: string;
     price: { min: number; max: number; }; 
     selectPrice: (min: number, max: number) => void; 
     isSubmitting?: boolean;
@@ -38,7 +39,7 @@ type PriceFiltersFormProps = {
     submitAllFilters?: () => void;
 };
 
-export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
+export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -100,12 +101,12 @@ export default function Price({ price = { min: 0, max: 0 }, selectPrice, isSearc
                 </Box>
             }
         >
-            <PriceFiltersForm price={price} selectPrice={selectPrice} isResetting={isResetting} stopReset={stopReset} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
+            <PriceFiltersForm id={id} price={price} selectPrice={selectPrice} isResetting={isResetting} stopReset={stopReset} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
         </FilterInput>
     )
 };
 
-export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetting, stopReset, isSubmitting, stopSubmitting, startSubmitting, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
+export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isResetting, stopReset, isSubmitting, stopSubmitting, startSubmitting, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
     const [paymentType, setPaymentType] = useState("list-price");
 
     const [initialValue, setInitialValue] = useState({ min: 0, max: 0 });
@@ -172,7 +173,7 @@ export function PriceFiltersForm({ price, selectPrice, isMobileFilter, isResetti
     }, [finalValue, isSubmitting, stopSubmitting, selectPrice, isSubmittingAllFilters, submitAllFilters]);
     
     return (
-        <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
+        <Box id={id} as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
             <VStack 
                 position="relative" 
                 justifyContent="flex-start" 
