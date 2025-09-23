@@ -49,7 +49,7 @@ export default function FinalStep({ handleGlobalScreen }: AuthScreensProps) {
 
     return (
         <VStack width="100%" gap="24px">
-            <VStack gap="24px" width="100%" py="10px">
+            <VStack gap={{ md: "24px", base: "16px" }} width="100%" py="10px">
                 <Heading width="100%" fontSize="25px" fontWeight="600" lineHeight="130%" color="text.1">{`Let’s Get to Know Your Business More`}</Heading>
                 <Text width="100%" fontSize="14px" fontWeight="400" lineHeight="140%" color="Grey.20">Upload your business documents to verify your company and build trust with potential clients.</Text>
             </VStack>
@@ -101,13 +101,15 @@ export function Tips() {
             </Center>
             <Box 
                 position="absolute"
+                zIndex="1"
                 display="block"
-                top="50%"
-                left="calc(100% + 16px)"
-                transform="translateY(-50%)"
+                top={{ lg: "50%", base: "calc(100% + 8px)" }}
+                left={{ lg: "calc(100% + 16px)", base: "auto" }}
+                right={{ lg: "auto", md: "calc(100% + 16px)", base: "0" }}
+                transform={{ lg: "translateY(-50%)" }}
                 boxShadow="none"
                 dropShadow="none"
-                width="388px"
+                width={{ sm: "388px", base: "280px" }}
                 bg="background.2"
                 border="1px solid"
                 borderColor="border_color.1"

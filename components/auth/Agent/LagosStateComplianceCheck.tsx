@@ -14,7 +14,7 @@ export default function LagosStateComplianceCheck({ selectScreen }: AuthScreensP
     }
     return (
         <VStack width="100%" gap="24px">
-            <VStack gap="24px" width="100%" py="10px">
+            <VStack gap={{ md: "24px", base: "16px" }} width="100%" py="10px">
                 <Heading width="100%" fontSize="25px" fontWeight="600" lineHeight="130%" color="text.1">Lagos State Compliance Check</Heading>
                 <Text width="100%" fontSize="14px" fontWeight="400" lineHeight="140%" color="Grey.20">Add your LASRERA registration number to build trust with clients and meet local compliance requirements.</Text>
             </VStack>

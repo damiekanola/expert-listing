@@ -1,7 +1,7 @@
 import { Box, Heading, VStack } from "@chakra-ui/react";
 import { useState } from "react";
 import InputField from "../InputField";
-import { PhoneInput } from "./CheckPhoneNumber";
+import { PhoneInput } from "../DevelopmentCompany/CheckPhoneNumber";
 import SelectInput from "../SelectInput";
 import { AuthScreensProps } from "@/utils/types/general";
 import { ProceedButton } from "../User";
@@ -13,16 +13,18 @@ export default function SignUpDevelopmentCompany({ selectScreen }: AuthScreensPr
     const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
         if (!event.target) return;
 
-        setValues((prev) => ({ ...prev, [event.target.name]: event.target.value }))
+        setValues((prev) => ({ ...prev, [event.target.name]: event.target.value }));
     };
     const selectLocation = (location: string) => {
-        if (location) {}
+        if (location) {
+
+        }
     };
 
     return (
         <VStack width="100%" gap="24px">
             <Box width="100%" py="10px" gap="24px">
-                <Heading width="100%" fontSize="25px" fontWeight="600" lineHeight="130%" color="text.1">{`Let’s Get to Know Your Business`}</Heading>
+                <Heading width="100%" fontSize={{ md: "25px", base: "24px" }} fontWeight="600" lineHeight="130%" color="text.1">{`Let’s get to know you`}</Heading>
             </Box>
             <VStack width="100%" gap="24px">
                 <InputField

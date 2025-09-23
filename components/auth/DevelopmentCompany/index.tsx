@@ -1,5 +1,5 @@
 
-import { Modal, ModalBody, ModalContent, ModalHeader } from "@chakra-ui/react";
+import { Box, Modal, ModalBody, ModalContent, ModalHeader } from "@chakra-ui/react";
 import { useState } from "react";
 import SignUpHeader from "../Header";
 import CheckPhoneNumber from "./CheckPhoneNumber";
@@ -24,8 +24,10 @@ export default function ProfessionalSignUp({ handleScreen, onClose, isOpen }: { 
                 <ModalHeader p="0" m="0" position="sticky" top="0">
                     <SignUpHeader closeModal={handleScreen("")} />
                 </ModalHeader>
-                <ModalBody width="100%" maxWidth="500px" mx="auto" py="63" display="flex" flexDirection="column" gap="24px">
-                    <Screen selectScreen={selectScreen} handleGlobalScreen={handleScreen} />
+                <ModalBody width="100%" maxWidth="none" p={{ md: "63px 24px", base: "15px 24px 32px" }}>
+                    <Box width="100%" maxWidth="500px" mx="auto">
+                        <Screen selectScreen={selectScreen} handleGlobalScreen={handleScreen} />
+                    </Box>
                 </ModalBody>
             </ModalContent>
         </Modal>

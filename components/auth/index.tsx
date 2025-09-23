@@ -4,11 +4,11 @@ import { useState } from "react";
 
 import UserAuth from "./User";
 import ProfessionalAuth from "./Professional";
-import DevelopmentCompanyAuth from "./DevelpmentCompany";
+import DevelopmentCompanyAuth from "./DevelopmentCompany";
 import AgentAuth from "./Agent";
 
 
-export default function Authentications({ buttonStyling = {} }: { buttonStyling?: ChakraProps }) {
+export default function Authentications({ buttonStyling = {}, actionAfterButtonClick }: { actionAfterButtonClick?: () => void; buttonStyling?: ChakraProps }) {
     const [screen, setScreen] = useState("");
 
     const { onOpen, onClose, isOpen } = useDisclosure();
@@ -16,6 +16,8 @@ export default function Authentications({ buttonStyling = {} }: { buttonStyling?
     const openUser = () => {
         setScreen("user");
         onOpen();
+
+        if (actionAfterButtonClick) actionAfterButtonClick();
     }
 
     const handleScreen = (scrn: string) => {
