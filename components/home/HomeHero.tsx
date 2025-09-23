@@ -33,7 +33,6 @@ export default function HomeHero() {
     handleLocationInputChange
   } = useFilters({ wrapperRef })
 
-
   return (
     <VStack position="relative" width="100%" minHeight={{ md: "768px", base: "363px" }} mt={{ md: "-88px", base: "0" }} justifyContent="space-between" gap="32px">
       <Image

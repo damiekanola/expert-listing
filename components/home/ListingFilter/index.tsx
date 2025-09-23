@@ -66,7 +66,6 @@ export const ListingsFilterWithoutSuspense = ({
   const hideAllFilters = () => {
     setIsShowingAllFilters(false);
   }
-
   return (
     <>
     {
