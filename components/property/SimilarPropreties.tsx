@@ -27,7 +27,7 @@ export default function SimilarProperties({ propertyId }: { propertyId: string }
             <Box width="100%">
                 {
                     Boolean(data?.results?.length) ?
-                        <PropertyGrid isLoading={isFetching} properties={data?.results} /> :
+                        <PropertyGrid isLoading={isFetching} properties={data?.results?.slice(0, 6)} /> :
                         <Center width="100%" height="480px">
                             <EmptyListing />
                         </Center>
