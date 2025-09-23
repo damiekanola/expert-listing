@@ -146,7 +146,8 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
                     selectSlide(index + 1);
                   }}
                   transition={`.3s`}
-                  opacity={imageIndex === index + 1 ? `1` : `.7`}
+                  transform={imageIndex === index ? "scale(1)" : "scale(0.7)"}
+                  opacity={imageIndex === index ? `1` : `.65`}
                 />
               ))}
             </HStack> :

@@ -5,7 +5,7 @@ import { NavbarMenu, NavbarTabletMenu } from "../layout/Navbar/NavbarMenu";
 import { useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import Link from "next/link";
-import SignInAuth from "../auth";
+import Authentications from "../auth";
 
 const NAV_LINKS = [
     { title: "Rent", value: "rent", href: "/search" },
@@ -34,14 +34,13 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
     };
 
     return (
-        <Box width="100%" position="sticky" top="0" left="0" height="88px" zIndex={isDisplayingMenu ? 4 : 2}>
+        <Box width="100%" position="sticky" top="0" left="0" height={{ md: "88px", base: "44px" }} display={{ md: "block", base: "none" }} zIndex={isDisplayingMenu ? 4 : 2}>
             <Box
                 color={isDisplayingMenu ? "Grey.2" : "White"}
                 zIndex={2}
                 px={{ xl: "80px", lg: "40px", base: "24px" }}
                 width="100%"
                 transition="0.3s"
-                display={{ md: "block", base: "none" }}
                 background={
                     isDisplayingMenu ?
                         "background.2" :
@@ -69,7 +68,7 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
                     </GridItem>
                     <GridItem display={{ lg: "flex", base: "none "}} alignItems="center" justifyContent="flex-end">
                         <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500">List your Property</Center>
-                        <SignInAuth buttonStyling={{ bg: stickyNav ? "White" : "Green.1", color: stickyNav ? "Green.1" : "White" }} />
+                        <Authentications buttonStyling={{ bg: stickyNav ? "White" : "Green.1", color: stickyNav ? "Green.1" : "White" }} />
                     </GridItem>
                     <GridItem display={{ lg: "none", base: "flex" }} alignItems="center" justifyContent="flex-end" gap="8px">
                         <Center height="40px" color={isDisplayingMenu ? "Grey.2" : "White"} fontSize="16px" fontWeight="500" lineHeight="140%">List your Property</Center>
@@ -131,7 +130,7 @@ export function MobileHeader({ headerIsSticky }: { headerIsSticky?: boolean }) {
                 </List>
                 <HStack justify="space-between" width="100%" gap="24px" p="24px" flexWrap="wrap">
                     <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500" color="Green.2">List your Property</Center>
-                    <Center h="40px" px="18px" bg={"Green.1"} color={'White'} rounded="full" fontSize="16px" fontWeight="500">Sign in</Center>
+                    <Authentications actionAfterButtonClick={hideHeaderMenu} />
                 </HStack>
             </VStack>
         </Box>

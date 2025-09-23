@@ -1,8 +1,9 @@
 'use client';
 
 import { CustomerContext } from '@/app/context';
+import Authentications from '@/components/auth';
 import { PropertyOccupationType } from '@/utils/types/property';
-import {Box, Center, ChakraProps, HStack, List, ListItem, Text, TextProps, VStack} from '@chakra-ui/react';
+import {Box, ChakraProps, HStack, List, ListItem, Text, TextProps, VStack} from '@chakra-ui/react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import { useContext } from 'react';
@@ -107,7 +108,7 @@ export function NavbarTabletMenu({ headerHeight, isShowingHeaderMenu, hideHeader
             }
         </List>
         <HStack justify="space-between" width="100%" gap="24px" p="24px" flexWrap="wrap">
-            <Center h="40px" px="18px" bg={"Green.1"} color={'White'} rounded="full" fontSize="16px" fontWeight="500">Sign in</Center>
+          <Authentications actionAfterButtonClick={hideHeaderMenu} buttonStyling={{ bg: "Green.1", color: "White" }} />
         </HStack>
     </VStack>
   )

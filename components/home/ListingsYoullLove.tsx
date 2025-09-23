@@ -30,7 +30,7 @@ const FILTERS_1: FilterType[][] = [
             title: "Lagos",
             image: `${IMAGE_BUCKET_URL}/lagos-filter.webp`,
             isFullRow: false,
-            filter: "longitude=3.3792&latitude=3.3792&location=Lagos",
+            filter: "longitude=3.3792&latitude=6.5243793&location=Lagos",
         },
         {
             title: "Abuja",
@@ -66,7 +66,7 @@ const FILTERS_1: FilterType[][] = [
             title: "Off-Plan Properties",
             image: `${IMAGE_BUCKET_URL}/off-plan-properties.webp`,
             isFullRow: true,
-            filter: "status=off-plan-properties",
+            filter: "property_type=off-plan-properties",
         },
     ]
 ];
@@ -85,7 +85,7 @@ const FILTERS_2: FilterType[][] = [
             title: "Lagos",
             image: `${IMAGE_BUCKET_URL}/lagos-filter.webp`,
             isFullRow: false,
-            filter: "longitude=3.3792&latitude=3.3792&location=Lagos",
+            filter: "longitude=3.3792&latitude=6.5243793&location=Lagos",
         },
         {
             title: "Abuja",

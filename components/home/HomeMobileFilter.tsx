@@ -40,6 +40,7 @@ export function HomeMobileFilter() {
                     outline="none"
                     bg="transparent"
                     _focus={{ outline: "none" }} 
+                    placeholder="City, Address, Neightbourhood"
                 />
                 <Button type="submit" variant="unstyled" minWidth="30px" width="30px" height="30px" display="flex" alignItems="center" justifyContent="center" rounded="full" bg="brand_color" color="Grey.2">
                     <BiSearch size={12} />
