@@ -156,3 +156,13 @@ export const formatTimeToAMPM = (time24: string) => {
 
   return `${hour}:${minute}${ampm}`;
 };
+
+
+export const formatListingCreatedAtDate = (date?: string) => {
+  if (!date) return "";
+  const oneDayInMilliseconds = 1000 * 60 * 60 * 24;
+  const timePassedInMilliseconds = (new Date()).getTime() - (new Date(date)).getTime();
+  const daysPassed = Math.max(1, Math.ceil(timePassedInMilliseconds / oneDayInMilliseconds));
+
+  return `${daysPassed} Day${daysPassed > 1 ? 's' : ''}`;
+}
