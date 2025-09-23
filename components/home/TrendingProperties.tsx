@@ -1,7 +1,7 @@
 import { Box, Button, Center, Heading, HStack, HTMLChakraProps, Skeleton, VStack } from "@chakra-ui/react";
 import {dummy_properties} from '@/utils/data/property';
 import { PropertyType } from "@/utils/types/property";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { motion, ResolvedValues } from "framer-motion";
 import { CustomerContext } from "@/app/context";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +9,7 @@ import { fetchListings } from "@/app/api/listings";
 import PropertyCard from "../property/card/PropertyCard";
 import EmptyListing from "../property/EmptyListings";
 import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
+import { retrieveSavedProperties, savePropertiesToLocalStorage } from "./PropertiesNewToTheMarket";
 
 type ListingsCarouselProps = { 
     translateX?: number;
@@ -37,6 +38,13 @@ export default function TrendingProperties () {
         queryKey: ["listings"],
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
     });
+        const properties = useMemo(() => {
+            if (!data || !data?.results?.length) return retrieveSavedProperties("trendingProperties");
+            else {
+                savePropertiesToLocalStorage(data.results, "trendingProperties");
+                return data.results
+            }
+        }, [data]);
 
     const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#property-cards-container', '#property-cards', isFetching, data, transactionType);
 
@@ -49,7 +57,7 @@ export default function TrendingProperties () {
             <VStack width="100%" maxWidth="2000px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
                 <Heading fontSize={{ md: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">Trending Properties</Heading>
                 <VStack width="100%" alignItems="flex-start" gap="24px">
-                    <ListingsCarousel handleDragUpdate={handleDragUpdate} pages={pages} properties={data?.results} isLoading={isFetching} translateX={translateX} />
+                    <ListingsCarousel handleDragUpdate={handleDragUpdate} pages={pages} properties={properties} isLoading={isFetching && !Boolean(properties.length)} translateX={translateX} />
                     <CarouselPages pages={pages} page={page} selectPage={moveCarousel} />
                 </VStack>
             </VStack>
