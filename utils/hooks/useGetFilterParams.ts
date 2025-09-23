@@ -25,8 +25,8 @@ export function useGetFilterParams(): FilterParams {
         const minPrice = Number(searchParams.get('min_price')) >= 0 ? Number(searchParams.get('min_price')) : 0;
         const maxPrice = Number(searchParams.get('max_price')) >= 0 ? Number(searchParams.get('max_price')) : 0;
         const location = searchParams.get('location') || "Lagos";
-        const longitude = !isNaN(Number(searchParams.get('longitude'))) && !searchParams.get('longitude')?.length ? Number(searchParams.get('longitude')) : 3.406448;
-        const latitude = !isNaN(Number(searchParams.get('latitude'))) && !searchParams.get('latitude')?.length ? Number(searchParams.get('latitude')) : 6.465422;
+        const longitude = !isNaN(Number(searchParams.get('longitude'))) && searchParams.get('longitude')?.length ? Number(searchParams.get('longitude')) : 3.406448;
+        const latitude = !isNaN(Number(searchParams.get('latitude'))) && searchParams.get('latitude')?.length ? Number(searchParams.get('latitude')) : 6.465422;
         const min_beds = Number(searchParams.get('min_bedrooms')) >= 0 ? Number(searchParams.get('min_bedrooms')) : undefined;
         const max_beds = Number(searchParams.get('max_bedrooms')) >= 0 ? Number(searchParams.get('max_bedrooms')) : undefined;
         const min_baths = Number(searchParams.get('min_bathrooms')) >= 0 ? Number(searchParams.get('min_bathrooms')) : undefined;

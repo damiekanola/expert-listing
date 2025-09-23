@@ -86,9 +86,8 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                     [
                         {iconSrc: "/images/icons/Buildings.svg", title: "Property Type", value: property?.property_type?.replace(/[^a-z]/ig, ' ')},
                         {iconSrc: "/images/icons/Hammer.svg", title: "Year Built", value: property?.construction_end_year},
-                        !property?.stay_duration ? {iconSrc: "/images/icons/Clock.svg", title: "Month Built", value: property?.construction_end_month} : {},
                         {iconSrc: "/images/icons/Buildings-1.svg", title: "Size", value: property?.size },
-                        {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: property?.stay_duration ? property.stay_duration : null }
+                        {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: property?.stay_duration }
                     ].map(({ iconSrc, title, value }) => (
                         value ? 
                         <GridItem key={title} display="flex" alignItems="flex-start" justifyContent="flex-start" gap="12px" padding="15px 12px">
@@ -248,7 +247,7 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                             </Center>
                             <Center
                                 as={`a`}
-                                href={property.contact_whatsapp_number || `tel:${property.contact_person_phone_number}`}
+                                href={property.contact_whatsapp_number ? `https://wa.me/${property.contact_whatsapp_number}` : `https://wa.me/${property.contact_person_phone_number}`}
                                 target="_blank"
                                 rel="norefferer noopener"
                                 boxSize={`52px`}

@@ -26,6 +26,7 @@ const FILTERS = [
 
 
 type ListingTypeFilterProps = {
+    id?: string;
     value: string[];
     selectListingType: (value: string[]) => void;
     isResetting?: boolean;
@@ -43,7 +44,7 @@ type ListingTypeFilterProps = {
 
 const MotionBox = motion.create(Box);
 
-export default function ListingTypeFilter({ value, selectListingType, isSearchFilter, isDisabled = true, isSubmittingAllFilters, submitAllFilters }: ListingTypeFilterProps) {
+export default function ListingTypeFilter({ id, value, selectListingType, isSearchFilter, isDisabled = true, isSubmittingAllFilters, submitAllFilters }: ListingTypeFilterProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -108,12 +109,12 @@ export default function ListingTypeFilter({ value, selectListingType, isSearchFi
                 </Box>
             }
         >
-            <ListingTypeFilterForm value={value} selectListingType={selectListingType} isResetting={isResetting} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} stopReset={stopReset} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
+            <ListingTypeFilterForm id={id} value={value} selectListingType={selectListingType} isResetting={isResetting} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} stopReset={stopReset} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
         </FilterInput>
     )
 };
 
-export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType, isResetting, stopReset, isSubmitting, stopSubmitting, startSubmitting, isSubmittingAllFilters, submitAllFilters}: ListingTypeFilterProps) {
+export function ListingTypeFilterForm({ id, value, isMobileFilter, selectListingType, isResetting, stopReset, isSubmitting, stopSubmitting, startSubmitting, isSubmittingAllFilters, submitAllFilters}: ListingTypeFilterProps) {
     const containerRef = useRef<HTMLUListElement>(null);
     const [initialValues, setInitialValues] = useState<string[]>([]);
     const [isShowingOptions, setIsShowingOptions] = useState(false);
@@ -192,14 +193,14 @@ export function ListingTypeFilterForm({ value, isMobileFilter, selectListingType
                     >
                         <List ref={containerRef} width="100%" display="flex" flexDirection="column" gap="8px" pt={{ xl: "0", base: "24px" }}>
                             {
-                                FILTERS.map(({ id, title, value }) => (
+                                FILTERS.map(({ id: itemId, title, value }) => (
                                     <ListItem key={id} width="100%" display="flex" alignItems="center" justifyContent="space-between" gap="24px">
-                                        <Box as="label" htmlFor={id} width="100%" height="48px" cursor="pointer" display="flex" alignItems="center" justifyContent="space-between" gap="24px">
+                                        <Box as="label" htmlFor={`${id ? id : ''}_${itemId}`} width="100%" height="48px" cursor="pointer" display="flex" alignItems="center" justifyContent="space-between" gap="24px">
                                             <Text fontSize="16px" fontWeight="500" color="Grey.2">{title}</Text>
                                             <Checkbox 
                                                 onChange={() => selectValue(value)} 
                                                 isChecked={initialValues?.includes(value)}
-                                                id={id} 
+                                                id={`${id ? id : ''}_${itemId}`}
                                                 value={value} 
                                                 size="lg" 
                                                 rounded="4px" 

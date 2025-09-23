@@ -1,11 +1,9 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useGetFilterParams } from "./useGetFilterParams";
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { formatObjectEntriesToQuery } from "../formatting/string";
 import { CustomerContext } from "@/app/context";
 import { useGetAddressAutoComplete } from "@/components/home/ListingFilter/PlaceSelection";
-import { useQueryClient } from "@tanstack/react-query";
-
 
 
 export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLElement>; }) {
@@ -13,7 +11,7 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
   const router = useRouter();
   const filterParams = useGetFilterParams();
   const { type: transactionType } = useContext(CustomerContext);
-  const queryClient = useQueryClient();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [coordinates, setCoordinates] = useState<{lng: number; lat: number}|null>({ lng: 3.406448, lat: 6.465422 });
   const [finalLocation, setFinalLocation] = useState("");
@@ -55,47 +53,72 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     handleInputChange: handleLocationInputChange,
   } = useGetAddressAutoComplete({ selectLocation, selectCoordinates, wrapRef: wrapperRef });
 
+  const startSubmitting = () => {
+    setIsSubmitting(true);
+  };
+  const stopSubmitting = () => {
+    setIsSubmitting(false);
+  }
+
   const submitFilters = () => {
-    const values = {
-      min_price: prices.min,
-      max_price: prices.max,
-      location: encodeURIComponent(location),
-      longitude: coordinates?.lng,
-      latitude: coordinates?.lat,
-      min_bedrooms: bedrooms.min,
-      max_bedrooms: bedrooms.max,
-      min_bathrooms: bathrooms.min,
-      max_bathrooms: bathrooms.max,
-      listing_type: listingTypes,
-      transaction_type: transactionType,
-      property_type: propertyTypes
-    };
-
-    const query = Object
-      .entries(values)
-      .filter(([key, value]) => Boolean(key) && Boolean(value))
-      .map(formatObjectEntriesToQuery)
-      .filter((value) => Boolean(value))
-      .join("&");
-    router.push(`/search?${query}`);
-    setFinalLocation(location);
-
-    queryClient.invalidateQueries({ queryKey: ['listing-with-filters'] })
+    startSubmitting();
   };
 
-  const fetchUrl = useMemo(() => {
-    const values = {
-        transaction_type: transactionType,
+  const [fetchUrl, setFetchUrl] = useState("");
+  
+  useEffect(() => {
+    if (isSubmitting) {
+      const values = {
         min_price: prices.min,
         max_price: prices.max,
-        min_bathrooms: bathrooms.min,
-        max_bathrooms: bathrooms.max,
-        min_bedrooms: bedrooms.min,
-        max_bedrooms: bedrooms.max,
+        location: encodeURIComponent(location),
         longitude: coordinates?.lng,
         latitude: coordinates?.lat,
-        property_type: propertyTypes,
-        listing_type: listingTypes
+        min_bedrooms: bedrooms.min,
+        max_bedrooms: bedrooms.max,
+        min_bathrooms: bathrooms.min,
+        max_bathrooms: bathrooms.max,
+        listing_type: listingTypes,
+
+        transaction_type: transactionType,
+        property_type: propertyTypes
+      };
+
+      const query = Object
+        .entries(values)
+        .filter(([key, value]) => Boolean(key) && Boolean(value))
+        .map(formatObjectEntriesToQuery)
+        .filter((value) => Boolean(value))
+        .join("&");
+      router.push(`/search?${query}`);
+
+      stopSubmitting();
+      setFinalLocation(location);
+    }
+  }, [isSubmitting, stopSubmitting, fetchUrl, pathname, transactionType, prices, bathrooms, bedrooms, coordinates, propertyTypes, listingTypes]);
+  
+  useEffect(() => {
+    selectPrice(filterParams.minPrice, filterParams.maxPrice);
+    selectCoordinates(typeof filterParams.longitude === 'number' && typeof filterParams.latitude === 'number' ? { lng: filterParams.longitude, lat: filterParams.latitude } : null);
+    setFinalLocation(filterParams.location);
+    selectLocation(filterParams.location);
+    selectBedrooms(filterParams.min_beds, filterParams.max_beds);
+    selectBathrooms(filterParams.min_baths, filterParams.max_baths);
+    selectListingType(filterParams.listingType);
+    selectPropertyType(filterParams.propertyType);
+
+    const values = {
+        transaction_type: transactionType,
+        min_price: filterParams.minPrice,
+        max_price: filterParams.maxPrice,
+        min_bathrooms: filterParams.min_baths,
+        max_bathrooms: filterParams.max_baths,
+        min_bedrooms: filterParams.min_beds,
+        max_bedrooms: filterParams.max_beds,
+        longitude: filterParams.longitude,
+        latitude: filterParams.latitude,
+        property_type: filterParams.propertyType,
+        listing_type: filterParams.listingType
     };
     const query = Object
       .entries(values)
@@ -103,23 +126,9 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
       .map(formatObjectEntriesToQuery)
       .filter((value) => Boolean(value))
       .join('&');
-    return `https://expertlisting-a5870bda380c.herokuapp.com/api/v1/listings/customer/listings/?${query}`;
-  }, [pathname, transactionType, prices, bathrooms, bedrooms, coordinates, propertyTypes, listingTypes]);
-  
-  useEffect(() => {
-    if (!pathname.includes("/search")) return;
 
-    const { maxPrice, minPrice, longitude, latitude, location, min_beds, max_beds, min_baths, max_baths, listingType, propertyType } = filterParams;
-    
-    selectPrice(minPrice, maxPrice);
-    selectCoordinates(typeof longitude === 'number' && typeof latitude === 'number' ? { lng: longitude, lat: latitude } : null);
-    setFinalLocation(location);
-    selectLocation(location);
-    selectBedrooms(min_beds, max_beds);
-    selectBathrooms(min_baths, max_baths);
-    selectListingType(listingType);
-    selectPropertyType(propertyType);
-  }, []);
+    setFetchUrl(`https://expertlisting-a5870bda380c.herokuapp.com/api/v1/listings/customer/listings/?${query}`);
+  }, [filterParams]);
   
   return {
     fetchUrl,

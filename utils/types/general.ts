@@ -3,6 +3,7 @@ export interface MobileFilterProps {
     isShowingAllFilters: boolean;
     displayAllFilters: () => void;
     hideAllFilters: () => void;
+    submitFilters: () => void;
 };
 
 export interface MobileFilterPropsWithLocation extends MobileFilterProps {
@@ -13,7 +14,6 @@ export interface MobileFilterPropsWithLocation extends MobileFilterProps {
     handleInputChange: React.ChangeEventHandler<HTMLInputElement>;
     removeLocation: () => void;
     handleSuggestionClick: (place: { place_id: string; description: string }) => void;
-    submitFilters: () => void;
 }
 
 export interface MobileAllFilterProps extends MobileFilterProps {

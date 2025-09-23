@@ -40,6 +40,7 @@ const FILTERS = [
 type Filter = {min?: number, max?: number};
 
 type BedsAndBathFilterProps = { 
+    id?: string;
     beds: Filter; 
     bathrooms: Filter; 
     selectBedrooms: (min?: number, max?: number) => void; 
@@ -57,7 +58,7 @@ type BedsAndBathFilterProps = {
     submitAllFilters?: () => void;
 };
 
-export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectBedrooms, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: BedsAndBathFilterProps) {
+export default function BedsAndBaths({ id, beds, bathrooms, selectBathrooms, selectBedrooms, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: BedsAndBathFilterProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     
@@ -69,10 +70,10 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
     };
     const startSubmitting = () => {
         setIsSubmitting(true);
-    }
+    };
     const stopSubmitting = () => {
         setIsSubmitting(false);
-    }
+    };
 
     return (
         <FilterInput
@@ -121,12 +122,12 @@ export default function BedsAndBaths({ beds, bathrooms, selectBathrooms, selectB
                 </Box>
             }
         >
-            <BedsAndBathsFilter beds={beds} bathrooms={bathrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isResetting={isResetting} stopReset={stopReset} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
+            <BedsAndBathsFilter id={id} beds={beds} bathrooms={bathrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isResetting={isResetting} stopReset={stopReset} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
         </FilterInput>
     )
 };
 
-export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bathrooms, isMobileFilter, isResetting, stopReset, isSubmitting, startSubmitting, stopSubmitting, isSubmittingAllFilters, submitAllFilters }: BedsAndBathFilterProps) {
+export function BedsAndBathsFilter({ id, selectBathrooms, selectBedrooms, beds, bathrooms, isMobileFilter, isResetting, stopReset, isSubmitting, startSubmitting, stopSubmitting, isSubmittingAllFilters, submitAllFilters }: BedsAndBathFilterProps) {
     const [initialBedValues, setInitialBedValues] = useState<Filter>({ min: 0, max: 0 })
     const [initialBathValues, setInitialBathValues] = useState<Filter>({ min: 0, max: 0 });
 
@@ -196,7 +197,7 @@ export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bath
                                 </HStack>
                                 <HStack p="4px" gap="4px" border="1px solid" borderColor="border_color.1" rounded="10px" width="100%">
                                     {
-                                        values.map(({ text, value, id }) => (
+                                        values.map(({ text, value, id: itemId }) => (
                                             <Box
                                                 key={text}
                                                 position="relative" 
@@ -205,7 +206,7 @@ export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bath
                                                 _before={{content: "''", position: "absolute", top: "50%", transform: "translateY(-50%)", left: "-2.5px", width: "1px", height: "19px", bg: "border_color.1"}}
                                             >
                                                 <Checkbox 
-                                                    id={id} 
+                                                    id={`${id ? id : ''}_${itemId}`} 
                                                     isChecked={
                                                         name === 'beds' ? 
                                                         (!value && !initialBedValues.min && !initialBedValues.max) || (Boolean(value) && (initialBedValues.min === value || initialBedValues.max === value)) : 
@@ -222,11 +223,10 @@ export function BedsAndBathsFilter({ selectBathrooms, selectBedrooms, beds, bath
                                                     opacity="0" 
                                                 />
                                                 <Box 
-                                                    key={id}
                                                     position="relative"
                                                     cursor="pointer"
                                                     as="label" 
-                                                    htmlFor={id} 
+                                                    htmlFor={`${id ? id : ''}_${itemId}`} 
                                                     width="100%"
                                                     height="38px" 
                                                     display="flex" 
