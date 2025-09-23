@@ -115,15 +115,15 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
           <HStack width="100%" justifyContent="space-between" alignItems="flex-start" gap="16px">
             <VStack alignItems="flex-start" width="100%" gap={{ md: "10px", base: "6px" }}>
               <Text color="Grey.5" lineHeight="140%" fontWeight={{ lg: "700", base: "600" }} fontSize={{ lg: "32.78px", base: "22.35px" }}>
-                <Text as="span">{formatToCurrency({amount: Number(data?.price) || 0})}{data?.photos?.length > 1 ? '+' : ''}</Text>
+                <Text as="span">{formatToCurrency({amount: Number(data?.price) || 0})}</Text>
                 {
-                  data?.stay_duration ? 
+                  data?.transaction_type === "rent" && data?.payment_frequency ? 
                     <Text
                         as="span"
                         color="#52525B"
                         fontWeight="400"
                         fontSize={{ lg: "18px", base: "16px" }}
-                    >{` per ${data?.stay_duration}`}</Text> :
+                    >{` per ${data?.payment_frequency}`}</Text> :
                     null
                 }
               </Text>
