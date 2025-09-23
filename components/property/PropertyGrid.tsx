@@ -17,7 +17,6 @@ interface PropertyGridProps {
 }
 
 export const PropertyGrid = ({properties, columns, isLoading}: PropertyGridProps) => {
-  // Animation variants for the enter/exit transition
   const itemVariants = {
     initial: {
       opacity: 0,
