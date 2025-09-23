@@ -1,11 +1,13 @@
-import { Box, Center, Heading, Stack, Text, VStack } from "@chakra-ui/react";
+import { Box, Center, Heading, HStack, Stack, Text, VStack } from "@chakra-ui/react";
 import { ListingTypeToggle } from "./ListingTypeToggle";
 import Image from "next/image";
 import { ListingFilter } from "./ListingFilter";
 import { HomeMobileFilter } from "./HomeMobileFilter";
 import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { useFilters } from "@/utils/hooks/useFilters";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ExpertListingLogo } from "../assets";
+import Authentications from "../auth";
 
 
 export default function HomeHero() {
@@ -31,9 +33,62 @@ export default function HomeHero() {
     isLoadingSuggestions,
     handleSuggestionClick,
     handleLocationInputChange
-  } = useFilters({ wrapperRef })
+  } = useFilters({ wrapperRef });
+
+  const [stickyNav, setStickyNav] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+
+    window.addEventListener(`scroll`, () => {
+      const scrollThreshold = document.getElementById("home_hero_filters")?.offsetTop || 10;
+
+      if (window.scrollY > scrollThreshold) {
+        setStickyNav(true);
+      } else {
+        setStickyNav(false);
+      }
+    });
+
+  }, []);
 
   return (
+    <>
+    <Box width="100%" bg="background.2" borderBottom="1px solid" borderColor="border_color.1" display={{ md: "block", base: "none" }} transition=".3s" opacity={stickyNav ? 1 : 0} zIndex={2} pointerEvents={stickyNav ? "auto" : "none"} position="fixed" top="0" left="0">
+      <HStack gap="32px" width="100%" height="88px" maxWidth="1360px" mx="auto" justify="space-between">
+        <HStack flex="1" align="center" gap={{ xl: "88px", lg: "40px", md: "32px" }}>
+          <Box display="block" width="fit-content" as="a" href="#">
+            <ExpertListingLogo height="22px" width="auto" baseColor="Green.2" />
+          </Box>
+          <ListingFilter
+            id="header_fixed_filters"
+            isHeaderFilter
+            location={location}
+            coordinates={coordinates}
+            listingTypes={listingTypes}
+            propertyTypes={propertyTypes}
+            prices={prices}
+            bedrooms={bedrooms}
+            bathrooms={bathrooms}
+            selectPropertyType={selectPropertyType}
+            selectListingType={selectListingType}
+            selectPrice={selectPrice}
+            selectBathrooms={selectBathrooms}
+            selectBedrooms={selectBedrooms}
+            submitFilters={submitFilters}
+            isSuggestionsOpen={isSuggestionsOpen}
+            removeLocation={removeLocation}
+            suggestionFetchError={suggestionFetchError}
+            locationSuggestions={locationSuggestions}
+            isLoadingSuggestions={isLoadingSuggestions}
+            handleSuggestionClick={handleSuggestionClick}
+            handleLocationInputChange={handleLocationInputChange}
+          />
+        </HStack>
+        <Authentications />
+      </HStack>
+    </Box>
+
     <VStack position="relative" width="100%" minHeight={{ md: "768px", base: "363px" }} mt={{ md: "-88px", base: "0" }} justifyContent="space-between" gap="32px">
       <Image
         src={`${IMAGE_BUCKET_URL}/home_hero.webp`}
@@ -47,7 +102,7 @@ export default function HomeHero() {
         <Center
           flexDirection="column"
           width="100%"
-          maxWidth="2000px"
+          maxWidth="1360px"
           mx="auto"
           color="White"
           p={{base: `84px 24px 0`, md: "140px 32px 157px", lg: "124px 40px 142px", xl: `124px 80px 142px`}}
@@ -85,10 +140,11 @@ export default function HomeHero() {
         <Center
           display={{ md: "flex", base: "none" }}
           w="100%"
-          maxWidth="2000px"
+          maxWidth="1360px"
           mx="auto"
         >
           <ListingFilter
+            id="home_hero_filters"
             location={location}
             coordinates={coordinates}
             listingTypes={listingTypes}
@@ -116,5 +172,6 @@ export default function HomeHero() {
         </Box>
       </Box>
     </VStack>
+    </>
   )
-}
+};
