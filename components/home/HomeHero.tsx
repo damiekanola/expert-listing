@@ -35,7 +35,7 @@ export default function HomeHero() {
 
 
   return (
-    <VStack position="relative" width="100%" minHeight={{ md: "768px", base: "363px" }} mt={{ md: "-88px", base: "-44px" }} justifyContent="space-between" gap="32px">
+    <VStack position="relative" width="100%" minHeight={{ md: "768px", base: "363px" }} mt={{ md: "-88px", base: "0" }} justifyContent="space-between" gap="32px">
       <Image
         src={`${IMAGE_BUCKET_URL}/home_hero.webp`}
         alt="Hero"
@@ -43,18 +43,18 @@ export default function HomeHero() {
         style={{ objectFit: `cover`}}
         priority
       />
-      <Box position="absolute" top="0" left="0" width="100%" height="100%" display={{ md: "none", base: "block" }} bg="rbga(0, 0, 0, 0.4)" />
-      <Box width="100%" flex="1" position="relative" bg={{ md: `linear-gradient(360deg, transparent 0%, #000000 100%)`, base: "linear-gradient(360deg, transparent 0%, #000000 98px)" }}>
+      <Box position="absolute" top="0" left="0" width="100%" height="100%" display={{ md: "none", base: "block" }} bg="rgba(0, 0, 0, 0.4)" />
+      <Box width="100%" flex="1" position="relative" bg={{ md: `linear-gradient(360deg, transparent 0%, #000000 100%)`, base: "linear-gradient(180deg, #000000 0, transparent 98px)" }}>
         <Center
           flexDir={`column`}
           width="100%"
           maxWidth="2000px"
           mx="auto"
           color="White"
-          p={{base: `84px 24px 0`, md: "140px 32px 157px", lg: "160px 40px 142px", xl: `160px 80px 142px`}}
+          p={{base: `84px 24px 0`, md: "140px 32px 157px", lg: "124px 40px 142px", xl: `124px 80px 142px`}}
         >
           <VStack gap={{ xl: "40px", base: "16px" }} textAlign={`center`}>
-            <Stack gap={{ lg: `24px`, base: "16px" }}>
+            <Stack gap={{ lg: `24px`, md: "16px", base: "8px" }}>
               <Heading
                 lineHeight="120%"
                 fontWeight={{ lg: "700", base: "600" }}
@@ -79,7 +79,7 @@ export default function HomeHero() {
         pb={{ xl: "96px", lg: "72px", base: "84px" }} 
         position="relative" 
         w="100%" 
-        bg={{ md: `linear-gradient(180deg, transparent 0%, #000000 100%)`, base: "linear-gradient(180deg, transparent 0%, #000000 78px)" }}
+        bg={{ md: `linear-gradient(180deg, transparent 0%, #000000 100%)`, base: "linear-gradient(360deg, #000000 0, transparent 78px)" }}
       >
         <Center
           display={{ md: "flex", base: "none" }}
