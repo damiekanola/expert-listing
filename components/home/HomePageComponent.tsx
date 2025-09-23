@@ -21,7 +21,7 @@ export default function HomePageComponent() {
     window.scrollTo(0, 0);
 
     window.addEventListener(`scroll`, () => {
-      const scrollThreshold = document.getElementById('listings-filter')?.offsetTop || (window.innerWidth / 2);
+      const scrollThreshold = 10;
 
       if (window.scrollY > scrollThreshold) {
         setStickyNav(true);
