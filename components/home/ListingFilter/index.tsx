@@ -201,6 +201,7 @@ export const ListingsFilterWithoutSuspense = ({
       selectBathrooms={selectBathrooms}
       selectPropertyTypes={selectPropertyType}
       selectListingType={selectListingType}
+      submitFilters={submitFilters}
     />
     </>
   );

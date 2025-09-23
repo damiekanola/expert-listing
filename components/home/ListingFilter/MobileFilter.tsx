@@ -86,7 +86,7 @@ export default function MobileFilter({ isShowingAllFilters, displayAllFilters, h
     );
 };
 
-export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, propertyType, listingType, selectPrice, selectBathrooms, selectBedrooms, selectPropertyTypes, selectListingType, hideAllFilters }: MobileAllFilterProps) {
+export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, propertyType, listingType, selectPrice, selectBathrooms, selectBedrooms, selectPropertyTypes, selectListingType, hideAllFilters, submitFilters }: MobileAllFilterProps) {
     const { type: transactionType , changeCustomerType} = useContext(CustomerContext);
     const [allReset, setAllReset] = useState({ transactionType: false, price: false, bathsAndBeds: false, propertyType: false, listingType: false });
     const [allSubmit, setAllSubmit] = useState({ transactionType: false, price: false, bathsAndBeds: false, propertyType: false, listingType: false });
@@ -102,6 +102,8 @@ export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, pr
     };
     const submitAll = () => {
         setAllSubmit({ transactionType: true, price: true, bathsAndBeds: true, propertyType: true, listingType: true });
+        closeFilters();
+        submitFilters();
     }
     const stopSubmitting = (field: string) => {
         return () => setAllSubmit((prev) => ({ ...prev, [field]: false }));
@@ -144,10 +146,10 @@ export function AllFilters({ isShowingAllFilters, price, bathrooms, bedrooms, pr
                     <Text fontSize="16px" fontWeight="500" color="#A1A1AA" lineHeight="140%">Show commercial propertyies only</Text>
                     <Switch size="md" />
                 </HStack>
-                <PriceFiltersForm isMobileFilter isResetting={allReset.price} stopReset={stopResetByFieldName('price')} price={price} selectPrice={selectPrice} isSubmitting={allSubmit.price} startSubmitting={startSubmitting('price')} stopSubmitting={stopSubmitting('price')} />
-                <BedsAndBathsFilter isMobileFilter isResetting={allReset.bathsAndBeds} stopReset={stopResetByFieldName('bathsAndBeds')} bathrooms={bathrooms} beds={bedrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isSubmitting={allSubmit.bathsAndBeds} startSubmitting={startSubmitting('bathsAndBeds')} stopSubmitting={stopSubmitting('bathsAndBeds')} />
+                <PriceFiltersForm id="mobile-filter" isMobileFilter isResetting={allReset.price} stopReset={stopResetByFieldName('price')} price={price} selectPrice={selectPrice} isSubmitting={allSubmit.price} startSubmitting={startSubmitting('price')} stopSubmitting={stopSubmitting('price')} />
+                <BedsAndBathsFilter id="mobile-baths-filter" isMobileFilter isResetting={allReset.bathsAndBeds} stopReset={stopResetByFieldName('bathsAndBeds')} bathrooms={bathrooms} beds={bedrooms} selectBathrooms={selectBathrooms} selectBedrooms={selectBedrooms} isSubmitting={allSubmit.bathsAndBeds} startSubmitting={startSubmitting('bathsAndBeds')} stopSubmitting={stopSubmitting('bathsAndBeds')} />
                 <PropertyTypeFilterForm isMobileFilter isResetting={allReset.propertyType} stopReset={stopResetByFieldName('propertyType')} value={propertyType} selectPropertyTypes={selectPropertyTypes} isSubmitting={allSubmit.propertyType} startSubmitting={startSubmitting('propertyType')} stopSubmitting={stopSubmitting('propertyType')} />
-                <ListingTypeFilterForm isMobileFilter isResetting={allReset.listingType} stopReset={stopResetByFieldName('listingType')} value={listingType} selectListingType={selectListingType} isSubmitting={allSubmit.listingType} startSubmitting={startSubmitting('listingType')} stopSubmitting={stopSubmitting('listingType')} />
+                <ListingTypeFilterForm  id="mobile-listinh-filter" isMobileFilter isResetting={allReset.listingType} stopReset={stopResetByFieldName('listingType')} value={listingType} selectListingType={selectListingType} isSubmitting={allSubmit.listingType} startSubmitting={startSubmitting('listingType')} stopSubmitting={stopSubmitting('listingType')} />
             </VStack>
             <HStack position="sticky" bottom="0" left="0" width="100%" p="24px 20px" bg="background.2" borderTop="1px solid" borderColor="border_color.1">
                 <Center role="button" onClick={submitAll} width="100%" height="50px" border="1px solid" borderColor="Green.2" bg="Green.2" color="White" px="24px" rounded="full">
