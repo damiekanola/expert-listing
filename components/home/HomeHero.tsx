@@ -46,7 +46,7 @@ export default function HomeHero() {
       <Box position="absolute" top="0" left="0" width="100%" height="100%" display={{ md: "none", base: "block" }} bg="rgba(0, 0, 0, 0.4)" />
       <Box width="100%" flex="1" position="relative" bg={{ md: `linear-gradient(360deg, transparent 0%, #000000 100%)`, base: "linear-gradient(180deg, #000000 0, transparent 98px)" }}>
         <Center
-          flexDir={`column`}
+          flexDirection="column"
           width="100%"
           maxWidth="2000px"
           mx="auto"
@@ -75,15 +75,17 @@ export default function HomeHero() {
 
       <Box 
         px={{ xl: "80px", lg: "40px", md: "32px", base: "24px" }}
-        pt={{ lg: "88px", md: "158px", base: "" }}
         pb={{ xl: "96px", lg: "72px", base: "84px" }} 
+        flex="1"
         position="relative" 
         w="100%" 
         bg={{ md: `linear-gradient(180deg, transparent 0%, #000000 100%)`, base: "linear-gradient(360deg, #000000 0, transparent 78px)" }}
+        display="flex"
+        alignItems="flex-end"
       >
         <Center
           display={{ md: "flex", base: "none" }}
-          w={`100%`}
+          w="100%"
           maxWidth="2000px"
           mx="auto"
         >
