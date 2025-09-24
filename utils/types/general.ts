@@ -1,3 +1,4 @@
+import { PropertyOccupationType } from "./property";
 
 export interface MobileFilterProps {
     id?: string;
@@ -23,11 +24,13 @@ export interface MobileAllFilterProps extends MobileFilterProps {
     bathrooms: { min?: number; max?: number };
     propertyType: string[];
     listingType: string[];
+    transactionType: string;
     selectPrice: (min: number, max: number) => void;
     selectBedrooms: (min?: number, max?: number) => void;
     selectBathrooms: (min?: number, max?: number) => void;
     selectPropertyTypes: (value: string[]) => void;
     selectListingType: (value: string[]) => void;
+    selectTransactionType: (value: string) => void;
 };
 
 export interface Filters {
