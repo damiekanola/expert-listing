@@ -24,7 +24,7 @@ const FOOTER_SOCIALS = [
 
 export const Footer = () => {
   return (
-    <Box bg={`#0F1010`} color="White" mb="-400px" p={{ xl: "80px 80px 32px", base: "32px 24px" }} _after={{ content: "''", position: "relative", left: "0", width: "100%", height: "400px", bg: "#0F1010" }}>
+    <Box bg={`#0F1010`} color="White" p={{ xl: "80px 80px 32px", base: "32px 24px" }}>
       <Stack w="full" maxWidth="1360px" mx="auto" gap={`40px`}>
         <Flex
           direction={{base: `column`, md: `row`}}
