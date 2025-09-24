@@ -2,13 +2,12 @@
 
 import {Box, Center, Flex, Text, Stack, Spinner, VStack, HStack} from '@chakra-ui/react';
 import {MapIcon, ListIcon} from '../assets';
-import {Suspense, useContext, useEffect, useMemo, useRef, useState} from 'react';
+import {Suspense, useEffect, useMemo, useRef, useState} from 'react';
 import {ListingFilter} from '../home/ListingFilter';
 import { PropertyType } from '@/utils/types/property';
 import MyMap from '../map/map2';
 import { Footer } from '../layout/Footer';
 
-import { CustomerContext } from '@/app/context';
 import { SearchListingCard } from '../property/card/SearchCard';
 import EmptyListing from '../property/EmptyListings';
 import { MobileHeader } from '../home/HomeHeader';
@@ -29,9 +28,6 @@ export const SearchPage = ({}) => {
   const prevScroll = useRef(0);
 
   const [translateY, setTranslateY] = useState("0");
-
-  const { type: transactionType } = useContext(CustomerContext);
-
   const [isMapExpanded, setIsMapExpanded] = useState(false);
 
   const {
@@ -45,6 +41,8 @@ export const SearchPage = ({}) => {
     bedrooms,
     bathrooms,
     sort,
+    transactionType,
+    selectTransactionType,
     selectPropertyType,
     selectListingType,
     selectPrice,
@@ -162,6 +160,8 @@ export const SearchPage = ({}) => {
                 prices={prices}
                 bedrooms={bedrooms}
                 bathrooms={bathrooms}
+                transactionType={transactionType}
+                selectTransactionType={selectTransactionType}
                 selectPropertyType={selectPropertyType}
                 selectListingType={selectListingType}
                 selectPrice={selectPrice}
@@ -187,8 +187,14 @@ export const SearchPage = ({}) => {
                       letterSpacing={`0%`}
                       color="#1E1E1E"
                     >
-                      <Text as="span">Properties</Text>
-                      <Text as="span" textTransform="capitalize"> for {transactionType || 'Sale'} </Text>
+                      {
+                        transactionType === "commercial" ?
+                          <Text as="span">Commercial Properties </Text>:
+                          <Text as="span">
+                            <Text as="span">Properties</Text>
+                            <Text as="span" textTransform="capitalize"> for {transactionType || 'Sale'} </Text>
+                          </Text>
+                      }
                       <Text as="span"> {finalLocation ? `in ${finalLocation?.slice(0, finalLocation?.length > 16 ? 14 : undefined)}${finalLocation.length > 16 ? '...' : ''}` : "everywhere"} </Text>
                       <Text as={`span`} color={`Grey.19`} whiteSpace="nowrap">
                         {
@@ -221,11 +227,13 @@ export const SearchPage = ({}) => {
             isSearchFilter
             location={location}
             coordinates={coordinates}
+            transactionType={transactionType}
             listingTypes={listingTypes}
             propertyTypes={propertyTypes}
             prices={prices}
             bedrooms={bedrooms}
             bathrooms={bathrooms}
+            selectTransactionType={selectTransactionType}
             selectPropertyType={selectPropertyType}
             selectListingType={selectListingType}
             selectPrice={selectPrice}
