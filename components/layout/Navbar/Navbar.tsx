@@ -131,7 +131,34 @@ export const Navbar = ({
             <HStack gap="24px">
               {
                 [{title: "Developers", href: "/"}, {title: "Snagging", href: "/"}, {title: "Post Listing", href: "/"}].map(({ title, href }) => (
-                  <Center key={title} as={Link} href={href} p="8px">
+                  <Center 
+                    key={title}
+                    as={Link} 
+                    href={href} 
+                    px="8px"
+                    height="28px"
+                    position="relative"
+                    _after={{
+                      content: '""',
+                      position: `absolute`,
+                      width: `100%`,
+                      transform: `scaleX(0)`,
+                      height: `2px`,
+                      top: "100%",
+                      left: `0`,
+                      marginTop: `6px`,
+                      borderRadius: `2px 2px 0px 0px`,
+                      backgroundColor: `brand_color`,
+                      transition: `transform 0.25s ease-out`,
+                      transformOrigin: `bottom center`,
+                    }}
+                    _hover={{
+                      _after: {
+                        transform: `scaleX(1)`,
+                        transformOrigin: `bottom center`,
+                      },
+                    }}
+                  >
                     <Text fontSize="16px" fontWeight="500" color="Grey.2">{title}</Text>
                   </Center>
                 ))
