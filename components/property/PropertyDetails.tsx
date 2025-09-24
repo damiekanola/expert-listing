@@ -421,7 +421,8 @@ function ExpandedMap({ isShowingMapModal, property, hideMapModal }: { isShowingM
                 <Box display="flex" flex="1" p={{ md: "8px", base: "4px" }} bg="background.2" border="1px solid" borderColor="border_color.1" overflow="hidden" rounded={{ md: "24px", base: "20px" }}>
                     <MyMap 
                         width="100%" 
-                        rounded="16px"
+                        borderRadius="16px"
+                        borderRightRadius="16px"
                         height="100%"
                         flex="1"
                         properties={property ? [property] : []}
