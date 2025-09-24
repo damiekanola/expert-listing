@@ -40,21 +40,32 @@ export default function HomeHero() {
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    window.addEventListener(`scroll`, () => {
-      const scrollThreshold = document.getElementById("home_hero_filters")?.offsetTop || 10;
+    const containerRect = document.getElementById("home-hero-filters-container")?.getBoundingClientRect();
+    const scrollThreshold = containerRect ? 
+      (containerRect.top + (containerRect.height / 2)) : 
+      400;
+
+
+    const windowScrollHandler = () => {
+      console.log(containerRect?.top, containerRect?.height, scrollThreshold);
 
       if (window.scrollY > scrollThreshold) {
         setStickyNav(true);
       } else {
         setStickyNav(false);
       }
-    });
+    };
 
+    window.addEventListener(`scroll`, windowScrollHandler);
+
+    return () => {
+      window.removeEventListener('scroll', windowScrollHandler)
+    }
   }, []);
 
   return (
     <>
-    <Box width="100%" bg="background.2" borderBottom="1px solid" borderColor="border_color.1" display={{ md: "block", base: "none" }} transition=".3s" opacity={stickyNav ? 1 : 0} zIndex={2} pointerEvents={stickyNav ? "auto" : "none"} position="fixed" top="0" left="0">
+    <Box width="100%" px={{ xl: "80px", lg: "40px", md: "32px", base: "24px" }} bg="background.2" borderBottom="1px solid" borderColor="border_color.1" display={{ md: "block", base: "none" }} transition=".3s" opacity={stickyNav ? 1 : 0} zIndex={2} pointerEvents={stickyNav ? "auto" : "none"} position="fixed" top="0" left="0">
       <HStack gap="32px" width="100%" height="88px" maxWidth="1360px" mx="auto" justify="space-between">
         <HStack flex="1" align="center" gap={{ xl: "88px", lg: "40px", md: "32px" }}>
           <Box display="block" width="fit-content" as="a" href="#">
@@ -129,7 +140,7 @@ export default function HomeHero() {
 
       <Box 
         px={{ xl: "80px", lg: "40px", md: "32px", base: "24px" }}
-        pb={{ xl: "96px", lg: "72px", base: "84px" }} 
+        pb={{ xl: "96px", lg: "72px", base: "84px" }}
         flex="1"
         position="relative" 
         w="100%" 
@@ -142,6 +153,7 @@ export default function HomeHero() {
           w="100%"
           maxWidth="1360px"
           mx="auto"
+          id="home-hero-filters-container"
         >
           <ListingFilter
             id="home_hero_filters"
