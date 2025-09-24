@@ -44,11 +44,13 @@ export const SearchPage = ({}) => {
     prices,
     bedrooms,
     bathrooms,
+    sort,
     selectPropertyType,
     selectListingType,
     selectPrice,
     selectBathrooms,
     selectBedrooms,
+    selectSort,
     submitFilters,
     isSuggestionsOpen,
     removeLocation,
@@ -142,7 +144,7 @@ export const SearchPage = ({}) => {
           top={{ lg: "85.1px", md: "83px", base: "88px" }}
           zIndex={1}
         >
-          <Flex width="100%" maxWidth="2000px" mx="auto" justify="flex-start" alignItems="flex-start">
+          <Flex width="100%" maxWidth="1360px" mx="auto" justify="flex-start" alignItems="flex-start">
             <VStack 
               width={{ lg: `${dimensions.filterWidth}px`, base: "100%", }} 
               id="filters-and-result" 
@@ -191,7 +193,7 @@ export const SearchPage = ({}) => {
                       <Text as={`span`} color={`Grey.19`} whiteSpace="nowrap">
                         {
                           isFetching ?
-                            "Loading..." :
+                            "(Loading...)" :
                             Boolean(properties?.length) ?
                               `(${properties.length} ${properties?.length > 1 ? 'properties' : 'property'})` :
                               '(0)'
@@ -199,7 +201,7 @@ export const SearchPage = ({}) => {
                       </Text>
                     </Text>
                     <Center width="fit-content" minHeight={{ xl: "28px", base: "22px" }}>
-                      <Sort />
+                      <Sort value={sort} selectSort={selectSort} submitFilters={submitFilters} />
                     </Center>
                   </HStack> :
                   null
@@ -251,6 +253,9 @@ export const SearchPage = ({}) => {
           listingsRef={listingsRef} 
           transactionType={transactionType} 
           coordinates={coordinates} 
+          sort={sort}
+          selectSort={selectSort}
+          submitFilters={submitFilters}
         />
       </Box>
       <Footer />
@@ -275,13 +280,16 @@ type ListingsAndMapProps = {
   collapseMap: () => void;
   isMapExpanded: boolean;
   finalLocation: string;
+  sort: string;
+  selectSort: (value: string) => void;
+  submitFilters: () => void;
 }
 
-function ListingsAndMap({ transactionType, coordinates, expandMap, collapseMap, isMapExpanded, listingsRef, isLoading, properties, dimensions, finalLocation }: ListingsAndMapProps) {
+function ListingsAndMap({ transactionType, coordinates, expandMap, collapseMap, isMapExpanded, listingsRef, isLoading, properties, dimensions, finalLocation, sort, selectSort, submitFilters }: ListingsAndMapProps) {
 
   return (
     <Box as="div" ref={listingsRef} transition="0.3s" width="100%" height="100%" overflowX="clip" padding={isMapExpanded ? "0" : { xl: "0 80px", lg: "0 40px", base: "0" }} bg="#FAFAFA">
-      <Stack flexDirection={{ lg: "row", base: "column" }} justifyContent="flex-start" width="100%" gap="0" mx="auto" maxWidth={isMapExpanded ? "none" : "2000px"}>
+      <Stack flexDirection={{ lg: "row", base: "column" }} justifyContent="flex-start" width="100%" gap="0" mx="auto" maxWidth={isMapExpanded ? "none" : "1360px"}>
         <Box 
           id="listings-container" 
           flex="1"
@@ -295,12 +303,12 @@ function ListingsAndMap({ transactionType, coordinates, expandMap, collapseMap, 
             <HStack flexWrap="wrap" width="100%" justifyContent="space-between" gap="16px">
               <Text fontSize="16px" fontWeight="500" color='Grey.20'>
                 {
-                  Boolean(properties?.length) ?
-                    `${properties?.length} ${Number(properties?.length) > 1 ? 'properties' : 'property'} ` :
-                    '0'
-                } for {transactionType || "sale"}
+                  isLoading ?
+                    "Loading..." :
+                    `${Boolean(properties?.length) ? `${properties?.length} ${Number(properties?.length) > 1 ? 'properties' : 'property'} ` : 'Nothing'} for ${transactionType || "sale"}`
+                }
                 </Text>
-                <Sort />
+                <Sort value={sort} selectSort={selectSort} submitFilters={submitFilters} />
             </HStack>
           </VStack>
           {
@@ -309,7 +317,7 @@ function ListingsAndMap({ transactionType, coordinates, expandMap, collapseMap, 
                 <Spinner />
               </Center> :
               Boolean(properties?.length) ?
-                <Box display="flex" flexDirection="column" gap={{ xl: "8px", base: "16px" }}>
+                <Box display="flex" flexDirection="column" gap={{ md: "24px", base: "16px" }}>
                   {
                     properties?.map((data) => (
                       <Box key={data.id} width="100%">

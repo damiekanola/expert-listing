@@ -1,5 +1,6 @@
 
 export interface MobileFilterProps {
+    id?: string;
     isShowingAllFilters: boolean;
     displayAllFilters: () => void;
     hideAllFilters: () => void;

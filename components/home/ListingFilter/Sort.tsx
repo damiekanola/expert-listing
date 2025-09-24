@@ -1,51 +1,48 @@
 import { Box, Center, Icon, List, ListItem, Popover, PopoverCloseButton, PopoverContent, PopoverTrigger, Radio, Text, useDisclosure, VStack } from "@chakra-ui/react";
-import React, { useState } from "react";
+import React, { useMemo } from "react";
 import { LiaAngleDownSolid } from "react-icons/lia";
 
 
 const SORT_OPTIONS = [
     {
         title: "Recommeded for you",
-        value: "recommended",
+        inputId: "recommended-for-you-radio-input",
+        value: "",
     },
     {
         title: "Price (High to Low)",
-        value: "price-high-to-low"
+        inputId: "price-high-to-low-radio-input",
+        value: "price_high_to_low"
     },
     {
         title: "Price (Low to High)",
-        value: "price-low-to-high"
+        inputId: "price-low-to-high-radio-input",
+        value: "price_low_to_high"
     },
     {
         title: "Newest Properties",
-        value: "newest-properties"
-    },
-    {
-        title: "Bedroom",
-        value: "bedroom"
-    },
-    {
-        title: "Bathroom",
-        value: "bathroom"
-    },
-    {
-        title: "Square Feet",
-        value: "square-feet"
-    },
+        inputId: "new-properties-radio-input",
+        value: "newest"
+    }
 ];
 
+interface SortProps {
+    id?: string;
+    selectSort: (value: string) => void;
+    value: string;
+    submitFilters: () => void;
+}
 
-export default function Sort() {
+export default function Sort({ id, selectSort, value, submitFilters }: SortProps) {
     const {onOpen, onClose, isOpen} = useDisclosure();
     const firstFieldRef = React.useRef(null);
-    
-    const [sortValue, setSortValue] = useState<{value: string; title: string}>(SORT_OPTIONS[0]);
 
-    const selectSortValue: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        const value = event.target.value;
-        const foundSort = SORT_OPTIONS.find((sort) => sort.value === value) || SORT_OPTIONS[0];
-        setSortValue((prev) => prev.value === foundSort.value ? SORT_OPTIONS[0] : foundSort);
-    };
+    const sortValue = useMemo(() => SORT_OPTIONS.find((sortOption) => sortOption.value === value) || SORT_OPTIONS[0], [value]);
+
+    const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
+        selectSort(event.target.value);
+        submitFilters();
+    }
 
     return (
         <Popover
@@ -72,16 +69,28 @@ export default function Sort() {
                 <Icon display={{ xl: "none", base: "block" }} as={LiaAngleDownSolid} color="Green.2" size={14} width="14px" />
             </Center>
           </PopoverTrigger>
-          <PopoverContent zIndex={2} bg="transparent" m="0" outline="0" border="0" width="fit-content" boxShadow="none" dropShadow="none" _focus={{ outline: "none" }}>
+          <PopoverContent zIndex={2} bg="transparent" m="0" outline="0" border="0" width="fit-content" boxShadow="none" dropShadow="none" _focus={{ outline: "none", boxShadow: "none" }}>
             <Box width={{ xl: "270px", base: "100%" }} maxWidth="270px">
                 <VStack rounded="24px" overflow="hidden" bg="background.2" border="1px solid" borderColor="border_color.1" boxShadow="0 4px 6px -2px rgba(0, 0, 0, 0.05)">
                     <List display="flex" flexDirection="column" gap="0" width="100%">
                         {
-                            SORT_OPTIONS.map(({ title, value }) => (
-                                <ListItem key={title} width="100%">
-                                    <PopoverCloseButton variant="unstyled" position="relative" top="0" left="0" m="0" as="label" htmlFor={value} width="100%" rounded="none" height="48px" px="16px" py="8px" _hover={{ bg: "background.1" }} display="flex" gap="20px" alignItems="center" justifyContent="space-between">
-                                        <Text fontSize="16px" fontWeight="500" color="Grey.2">{title}</Text>
-                                        <Radio size="md" id={value} value={value} onChange={selectSortValue} isChecked={sortValue?.value === value} opacity="0" _checked={{ opacity: "1" }} />
+                            SORT_OPTIONS.map((sortOption) => (
+                                <ListItem key={sortOption.title} width="100%">
+                                    <PopoverCloseButton variant="unstyled" position="relative" top="0" left="0" m="0" as="label" htmlFor={id ? `${id}_${sortOption.inputId}` : sortOption.inputId} width="100%" rounded="none" height="48px" px="16px" py="8px" _hover={{ bg: "background.1" }} display="flex" gap="20px" alignItems="center" justifyContent="space-between">
+                                        <Text fontSize="16px" fontWeight="500" color="Grey.2">{sortOption.title}</Text>
+                                        <Radio 
+                                            size="md"
+                                            id={id ? `${id}_${sortOption.inputId}` : sortOption.inputId}
+                                            value={sortOption.value}
+                                            onChange={handleChange}
+                                            isChecked={sortOption?.value === value}
+                                            opacity="0"
+                                            borderWidth="4px"
+                                            _checked={{ 
+                                                opacity: "1",
+                                                borderColor: 'brand_color',
+                                            }}
+                                        />
                                     </PopoverCloseButton>
                                 </ListItem>
                             ))
