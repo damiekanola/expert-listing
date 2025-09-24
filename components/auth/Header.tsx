@@ -17,7 +17,7 @@ export default function SignUpHeader({ closeModal }: { closeModal: () => void })
 
     return (
         <Box bg="background.2" width="100%" height="fit-content" px={{ xl: "80px", lg: "40px", base: "24px" }} borderBottom="1px solid" borderColor="border_color.1">
-            <HStack width="100%" maxWidth="2000px" mx="auto" justify="space-between" align="center" gap="24px" height={{ md: "72px", base: "56px" }}>
+            <HStack width="100%" maxWidth="1360px" mx="auto" justify="space-between" align="center" gap="24px" height={{ md: "72px", base: "56px" }}>
                 <Center as={Link} href="/" onClick={handleClick} width="fit-content">
                     <ExpertListingLogo height={{ md: "22.12px", base: "17.2px" }} width="auto" baseColor="Green.2" />
                 </Center>

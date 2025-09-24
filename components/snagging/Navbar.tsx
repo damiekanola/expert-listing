@@ -48,7 +48,7 @@ const Navbar = () => {
       px={{base: '24px', md: '80px'}}
     >
       <HStack
-        maxW="2000px"
+        maxW="1360px"
         w="100%"
         mx="auto"
         py="20px"
