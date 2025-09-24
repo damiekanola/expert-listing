@@ -1,10 +1,8 @@
 'use client';
 
-import { CustomerContext } from '@/app/context';
-import {PropertyOccupationType} from '@/utils/types/property';
 import {Box, Center, HStack, Text} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const TRANSACTION_TYPES = [
   {
@@ -23,14 +21,13 @@ const TRANSACTION_TYPES = [
 
 const MotionBox = motion.create(Box);
 
-export const ListingTypeToggle = () => {
-  const { type: transactionType, changeCustomerType } = useContext(CustomerContext);
-  
+export const ListingTypeToggle = ({ transactionType, changeTransactionType }: { transactionType: string; changeTransactionType: (value: string) => void; }) => {  
+
   const [activeIndex, setActiveIndex] = useState(TRANSACTION_TYPES.findIndex(({value}) => value === transactionType));
   const [activeBlockWidths, setActiveBlockWidth] = useState([0, 0, 0]);
 
-  const selectTransactionType = (transactionType: string, index: number) => {
-    changeCustomerType(transactionType as PropertyOccupationType);
+  const selectTransactionType = (value: string, index: number) => {
+    changeTransactionType(value);
     setActiveIndex(index);
   };
 
