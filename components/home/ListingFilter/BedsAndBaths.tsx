@@ -1,10 +1,11 @@
 
 
 import { BedsIcon } from "@/components/assets/property/amenities";
-import { Box, Button, Checkbox, HStack, PopoverCloseButton, Stack, Text, VStack } from "@chakra-ui/react";
+import { Box, Button, Center, Checkbox, HStack, PopoverCloseButton, Stack, Text, VStack } from "@chakra-ui/react";
 import { FiChevronDown } from "react-icons/fi";
 import { FilterInput } from "./FilterInput";
 import React, { useEffect, useState } from "react";
+import { FaAngleDown } from "react-icons/fa";
 
 const FILTERS = [
     {
@@ -53,12 +54,13 @@ type BedsAndBathFilterProps = {
     isSubmitting?: boolean;
     startSubmitting?: () => void;
     stopSubmitting?: () => void;
+    isHeaderFilter?: boolean;
     isSearchFilter?: boolean;
     isSubmittingAllFilters?: boolean;
     submitAllFilters?: () => void;
 };
 
-export default function BedsAndBaths({ id, beds, bathrooms, selectBathrooms, selectBedrooms, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: BedsAndBathFilterProps) {
+export default function BedsAndBaths({ id, beds, bathrooms, selectBathrooms, selectBedrooms, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: BedsAndBathFilterProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     
@@ -79,29 +81,33 @@ export default function BedsAndBaths({ id, beds, bathrooms, selectBathrooms, sel
         <FilterInput
             handleOpen={startReset}
             Trigger={
-                <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
-                    <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        {!isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text> : null}
+                <Box position="relative" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        {!isHeaderFilter && !isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Beds & Baths</Text> : null}
                         <Button 
                             variant="unstyled" 
                             display="flex" 
                             width="100%" 
                             alignItems="center" 
                             justifyContent="center" 
-
                             bg={isSearchFilter ? "background.2" : "transparent"}
-                            height={isSearchFilter ? "50px" : "24px"} 
+                            height={isHeaderFilter ? "40px" : isSearchFilter ? "50px" : "24px"}
                             rounded={isSearchFilter ? "8px" : "none"} 
                             border={isSearchFilter ? "1px solid" : "none"} 
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
-
-                            gap={isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
-                            px={isSearchFilter ? "12px" : "0"}
+                            gap={isHeaderFilter ? "8px" : isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
+                            px={isHeaderFilter ? "16px" : isSearchFilter ? "12px" : "0"}
                         >
-                            <BedsIcon boxSize={{ xl: "24px", base: "16px" }} baseColor="text.2" />
+                            <BedsIcon boxSize={{ xl: "24px", base: isHeaderFilter ? "20px" : "16px" }} baseColor="text.2" />
                             <Box position="relative" flex="1">
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
+                                    <Text width="100%" 
+                                        isTruncated 
+                                        color={(isHeaderFilter && !beds.min && !beds.max && !bathrooms.min && !bathrooms.max) ? "Grey.20" : "text.1"} 
+                                        fontWeight="400" 
+                                        fontSize={isSearchFilter || isHeaderFilter ? "16px" : { xl: "19px", base: "14px" }} 
+                                        textAlign="left"
+                                    >
                                         {
                                             beds ? 
                                                 getFilterText(beds, 'Bed') : 
@@ -116,7 +122,13 @@ export default function BedsAndBaths({ id, beds, bathrooms, selectBathrooms, sel
                                     </Text>
                                 </Box>
                             </Box>
-                            <FiChevronDown />
+                            {
+                                isHeaderFilter ?
+                                <Center boxSize="20px" color="#98A2B3">
+                                    <FaAngleDown size={12} />
+                                </Center> :
+                                <FiChevronDown size={18} width="18px" />
+                            }
                         </Button>
                     </Stack>
                 </Box>

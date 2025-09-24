@@ -14,17 +14,17 @@ const NAV_LINKS = [
     { title: "Snugging", value: "snagging", href: "/#snagging-card" },
 ];
 
-export default function HomeHeader({ stickyNav }: { stickyNav: boolean }) {
+export default function HomeHeader() {
 
     return (
         <>
-            <DesktopHeader stickyNav={stickyNav} />
+            <DesktopHeader />
             <MobileHeader headerIsSticky />
         </>
     )
 };
 
-function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
+function DesktopHeader() {
     const [isDisplayingMenu, setIsDisplayingMenu] = useState(false);
     const openMenu = () => {
         setIsDisplayingMenu(true);
@@ -34,7 +34,7 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
     };
 
     return (
-        <Box width="100%" position="sticky" top="0" left="0" height={{ md: "88px", base: "44px" }} display={{ md: "block", base: "none" }} zIndex={isDisplayingMenu ? 4 : 2}>
+        <Box width="100%" position="relative" top="0" left="0" height={{ md: "88px", base: "44px" }} display={{ md: "block", base: "none" }} zIndex={isDisplayingMenu ? 4 : 2}>
             <Box
                 color={isDisplayingMenu ? "Grey.2" : "White"}
                 zIndex={2}
@@ -44,13 +44,11 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
                 background={
                     isDisplayingMenu ?
                         "background.2" :
-                        stickyNav
-                            ? `Green.1`
-                            : 'transparent'
+                        'transparent'
                 }
             >
                 <Grid
-                    maxWidth="2000px"
+                    maxWidth="1360px"
                     my="0"
                     mx="auto"
                     w="100%"
@@ -68,7 +66,7 @@ function DesktopHeader({ stickyNav }: { stickyNav: boolean }) {
                     </GridItem>
                     <GridItem display={{ lg: "flex", base: "none "}} alignItems="center" justifyContent="flex-end">
                         <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500">List your Property</Center>
-                        <Authentications buttonStyling={{ bg: stickyNav ? "White" : "Green.1", color: stickyNav ? "Green.1" : "White" }} />
+                        <Authentications buttonStyling={{ bg: "Green.1", color: "White" }} />
                     </GridItem>
                     <GridItem display={{ lg: "none", base: "flex" }} alignItems="center" justifyContent="flex-end" gap="8px">
                         <Center height="40px" color={isDisplayingMenu ? "Grey.2" : "White"} fontSize="16px" fontWeight="500" lineHeight="140%">List your Property</Center>
@@ -107,7 +105,7 @@ export function MobileHeader({ headerIsSticky }: { headerIsSticky?: boolean }) {
             height="48px"
         >
             <HStack justify="space-between" align="center" gap="24px" width="100%" minHeight="48px" bg="background.2" px="24px">
-                <Link href="/"><ExpertListingLogo height="17px" color="Green.2" /></Link>
+                <Link href="/"><ExpertListingLogo height="17px" baseColor="Green.2" /></Link>
                 <Center role="button" onClick={isShowingHeaderMenu ? hideHeaderMenu : displayHeaderMenu} width="24px" height="24px">
                     {
                         isShowingHeaderMenu ?

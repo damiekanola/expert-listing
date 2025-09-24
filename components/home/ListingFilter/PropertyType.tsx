@@ -3,6 +3,7 @@ import { Box, Button, Center, Checkbox, Image, List, ListItem, PopoverCloseButto
 import { FiChevronDown } from "react-icons/fi";
 import { FilterInput } from "./FilterInput";
 import React, { useEffect, useState } from "react";
+import { FaAngleDown } from "react-icons/fa";
 
 const FILTERS = [
     {
@@ -32,6 +33,7 @@ const FILTERS = [
 ];
 
 type PropertyTypeFilter = {
+    id?: string;
     value: string[];
     selectPropertyTypes: (value: string[]) => void;
     isSubmitting?: boolean;
@@ -41,12 +43,13 @@ type PropertyTypeFilter = {
     isResetting?: boolean;
     startReset?: () => void;
     stopReset?: () => void;
+    isHeaderFilter?: boolean;
     isSearchFilter?: boolean;
     isSubmittingAllFilters?: boolean;
     submitAllFilters?: () => void;
 }
 
-export default function PropertyTypeFilter({ value, selectPropertyTypes, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PropertyTypeFilter) {
+export default function PropertyTypeFilter({ id, value, selectPropertyTypes, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PropertyTypeFilter) {
     const propertyType = FILTERS.filter((filter) => value.includes(filter.value)).map(({ title }) =>  title).join(", ") || "Apartment";
 
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -69,43 +72,49 @@ export default function PropertyTypeFilter({ value, selectPropertyTypes, isSearc
         <FilterInput
             handleOpen={startReset}
             Trigger={
-                <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
-                    <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        {!isSearchFilter ? <Text fontSize={{ lg: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Property Type</Text> : null}
+                <Box position="relative" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        {!isHeaderFilter && !isSearchFilter ? <Text fontSize={{ lg: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Property Type</Text> : null}
                         <Button 
                             variant="unstyled" 
                             display="flex" 
                             width="100%" 
                             bg={isSearchFilter ? "background.2" : "transparent"}
-                            height={isSearchFilter ? "50px" : "24px"} 
+                            height={isHeaderFilter ? "40px" : isSearchFilter ? "50px" : "24px"} 
                             rounded={isSearchFilter ? "8px" : "none"} 
                             border={isSearchFilter ? "1px solid" : "none"} 
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
                             alignItems="center" 
                             justifyContent="center" 
-                            gap={isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
-                            px={isSearchFilter ? "12px" : "0"}
+                            gap={isHeaderFilter ? "8px" : isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
+                            px={isHeaderFilter ? "16px" : isSearchFilter ? "12px" : "0"}
                         >
-                            <PropertyTypeIcon boxSize={{ xl: "24px", base: "16px" }} color="text.2" />
+                            <PropertyTypeIcon boxSize={{ xl: "24px", base: isHeaderFilter ? "20px" : "16px" }} color="text.2" />
                             <Box position="relative" flex="1">
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text display="block" width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
+                                    <Text display="block" width="100%" isTruncated fontWeight="400" color={isHeaderFilter && !Boolean(value.length) ? "Grey.20" : "text.1"} fontSize={isSearchFilter || isHeaderFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
                                         {propertyType}
                                     </Text>
                                 </Box>
                             </Box>
-                            <FiChevronDown size={18} width="18px" />
+                            {
+                                isHeaderFilter ?
+                                <Center boxSize="20px" color="#98A2B3">
+                                    <FaAngleDown size={12} />
+                                </Center> :
+                                <FiChevronDown size={18} width="18px" />
+                            }
                         </Button>
                     </Stack>
                 </Box>
             }
             >
-            <PropertyTypeFilterForm value={value} selectPropertyTypes={selectPropertyTypes} isResetting={isResetting} stopReset={stopReset} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} />
+            <PropertyTypeFilterForm id={id} value={value} selectPropertyTypes={selectPropertyTypes} isResetting={isResetting} stopReset={stopReset} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} />
         </FilterInput>
     )
 };
 
-export function PropertyTypeFilterForm({ value, selectPropertyTypes, isResetting, stopReset, isMobileFilter, isSubmitting, startSubmitting, stopSubmitting, isSubmittingAllFilters, submitAllFilters }: PropertyTypeFilter) {
+export function PropertyTypeFilterForm({ id, value, selectPropertyTypes, isResetting, stopReset, isMobileFilter, isSubmitting, startSubmitting, stopSubmitting, isSubmittingAllFilters, submitAllFilters }: PropertyTypeFilter) {
     const [initialValues, setInitialValues] = useState<string[]>([]);
 
     const selectValue = (value: string) => {
@@ -152,10 +161,10 @@ export function PropertyTypeFilterForm({ value, selectPropertyTypes, isResetting
                     <Text fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">{isMobileFilter ? "Home Type" : "Property Type"}</Text>
                     <List width="100%" display="flex" flexDirection="row" gap="8px">
                         {
-                            FILTERS.map(({ id, title, imageSrc, value }) => (
-                                <ListItem key={id} flex="1" position="relative">
+                            FILTERS.map(({ id: itemId, title, imageSrc, value }) => (
+                                <ListItem key={itemId} flex="1" position="relative">
                                     <Checkbox 
-                                        id={id} 
+                                        id={`${itemId}_${id}`} 
                                         value={value} 
                                         onChange={() => selectValue(value)} 
                                         isChecked={initialValues.includes(value)} 
@@ -168,7 +177,7 @@ export function PropertyTypeFilterForm({ value, selectPropertyTypes, isResetting
                                     />
                                     <Center
                                         as="label" 
-                                        htmlFor={id} 
+                                        htmlFor={`${itemId}_${id}`} 
                                         width="100%" 
                                         height="90px" 
                                         cursor="pointer"

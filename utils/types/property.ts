@@ -36,11 +36,12 @@ export interface PropertyType {
   contact_whatsapp_number?: string | null;
   contact_person_country_code?: string | null;
   contact_person_phone_number?: string | null;
+  transaction_type: string;
+  payment_frequency: string;
 };
 
 export interface PropertyMoreType extends PropertyType {
   description: string;
-  transaction_type: string[];
   property_type: string;
   status: string;
   construction_start_month?: string | null;

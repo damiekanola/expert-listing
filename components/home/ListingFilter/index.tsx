@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, Center, Divider, HStack, Icon} from '@chakra-ui/react';
+import {Box, Button, Center, Divider, HStack, Icon} from '@chakra-ui/react';
 import React, {Suspense, useState} from 'react';
 import AddressAutocomplete from './PlaceSelection';
 import ListingTypeFilter from './ListingType';
@@ -9,8 +9,11 @@ import BedsAndBathsFilter from './BedsAndBaths';
 import PriceFilter from './Price';
 import { FiSearch } from 'react-icons/fi';
 import MobileFilter, { AllFilters } from './MobileFilter';
+import { BiSearch } from 'react-icons/bi';
 
 interface ListingFilterProps {
+  id?: string;
+  isHeaderFilter?: boolean;
   isSearchFilter?: boolean;
   location: string;
   coordinates: { lng: number; lat: number; }|null;
@@ -35,6 +38,8 @@ interface ListingFilterProps {
 }
 
 export const ListingsFilterWithoutSuspense = ({ 
+  id,
+  isHeaderFilter,
   isSearchFilter,
   location,
   coordinates,
@@ -69,66 +74,20 @@ export const ListingsFilterWithoutSuspense = ({
   return (
     <>
     {
-      isSearchFilter ?
-        <HStack width="100%" gap="12px" display={{ md: "flex", base: "none" }}>
-          <ListingTypeFilter
-            submitAllFilters={submitFilters}
-            isSubmittingAllFilters
-            isSearchFilter
-            isDisabled={false}
-            value={listingTypes}
-            selectListingType={selectListingType}
-          />
-          <PropertyTypeFilter
-            submitAllFilters={submitFilters}
-            isSubmittingAllFilters
-            isSearchFilter
-            value={propertyTypes}
-            selectPropertyTypes={selectPropertyType}
-          />
-          <BedsAndBathsFilter
-            submitAllFilters={submitFilters}
-            isSubmittingAllFilters
-            isSearchFilter
-            beds={bedrooms}
-            selectBedrooms={selectBedrooms}
-            bathrooms={bathrooms}
-            selectBathrooms={selectBathrooms}
-          />
-          <PriceFilter
-            submitAllFilters={submitFilters}
-            isSubmittingAllFilters
-            isSearchFilter
-            selectPrice={selectPrice}
-            price={prices}
-          />
-        </HStack> :
-        <Box
-          id="listings-filter"
-          width={`100%`}
-          margin={`0px auto`}
-          bg={`background.2`}
-          padding={{ lg: "28px 24px", base: "12px" }}
-          borderRadius={{ lg: "24px", base: "12px" }}
-          transition=".5s"
-          display={{ md: "block", base: "none" }}
-        >
-          <HStack
-            gap="12px"
-            transition={`.2s`}
-            color={`Grey.2`}
-            maxHeight={{ lg: "116px", md: "68px" }}
-            divider={
-              <Divider
-                orientation="vertical"
-                borderColor={`border_color.2 !important`}
-                margin={`0px !important`}
-                minH={{ xl: "60px", base: "48px" }}
-                display="block"
-              />
-            }
+      isHeaderFilter ?
+        <HStack id={id} gap="0" px="8px" width="100%" height="56px" maxWidth="760px" border="1px solid" borderColor="border_color.1" rounded="full" outline="4px solid" outlineColor="#F2F4F7">
+          <HStack gap="0" flex="1" divider={
+            <Divider
+              orientation="vertical"
+              borderColor={`border_color.2 !important`}
+              margin={`0px !important`}
+              minH={{ xl: "40px", base: "32px" }}
+              display="block"
+            />}
           >
             <AddressAutocomplete
+              id={id}
+              isHeaderFilter
               inputValue={location}
               coordinates={coordinates}
               isLoading={isLoadingSuggestions}
@@ -140,40 +99,140 @@ export const ListingsFilterWithoutSuspense = ({
               handleSuggestionClick={handleSuggestionClick}
             />
             <PropertyTypeFilter
+              id={id}
+              isHeaderFilter
               value={propertyTypes}
               selectPropertyTypes={selectPropertyType}
             />
             <BedsAndBathsFilter
+              id={id}
+              isHeaderFilter
               beds={bedrooms}
               selectBedrooms={selectBedrooms}
               bathrooms={bathrooms}
               selectBathrooms={selectBathrooms}
             />
-
-            <ListingTypeFilter
-              value={listingTypes}
-              selectListingType={selectListingType}
-            />
             <PriceFilter
+              id={id}
+              isHeaderFilter
               selectPrice={selectPrice}
               price={prices}
             />
-
-            <Center
-              transition={`.5s`}
-              cursor={`pointer`}
-              boxSize={{ lg: "55px", base: "40px" }}
-              minW={{ lg: "55px", base: "40px" }}
-              bg={`brand_color`}
-              borderRadius={`50%`}
-              onClick={submitFilters}
-            >
-              <Icon as={FiSearch} fontSize={{ lg: "24px", base: "16px" }} />
-            </Center>
           </HStack>
-        </Box>
+          <Button onClick={submitFilters} variant="unstyled" display="flex" alignItems="center" justifyContent="center" width="40px" minWidth="40px" height="40px" rounded="full" bg="Green.2" color="White" _hover={{ bg: "brand_color" }}>
+            <Icon as={BiSearch} boxSize="20px" minWidth="20px" size={20} />
+          </Button>
+        </HStack> :
+        isSearchFilter ?
+          <HStack width="100%" gap="12px" display={{ md: "flex", base: "none" }}>
+            <ListingTypeFilter
+              id={id}
+              submitAllFilters={submitFilters}
+              isSubmittingAllFilters
+              isSearchFilter
+              isDisabled={false}
+              value={listingTypes}
+              selectListingType={selectListingType}
+            />
+            <PropertyTypeFilter
+              id={id}
+              submitAllFilters={submitFilters}
+              isSubmittingAllFilters
+              isSearchFilter
+              value={propertyTypes}
+              selectPropertyTypes={selectPropertyType}
+            />
+            <BedsAndBathsFilter
+              id={id}
+              submitAllFilters={submitFilters}
+              isSubmittingAllFilters
+              isSearchFilter
+              beds={bedrooms}
+              selectBedrooms={selectBedrooms}
+              bathrooms={bathrooms}
+              selectBathrooms={selectBathrooms}
+            />
+            <PriceFilter
+              id={id}
+              submitAllFilters={submitFilters}
+              isSubmittingAllFilters
+              isSearchFilter
+              selectPrice={selectPrice}
+              price={prices}
+            />
+          </HStack> :
+          <Box
+            id="listings-filter"
+            width={`100%`}
+            margin={`0px auto`}
+            bg={`background.2`}
+            padding={{ lg: "28px 24px", base: "12px" }}
+            borderRadius={{ lg: "24px", base: "12px" }}
+            transition=".5s"
+            display={{ md: "block", base: "none" }}
+          >
+            <HStack
+              gap="12px"
+              transition={`.2s`}
+              color={`Grey.2`}
+              maxHeight={{ lg: "116px", md: "68px" }}
+              divider={
+                <Divider
+                  orientation="vertical"
+                  borderColor={`border_color.2 !important`}
+                  margin={`0px !important`}
+                  minH={{ xl: "60px", base: "48px" }}
+                  display="block"
+                />
+              }
+            >
+              <AddressAutocomplete
+                inputValue={location}
+                coordinates={coordinates}
+                isLoading={isLoadingSuggestions}
+                error={suggestionFetchError}
+                results={locationSuggestions}
+                isSugOpen={isSuggestionsOpen}
+                handleInputChange={handleLocationInputChange}
+                removeLocation={removeLocation}
+                handleSuggestionClick={handleSuggestionClick}
+              />
+              <PropertyTypeFilter
+                value={propertyTypes}
+                selectPropertyTypes={selectPropertyType}
+              />
+              <BedsAndBathsFilter
+                beds={bedrooms}
+                selectBedrooms={selectBedrooms}
+                bathrooms={bathrooms}
+                selectBathrooms={selectBathrooms}
+              />
+
+              <ListingTypeFilter
+                value={listingTypes}
+                selectListingType={selectListingType}
+              />
+              <PriceFilter
+                selectPrice={selectPrice}
+                price={prices}
+              />
+
+              <Center
+                transition={`.5s`}
+                cursor={`pointer`}
+                boxSize={{ lg: "55px", base: "40px" }}
+                minW={{ lg: "55px", base: "40px" }}
+                bg={`brand_color`}
+                borderRadius={`50%`}
+                onClick={submitFilters}
+              >
+                <Icon as={FiSearch} fontSize={{ lg: "24px", base: "16px" }} />
+              </Center>
+            </HStack>
+          </Box>
     }
-    <MobileFilter 
+    <MobileFilter
+      id={id}
       isShowingAllFilters={isShowingAllFilters}
       displayAllFilters={displayAllFilters}
       hideAllFilters={hideAllFilters}
@@ -187,6 +246,7 @@ export const ListingsFilterWithoutSuspense = ({
       submitFilters={submitFilters}
     />
     <AllFilters
+      id={id}
       isShowingAllFilters={isShowingAllFilters}
       displayAllFilters={displayAllFilters}
       hideAllFilters={hideAllFilters}
@@ -207,6 +267,8 @@ export const ListingsFilterWithoutSuspense = ({
 };
 
 export const ListingFilter = ({ 
+  id,
+  isHeaderFilter,
   isSearchFilter,
   location,
   coordinates,
@@ -233,6 +295,8 @@ export const ListingFilter = ({
   return (
     <Suspense>
       <ListingsFilterWithoutSuspense 
+        id={id}
+        isHeaderFilter={isHeaderFilter}
         isSearchFilter={isSearchFilter} 
         location={location}
         coordinates={coordinates}

@@ -1,4 +1,3 @@
-import { CustomerContext } from "@/app/context";
 import { LocationIcon } from "@/components/assets/home/filter";
 import { ImageSlider } from "@/components/gallery/ImageSlider";
 import { formatToCurrency } from "@/utils/formatting/amount";
@@ -6,14 +5,13 @@ import { dateOrTimeAgo } from "@/utils/formatting/date";
 import { PropertyType } from "@/utils/types/property";
 import { Box, Center, Flex, HStack, Stack, Text, VStack } from "@chakra-ui/react";
 import Image from "next/image";
-import React, { useContext, useMemo } from "react";
+import React, { useMemo } from "react";
 import { FeaturedAmenities } from "./FeaturedAmenities";
 import Link from "next/link";
 
 
 
 export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }: { data: PropertyType; isMapInfoWindow?: boolean; isUnit?: boolean; [key: string]: any }) {
-    const { type: customerType } = useContext(CustomerContext);
     const selectionId = useMemo(() => `${data?.id}_${Date.now()}`, [data]);
 
     const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
@@ -106,15 +104,15 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
             <Flex flex="1" alignItems="flex-start" direction={`column`} gap={isMapInfoWindow ? "8px" : `12px`} p={isMapInfoWindow ? '12px' : "16px"} roundedBottom="10px">
                 <Stack gap={isMapInfoWindow ? '4px' : `8px`}>
                     <Text fontWeight={`700`} fontSize={isMapInfoWindow ? "21px" : `24px`} lineHeight={`140%`} letterSpacing={`0%`}>
-                    {formatToCurrency({currency: data?.currency, amount: Number(data?.price) || 0})}{!data?.single_unit ? '+' : ''}
+                    {formatToCurrency({currency: data?.currency, amount: Number(data?.price) || 0})}
                     {
-                        customerType === "rent" && data?.stay_duration ? 
+                        data?.transaction_type === "rent" && data?.payment_frequency ? 
                             <Text
                                 as={`span`}
                                 color={`#52525B`}
                                 fontWeight={`400`}
                                 fontSize={isMapInfoWindow ? "12px" : `18px`}
-                            >{` per ${data?.stay_duration}`}</Text> :
+                            >{` per ${data?.payment_frequency}`}</Text> :
                             null
                     }
                     </Text>

@@ -1,5 +1,4 @@
 import { Box, Button, Center, Heading, HStack, HTMLChakraProps, Skeleton, VStack } from "@chakra-ui/react";
-import {dummy_properties} from '@/utils/data/property';
 import { PropertyType } from "@/utils/types/property";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { motion, ResolvedValues } from "framer-motion";
@@ -34,27 +33,23 @@ const MotionBox = motion(HStack);
 
 export default function TrendingProperties () {
     const { type: transactionType } = useContext(CustomerContext);
-    const { isFetching, data, refetch } = useQuery({
-        queryKey: ["listings"],
+    const { isFetching, data } = useQuery({
+        queryKey: ["listings", transactionType],
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
     });
-        const properties = useMemo(() => {
-            if (!data || !data?.results?.length) return retrieveSavedProperties(`trendingProperties${transactionType}`);
-            else {
-                savePropertiesToLocalStorage(data.results, `trendingProperties${transactionType}`);
-                return data.results
-            }
-        }, [data]);
+    const properties = useMemo(() => {
+        if (!data || !data?.results?.length) return retrieveSavedProperties(`trendingProperties${transactionType}`);
+        else {
+            savePropertiesToLocalStorage(data.results?.slice(0, 6), `trendingProperties${transactionType}`);
+            return data.results?.slice(0, 6);
+        }
+    }, [data, transactionType]);
 
     const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#property-cards-container', '#property-cards', isFetching, data, transactionType);
 
-    useEffect(() => {
-        refetch();
-    }, [transactionType]);
-
     return (
-        <Box bg="#F4F4F4" width="100%" padding={{ md: "64px 80px", base: "60px 15px 44px" }} display={{ md: "none", base: "block" }}>
-            <VStack width="100%" maxWidth="2000px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
+        <Box key={transactionType} bg="#F4F4F4" width="100%" padding={{ md: "64px 80px", base: "60px 15px 44px" }} display={{ md: "none", base: "block" }}>
+            <VStack width="100%" maxWidth="1360px" mx="auto" alignItems="flex-start" gap={{ xl: "40px", base: "24px" }}>
                 <Heading fontSize={{ md: "48px", base: "23px" }} lineHeight="130%" fontWeight="600" color="Grey.2">Trending Properties</Heading>
                 <VStack width="100%" alignItems="flex-start" gap="24px">
                     <ListingsCarousel handleDragUpdate={handleDragUpdate} pages={pages} properties={properties} isLoading={isFetching && !Boolean(properties.length)} translateX={translateX} />
@@ -66,7 +61,7 @@ export default function TrendingProperties () {
 };
 
 export function ListingsCarousel({ handleDragUpdate, isLoading, isUnit, properties, translateX = 0, cardStyling = {}, wrapperStyling = {}, loaderWrapperStyling={}, containerId = "property-cards-container", listsId = "property-cards" }: ListingsCarouselProps) {
-    const propertiesList = properties || dummy_properties;
+    const propertiesList = properties;
     const [containerWidth, setContainerWidth] = useState(0);
     const [leftConstraint, setLeftConstraint] = useState(0);
 
@@ -95,7 +90,7 @@ export function ListingsCarousel({ handleDragUpdate, isLoading, isUnit, properti
                             [1, 2, 3, 4].map((item) => <Skeleton flex="1" minWidth="340px" minHeight="100%" key={item} rounded="24px" />)
                         }
                     </HStack> :
-                    Boolean(propertiesList.length) ?
+                    Boolean(propertiesList?.length) ?
                         <Box {...wrapperStyling}>
                             <MotionBox 
                                 id={listsId}
@@ -110,7 +105,7 @@ export function ListingsCarousel({ handleDragUpdate, isLoading, isUnit, properti
                                 as="ul"
                             >
                                 {
-                                    propertiesList.map((data) => (
+                                    propertiesList?.map((data) => (
                                         <PropertyCard key={data.id} data={data} isUnit={isUnit} {...cardStyling} />
                                     ))
                                 }

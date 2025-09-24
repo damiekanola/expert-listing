@@ -21,6 +21,7 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
   const [prices, setPrices] = useState({ min: 0, max: 0 });
   const [bedrooms, setBedrooms] = useState<{min?: number; max?: number;}>({ min: undefined, max: undefined });
   const [bathrooms, setBathrooms] = useState<{min?: number; max?: number;}>({ min: undefined, max: undefined });
+  const [sort, setSort] = useState("");
 
   const selectLocation = (value: string) => {
     setLocation(value);
@@ -42,6 +43,9 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
   };
   const selectBathrooms = (minValue?: number, maxValue?: number) => {
     setBathrooms({ min: minValue, max: maxValue });
+  };
+  const selectSort = (value: string) => {
+    setSort(value);
   };
   const { 
     removeLocation,
@@ -69,6 +73,7 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
   useEffect(() => {
     if (isSubmitting) {
       const values = {
+        sort: encodeURIComponent(sort),
         min_price: prices.min,
         max_price: prices.max,
         location: encodeURIComponent(location),
@@ -79,7 +84,6 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
         min_bathrooms: bathrooms.min,
         max_bathrooms: bathrooms.max,
         listing_type: listingTypes,
-
         transaction_type: transactionType,
         property_type: propertyTypes
       };
@@ -95,9 +99,10 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
       stopSubmitting();
       setFinalLocation(location);
     }
-  }, [isSubmitting, stopSubmitting, fetchUrl, pathname, transactionType, prices, bathrooms, bedrooms, coordinates, propertyTypes, listingTypes]);
+  }, [isSubmitting, stopSubmitting, fetchUrl, pathname, transactionType, sort, prices, bathrooms, bedrooms, coordinates, propertyTypes, listingTypes]);
   
   useEffect(() => {
+    selectSort(filterParams.sort);
     selectPrice(filterParams.minPrice, filterParams.maxPrice);
     selectCoordinates(typeof filterParams.longitude === 'number' && typeof filterParams.latitude === 'number' ? { lng: filterParams.longitude, lat: filterParams.latitude } : null);
     setFinalLocation(filterParams.location);
@@ -108,17 +113,18 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     selectPropertyType(filterParams.propertyType);
 
     const values = {
-        transaction_type: transactionType,
-        min_price: filterParams.minPrice,
-        max_price: filterParams.maxPrice,
-        min_bathrooms: filterParams.min_baths,
-        max_bathrooms: filterParams.max_baths,
-        min_bedrooms: filterParams.min_beds,
-        max_bedrooms: filterParams.max_beds,
-        longitude: filterParams.longitude,
-        latitude: filterParams.latitude,
-        property_type: filterParams.propertyType,
-        listing_type: filterParams.listingType
+      transaction_type: transactionType,
+      sort: filterParams.sort,
+      min_price: filterParams.minPrice,
+      max_price: filterParams.maxPrice,
+      min_bathrooms: filterParams.min_baths,
+      max_bathrooms: filterParams.max_baths,
+      min_bedrooms: filterParams.min_beds,
+      max_bedrooms: filterParams.max_beds,
+      longitude: filterParams.longitude,
+      latitude: filterParams.latitude,
+      property_type: filterParams.propertyType,
+      listing_type: filterParams.listingType
     };
     const query = Object
       .entries(values)
@@ -140,6 +146,7 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     prices,
     bedrooms,
     bathrooms,
+    sort,
     selectLocation,
     selectCoordinates,
     selectPropertyType,
@@ -147,6 +154,7 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     selectPrice,
     selectBathrooms,
     selectBedrooms,
+    selectSort,
     submitFilters,
     isSuggestionsOpen,
     removeLocation,

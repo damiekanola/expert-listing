@@ -1,10 +1,11 @@
 
 import { PriceIcon } from "@/components/assets/home/filter";
-import { Box, Button, HStack, Input, PopoverCloseButton, RangeSlider, RangeSliderFilledTrack, RangeSliderThumb, RangeSliderTrack, Stack, Text, VStack } from "@chakra-ui/react";
+import { Box, Button, Center, HStack, Input, PopoverCloseButton, RangeSlider, RangeSliderFilledTrack, RangeSliderThumb, RangeSliderTrack, Stack, Text, VStack } from "@chakra-ui/react";
 import React, { useEffect, useMemo, useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
 import { FilterInput } from "./FilterInput";
 import { formatPricesFilter, formatToCurrency, shortenPrice } from "@/utils/formatting/amount";
+import { FaAngleDown } from "react-icons/fa";
 
 const PRICE_TYPES = [
     {
@@ -34,12 +35,13 @@ type PriceFiltersFormProps = {
     isResetting?: boolean;
     stopReset?: () => void;
     startReset?: () => void;
+    isHeaderFilter?: boolean;
     isSearchFilter?: boolean;
     isSubmittingAllFilters?: boolean;
     submitAllFilters?: () => void;
 };
 
-export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
+export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -59,12 +61,12 @@ export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isS
 
     return (
         <FilterInput
-            placement={isSearchFilter ? "bottom-end" : "bottom-start"}
+            placement={isSearchFilter || isHeaderFilter ? "bottom-end" : "bottom-start"}
             handleOpen={startReset}
             Trigger={
-                <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
-                    <Stack width="100%"  height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        {!isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Price</Text> : null}
+                <Box position="relative" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
+                    <Stack width="100%" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        {!isHeaderFilter && !isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Price</Text> : null}
                         <Button 
                             variant="unstyled" 
                             display="flex" 
@@ -73,21 +75,21 @@ export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isS
                             justifyContent="center" 
 
                             bg={isSearchFilter ? "background.2" : "transparent"}
-                            height={isSearchFilter ? "50px" : "24px"} 
+                            height={isHeaderFilter ? "40px" : isSearchFilter ? "50px" : "24px"} 
                             rounded={isSearchFilter ? "8px" : "none"} 
                             border={isSearchFilter ? "1px solid" : "none"} 
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
 
-                            gap={isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
-                            px={isSearchFilter ? "12px" : "0"}
+                            gap={isHeaderFilter ? "8px" : isSearchFilter ? "4px" : { xl: "8px", base: "4px" }}
+                            px={isHeaderFilter ? "16px" : isSearchFilter ? "12px" : "0"}
                         >
-                            <PriceIcon boxSize={{ xl: "24px", base: "16px" }} color="text.2" />
+                            <PriceIcon boxSize={{ xl: "24px", base: isHeaderFilter ? "20px" : "16px" }} color="text.2" />
                             <Box 
                                 position="relative" 
                                 flex="1"
                             >
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text position="absolute" display="block" width="100%" isTruncated fontWeight="400" fontSize={isSearchFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
+                                    <Text position="absolute" display="block" width="100%" isTruncated  color={isHeaderFilter && !price.min && !price.max ? "Grey.20" : "text.1"} fontWeight="400" fontSize={isSearchFilter || isHeaderFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
                                         {price.min && !price.max && price.max <= ABS_MAX_PRICE ? `Above ${shortenPrice(price.min)}` : ''}
                                         {price.max && price.max <= ABS_MAX_PRICE && !price.min ? `Below ${shortenPrice(price.max)}` : ''}
                                         {price.max && price.max <= ABS_MAX_PRICE && price.min ? `${shortenPrice(price.min)} - ${shortenPrice(price.max)}` : ''}
@@ -95,7 +97,13 @@ export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isS
                                     </Text>
                                 </Box>
                             </Box>
-                            <FiChevronDown />
+                            {
+                                isHeaderFilter ?
+                                <Center boxSize="20px" color="#98A2B3">
+                                    <FaAngleDown size={12} />
+                                </Center> :
+                                <FiChevronDown size={18} width="18px" />
+                            }
                         </Button>
                     </Stack>
                 </Box>
@@ -173,7 +181,7 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
     }, [finalValue, isSubmitting, stopSubmitting, selectPrice, isSubmittingAllFilters, submitAllFilters]);
     
     return (
-        <Box id={id} as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
+        <Box id={id ? `price_filter_${id}` : undefined} as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
             <VStack 
                 position="relative" 
                 justifyContent="flex-start" 

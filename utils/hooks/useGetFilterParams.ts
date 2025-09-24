@@ -3,6 +3,7 @@ import { useMemo } from "react";
 
 
 type FilterParams =  {
+    sort: string;
     minPrice: number;
     maxPrice: number;
     location: string;
@@ -22,6 +23,7 @@ export function useGetFilterParams(): FilterParams {
     const searchParams = useSearchParams();
 
     const filters = useMemo(() => {
+        const sort = searchParams.get('sort') ? String(searchParams.get('sort')) : "";
         const minPrice = Number(searchParams.get('min_price')) >= 0 ? Number(searchParams.get('min_price')) : 0;
         const maxPrice = Number(searchParams.get('max_price')) >= 0 ? Number(searchParams.get('max_price')) : 0;
         const location = searchParams.get('location') || "Lagos";
@@ -36,6 +38,7 @@ export function useGetFilterParams(): FilterParams {
         const customerType = searchParams.get('transaction_type') || 'sale';
 
         return {
+            sort,
             minPrice,
             maxPrice,
             location,

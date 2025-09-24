@@ -45,7 +45,7 @@ interface PhoneInputProps {
 export function PhoneInput({ disclaimer, id, name, value, onChange, placeholder = "Phone Number"}: PhoneInputProps) {
     return (
         <VStack width="100%" gap="6px">
-            <HStack gap="0" border="1px solid" borderColor="border_color.1" bg="#FAFAFA" rounded="8px" overflow="hidden">
+            <HStack gap="0" width="100%" border="1px solid" borderColor="border_color.1" bg="#FAFAFA" rounded="8px" overflow="hidden">
                 <Button variant="unstyled" display="flex" alignItems="center" justifyContent="center" px="12px" gap="4px" height="58px" roundedRight="none" borderRight="1px solid" borderColor="border_color.1" rounded="none">
                     <Image width={20} height={15} src="/images/nigerian-flag.jpg" alt="Nigerian flag" style={{ width: "20px", height: "15px", objectFit: "cover", borderRadius: "4px" }} />
                     <Center width="20px" color="Grey.20">

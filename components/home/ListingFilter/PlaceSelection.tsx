@@ -11,6 +11,8 @@ interface PlacePrediction {
 }
 
 interface AddressAutocompleteProps {
+    id?: string;
+    isHeaderFilter?: boolean;
     coordinates?: { lat: number; lng: number } | null;
     inputValue: string;
     children?: JSX.Element;
@@ -27,6 +29,8 @@ interface AddressAutocompleteProps {
 }
 
 const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
+    id,
+    isHeaderFilter,
     inputValue,
     coordinates,
     error,
@@ -42,25 +46,25 @@ const AddressAutocomplete: React.FC<AddressAutocompleteProps> = ({
 }) => {
 
     return (
-        <Box position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center" {...wrapperStyling}>
+        <Box id={id ? `${id}_listing_place_selection` : undefined} position="relative" height="100%" flex="1" display="flex" alignItems="center" justifyContent="center" {...wrapperStyling}>
             {
                 children ?
                     children :
-                    <Stack height="100%" direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        <Text fontSize={{ lg: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Location</Text>
-                        <HStack height="fit-content" gap={{ xl: "8px", base: "4px" }}>
-                            <LocationIcon  width={{ xl: "24px", base: "16px" }} />
+                    <Stack direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
+                        <Text display={isHeaderFilter ? "none" : "block"} fontSize={{ lg: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Location</Text>
+                        <HStack height={isHeaderFilter ? "40px" : "fit-content"} gap={{ xl: "8px", base: isHeaderFilter ? "8px" : "4px" }} px={isHeaderFilter ? "16px" : "0"}>
+                            <LocationIcon width={{ xl: "24px", base: isHeaderFilter ? "20px" : "16px" }} color="Grey.2" />
                             <Input
                                 variant="unstyled"
                                 border="0" 
                                 p="0"
-                                fontSize={{ xl: "19px", base: "14px" }}
+                                fontSize={{ xl: isHeaderFilter ? "16px" : "19px", base: "14px" }}
                                 fontWeight="400"
                                 color="Gray.2"
                                 bg="transparent"
                                 flex="1"
                                 placeholder="Location"
-                                height="24px"
+                                height={isHeaderFilter ? "40px" : "24px"}
                                 value={inputValue}
                                 onChange={handleInputChange}
                                 _placeholder={{ color: "Grey.20" }}

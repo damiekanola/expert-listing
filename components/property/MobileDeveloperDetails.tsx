@@ -90,7 +90,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                 <HStack gap={`8px`} width="100%">
                                     <Center
                                         as={`a`}
-                                        href={`tel:${property.contact_person_phone_number}`}
+                                        href={`tel:${property.contact_person_phone_number || property?.contact_whatsapp_number}`}
                                         target="_blank"
                                         rel="norefferer noopener"
                                         flex="1"
