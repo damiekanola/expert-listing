@@ -10,7 +10,7 @@ import { ExpertListingLogo } from "../assets";
 import Authentications from "../auth";
 
 
-export default function HomeHero() {
+export default function HomeHero({ transactionType, changeTransactionType }: { transactionType: string; changeTransactionType: (value: string) => void; }) {
   const wrapperRef = useRef<HTMLElement>(null);
   const {
     location,
@@ -25,6 +25,7 @@ export default function HomeHero() {
     selectPrice,
     selectBathrooms,
     selectBedrooms,
+    selectTransactionType,
     submitFilters,
     isSuggestionsOpen,
     removeLocation,
@@ -36,6 +37,11 @@ export default function HomeHero() {
   } = useFilters({ wrapperRef });
 
   const [stickyNav, setStickyNav] = useState(false);
+
+  const handleTransactionTypeChange = (value: string) => {
+    changeTransactionType(value);
+    selectTransactionType(value);
+  }
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -79,6 +85,7 @@ export default function HomeHero() {
             listingTypes={listingTypes}
             propertyTypes={propertyTypes}
             prices={prices}
+            transactionType={transactionType}
             bedrooms={bedrooms}
             bathrooms={bathrooms}
             selectPropertyType={selectPropertyType}
@@ -86,6 +93,7 @@ export default function HomeHero() {
             selectPrice={selectPrice}
             selectBathrooms={selectBathrooms}
             selectBedrooms={selectBedrooms}
+            selectTransactionType={selectTransactionType}
             submitFilters={submitFilters}
             isSuggestionsOpen={isSuggestionsOpen}
             removeLocation={removeLocation}
@@ -116,7 +124,7 @@ export default function HomeHero() {
           maxWidth="1360px"
           mx="auto"
           color="White"
-          p={{base: `84px 24px 0`, md: "140px 32px 157px", lg: "124px 40px 142px", xl: `124px 80px 142px`}}
+          p={{base: `84px 24px 0`, md: "140px 32px 157px", lg: "160px 40px 142px", xl: `200px 80px 142px`}}
         >
           <VStack gap={{ xl: "40px", base: "16px" }} textAlign={`center`}>
             <Stack gap={{ lg: `24px`, md: "16px", base: "8px" }}>
@@ -133,7 +141,7 @@ export default function HomeHero() {
                 Real estate made simple — every listing checked, every agent verified.
               </Text>
             </Stack>
-            <ListingTypeToggle />
+            <ListingTypeToggle transactionType={transactionType} changeTransactionType={handleTransactionTypeChange} />
           </VStack>
         </Center>
       </Box>
@@ -164,12 +172,14 @@ export default function HomeHero() {
             prices={prices}
             bedrooms={bedrooms}
             bathrooms={bathrooms}
+            transactionType={transactionType}
             selectPropertyType={selectPropertyType}
             selectListingType={selectListingType}
             selectPrice={selectPrice}
             selectBathrooms={selectBathrooms}
             selectBedrooms={selectBedrooms}
             submitFilters={submitFilters}
+            selectTransactionType={selectTransactionType}
             isSuggestionsOpen={isSuggestionsOpen}
             removeLocation={removeLocation}
             suggestionFetchError={suggestionFetchError}
