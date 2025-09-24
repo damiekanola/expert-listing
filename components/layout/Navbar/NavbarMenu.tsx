@@ -6,20 +6,20 @@ import { PropertyOccupationType } from '@/utils/types/property';
 import {Box, ChakraProps, HStack, List, ListItem, Text, TextProps, VStack} from '@chakra-ui/react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
-import { useContext } from 'react';
+import { useContext, useMemo } from 'react';
 
 
 const NAV_LINKS = [
     { title: "Rent", value: "rent", href: "/search" },
     { title: "Buy", value: "sale", href: "/search" },
     { title: "Commercial", value: "commercial", href: "/search" },
-    { title: "Snugging", value: "snagging", href: "/#snagging-card" },
+    { title: "Snagging", value: "", href: "/#snagging-card" },
 ];
 
 export const NavbarMenu = ({...rest}: ChakraProps) => {
   const router = useRouter();
-
-  const { type: transactionType, changeCustomerType } = useContext(CustomerContext)
+  const { type: transactionType, changeCustomerType } = useContext(CustomerContext);
+  const initialTransactionType = useMemo(() => transactionType, []);
 
   const underlineAnimation: TextProps = {
     display: `inline-block`,
@@ -56,7 +56,7 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
   const navigateToLink: React.MouseEventHandler<HTMLElement> = (event) => {
     event.preventDefault();
     const value = (event.target as HTMLAnchorElement).dataset.value;
-    changeCustomerType((value || "sale")as PropertyOccupationType);
+    if (Boolean(value)) changeCustomerType(value as PropertyOccupationType);
     router.push((event.target as HTMLAnchorElement).href);
   }
 
@@ -81,8 +81,8 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
             data-value={value}
             href={href}
             {...underlineAnimation}
-            fontWeight={transactionType === value ? `600` : `400`}
-            _after={transactionType === value ? activeLink : underlineAnimation._after}
+            fontWeight={initialTransactionType === value ? `600` : `400`}
+            _after={initialTransactionType === value ? activeLink : underlineAnimation._after}
           >
             {title}
           </Text>
