@@ -1,7 +1,6 @@
-import { CustomerContext } from "@/app/context";
 import { FilterIcon } from "@/components/assets";
 import { Box, Center, Flex, Grid, Heading, HStack, Input, List, ListItem, Switch, Text, VStack } from "@chakra-ui/react";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import { BiSearch } from "react-icons/bi";
 import { IoCloseCircleOutline } from "react-icons/io5";
@@ -10,7 +9,6 @@ import { MobileAllFilterProps, MobileFilterPropsWithLocation } from "@/utils/typ
 import { BedsAndBathsFilter } from "./BedsAndBaths";
 import { PropertyTypeFilterForm } from "./PropertyType";
 import { ListingTypeFilterForm } from "./ListingType";
-import { PropertyOccupationType } from "@/utils/types/property";
 
 export default function MobileFilter({ id, isShowingAllFilters, displayAllFilters, hideAllFilters, inputValue, error, results, isSugOpen, handleInputChange, removeLocation, handleSuggestionClick, submitFilters }: MobileFilterPropsWithLocation) {
 
@@ -86,8 +84,7 @@ export default function MobileFilter({ id, isShowingAllFilters, displayAllFilter
     );
 };
 
-export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms, propertyType, listingType, selectPrice, selectBathrooms, selectBedrooms, selectPropertyTypes, selectListingType, hideAllFilters, submitFilters }: MobileAllFilterProps) {
-    const { type: transactionType , changeCustomerType} = useContext(CustomerContext);
+export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms, propertyType, listingType, transactionType, selectPrice, selectBathrooms, selectBedrooms, selectPropertyTypes, selectListingType, selectTransactionType, hideAllFilters, submitFilters }: MobileAllFilterProps) {
     const [allReset, setAllReset] = useState({ transactionType: false, price: false, bathsAndBeds: false, propertyType: false, listingType: false });
     const [allSubmit, setAllSubmit] = useState({ transactionType: false, price: false, bathsAndBeds: false, propertyType: false, listingType: false });
 
@@ -141,7 +138,7 @@ export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms
                 </Flex>
             </Grid>
             <VStack width="100%" flex="1">
-                <TransactionTypeFilter transactionType={transactionType} changeTransactionType={changeCustomerType} isResetting={allReset.transactionType} stopReset={stopResetByFieldName('transactionType')} isSubmitting={allSubmit.transactionType} stopSubmitting={stopSubmitting('transactionType')} />
+                <TransactionTypeFilter transactionType={transactionType} changeTransactionType={selectTransactionType} isResetting={allReset.transactionType} stopReset={stopResetByFieldName('transactionType')} isSubmitting={allSubmit.transactionType} stopSubmitting={stopSubmitting('transactionType')} />
                 <HStack width="100%" justify="space-between" align="center" gap="24px" px="20px" pt="16px" pb="24px">
                     <Text fontSize="16px" fontWeight="500" color="#A1A1AA" lineHeight="140%">Show commercial propertyies only</Text>
                     <Switch size="md" />
@@ -160,10 +157,10 @@ export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms
     )
 };
 
-function TransactionTypeFilter({ transactionType, changeTransactionType, isResetting, stopReset, isSubmitting, stopSubmitting }: { transactionType: PropertyOccupationType, changeTransactionType: (value: PropertyOccupationType) => void, isResetting: boolean; stopReset: () => void; isSubmitting: boolean; stopSubmitting: () => void; }) {
+function TransactionTypeFilter({ transactionType, changeTransactionType, isResetting, stopReset, isSubmitting, stopSubmitting }: { transactionType: string, changeTransactionType: (value: string) => void, isResetting: boolean; stopReset: () => void; isSubmitting: boolean; stopSubmitting: () => void; }) {
     const [initialTransactionType, setInitialTransactionType] = useState(transactionType);
     const selectInitialTransactionType = (value: string) => {
-        setInitialTransactionType(value as PropertyOccupationType);
+        setInitialTransactionType(value);
     }
 
     useEffect(() => {
