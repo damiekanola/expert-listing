@@ -5,7 +5,7 @@ import { HiArrowLeft, HiArrowRight } from 'react-icons/hi';
 import { useGetScrollPages } from '@/utils/hooks/useGetScrollPages';
 
 export const AvailableUnits = ({properties}: {properties?: PropertyType[]}) => {
-  const { pages, page, nextPage, prevPage, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#available-listing-units-container', '#available-listing-units', properties);
+  const { pages, page, nextPage, prevPage, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages({ containerSelector: '#available-listing-units-container', contentSelector: '#available-listing-units', dependencies:  [properties] });
 
   return (
     <Stack 
