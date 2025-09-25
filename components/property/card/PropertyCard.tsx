@@ -26,7 +26,7 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
             const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
             const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
 
-            if (!leftButtonConstraint && !rightButtonConstraint) location.href = `/property/${data?.id}`;
+            if (!leftButtonConstraint && !rightButtonConstraint && !isUnit) location.href = `/property/${data?.id}`;
         } else if (!isUnit) {
             location.href = `/property/${data?.id}`;
         };
