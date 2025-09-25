@@ -20,7 +20,7 @@ export default function PropertiesNewToTheMarket ({ transactionType }: { transac
             return data.results?.slice(0, 6)
         }
     }, [data, transactionType]);
-    const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#new-to-the-market-container', '#new-to-the-market', transactionType, isFetching, data);
+    const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages({ containerSelector: '#new-to-the-market-container', contentSelector: '#new-to-the-market', dependencies: [transactionType, isFetching, data] });
 
     return (
         <Box key={transactionType} bg="#FCFCFC" width="100%" padding={{ md: "64px 80px", base: "60px 15px 44px" }} display={{ md: "none", base: "block" }}>
