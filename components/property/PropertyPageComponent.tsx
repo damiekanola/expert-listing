@@ -74,7 +74,7 @@ export default function PropertyPageComponent ({propertyId}: {propertyId: string
         px={{ xl: "80px", lg: "40px", md: "24px", base: "0" }}
       >
         <Stack gap="0" width="100%" maxWidth="1360px" mx="auto">
-          <Box width="100%" maxHeight={{ md: "max-content", base: "0" }} height={{ md: "max-content", base: "0" }}>
+          <Box width="100%" maxHeight={{ md: "max-content", base: "0" }} height={{ md: "max-content", base: "0" }} position={{ md: "static", base: "relative" }} zIndex="1">
             <HStack 
               padding={{ md: "0", base: "16px 24px" }} 
               top="0" 
