@@ -1,8 +1,7 @@
 import { Box, Button, Center, Heading, HStack, HTMLChakraProps, Skeleton, VStack } from "@chakra-ui/react";
 import { PropertyType } from "@/utils/types/property";
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, ResolvedValues } from "framer-motion";
-import { CustomerContext } from "@/app/context";
 import { useQuery } from "@tanstack/react-query";
 import { fetchListings } from "@/app/api/listings";
 import PropertyCard from "../property/card/PropertyCard";
@@ -31,8 +30,7 @@ type ListingsCarouselProps = {
 const MotionBox = motion(HStack);
 
 
-export default function TrendingProperties () {
-    const { type: transactionType } = useContext(CustomerContext);
+export default function TrendingProperties ({ transactionType }: { transactionType: string }) {
     const { isFetching, data } = useQuery({
         queryKey: ["listings", transactionType],
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),
@@ -121,7 +119,7 @@ export function ListingsCarousel({ handleDragUpdate, isLoading, isUnit, properti
 
 export function CarouselPages({ pages, page, selectPage }: { pages: number[], page: number, selectPage: (index: number) => void }) {
     return (
-        <HStack width="100%" alignItems="center" justifyContent="center" gap="4px">
+        <HStack width="100%" alignItems="center" justifyContent="center" gap="4px" flexWrap="wrap">
             {
                 pages.map((_, index) => (
                     <Button 

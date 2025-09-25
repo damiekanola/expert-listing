@@ -76,25 +76,24 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, 
 };
 
 export const Gallery: React.FC<GalleryProps> = ({images, fullGallery, zIndex = 3}) => {
+  const [secondColumnWidth, setSecondColumnWidth] = useState(522);
   const [selectedImageId, setSelectedImageId] = useState<number | null>(null);
   const [expandGallery, setExpandGallery] = useState(fullGallery || false);
+
+  useEffect(() => {
+    const mapsAndDeveloperDetails = document.getElementById("property-owner-and-map");
+    if (!mapsAndDeveloperDetails) return;
+    setSecondColumnWidth(mapsAndDeveloperDetails.offsetWidth);
+  }, [images]);
 
   return (
     <MotionBox width="100%">
       <MotionGrid
         display={{ lg: "grid", base: "none" }}
-        columns={{base: expandGallery ? 18 : 30}}
         gap={{ xl: "20px", base: "12px" }}
         width="full"
-        templateRows={
-          images.length < 3 ? 
-            `515px`: 
-            images?.length == 3 ? 
-            `240px 240px`: 
-            !expandGallery ?
-            `325px 170px` :
-            `repeat(${Math.ceil(images?.length / 3)}, 325px)`
-        }
+        gridTemplateColumns={expandGallery ? 'repeat(3, 1fr)' : `1fr ${secondColumnWidth}px`}
+        gridTemplateRows={expandGallery ? `repeat(${Math.ceil(images?.length / 3)}, 320px)` : "240px 240px"}
       >
         {images.map((image, index) => (
             <GalleryImage

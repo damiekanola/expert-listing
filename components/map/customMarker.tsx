@@ -4,18 +4,38 @@ import { PropertyType } from '@/utils/types/property';
 import {Box, Center, Text, VStack} from '@chakra-ui/react';
 import {AdvancedMarker} from '@vis.gl/react-google-maps';
 
+import { motion } from "framer-motion";
+
+const MotionBox = motion.create(Box);
+
 const CustomMarker = ({isShowingJustMarker, property, onMouseEnter, onMouseLeave}: { isShowingJustMarker?: boolean; property: PropertyType, onMouseEnter: () => void; onMouseLeave: () => void }) => {
   if (isShowingJustMarker) return (
     <AdvancedMarker position={{lng: property.longitude, lat: property.latitude}}>
-      <Center 
-        position="relative" 
-        p="4px"
-        rounded="full" 
-        bg="Green.2"
-        fontWeight="600"
-      >
-        <Box width="24px" height="24px" rounded="full" bg="White" />
-      </Center>
+      <Box width="fit-content" height="fit-content" position="relative">
+        <MotionBox 
+            position="absolute" 
+            top="0" 
+            left="0"
+            width="100%" 
+            aspectRatio="1" 
+            rounded="full" 
+            bg="#6393F2" 
+            initial={{scale: 0, opacity: 0}} 
+            animate={{scale: [1, 1.6, 1], opacity: [0, 0.5, 0]}} 
+            transition={{duration: 1, repeat: Infinity, ease: "linear" }}
+        />     
+        <Center 
+          position="relative" 
+          p="4px"
+          rounded="full" 
+          bg="background.2"
+          fontWeight="600"
+          border="1px solid"
+          borderColor="border_color.1"
+        >
+          <Box width="26px" height="26px" rounded="full" bg="#6393F2" />
+        </Center>
+      </Box>
     </AdvancedMarker>
   );
   else return (

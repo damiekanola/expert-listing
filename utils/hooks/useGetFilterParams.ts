@@ -15,7 +15,7 @@ type FilterParams =  {
     max_baths: number | undefined;
     listingType: string[];
     propertyType: string[];
-    customerType: string;
+    transactionType: string;
 };
 
 export function useGetFilterParams(): FilterParams {
@@ -35,7 +35,7 @@ export function useGetFilterParams(): FilterParams {
         const max_baths = Number(searchParams.get('max_bathrooms')) >= 0 ? Number(searchParams.get('max_bathrooms')) : undefined;
         const listingType = searchParams.getAll('listing_type') || [];
         const propertyType = searchParams.getAll('property_type') || [];
-        const customerType = searchParams.get('transaction_type') || 'sale';
+        const transactionType = searchParams.get('transaction_type') || 'sale';
 
         return {
             sort,
@@ -50,7 +50,7 @@ export function useGetFilterParams(): FilterParams {
             max_baths,
             listingType,
             propertyType,
-            customerType
+            transactionType
         }
     }, [searchParams, pathname]);
 

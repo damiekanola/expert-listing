@@ -110,13 +110,13 @@ export default function BedsAndBaths({ id, beds, bathrooms, selectBathrooms, sel
                                     >
                                         {
                                             beds ? 
-                                                getFilterText(beds, 'Bed') : 
+                                                getFilterText(beds, 'Bed', isHeaderFilter) : 
                                                 'Beds'
                                         }
                                         {' / '}
                                         {
                                             bathrooms ? 
-                                                getFilterText(bathrooms, 'Bath') : 
+                                                getFilterText(bathrooms, 'Bath', isHeaderFilter) : 
                                                 'Baths'
                                         }
                                     </Text>
@@ -282,7 +282,9 @@ export function BedsAndBathsFilter({ id, selectBathrooms, selectBedrooms, beds, 
     );
 }
 
-function getFilterText(values: Filter, field: string) {
+function getFilterText(values: Filter, field: string, isHeaderFilter?: boolean) {
+    if (isHeaderFilter && !values.min && !values.max) return `${field}s`;
+
     const filters = field.toLowerCase() === 'bed' ? FILTERS[0] : FILTERS[1];
     const value = Math.max(isNaN(Number(values.min)) ? 0 : Number(values.min), isNaN(Number(values.max)) ? 0 : Number(values.max));
     const foundText = filters?.values?.find((item) => item.value === value)?.text || filters?.values?.[0]?.text;

@@ -143,7 +143,7 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
                   bg={imageIndex === index ? `Grey.15` : `Grey.4`}
                   onClick={e => {
                     e.preventDefault();
-                    selectSlide(index + 1);
+                    selectSlide(index);
                   }}
                   transition={`.3s`}
                   transform={imageIndex === index ? "scale(1)" : "scale(0.7)"}

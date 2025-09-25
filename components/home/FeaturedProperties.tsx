@@ -1,8 +1,7 @@
 import { Box, Heading, VStack } from "@chakra-ui/react";
 import { PropertyGrid } from "../property/PropertyGrid";
 import { useQuery } from "@tanstack/react-query";
-import { useContext, useMemo } from "react";
-import { CustomerContext } from "@/app/context";
+import { useMemo } from "react";
 import { fetchListings } from "@/app/api/listings";
 import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 import { CarouselPages, ListingsCarousel } from "./TrendingProperties";
@@ -11,9 +10,7 @@ import { retrieveSavedProperties, savePropertiesToLocalStorage } from "./Propert
 
 
 
-export default function FeaturedProperties() {
-    const { type: transactionType } = useContext(CustomerContext);
-    
+export default function FeaturedProperties({ transactionType }: { transactionType: string }) {    
     const { data, isFetching } = useQuery({
         queryFn: () => fetchListings('', `transaction_type=${transactionType}`),
         queryKey: ['fetch_listings', transactionType]

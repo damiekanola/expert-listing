@@ -1,6 +1,5 @@
 import { Box, Heading, VStack } from "@chakra-ui/react";
-import { useContext, useMemo } from "react";
-import { CustomerContext } from "@/app/context";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchListings } from "@/app/api/listings";
 import { CarouselPages, ListingsCarousel } from "./TrendingProperties";
@@ -9,9 +8,7 @@ import { PropertyType } from "@/utils/types/property";
 
 
 
-export default function PropertiesNewToTheMarket () {
-    const { type: transactionType } = useContext(CustomerContext);
-
+export default function PropertiesNewToTheMarket ({ transactionType }: { transactionType: string }) {
     const { isFetching, data } = useQuery({
         queryKey: ["listings", transactionType],
         queryFn: () => fetchListings("", `transaction_type=${transactionType}`),

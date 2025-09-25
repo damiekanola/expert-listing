@@ -1,8 +1,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useGetFilterParams } from "./useGetFilterParams";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { formatObjectEntriesToQuery } from "../formatting/string";
-import { CustomerContext } from "@/app/context";
 import { useGetAddressAutoComplete } from "@/components/home/ListingFilter/PlaceSelection";
 
 
@@ -10,12 +9,12 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
   const pathname = usePathname();
   const router = useRouter();
   const filterParams = useGetFilterParams();
-  const { type: transactionType } = useContext(CustomerContext);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [coordinates, setCoordinates] = useState<{lng: number; lat: number}|null>({ lng: 3.406448, lat: 6.465422 });
   const [finalLocation, setFinalLocation] = useState("");
   const [location, setLocation] = useState("Lagos");
+  const [transactionType, setTransactionType] = useState("");
   const [listingTypes, setListingTypes] = useState<string[]>([]);
   const [propertyTypes, setPropertyTypes] = useState<string[]>([]);
   const [prices, setPrices] = useState({ min: 0, max: 0 });
@@ -25,9 +24,12 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
 
   const selectLocation = (value: string) => {
     setLocation(value);
-  }
+  };
   const selectCoordinates = (value: { lng: number; lat: number; }|null) => {
     setCoordinates(value);
+  };
+  const selectTransactionType = (value: string) => {
+    setTransactionType(value);
   }
   const selectPropertyType = (value: string[]) => {
     setPropertyTypes(value);
@@ -111,9 +113,10 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     selectBathrooms(filterParams.min_baths, filterParams.max_baths);
     selectListingType(filterParams.listingType);
     selectPropertyType(filterParams.propertyType);
+    selectTransactionType(filterParams.transactionType);
 
     const values = {
-      transaction_type: transactionType,
+      transaction_type: filterParams.transactionType,
       sort: filterParams.sort,
       min_price: filterParams.minPrice,
       max_price: filterParams.maxPrice,
@@ -141,6 +144,7 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     finalLocation,
     location,
     coordinates,
+    transactionType,
     listingTypes,
     propertyTypes,
     prices,
@@ -149,6 +153,7 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     sort,
     selectLocation,
     selectCoordinates,
+    selectTransactionType,
     selectPropertyType,
     selectListingType,
     selectPrice,

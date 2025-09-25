@@ -101,7 +101,7 @@ export function AuthOptions() {
 
 export function ProceedButton({ onClick }: { onClick?: () => void }) {
     return (
-        <Button onClick={onClick} width="100%" variant="unstyled" height="48px" rounded="full" px="20px" bg="Green.2" color="White" display="flex" alignItems="center" justifyContent="center" _hover={{ bg: "brand_color" }}>
+        <Button onClick={onClick} width="100%" variant="unstyled" height="48px" rounded="full" px="20px" bg="Green.2" color="White" display="flex" alignItems="center" justifyContent="center">
             <Text fontSize="16px" fontWeight="500" lineHeight="130%">Proceed</Text>
         </Button>
     )

@@ -1,11 +1,8 @@
-//prettier-ignore
 import {
-  Box, Button, Center, Divider, Flex,
-  HStack, SimpleGrid, Stack, Text,
+  Box, Button, Center, Flex, HStack, Modal, ModalContent, ModalOverlay, SimpleGrid, Stack, Text, useDisclosure,
 } from '@chakra-ui/react';
 import {CloseIcon} from '@chakra-ui/icons';
-import {AnimatePresence, motion} from 'framer-motion';
-import {Dispatch, useState} from 'react';
+import {motion} from 'framer-motion';
 import {CopyIcon, TwitterOutlineIcon} from '@/components/assets';
 import Image from 'next/image';
 import {PropertyType} from '@/utils/types/property';
@@ -17,14 +14,16 @@ import {FaFacebook, FaFacebookMessenger} from 'react-icons/fa6';
 import {PiDotsThreeCircleLight} from 'react-icons/pi';
 import {ImageSlider} from '@/components/gallery/ImageSlider';
 
-const MotionBox = motion.create(Box);
 const MotionButton = motion.create(Button);
 
 const ExpandedShareView = ({
-  setExpand,
+  isOpen,
+  onClose,
   property,
 }: {
-  setExpand: Dispatch<boolean>;
+  isOpen: boolean;
+  onOpen: () => void;
+  onClose: () => void;
   property: PropertyType;
 }) => {
   const share_methods = [
@@ -37,51 +36,38 @@ const ExpandedShareView = ({
     {icon: <PiDotsThreeCircleLight fontSize={`20px`} />, text: `More Variants`},
   ];
   return (
-    <Box
-      position="fixed"
-      inset={0}
-      zIndex={4}
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-    >
-      {/* Overlay backdrop with a fade transition */}
-      <MotionBox
-        initial={{opacity: 0}}
-        animate={{opacity: 0.7}}
-        exit={{opacity: 0}}
-        transition={{duration: 0.2}}
-        position="absolute"
+    <Modal isCentered isOpen={isOpen} onClose={onClose}>
+      <ModalOverlay bg="rgba(0, 0, 0, 0.5)" />
+      <ModalContent
+        position="fixed"
         inset={0}
-        cursor="pointer"
-        bg="#000000"
-        onClick={() => setExpand(false)}
-      />
-
-      <MotionBox
-        layoutId={`share-property-component`}
         zIndex={4}
-        maxH="90vh"
-        overflowY={`auto`}
-        maxW={{base: `90vw`, md: `700px`}}
-        width={`100%`}
-        boxShadow="2xl"
-        borderRadius={`24px`}
-        padding={`32px`}
-        bg={`background.1`}
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        background="background.2"
+        rounded={{ base: "none", md: "24px" }}
+        width="100%"
+        maxW={{ base: "none", md: "700px" }}
+        height={{ md: "fit-content", base: "100dvh" }}
+        my={{ md: "32px", base: "0" }}
+        boxShadow={{ md: "2xl", base: "none" }}
+        p={{ md: "32px", base: "24px" }}
+        gap="32px"
       >
-        <Stack gap={`32px`} className="var(--font_manrope)">
-          <HStack
-            justify={`space-between`}
-            fontWeight={`500`}
-            fontSize={`36px`}
-            lineHeight={`120%`}
-            letterSpacing={`0%`}
-          >
-            <Text fontFamily="var(--font_outfit)">Share This Property</Text>
-            <CloseIcon fontSize={`16px`} cursor={`pointer`} onClick={() => setExpand(false)} />
-          </HStack>
-          <Divider margin={`0px !important`} border={`1px dashed`} borderColor={`border_color.1`} />
+        <HStack
+          width="100%"
+          alignItems="flex-start"
+          gap="24px"
+          justify="space-between"
+        >
+          <Text fontSize={{ lg: "36px", md: "32px", base: "24px" }} fontWeight="500" lineHeight="120%" letterSpacing="0%" color="text.1" fontFamily="var(--font_outfit)">Share This Property</Text>
+          <Center as="button" width={{ lg: "43px", md: "38.4px", base: "28.8px" }} rounded="md" _hover={{ bg: "background.1" }} aspectRatio={1} onClick={onClose}>
+            <CloseIcon boxSize={"16px"} width="16px" cursor={`pointer`} />
+          </Center>
+        </HStack>
+      
+        <Stack width="100%" gap="32px" className="var(--font_manrope)">
           <Flex gap={`16px`} direction={{base: `column`, md: `row`}}>
             <Center
               position={`relative`}
@@ -108,7 +94,7 @@ const ExpandedShareView = ({
               )}
             </Center>
             <Stack flex={`1`} gap={`12px`}>
-              <Text fontWeight={`700`} fontSize={`24px`} lineHeight={`100%`} letterSpacing={`0%`}>
+              <Text fontWeight={`700`} fontSize={{ md: `24px`, base: "20px" }} lineHeight={`100%`} letterSpacing={`0%`}>
                 {formatToCurrency({amount: property?.price || 0})}
                 {property?.stay_duration && (
                   <Box
@@ -122,8 +108,8 @@ const ExpandedShareView = ({
               <Text fontWeight={`400`} fontSize={`16px`} lineHeight={`100%`} letterSpacing={`0%`}>
                 {property?.name}
               </Text>
-              <HStack color={`Green.1`} gap={`8px`}>
-                <LocationIcon baseColor="Green.1" boxSize={`16px`} />
+              <HStack color={`Green.1`} gap={`8px`} align="flex-start">
+                  <LocationIcon baseColor="Green.1" boxSize={`16px`} />
                 <Text fontWeight={`400`} fontSize={`14px`} lineHeight={`120%`} letterSpacing={`0%`}>
                   {property?.address}
                 </Text>
@@ -159,13 +145,13 @@ const ExpandedShareView = ({
             ))}
           </SimpleGrid>
         </Stack>
-      </MotionBox>
-    </Box>
+      </ModalContent>
+    </Modal>
   );
 };
 
 export const SharePropertyComponent = ({property}: {property?: PropertyType}) => {
-  const [expand, setExpand] = useState(false);
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   if (!property) return;
 
@@ -174,7 +160,7 @@ export const SharePropertyComponent = ({property}: {property?: PropertyType}) =>
       <MotionButton
         variant="unstyled"
         layoutId="share-property-component"
-        onClick={() => setExpand(true)}
+        onClick={onOpen}
         width={{ md: "fit-content", base: "40px" }}
         height="40px"
         px={{ md: "8px", base: "0" }}
@@ -191,9 +177,7 @@ export const SharePropertyComponent = ({property}: {property?: PropertyType}) =>
         <Image src="/images/icons/share.svg" alt="Share icon" width={24} height={24} objectFit='contain' />
         <Text display={{ md: "inline-block", base: "none" }}>Share</Text>
       </MotionButton>
-      <AnimatePresence>
-        {expand && <ExpandedShareView setExpand={setExpand} property={property} />}
-      </AnimatePresence>
+      <ExpandedShareView onOpen={onOpen} onClose={onClose} isOpen={isOpen} property={property} />
     </>
   );
 };

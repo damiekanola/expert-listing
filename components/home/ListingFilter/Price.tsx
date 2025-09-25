@@ -93,7 +93,7 @@ export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isH
                                         {price.min && !price.max && price.max <= ABS_MAX_PRICE ? `Above ${shortenPrice(price.min)}` : ''}
                                         {price.max && price.max <= ABS_MAX_PRICE && !price.min ? `Below ${shortenPrice(price.max)}` : ''}
                                         {price.max && price.max <= ABS_MAX_PRICE && price.min ? `${shortenPrice(price.min)} - ${shortenPrice(price.max)}` : ''}
-                                        {!price.max && !price.min ? 'Price' : ''}
+                                        {!price.max && !price.min ? isHeaderFilter ? "Price Range" : 'Price' : ''}
                                     </Text>
                                 </Box>
                             </Box>

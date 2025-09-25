@@ -1,13 +1,14 @@
 
-import { CustomerContext } from "@/app/context";
 import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 import { Box, Button, Heading, Text, VStack } from "@chakra-ui/react";
 import { motion, ResolvedValues } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useContext, useEffect, useMemo, useState } from "react";
-import { LiaAngleLeftSolid, LiaAngleRightSolid } from "react-icons/lia";
+
+import { useEffect, useMemo, useState } from "react";
+
+import { HiArrowLongLeft, HiArrowLongRight } from "react-icons/hi2";
 
 type FilterType = {
     title: string;
@@ -119,11 +120,9 @@ const FILTERS_2: FilterType[][] = [
 ];
 
 
-export function ListingsYoullLove() {
-    const { type: customerType } = useContext(CustomerContext);
-
-    const filters = useMemo(() => customerType === "sale" ? FILTERS_1 : FILTERS_2, [customerType]);
-    const { page, pages, nextPage, prevPage, moveCarousel, translateX, handleDragUpdate } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters, customerType);
+export function ListingsYoullLove({ transactionType }: { transactionType: string }) {
+    const filters = useMemo(() => transactionType === "sale" ? FILTERS_1 : FILTERS_2, [transactionType]);
+    const { page, pages, nextPage, prevPage, moveCarousel, translateX, handleDragUpdate } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters, transactionType);
 
     return (
         <Box padding={{ xl: "74.3px 80px", md: "78px 24px", base: "40px 15px 54px" }} bg="#F4F4F4">
@@ -131,48 +130,44 @@ export function ListingsYoullLove() {
                 <Heading fontSize={{ xl: "48px", md: "32px", base: "23px" }} fontWeight="600" color="Grey.2">{"Listings You'll Love"}</Heading>
                 <Button 
                     variant="unstyled" 
+                    p="0"
                     position="absolute" 
                     top="50%"
                     left="-12px"
                     zIndex={1}
-                    minWidth="24px" 
-                    height="24px" 
-                    display={{ xl: page <= 0 ? "none" : "flex", base: "none" }}
+                    width="56px"
+                    height="56px"
+                    bg="Green.2"
+                    color="White"
                     alignItems="center"
                     justifyContent="center"
                     rounded="full"
-                    border="1px solid"
-                    borderColor="border_color.1"
-                    bg="background.2"
-                    color="#1E1E1E"
-                    boxShadow="1.5px 2.25px 9px #00000014"
+                    display={{ xl: page <= 0 ? "none" : "flex", base: "none" }}
                     onClick={prevPage}
                 >
-                    <LiaAngleLeftSolid size={12} width="12px" />
+                    <HiArrowLongLeft size={36} width="36px" />
                 </Button>
                 <Button 
                     variant="unstyled" 
+                    p="0"
                     position="absolute" 
                     top="50%"
                     right="-12px"
                     zIndex={1}
-                    minWidth="24px" 
-                    height="24px" 
-                    display={{ xl: page >= (pages.length - 1) ? "none" : "flex", base: "none" }}
+                    width="56px"
+                    height="56px"
+                    bg="Green.2"
+                    color="White"
                     alignItems="center"
                     justifyContent="center"
                     rounded="full"
-                    border="1px solid"
-                    borderColor="border_color.1"
-                    bg="background.2"
-                    color="#1E1E1E"
-                    boxShadow="1.5px 2.25px 9px #00000014"
+                    display={{ xl: page >= (pages.length - 1) ? "none" : "flex", base: "none" }}
                     onClick={nextPage}
                 >
-                    <LiaAngleRightSolid size={12} width="12px" />
+                    <HiArrowLongRight size={36} width="36px" />
                 </Button>
                 <VStack id="listing-filter-grid-container" alignItems="flex-start" width="100%" overflow="hidden" gap={{ xl: "24px", base: "12px" }}>
-                    <FiltersGrid filterItems={filters} translateX={translateX} handleDragUpdate={handleDragUpdate} />
+                    <FiltersGrid transactionType={transactionType} filterItems={filters} translateX={translateX} handleDragUpdate={handleDragUpdate} />
                     <Box width="100%" display="flex" flexWrap="wrap" alignItems="center" justifyContent="center" gap="4px">
                         {
                             pages.map((_, index) => (
@@ -198,7 +193,7 @@ export function ListingsYoullLove() {
 
 const MotionBox = motion(Box)
 
-function FiltersGrid({ filterItems, translateX, handleDragUpdate }: { filterItems: FilterType[][], translateX: number, handleDragUpdate: (latest: ResolvedValues) => void }) {
+function FiltersGrid({ transactionType, filterItems, translateX, handleDragUpdate }: { transactionType: string; filterItems: FilterType[][], translateX: number, handleDragUpdate: (latest: ResolvedValues) => void }) {
     const [sliderLeftConstraint, setSliderLeftConstraint] = useState(0);
 
     useEffect(() => {
@@ -254,7 +249,7 @@ function FiltersGrid({ filterItems, translateX, handleDragUpdate }: { filterItem
                                     overflow="hidden"
                                     as={Link}
                                     className="group"
-                                    href={`/search/?${filter}`}
+                                    href={`/search/?${filter}&transaction_type=${transactionType}`}
                                     zIndex={0}
                                 >
                                     <Box position="absolute" top="0" left="0" zIndex={0} width="100%" height="100%"  _groupHover={{ transform: "scale(1.05)" }} transition="0.3s">

@@ -17,9 +17,8 @@ import {IoChevronForward} from 'react-icons/io5';
 import {Navbar} from '../layout/Navbar/Navbar';
 import { GoArrowLeft } from "react-icons/go";
 import { useQuery } from '@tanstack/react-query';
-import { useContext, useRef } from 'react';
+import { useRef } from 'react';
 import { fetchListingDetails } from '@/app/api/listings';
-import { CustomerContext } from '@/app/context';
 import { MobileHeader } from '../home/HomeHeader';
 import Link from 'next/link';
 import PropertyDetails from './PropertyDetails';
@@ -29,7 +28,6 @@ import { useFilters } from '@/utils/hooks/useFilters';
 
 export default function PropertyPageComponent ({propertyId}: {propertyId: string;}) {
   const wrapperRef = useRef<HTMLElement>(null);
-  const { type: transactionType } = useContext(CustomerContext);
 
   const { isFetching, data: property } = useQuery<PropertyMoreType>({
     queryKey: ["listing_details"],
@@ -88,7 +86,7 @@ export default function PropertyPageComponent ({propertyId}: {propertyId: string
               width="100%"
             >
               <HStack display={{ md: "flex", base: "none" }} gap="8px" fontSize={`16px`} fontWeight="500">
-                <Text as={Link} href="/" color="Green.1" textTransform="capitalize">{transactionType === "sale" ? "Buy" : transactionType}</Text>
+                <Text as={Link} href="/" color="Green.1" textTransform="capitalize">{property?.transaction_type && property?.transaction_type !== "sale" ? property?.transaction_type :"Buy"}</Text>
                 <Icon as ={IoChevronForward} color="Grey.2" boxSize="12px" />
                 <Text color="#1E1E1E">{property?.name}</Text>
               </HStack>
