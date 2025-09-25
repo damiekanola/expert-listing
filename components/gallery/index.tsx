@@ -6,6 +6,7 @@ import {CiCamera} from "react-icons/ci";
 import {motion, AnimatePresence} from 'framer-motion';
 import Image from 'next/image';
 import GalleryImage from './GalleryImage';
+import { useGetScrollPages } from '@/utils/hooks/useGetScrollPages';
 
 type ExpandedViewProps = {
   selectedImageId: number;
@@ -135,6 +136,8 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
   const [windowWidth, setWindowWidth] = useState<string|number>("100vw");
   const windowWidthString = useMemo(() => typeof windowWidth === 'string' ? windowWidth : `${windowWidth}px`, [windowWidth]);
 
+  const {handleDragEnd, translateX} = useGetScrollPages({ containerSelector: "#mobile-gallery-carousel-container", contentSelector: "#mobile-gallery-carousel", dependencies: [photos], isMovingOnDragEnd: true });
+
   useEffect(() => {
     setWindowWidth(window.innerWidth);
   }, [photos]);
@@ -145,14 +148,17 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
   }, [windowWidth, photos]);
 
   return (
-    <Box width="100%" maxWidth={windowWidthString} overflow="hidden" rounded={{ md: "16px", base: "none" }} display={{ lg: "none", base: "block" }}>
+    <Box id="mobile-gallery-carousel-container" width="100%" maxWidth={windowWidthString} overflow="hidden" rounded={{ md: "16px", base: "none" }} display={{ lg: "none", base: "block" }}>
       <MotionBox 
+        id="mobile-gallery-carousel"
         minWidth="100%" 
         width="fit-content" 
         height={{ md: "515px", base: "348px" }}
         gap="0" 
         drag="x"
+        animate={{ x: translateX }}
         dragConstraints={{ left: containerDimensions.leftConstraint, right: 0 }}
+        onDragEnd={handleDragEnd}
       >
         <List ref={containerRef} width="fit-content" height="100%" display="flex" alignItems="stretch" gap="0">
           {
