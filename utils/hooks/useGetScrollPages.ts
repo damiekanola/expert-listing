@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 
 
-export function useGetScrollPages(container: HTMLElement | string, target: HTMLElement | string, ...dependencies: any[]) {
+export function useGetScrollPages({ containerSelector, contentSelector, isMovingOnDragEnd, dependencies }: { containerSelector: HTMLElement | string; contentSelector: HTMLElement | string; isMovingOnDragEnd?: boolean; dependencies: any[] }) {
     const [page, setPage] = useState(0);
     const [pages, setPages] = useState<number[]>([]);
     const [translateX, setTranslateX] = useState(0);
@@ -30,14 +30,18 @@ export function useGetScrollPages(container: HTMLElement | string, target: HTMLE
         const xValue = Math.max(0, Math.min(absPages[pages.length -1 ], Math.abs(Number(latest.x))));
         const currentPageIndex = absPages.findIndex((page) => xValue <= page);
         selectPage(currentPageIndex >= 0 ? currentPageIndex : 0);
+    };
+
+    const handleDragEnd = () => {
+        if (isMovingOnDragEnd) moveCarousel(page);
     }
 
     useEffect(() => {
         setPage(0);
         setPages([]);
 
-        const containerElement = getElement(container);
-        const targetElement = getElement(target);
+        const containerElement = getElement(containerSelector);
+        const targetElement = getElement(contentSelector);
 
         if (!containerElement || !targetElement) return;
 
@@ -60,6 +64,7 @@ export function useGetScrollPages(container: HTMLElement | string, target: HTMLE
         prevPage,
         translateX,
         moveCarousel,
+        handleDragEnd,
         handleDragUpdate
     };
 };
