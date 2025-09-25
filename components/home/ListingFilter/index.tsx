@@ -17,11 +17,13 @@ interface ListingFilterProps {
   isSearchFilter?: boolean;
   location: string;
   coordinates: { lng: number; lat: number; }|null;
+  transactionType: string;
   listingTypes: string[];
   propertyTypes: string[];
   prices: { min: number; max: number; };
   bedrooms: { min?: number; max?: number; };
   bathrooms: { min?: number; max?: number; };
+  selectTransactionType: (value: string) => void;
   selectPropertyType: (values: string[]) => void;
   selectListingType: (values: string[]) => void;
   selectPrice: (min: number, max: number) => void;
@@ -43,11 +45,13 @@ export const ListingsFilterWithoutSuspense = ({
   isSearchFilter,
   location,
   coordinates,
+  transactionType,
   listingTypes,
   propertyTypes,
   prices,
   bedrooms,
   bathrooms,
+  selectTransactionType,
   selectPropertyType,
   selectListingType,
   selectPrice,
@@ -75,7 +79,7 @@ export const ListingsFilterWithoutSuspense = ({
     <>
     {
       isHeaderFilter ?
-        <HStack id={id} gap="0" px="8px" width="100%" height="56px" maxWidth="760px" border="1px solid" borderColor="border_color.1" rounded="full" outline="4px solid" outlineColor="#F2F4F7">
+        <HStack id={id} gap="0" px="8px" width="100%" height="56px" maxWidth="800px" border="1px solid" borderColor="border_color.1" rounded="full" outline="4px solid" outlineColor="#F2F4F7">
           <HStack gap="0" flex="1" divider={
             <Divider
               orientation="vertical"
@@ -119,7 +123,7 @@ export const ListingsFilterWithoutSuspense = ({
               price={prices}
             />
           </HStack>
-          <Button onClick={submitFilters} variant="unstyled" display="flex" alignItems="center" justifyContent="center" width="40px" minWidth="40px" height="40px" rounded="full" bg="Green.2" color="White" _hover={{ bg: "brand_color" }}>
+          <Button onClick={submitFilters} variant="unstyled" display="flex" alignItems="center" justifyContent="center" width="40px" minWidth="40px" height="40px" rounded="full" bg="Green.2" color="White">
             <Icon as={BiSearch} boxSize="20px" minWidth="20px" size={20} />
           </Button>
         </HStack> :
@@ -255,11 +259,13 @@ export const ListingsFilterWithoutSuspense = ({
       bathrooms={bathrooms}
       propertyType={propertyTypes}
       listingType={listingTypes}
+      transactionType={transactionType}
       selectPrice={selectPrice}
       selectBedrooms={selectBedrooms}
       selectBathrooms={selectBathrooms}
       selectPropertyTypes={selectPropertyType}
       selectListingType={selectListingType}
+      selectTransactionType={selectTransactionType}
       submitFilters={submitFilters}
     />
     </>
@@ -272,11 +278,13 @@ export const ListingFilter = ({
   isSearchFilter,
   location,
   coordinates,
+  transactionType,
   listingTypes,
   propertyTypes,
   prices,
   bedrooms,
   bathrooms,
+  selectTransactionType,
   selectPropertyType,
   selectListingType,
   selectPrice,
@@ -300,11 +308,13 @@ export const ListingFilter = ({
         isSearchFilter={isSearchFilter} 
         location={location}
         coordinates={coordinates}
+        transactionType={transactionType}
         listingTypes={listingTypes}
         propertyTypes={propertyTypes}
         prices={prices}
         bedrooms={bedrooms}
         bathrooms={bathrooms}
+        selectTransactionType={selectTransactionType}
         selectPropertyType={selectPropertyType}
         selectListingType={selectListingType}
         selectPrice={selectPrice}

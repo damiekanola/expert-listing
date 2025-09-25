@@ -1,26 +1,18 @@
 'use client';
 
-import { CustomerContext } from '@/app/context';
 import Authentications from '@/components/auth';
-import { PropertyOccupationType } from '@/utils/types/property';
 import {Box, ChakraProps, HStack, List, ListItem, Text, TextProps, VStack} from '@chakra-ui/react';
 import Link from 'next/link';
-import {useRouter} from 'next/navigation';
-import { useContext, useMemo } from 'react';
 
 
 const NAV_LINKS = [
-    { title: "Rent", value: "rent", href: "/search" },
-    { title: "Buy", value: "sale", href: "/search" },
-    { title: "Commercial", value: "commercial", href: "/search" },
-    { title: "Snagging", value: "", href: "/#snagging-card" },
+    { title: "Rent", href: "/search?transaction_type=rent", isSearchLink: true },
+    { title: "Buy", href: "/search?transaction_type=sale", isSearchLink: true },
+    { title: "Commercial", href: "/search?transaction_type=commercial", isSearchLink: true },
+    { title: "Snagging", href: "/#snagging-card", isSearchLink: false },
 ];
 
 export const NavbarMenu = ({...rest}: ChakraProps) => {
-  const router = useRouter();
-  const { type: transactionType, changeCustomerType } = useContext(CustomerContext);
-  const initialTransactionType = useMemo(() => transactionType, []);
-
   const underlineAnimation: TextProps = {
     display: `inline-block`,
     position: `relative`,
@@ -31,9 +23,8 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
       width: `100%`,
       transform: `scaleX(0)`,
       height: `2px`,
-      bottom: `-6px`,
+      top: '100%',
       left: `0`,
-      marginTop: `6px`,
       borderRadius: `2px 2px 0px 0px`,
       backgroundColor: `brand_color`,
       transition: `transform 0.25s ease-out`,
@@ -47,42 +38,29 @@ export const NavbarMenu = ({...rest}: ChakraProps) => {
     },
   };
 
-  const activeLink = {
-    ...underlineAnimation._after,
-    transform: `scaleX(1)`,
-    transformOrigin: `bottom center`,
-  };
-
-  const navigateToLink: React.MouseEventHandler<HTMLElement> = (event) => {
-    event.preventDefault();
-    const value = (event.target as HTMLAnchorElement).dataset.value;
-    if (Boolean(value)) changeCustomerType(value as PropertyOccupationType);
-    router.push((event.target as HTMLAnchorElement).href);
-  }
-
   return (
     <HStack
-      maxW={`max-content`}
-      gap={`32px`}
-      fontWeight={`400`}
-      fontSize={`16px`}
-      lineHeight={`140%`}
-      letterSpacing={`1%`}
-      textAlign={`center`}
-      color={`inherit`}
+      maxW="fit-content"
+      gap="24px"
+      fontSize="16px"
+      fontWeight="500"
+      lineHeight="140%"
+      letterSpacing="1%"
+      textAlign="center"
       {...rest}
     >
       {
-        NAV_LINKS.map(({ title, href, value }) => (
+        NAV_LINKS.map(({ title, href }) => (
           <Text
             key={title}
             as={Link}
-            onClick={navigateToLink}
-            data-value={value}
             href={href}
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            height="28px"
+            px="8px"
             {...underlineAnimation}
-            fontWeight={initialTransactionType === value ? `600` : `400`}
-            _after={initialTransactionType === value ? activeLink : underlineAnimation._after}
           >
             {title}
           </Text>
