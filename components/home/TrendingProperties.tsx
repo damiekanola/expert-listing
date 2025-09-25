@@ -43,7 +43,7 @@ export default function TrendingProperties ({ transactionType }: { transactionTy
         }
     }, [data, transactionType]);
 
-    const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages('#property-cards-container', '#property-cards', isFetching, data, transactionType);
+    const { pages, page, handleDragUpdate, translateX, moveCarousel } = useGetScrollPages({ containerSelector: '#property-cards-container', contentSelector: '#property-cards', dependencies: [isFetching, data, transactionType] });
 
     return (
         <Box key={transactionType} bg="#F4F4F4" width="100%" padding={{ md: "64px 80px", base: "60px 15px 44px" }} display={{ md: "none", base: "block" }}>

@@ -29,7 +29,7 @@ export default function FeaturedProperties({ transactionType }: { transactionTyp
         <Box key={transactionType} width="100%">
             <Box display={{ md: "block", base: "none" }} px={{ xl: "80px", lg: "40px", base: "24px" }} pt={{ lg: "64px", base: "32px" }} pb={{ lg: "64px", base: "54px" }} bg="#F4F4F4">
                 <VStack alignItems="flex-start" width="100%" mx="auto" maxWidth="1360px" gap="40px">
-                    <Heading fontSize="48px" fontWeight="600" lineHeight="130%" color="Grey.2">Featured Properties</Heading>
+                    <Heading fontSize="48px" fontWeight="600" lineHeight="130%" color="Grey.2">Trending Properties</Heading>
                     <Box width="100%">
                         <PropertyGrid properties={properties} isLoading={isFetching && !Boolean(properties.length)} />
                     </Box>
@@ -42,7 +42,7 @@ export default function FeaturedProperties({ transactionType }: { transactionTyp
 
 
 export function MobileFeaturedProperties({ properties, isLoading }: { properties?: PropertyType[], isLoading?: boolean }) {
-    const { pages, page, translateX, moveCarousel, selectPage } = useGetScrollPages('#featured-properties-container', '#featured-properties', properties, isLoading);
+    const { pages, page, translateX, moveCarousel, selectPage } = useGetScrollPages({ containerSelector: '#featured-properties-container', contentSelector: '#featured-properties', dependencies: [properties, isLoading] });
 
     return (
         <Box bg="#FCFCFC" width="100%" padding={{ xl: "64px 80px", base: "60px 15px" }} display={{ md: "none", base: "block" }}>

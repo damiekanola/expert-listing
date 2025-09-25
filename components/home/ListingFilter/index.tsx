@@ -121,6 +121,7 @@ export const ListingsFilterWithoutSuspense = ({
               isHeaderFilter
               selectPrice={selectPrice}
               price={prices}
+              placeholder="Price Range"
             />
           </HStack>
           <Button onClick={submitFilters} variant="unstyled" display="flex" alignItems="center" justifyContent="center" width="40px" minWidth="40px" height="40px" rounded="full" bg="Green.2" color="White">
@@ -130,11 +131,9 @@ export const ListingsFilterWithoutSuspense = ({
         isSearchFilter ?
           <HStack width="100%" gap="12px" display={{ md: "flex", base: "none" }}>
             <ListingTypeFilter
-              id={id}
-              submitAllFilters={submitFilters}
-              isSubmittingAllFilters
               isSearchFilter
-              isDisabled={false}
+              isSubmittingAllFilters
+              submitAllFilters={submitFilters}
               value={listingTypes}
               selectListingType={selectListingType}
             />
@@ -157,10 +156,10 @@ export const ListingsFilterWithoutSuspense = ({
               selectBathrooms={selectBathrooms}
             />
             <PriceFilter
-              id={id}
-              submitAllFilters={submitFilters}
-              isSubmittingAllFilters
               isSearchFilter
+              isSubmittingAllFilters
+              submitAllFilters={submitFilters}
+              id={id}
               selectPrice={selectPrice}
               price={prices}
             />
@@ -211,25 +210,31 @@ export const ListingsFilterWithoutSuspense = ({
                 bathrooms={bathrooms}
                 selectBathrooms={selectBathrooms}
               />
-
-              <ListingTypeFilter
-                value={listingTypes}
-                selectListingType={selectListingType}
-              />
               <PriceFilter
+                id={id}
+                isShowingOnlyMinPrice
                 selectPrice={selectPrice}
                 price={prices}
+                placeholder="Min price"
+              />
+              <PriceFilter
+                id={id}
+                isHidingLabel
+                isShowingOnlyMaxPrice
+                selectPrice={selectPrice}
+                price={prices}
+                placeholder="Max price"
               />
 
-              <Center
-                transition={`.5s`}
-                cursor={`pointer`}
-                boxSize={{ lg: "55px", base: "40px" }}
-                minW={{ lg: "55px", base: "40px" }}
-                bg={`brand_color`}
-                borderRadius={`50%`}
-                onClick={submitFilters}
-              >
+                <Center
+                  transition={`.5s`}
+                  cursor={`pointer`}
+                  boxSize={{ lg: "55px", base: "40px" }}
+                  minW={{ lg: "55px", base: "40px" }}
+                  bg={`brand_color`}
+                  borderRadius={`50%`}
+                  onClick={submitFilters}
+                >
                 <Icon as={FiSearch} fontSize={{ lg: "24px", base: "16px" }} />
               </Center>
             </HStack>

@@ -44,7 +44,7 @@ type ListingTypeFilterProps = {
 
 const MotionBox = motion.create(Box);
 
-export default function ListingTypeFilter({ id, value, selectListingType, isSearchFilter, isDisabled = true, isSubmittingAllFilters, submitAllFilters }: ListingTypeFilterProps) {
+export default function ListingTypeFilter({ id, value, selectListingType, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: ListingTypeFilterProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -70,9 +70,8 @@ export default function ListingTypeFilter({ id, value, selectListingType, isSear
 
     return (
         <FilterInput
-            isDisabled={isDisabled}
             handleOpen={startReset}
-            placement={isSearchFilter ? "bottom-start" : "bottom-start"}
+            placement={"bottom-start"}
             Trigger={
                 <Box position="relative" height={isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
                     <Stack width="100%" height={isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">

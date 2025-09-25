@@ -12,10 +12,10 @@ const PRICE_TYPES = [
         title: "List Price",
         value: "list-price"
     },
-    {
-        title: "Monthly Payment",
-        value: "monthly-payment"
-    }
+    // {
+    //     title: "Monthly Payment",
+    //     value: "monthly-payment"
+    // }
 ];
 
 const MIN_PRICE = 0;
@@ -39,9 +39,13 @@ type PriceFiltersFormProps = {
     isSearchFilter?: boolean;
     isSubmittingAllFilters?: boolean;
     submitAllFilters?: () => void;
+    isHidingLabel?: boolean;
+    placeholder?: string;
+    isShowingOnlyMinPrice?: boolean;
+    isShowingOnlyMaxPrice?: boolean;
 };
 
-export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
+export default function Price({ id, placeholder, price = { min: 0, max: 0 }, selectPrice, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters, isHidingLabel, isShowingOnlyMaxPrice, isShowingOnlyMinPrice }: PriceFiltersFormProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -61,12 +65,12 @@ export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isH
 
     return (
         <FilterInput
-            placement={isSearchFilter || isHeaderFilter ? "bottom-end" : "bottom-start"}
+            placement={isSearchFilter || isHeaderFilter || isShowingOnlyMaxPrice ? "bottom-end" : "bottom-start"}
             handleOpen={startReset}
             Trigger={
                 <Box position="relative" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
                     <Stack width="100%" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} direction="column" gap="8px" alignItems="flex-start" justifyContent="center">
-                        {!isHeaderFilter && !isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%">Price</Text> : null}
+                        {!isHeaderFilter && !isSearchFilter ? <Text fontSize={{ xl: "13px", base: "12px" }} fontWeight="400" color="Grey.20" lineHeight="150%" opacity={isHidingLabel ? 0 : 1}>Price</Text> : null}
                         <Button 
                             variant="unstyled" 
                             display="flex" 
@@ -90,26 +94,41 @@ export default function Price({ id, price = { min: 0, max: 0 }, selectPrice, isH
                             >
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
                                     <Text position="absolute" display="block" width="100%" isTruncated  color={isHeaderFilter && !price.min && !price.max ? "Grey.20" : "text.1"} fontWeight="400" fontSize={isSearchFilter || isHeaderFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
-                                        {price.min && !price.max && price.max <= ABS_MAX_PRICE ? `Above ${shortenPrice(price.min)}` : ''}
-                                        {price.max && price.max <= ABS_MAX_PRICE && !price.min ? `Below ${shortenPrice(price.max)}` : ''}
-                                        {price.max && price.max <= ABS_MAX_PRICE && price.min ? `${shortenPrice(price.min)} - ${shortenPrice(price.max)}` : ''}
-                                        {!price.max && !price.min ? isHeaderFilter ? "Price Range" : 'Price' : ''}
+                                        {!isShowingOnlyMaxPrice && !isShowingOnlyMinPrice && price.min && !price.max && price.max <= ABS_MAX_PRICE ? `Above ${shortenPrice(price.min)}` : ''}
+                                        {!isShowingOnlyMaxPrice && !isShowingOnlyMinPrice && price.max && price.max <= ABS_MAX_PRICE && !price.min ? `Below ${shortenPrice(price.max)}` : ''}
+                                        {!isShowingOnlyMaxPrice && !isShowingOnlyMinPrice && price.max && price.max <= ABS_MAX_PRICE && price.min ? `${shortenPrice(price.min)} - ${shortenPrice(price.max)}` : ''}
+                                        {!isShowingOnlyMaxPrice && !isShowingOnlyMinPrice && !price.max && !price.min ? (placeholder ? placeholder : 'Price') : ''}
+                                        {isShowingOnlyMaxPrice ? (price.max ? shortenPrice(price.max) : placeholder) : ""}
+                                        {isShowingOnlyMinPrice ? (price.min ? shortenPrice(price.min) : placeholder) : ""}
                                     </Text>
                                 </Box>
                             </Box>
                             {
                                 isHeaderFilter ?
-                                <Center boxSize="20px" color="#98A2B3">
-                                    <FaAngleDown size={12} />
-                                </Center> :
-                                <FiChevronDown size={18} width="18px" />
+                                    <Center boxSize="20px" color="#98A2B3">
+                                        <FaAngleDown size={12} />
+                                    </Center> :
+                                    <FiChevronDown size={18} width="18px" />
                             }
                         </Button>
                     </Stack>
                 </Box>
             }
         >
-            <PriceFiltersForm id={id} price={price} selectPrice={selectPrice} isResetting={isResetting} stopReset={stopReset} isSubmitting={isSubmitting} startSubmitting={startSubmitting} stopSubmitting={stopSubmitting} isSubmittingAllFilters={isSubmittingAllFilters} submitAllFilters={submitAllFilters} />
+            <PriceFiltersForm
+                id={id}
+                price={price}
+                selectPrice={selectPrice}
+                isResetting={isResetting}
+                stopReset={stopReset}
+                isSubmitting={isSubmitting}
+                startSubmitting={startSubmitting}
+                stopSubmitting={stopSubmitting}
+                isSubmittingAllFilters={isSubmittingAllFilters}
+                submitAllFilters={submitAllFilters}
+                isShowingOnlyMaxPrice={isShowingOnlyMaxPrice}
+                isShowingOnlyMinPrice={isShowingOnlyMinPrice}
+            />
         </FilterInput>
     )
 };
@@ -195,7 +214,7 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
             >
                 <VStack alignItems="flex-start" gap="0px" width="100%" padding='0'>
                     <Text width="100%" py="16px" px={{ xl: "16px", base: "20px" }} fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">Price</Text>
-                    <HStack px="16px" width="100%" justifyContent="flex-start" gap="24px" borderY={isMobileFilter ? "none" : "1px solid"} borderColor="border_color.1">
+                    <HStack px="16px" display="none" width="100%" justifyContent="flex-start" gap="24px" borderY={isMobileFilter ? "none" : "1px solid"} borderColor="border_color.1">
                         {
                             PRICE_TYPES.map(({ title, value }) => (
                                 <Button 

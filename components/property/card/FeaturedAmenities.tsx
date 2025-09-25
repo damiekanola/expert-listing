@@ -25,7 +25,7 @@ export const FeaturedAmenities = ({property, isMapInfoWindow}: {property: Proper
           value ?
             <HStack
               key={index}
-              px="9px"
+              px={isMapInfoWindow ? "6px" : "9px"}
               gap={`6px`}
               borderRadius={`6px`}
               border="1px solid"
@@ -33,7 +33,7 @@ export const FeaturedAmenities = ({property, isMapInfoWindow}: {property: Proper
               minHeight={isMapInfoWindow ? "20px" : "28px"}
             >
               <Icon baseColor={`text.3`} />
-              <Text whiteSpace="nowrap" fontSize={isMapInfoWindow ? "12px" : "13px"} fontWeight="400" lineHeight="150%">
+              <Text whiteSpace="nowrap" fontSize="12px" fontWeight="400" lineHeight="150%">
                 {value}{metric}
               </Text>
             </HStack> :

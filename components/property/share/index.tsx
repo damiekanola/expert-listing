@@ -61,13 +61,13 @@ const ExpandedShareView = ({
           gap="24px"
           justify="space-between"
         >
-          <Text fontSize={{ lg: "36px", md: "32px", base: "24px" }} fontWeight="500" lineHeight="120%" letterSpacing="0%" color="text.1" fontFamily="var(--font_outfit)">Share This Property</Text>
-          <Center as="button" width={{ lg: "43px", md: "38.4px", base: "28.8px" }} rounded="md" _hover={{ bg: "background.1" }} aspectRatio={1} onClick={onClose}>
-            <CloseIcon boxSize={"16px"} width="16px" cursor={`pointer`} />
+          <Text fontSize={{ md: "26px", base: "24px" }} fontWeight="500" lineHeight="120%" letterSpacing="0%" color="text.1" fontFamily="var(--font_outfit)">Share This Property</Text>
+          <Center as="button" width={{ md: "31px", base: "28px" }} rounded="md" _hover={{ bg: "background.1" }} aspectRatio={1} onClick={onClose}>
+            <CloseIcon boxSize={{ md: "16px", base: "14px" }} width={{ md: "16px", base: "14ox" }} cursor={`pointer`} />
           </Center>
         </HStack>
       
-        <Stack width="100%" gap="32px" className="var(--font_manrope)">
+        <Stack flex="1" width="100%" justify="flex-start" gap="32px" className="var(--font_manrope)">
           <Flex gap={`16px`} direction={{base: `column`, md: `row`}}>
             <Center
               position={`relative`}
