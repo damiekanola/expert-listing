@@ -74,8 +74,9 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                         }
                                     </Flex>
                                     <VStack width="100%" gap="8px">
-                                        <HStack justifyContent="flex-start" gap="6px" divider={<Icon as={BsCircle} size={6} width="6px" color="Grey.2" />}>
+                                        <HStack width="100%" justifyContent="flex-start" gap="6px">
                                             <Text as="a" href={property?.developer_website ? property.developer_website : `#`} target="_blank" fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">{property?.published_by || "Direct to Developer"}</Text>
+                                            <Icon as={BsCircle} size={6} width="6px" color="Grey.2" />
                                             <Text as="a" href={property?.developer_website ? property.developer_website : `#`} target="_blank" fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">{property?.published_by ? "10 Years Experience" : "Developer"}</Text>
                                         </HStack>
                                         <HStack width="100%" justifyContent="flex-start" gap="9px">

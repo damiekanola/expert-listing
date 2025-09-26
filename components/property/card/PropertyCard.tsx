@@ -91,37 +91,38 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
                     <Box
                         p={`7.5px 8px`}
                         fontWeight={`500`}
-                        fontSize={`13px`}
+                        fontSize={`12px`}
                         lineHeight={`100%`}
                         letterSpacing={`2%`}
                         background={`#0000007A`}
+                        backdropBlur="md"
                         borderRadius={`full`}
                     >
                         Listed {dateOrTimeAgo(data.created_at)}
                     </Box>
                 </HStack>
             </Center>
-            <Flex flex="1" alignItems="flex-start" direction={`column`} gap={isMapInfoWindow ? "8px" : `12px`} p={isMapInfoWindow ? '12px' : "16px"} roundedBottom="10px">
-                <Stack gap={isMapInfoWindow ? '4px' : `8px`}>
-                    <Text fontWeight={`700`} fontSize={isMapInfoWindow ? "21px" : `24px`} lineHeight={`140%`} letterSpacing={`0%`}>
-                    {formatToCurrency({currency: data?.currency, amount: Number(data?.price) || 0})}
-                    {
-                        data?.transaction_type === "rent" && data?.payment_frequency ? 
-                            <Text
-                                as={`span`}
-                                color={`#52525B`}
-                                fontWeight={`400`}
-                                fontSize={isMapInfoWindow ? "12px" : `18px`}
-                            >{` per ${data?.payment_frequency}`}</Text> :
-                            null
-                    }
+            <Flex flex="1" alignItems="flex-start" direction={`column`} gap={isMapInfoWindow ? "8px" : `12px`} p={isMapInfoWindow ? '12px' : "16px"} roundedBottom="9px">
+                <Stack gap={isMapInfoWindow ? '4px' : '6px'}>
+                    <Text fontWeight={`700`} fontSize={isMapInfoWindow ? "21px" : `22px`} lineHeight={`140%`} letterSpacing={`0%`}>
+                        {formatToCurrency({currency: data?.currency, amount: Number(data?.price) || 0})}
+                        {
+                            data?.transaction_type === "rent" && data?.payment_frequency ? 
+                                <Text
+                                    as={`span`}
+                                    color={`#52525B`}
+                                    fontWeight={`400`}
+                                    fontSize={isMapInfoWindow ? "12px" : `16px`}
+                                >{` per ${data?.payment_frequency}`}</Text> :
+                                null
+                        }
                     </Text>
-                    <HStack color={`text.3`} gap={`10px`} alignItems="flex-start">
-                        <Center height="20px" width="16px">
-                            <LocationIcon baseColor="text.3" boxSize={isMapInfoWindow ? "12px" : `16px`} />
+                    <HStack color={`text.3`} gap={`8px`} alignItems="flex-start">
+                        <Center height="14px" width="14px">
+                            <LocationIcon baseColor="text.3" boxSize={isMapInfoWindow ? "12px" : `12.86px`} />
                         </Center>
-                        <VStack alignItems="flex-start" justifyContent="center" minHeight="16px">
-                            <Text fontWeight={`400`} fontSize={isMapInfoWindow ? "11.86px" : `16px`} lineHeight={`120%`} letterSpacing={`0%`}>
+                        <VStack alignItems="flex-start" justifyContent="center" minHeight="14px">
+                            <Text fontWeight={`400`} fontSize={isMapInfoWindow ? "11.86px" : `12px`} lineHeight={`120%`} letterSpacing={`0%`}>
                                 {data?.address}
                             </Text>
                         </VStack>

@@ -122,7 +122,7 @@ const FILTERS_2: FilterType[][] = [
 
 export function ListingsYoullLove({ transactionType }: { transactionType: string }) {
     const filters = useMemo(() => transactionType === "sale" ? FILTERS_1 : FILTERS_2, [transactionType]);
-    const { page, pages, nextPage, prevPage, moveCarousel, translateX, handleDragUpdate } = useGetScrollPages('#listing-filter-grid-container', '#listing-filter-grid', filters, transactionType);
+    const { page, pages, nextPage, prevPage, moveCarousel, translateX, handleDragUpdate } = useGetScrollPages({ containerSelector: '#listing-filter-grid-container', contentSelector: '#listing-filter-grid', dependencies: [filters, transactionType] });
 
     return (
         <Box padding={{ xl: "74.3px 80px", md: "78px 24px", base: "40px 15px 54px" }} bg="#F4F4F4">
@@ -142,7 +142,12 @@ export function ListingsYoullLove({ transactionType }: { transactionType: string
                     alignItems="center"
                     justifyContent="center"
                     rounded="full"
-                    display={{ xl: page <= 0 ? "none" : "flex", base: "none" }}
+                    opacity="0.8"
+                    _hover={{ opacity: "1" }}
+                    _focus={{ transform: "scale(0.9)" }}
+                    display={{ xl: "flex", base: "none" }}
+                    isDisabled={page <= 0}
+                    aria-label="Previous page"
                     onClick={prevPage}
                 >
                     <HiArrowLongLeft size={36} width="36px" />
@@ -161,7 +166,12 @@ export function ListingsYoullLove({ transactionType }: { transactionType: string
                     alignItems="center"
                     justifyContent="center"
                     rounded="full"
-                    display={{ xl: page >= (pages.length - 1) ? "none" : "flex", base: "none" }}
+                    opacity="0.8"
+                    _hover={{ opacity:  "1" }}
+                    _focus={{ transform: "scale(0.9)" }}
+                    display={{ xl: "flex", base: "none" }}
+                    isDisabled={page >= (pages.length - 1)}
+                    aria-label="Next page"
                     onClick={nextPage}
                 >
                     <HiArrowLongRight size={36} width="36px" />

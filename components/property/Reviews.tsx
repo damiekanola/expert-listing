@@ -22,7 +22,7 @@ export function Reviews() {
                 </HStack>
             </Flex>
             <Stack direction={{ md: "row", base: "column" }} p="24px" gap={{ md: "0", base: "24px" }} borderY="1px solid" borderColor="border_color.1">
-                <VStack width="100%" maxWidth={{ md: "290px", base: "auto" }} justifyContent="center" gap="8px" px={{ lg: "44px", base: "0" }} pb={{ md: "0", base: "40px" }} borderRight={{ md: "1px solid", base: "none" }} borderTop={{ md: "none", base: "1px solid" }} border={{ md: "0 1px 0 0 solid", base: "0 0 1px 0 solid" }} borderColor={{ md: "border_color.1", base: "border_color.1" }}>
+                <VStack width="100%" maxWidth={{ md: "290px", base: "auto" }} justifyContent="center" gap="8px" px={{ lg: "44px", base: "0" }} pb={{ md: "0", base: "40px" }} borderRight={{ md: "1px solid", base: "none" }} borderBottom={{ md: "none", base: "1px solid" }} border={{ md: "0 1px 0 0 solid", base: "0 0 1px 0 solid" }} borderColor={{ md: "border_color.1", base: "border_color.1" }}>
                     <Text fontSize="64px" fontWeight="800" lineHeight="100%">4.9</Text>
                     <Text color="text.1" fontSize="16px" fontWeight="500">Excellent</Text>
                     <HStack mt="8px" gap="9px">

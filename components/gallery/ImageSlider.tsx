@@ -95,7 +95,7 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
           <Center
             role="button"
             id={`property_image_prev_btn_${property_id}`}
-            boxSize={`32px`}
+            boxSize={`24px`}
             bg={`background.1`}
             color={`text.1`}
             opacity={"0.75"}
@@ -110,7 +110,7 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
           <Center
             role="button"
             id={`property_image_next_btn_${property_id}`}
-            boxSize={`32px`}
+            boxSize={`24px`}
             bg={`background.1`}
             color={`text.1`}
             opacity={`.75`}

@@ -105,6 +105,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
               lineHeight={`100%`}
               letterSpacing={`2%`}
               background="#0000007A"
+              backdropBlur="md"
               rounded="full"
             >
               Listed {dateOrTimeAgo(data?.created_at)}

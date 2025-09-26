@@ -3,7 +3,7 @@ import SignUpHeader from "../Header";
 import InputField from "../InputField";
 import { useState } from "react";
 import { AssetProps } from "@/components/assets/types";
-import { CraneIcon, UsersIcon } from "@/components/assets";
+import { CraneIcon, UserIcon, UsersIcon } from "@/components/assets";
 import { AuthOptions, ProceedButton } from "../User";
 
 
@@ -20,14 +20,14 @@ const INDUSTRY_OPTIONS = [
         value: "agent",
         id: "agent-radio-option",
         name: "industry",
-        Icon: UsersIcon
+        Icon: UserIcon
     },
     {
         title: "Brokerage Company",
         value: "brokerage-company",
         id: "brokerage-company-radio-opt",
         name: "industry",
-        Icon: CraneIcon
+        Icon: UsersIcon
     },
 ]
 
@@ -127,7 +127,7 @@ function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: 
                 _hover={{ bg: "#DFF2ED", borderColor: "#DFF2ED" }} 
                 _peerChecked={{ bg: "#DFF2ED", borderColor: "#DFF2ED" }}
             >
-                <Icon boxSize="24px" baseColor="Green.2" />
+                <Icon boxSize="24px" width="24px" height="24px" baseColor="Green.2" />
                 <Text fontSize="13px" fontWeight="500" lineHeight="120%" textAlign="center">{title}</Text>
             </VStack>
         </GridItem>
