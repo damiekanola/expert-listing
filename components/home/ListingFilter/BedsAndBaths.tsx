@@ -207,60 +207,69 @@ export function BedsAndBathsFilter({ id, selectBathrooms, selectBedrooms, beds, 
                                     <Text fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">{title}</Text>
                                     <Text whiteSpace="nowrap" fontSize="13px" lineHeight="150%" color="#A1A1AA">{description}</Text>
                                 </HStack>
-                                <HStack p="4px" gap="4px" border="1px solid" borderColor="border_color.1" rounded="10px" width="100%">
+                                <HStack p="4px" gap="0" border="1px solid" borderColor="border_color.1" rounded="10px" width="100%">
                                     {
-                                        values.map(({ text, value, id: itemId }) => (
-                                            <Box
-                                                key={text}
-                                                position="relative" 
-                                                flex="1"
-                                                _first={{ '&::before': { opacity: 0} }}
-                                                _before={{content: "''", position: "absolute", top: "50%", transform: "translateY(-50%)", left: "-2.5px", width: "1px", height: "19px", bg: "border_color.1"}}
-                                            >
-                                                <Checkbox 
-                                                    id={`${id ? id : ''}_${itemId}`} 
-                                                    isChecked={
-                                                        name === 'beds' ? 
-                                                        (!value && !initialBedValues.min && !initialBedValues.max) || (Boolean(value) && (initialBedValues.min === value || initialBedValues.max === value)) : 
-                                                        (!value && !initialBathValues.min && !initialBathValues.max) || (Boolean(value) && (initialBathValues.min === value || initialBathValues.max === value))
-                                                    } 
-                                                    onChange={() => selectValue(value, name)} 
-                                                    className="peer" 
-                                                    position="absolute" 
-                                                    display="block" 
-                                                    width="100%" 
-                                                    height="100%"
-                                                    left="0" 
-                                                    top="0" 
-                                                    opacity="0" 
-                                                />
-                                                <Box 
-                                                    position="relative"
-                                                    cursor="pointer"
-                                                    as="label" 
-                                                    htmlFor={`${id ? id : ''}_${itemId}`} 
-                                                    width="100%"
-                                                    height="38px" 
-                                                    display="flex" 
-                                                    alignItems="center" 
-                                                    justifyContent="center" 
-                                                    border="1px solid" 
-                                                    borderColor="transparent"
-                                                    color="Gray.3"
-                                                    rounded="8px"
-                                                    textAlign="center"
-                                                    _peerHover={{
-                                                        bg: "background.1"
-                                                    }}
-                                                    _peerChecked={{
-                                                        borderColor: "Green.2",
-                                                        color: "Green.2",
-                                                        bg: "background.1"
+                                        values
+                                            .map((bedAndBathValues) => ({ ...bedAndBathValues, selectedValue: name === "beds" ? initialBedValues : initialBathValues }))
+                                            .map(({ text, value, selectedValue, id: itemId }, index) => (
+                                                <Box
+                                                    key={text}
+                                                    flex="1"
+                                                    display="flex"
+                                                    alignItems="center"
+                                                    _before={{
+                                                        content: "''",
+                                                        position: "static",
+                                                        width: "1px", 
+                                                        height: "18px", 
+                                                        bg: "border_color.1",
+                                                        display: index === 0 || 
+                                                            (value == selectedValue.max || value == selectedValue.min) ||
+                                                            (values[index - 1]?.value == selectedValue.min || values[index - 1]?.value == selectedValue.max) ||
+                                                            ((value && selectedValue.min && selectedValue.max) && (selectedValue.min !== selectedValue.max) && value < selectedValue.max && value > selectedValue.min) ?
+                                                            "none" :
+                                                            "block"
                                                     }}
                                                 >
-                                                    <Text fontSize="16px" fontWeight="500" lineHeight="140%">{text}</Text>
+                                                    <Checkbox 
+                                                        id={`${id ? id : ''}_${itemId}`} 
+                                                        isChecked={
+                                                            (!value && !selectedValue.min && !selectedValue.max) || (Boolean(value) && (selectedValue.min === value || selectedValue.max === value))
+                                                        } 
+                                                        onChange={() => selectValue(value, name)} 
+                                                        className="peer" 
+                                                        display="none"
+                                                    />
+                                                    <Box 
+                                                        position="relative"
+                                                        cursor="pointer"
+                                                        as="label" 
+                                                        htmlFor={`${id ? id : ''}_${itemId}`}
+                                                        flex="1"
+                                                        height="38px" 
+                                                        display="flex" 
+                                                        alignItems="center" 
+                                                        justifyContent="center" 
+                                                        border="1px solid" 
+                                                        borderColor="transparent"
+                                                        textAlign="center"
+                                                        borderRightWidth={(value && selectedValue.min && selectedValue.max) && (selectedValue.min !== selectedValue.max) && (value === selectedValue.min) && (Math.ceil(selectedValue.max - selectedValue.min) === 1) ? "0" : "1px"}
+                                                        color={((value && selectedValue.min && selectedValue.max) && (selectedValue.min !== selectedValue.max) && value < selectedValue.max && value > selectedValue.min) ? "Green.2" : "Grey.3"}
+                                                        bg={((value && selectedValue.min && selectedValue.max) && (selectedValue.min !== selectedValue.max) && value < selectedValue.max && value > selectedValue.min) ? "#105B481A" : "transparent"}
+                                                        roundedLeft={((value && selectedValue.min && selectedValue.max) && (selectedValue.min !== selectedValue.max) && value <= selectedValue.max && value > selectedValue.min) ? "0" : "8px"}
+                                                        roundedRight={((value && selectedValue.min && selectedValue.max) && (selectedValue.min !== selectedValue.max) && value >= selectedValue.min && value < selectedValue.max) ? "0" : "8px"}
+                                                        _hover={{
+                                                            bg: "#105B481A"
+                                                        }}
+                                                        _peerChecked={{
+                                                            borderColor: "Green.2",
+                                                            color: "Green.2",
+                                                            bg: "#105B4833"
+                                                        }}
+                                                    >
+                                                        <Text fontSize="16px" fontWeight="500" lineHeight="140%">{text}</Text>
+                                                    </Box>
                                                 </Box>
-                                            </Box>
                                         ))
                                     }
                                 </HStack>

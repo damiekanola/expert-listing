@@ -65,7 +65,7 @@ export const Navbar = ({
         <HStack width="100%" maxWidth="1360px" mx="auto" gap="24px" justifyContent="space-between">
           <HStack flex="1" justify="flex-start" gap={{ xl: "40px", base: "24px" }}>
             <Center as={Link} href="/">
-              <ExpertListingLogo baseColor="Green.2" height="22px" width="auto" />
+              <ExpertListingLogo baseColor="brand_color" height="22px" width="auto" />
             </Center>
             <Box position="relative" flex="1" maxWidth="360px">
               <HStack as="form" onSubmit={handleSubmit} flex="1" gap="0" pl="3px" pr="2px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
