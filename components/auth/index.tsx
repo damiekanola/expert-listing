@@ -36,9 +36,9 @@ export default function Authentications({ buttonStyling = {}, actionAfterButtonC
             </Button>
             <UserAuth isOpen={isOpen && screen == "user"} onClose={onClose} handleScreen={handleScreen} />
             <ProfessionalAuth isOpen={isOpen && screen == "professional"} onClose={onClose} handleScreen={handleScreen} />
-            <DevelopmentCompanyAuth isOpen={isOpen && screen == "development-company"} onClose={onClose} handleScreen={handleScreen} />
+            <DevelopmentCompanyAuth isOpen={isOpen && screen == "development"} onClose={onClose} handleScreen={handleScreen} />
             <AgentAuth isOpen={isOpen && screen == "agent"} onClose={onClose} handleScreen={handleScreen} />
-            <BrokerageCompanyAuth isOpen={isOpen && screen == "brokerage-company"} onClose={onClose} handleScreen={handleScreen} />
+            <BrokerageCompanyAuth isOpen={isOpen && screen == "brokerage"} onClose={onClose} handleScreen={handleScreen} />
         </>
     );
 };

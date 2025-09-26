@@ -3,37 +3,27 @@ import { useState } from "react";
 
 import { Box, Button, Heading, HStack, Icon, Modal, ModalContent, ModalHeader, ModalOverlay, Text, VStack } from "@chakra-ui/react";
 import { FcGoogle } from "react-icons/fc";
-
-import PasswordSetup from "./PasswordSetup";
-import SignUp, { SignUpFooterText } from "./SignUp";
-import SignIn, { SignInFooterText } from "./SignIn";
+import { FaApple } from "react-icons/fa6";
 
 import { ExpertListingIcon } from "../../assets";
-import { FaApple } from "react-icons/fa6";
+
+import PasswordSetup from "./PasswordSetup";
+import SignUp from "./SignUp";
+import SignIn from "./SignIn";
 import ConfirmOTP from "./ConfirmOtp";
-import { AuthScreensProps } from "@/utils/types/general";
 import SignUpHeader from "../Header";
+
+import { AuthScreensProps } from "@/utils/types/general";
 
 
 
 export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScreen: (scrn: string) => () => void; isOpen: boolean; onClose: () => void }) {
 
     const [screen, setScreen] = useState("sign-in");
-    const { headerText, Body, FooterText, SigningOptions } = getScreen(screen);
+    const { headerText, Body } = getScreen(screen);
 
     const selectScreen = (scrn: string) => {
         return () => setScreen(scrn);
-    };
-
-    const handleClick = (scrn: string) => {
-        switch (scrn) {
-            case "sign-up":
-                return selectScreen("otp");
-            case "otp":
-                return selectScreen("password-setup");
-            default:
-                return undefined;
-        }
     };
 
     return (
@@ -48,12 +38,7 @@ export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScre
                         <ExpertListingIcon boxSize="40px" baseColor="Green.2" display={{ md: "block", base: "none" }} />
                         <Heading fontSize={{ md: "25px", base: "24px" }} color="text.1" fontWeight="600" lineHeight="130%" maxWidth="24ch">{headerText}</Heading>
                     </VStack>
-                    {Body ? <Body selectScreen={selectScreen} handleGlobalScreen={handleScreen} /> : null}
-                    <VStack width="100%" gap="10px">
-                        <ProceedButton onClick={handleClick(screen)} />
-                        {FooterText ? <FooterText selectScreen={selectScreen} handleGlobalScreen={handleScreen} /> : null}
-                        {SigningOptions ? <SigningOptions /> : null}
-                    </VStack>
+                    <Body screen={screen} selectScreen={selectScreen} handleGlobalScreen={handleScreen} />
                 </Box>
             </ModalContent>
         </Modal>
@@ -63,23 +48,23 @@ export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScre
 
 type ModalComponent = ((props: AuthScreensProps) => JSX.Element);
 
-function getScreen(screen: string): { headerText?: string; Body?: ModalComponent; FooterText?: ModalComponent; SigningOptions?: () => JSX.Element } {
+function getScreen(screen: string): { headerText?: string; Body: ModalComponent; } {
     switch (screen) {
         case "otp":
             return { headerText: "We Sent You a Code!", Body: ConfirmOTP };
         case "password-setup":
             return { headerText: "Secure Your Account", Body: PasswordSetup };
         case "sign-up":
-            return { headerText: "Create Account", Body: SignUp, FooterText: SignUpFooterText, SigningOptions: AuthOptions };
+            return { headerText: "Create Account", Body: SignUp };
         default:
-            return { headerText: "Sign In to unlock the best of Expert Listing", Body: SignIn, FooterText: SignInFooterText, SigningOptions: AuthOptions };
+            return { headerText: "Sign In to unlock the best of Expert Listing", Body: SignIn };
     }
 };
 
-export function AuthOptions() {
+export function GoogleAndAppleAuth() {
 
     return (
-        <VStack width="100%" gap="20px" pt="14px">
+        <VStack width="100%" gap="20px">
             <HStack gap="16px" width="100%" color="Grey.20">
                 <Box flex="1" height="1px" bg="border_color.1" />
                 <Text fontSize="12px" fontWeight="400" lineHeight="24px">or</Text>
@@ -99,9 +84,24 @@ export function AuthOptions() {
     )
 };
 
-export function ProceedButton({ onClick }: { onClick?: () => void }) {
+export function ProceedButton({ onClick, isDisabled, isLoading }: { onClick?: () => void; isDisabled?: boolean; isLoading?: boolean; }) {
     return (
-        <Button onClick={onClick} width="100%" variant="unstyled" height="48px" rounded="full" px="20px" bg="Green.2" color="White" display="flex" alignItems="center" justifyContent="center">
+        <Button 
+            onClick={onClick} 
+            isDisabled={isDisabled} 
+            isLoading={isLoading} 
+            width="100%"
+            variant="unstyled" 
+            height="48px" 
+            rounded="full" 
+            px="20px" 
+            bg="Green.2" 
+            color="White" 
+            display="flex" 
+            alignItems="center" 
+            justifyContent="center"
+            pointerEvents={isLoading || isDisabled ? "none" : "auto"}
+        >
             <Text fontSize="16px" fontWeight="500" lineHeight="130%">Proceed</Text>
         </Button>
     )

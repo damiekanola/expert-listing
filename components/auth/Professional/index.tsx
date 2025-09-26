@@ -1,16 +1,20 @@
 import { Box, Center, Checkbox, Grid, GridItem, Heading, HStack, Modal, ModalBody, ModalContent, ModalHeader, Radio, Text, VStack } from "@chakra-ui/react";
 import SignUpHeader from "../Header";
 import InputField from "../InputField";
-import { useState } from "react";
 import { AssetProps } from "@/components/assets/types";
-import { CraneIcon, UserIcon, UsersIcon } from "@/components/assets";
-import { AuthOptions, ProceedButton } from "../User";
+import { CraneIcon, IdentificationBadgeIcon, UsersIcon } from "@/components/assets";
+import { GoogleAndAppleAuth, ProceedButton } from "../User";
+
+import * as Yup from "yup"
+import { useFormik } from "formik";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
 
 
 const INDUSTRY_OPTIONS = [
     {
         title: "Development Company",
-        value: "development-company",
+        value: "development",
         id: "dev-company-radio-option",
         name: "industry",
         Icon: CraneIcon
@@ -20,11 +24,11 @@ const INDUSTRY_OPTIONS = [
         value: "agent",
         id: "agent-radio-option",
         name: "industry",
-        Icon: UserIcon
+        Icon: IdentificationBadgeIcon
     },
     {
         title: "Brokerage Company",
-        value: "brokerage-company",
+        value: "brokerage",
         id: "brokerage-company-radio-opt",
         name: "industry",
         Icon: UsersIcon
@@ -33,15 +37,58 @@ const INDUSTRY_OPTIONS = [
 
 export default function ProfessionalSignUp({ handleScreen, isOpen, onClose }: { handleScreen: (scrn: string) => () => void; isOpen: boolean; onClose: () => void }) {
 
-    const [values, setValues] = useState<{ firstName: string; lastName: string; email: string; industry: string; }>({ firstName: "", lastName: "", email: "", industry: "" });
+    const validationSchema = Yup.object({
+        firstName: Yup.string().required("First name is required"),
+        lastName: Yup.string().required("Last name is required"),
+        industry: Yup.string().required("Last name is required"),
+        email: Yup.string().email("Invalid email address").required("Email is required"),   
+        isTermsAgreed: Yup.boolean().oneOf([true], "You must accept the terms and conditions.")
+    });
+    const formik = useFormik({
+        validationSchema,
+        initialValues: {
+            firstName: "",
+            lastName: "",
+            email: "",
+            industry: "",
+            isTermsAgreed: false
+        },
+        validateOnMount: true,
+        onSubmit: async (values) => {
+              try {
+                await formik.validateForm();
+        
+                if(!formik.isValid) return;
 
-    const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        if (!event.target) return;
-        const fieldName = event.target.name as keyof typeof values;
-        setValues((prev) => ({ ...prev, [fieldName]: event.target.value }));
-        console.log(event.target.value);
-    };
+                const body = {
+                  email: values.email,
+                  first_name: values.firstName,
+                  last_name: values.lastName,
+                  industry: values.industry
+                }
+        
+                await mutateAsync(body);
+              } catch (error) {
+                console.error("Form submission error:", error);
+              }
 
+        }
+    });
+
+    const { isPending, mutateAsync } = useMutation({
+        mutationFn: createBusiness,
+        onSuccess: (result) => {
+            localStorage.setItem("registrationEmail", result?.data?.email);
+            localStorage.setItem("lastPage", "check-phone-number");
+            handleScreen(formik.values.industry);
+            formik.resetForm();
+        },
+        onError: (err) => {
+            console.error('Mutation error:', err.message);
+        },
+    });
+
+    const isLoading = formik.isSubmitting || isPending;
     return (
         <Modal isOpen={isOpen} onClose={onClose}>
             <ModalContent p="0" m="0" w="100%" maxWidth="none" minHeight="100dvh" bg="background.2" border="none" outline="none" rounded="none">
@@ -53,51 +100,59 @@ export default function ProfessionalSignUp({ handleScreen, isOpen, onClose }: { 
                         <HStack width="100%" minHeight="38px">
                             <Heading fontSize={{ md: "25px", base: "24px" }} fontWeight="600" lineHeight="130%" color="text.1">{`We'd love to know who you are`}</Heading>
                         </HStack>
-                        <VStack gap="24px">
+                        <VStack gap="24px" pointerEvents={isLoading ? 'none' : 'auto'} opacity={isLoading ? 0.6 : 1}>
                             <InputField 
                                 name="firstName" 
                                 id="sign-up-first-name" 
                                 inputType="text" 
                                 placeholder="First Name" 
-                                value={values.firstName} 
-                                onChange={handleChange} 
+                                value={formik.values.firstName} 
+                                onChange={formik.handleChange} 
                             />
                             <InputField 
                                 name="lastName" 
                                 id="sign-up-last-name" 
                                 inputType="text" 
                                 placeholder="Last Name" 
-                                value={values.lastName} 
-                                onChange={handleChange} 
+                                value={formik.values.lastName} 
+                                onChange={formik.handleChange} 
                             />
                             <InputField 
                                 name="email" 
                                 id="sign-up-email" 
                                 inputType="email" 
                                 placeholder="Email Address" 
-                                value={values.email} 
-                                onChange={handleChange} 
+                                value={formik.values.email} 
+                                onChange={formik.handleChange} 
                             />
                             <VStack width="100%" align="flex-start" gap="8px">
                                 <Text fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">Select your industry</Text>
                                 <Grid gridTemplateColumns={{ md: "repeat(3, 1fr)", base: "repeat(2, 1fr)" }} gap="8px" width="100%">
                                     {
                                         INDUSTRY_OPTIONS.map((option) => (
-                                            <IndustryRadio key={option.title} isSelected={values.industry === option.value} {...option} onChange={handleChange} />
+                                            <IndustryRadio key={option.title} isSelected={formik.values.industry === option.value} {...option} onChange={formik.handleChange} />
                                         ))
                                     }
                                 </Grid>
                             </VStack>
                         </VStack>
                         <VStack width="100%" gap="10px">
-                            <HStack width="100%" gap="12px" align="flex-start">
-                                <Center height="14px">
-                                    <Checkbox size="md" />
+                            <HStack width="100%" gap="12px" align="flex-start" pointerEvents={isLoading ? 'none' : 'auto'} opacity={isLoading ? 0.6 : 1}>
+                                <Center height="16.8px">
+                                    <Checkbox 
+                                        id="professional-sign-up-consent" 
+                                        name="termsAgreed" 
+                                        size="md" 
+                                        onChange={() => formik.setFieldValue('isTermsAgreed', !formik.values.isTermsAgreed)} 
+                                        _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderColor: "Green.2" } }} 
+                                    />
                                 </Center>
-                                <Text flex="1" fontSize="14px" fontWeight="400" lineHeight="120%">I agree to the <Text as="span" fontWeight="600" color="Green.2">Terms of Service</Text> and <Text as="span" fontWeight="600" color="Green.2">Privacy Policy</Text> of Expert Listings.</Text>
+                                <Box as="label" htmlFor="professional-sign-up-consent" minHeight="16.8px" flex="1" display="flex" alignItems="center" justifyContent="flex-start">
+                                    <Text flex="1" fontSize="14px" fontWeight="400" lineHeight="120%">I agree to the <Text as="span" fontWeight="600" color="Green.2">Terms of Service</Text> and <Text as="span" fontWeight="600" color="Green.2">Privacy Policy</Text> of Expert Listings.</Text>
+                                </Box>
                             </HStack>
-                            <ProceedButton onClick={handleScreen(values.industry)} />
-                            <AuthOptions />
+                            <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />
+                            <GoogleAndAppleAuth />
                         </VStack>
                     </Box>
                 </ModalBody>
@@ -122,9 +177,10 @@ function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: 
                 bg={isSelected ? "#DFF2ED" : "background.2"}
                 rounded="8px" 
                 gap="8px" 
-                p="12px 4px" 
+                p="12px 4px"
                 minHeight='88px'
-                _hover={{ bg: "#DFF2ED", borderColor: "#DFF2ED" }} 
+                color="Grey.3"
+                _hover={{ bg: "#DFF2ED", borderColor: "#DFF2ED", color: "Green.2" }} 
                 _peerChecked={{ bg: "#DFF2ED", borderColor: "#DFF2ED" }}
             >
                 <Icon boxSize="24px" width="24px" height="24px" baseColor="Green.2" />
@@ -132,4 +188,49 @@ function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: 
             </VStack>
         </GridItem>
     )
-}
+};
+
+
+type Result = {
+    detail: string;
+    data: {
+        id: string;
+        deleted_at: string;
+        created_at: string;
+        updated_at: string;
+        first_name: string;
+        last_name: string;
+        email: string;
+        industry: string;
+        whatsapp_no: string;
+        country_code: string;
+        name: string;
+        company_email: string;
+        website: string;
+        years_in_business: string;
+        location: string;
+        alternate_phone_number: string;
+        profile_photeo: string;
+        registeration_number: string;
+        profile_photo: string;
+        cac_document: string;
+        personal_id: string;
+        is_email_verified: string;
+        is_phone_number_verified: string;
+        user: string;
+    };
+};
+
+const createBusiness = (values: { first_name: string; last_name: string; email: string; industry: string; }) => new Promise<Result>(async (resolve, reject) => {
+    try {
+        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/"
+        const response = await axios.post(url, values, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        resolve(response.data);
+    } catch (error) {
+        reject(error);
+    }
+});
