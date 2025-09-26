@@ -47,6 +47,7 @@ export interface Filters {
 
 
 export interface AuthScreensProps {
+    screen: string;
     selectScreen: (scrn: string) => () => void;
     handleGlobalScreen: (scrn: string) => () => void;
 };
