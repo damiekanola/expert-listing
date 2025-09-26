@@ -19,31 +19,16 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
   const [imageIndex, setImageIndex] = useState(0);
   const translateX = useMemo(() => `-${imageIndex * 100}%`, [imageIndex]);
 
-  const nextSlide = () => {
-    const slider = document.getElementById(`image_slider-${property_id}`);
-    if (slider) {
-      if (imageIndex >= (Number(images?.length) - 1)) return;
-      setImageIndex(imageIndex + 1);
-    }
-  };
-  const previousSlide = () => {
-    const slider = document.getElementById(`image_slider-${property_id}`);
-    if (slider) {
-      if (imageIndex <= 0) return;
-      setImageIndex(imageIndex - 1);
-    }
+  const selectSlide = (index: number) => {
+    if ((index >= Number(images?.length)) || (index <= 0)) return;
+    setImageIndex(index);
   };
 
-  const selectSlide = (index: number) => {
-    const slider = document.getElementById(`image_slider-${property_id}`);
-    if (slider) {
-      setImageIndex(index);
-      if (index == 1) {
-        slider?.scrollTo(0, 0);
-      } else {
-        slider?.scrollTo((index - 1) * slider?.clientWidth || 1000, 0);
-      }
-    }
+  const nextSlide = () => {
+    selectSlide(imageIndex + 1);
+  };
+  const previousSlide = () => {
+    selectSlide(imageIndex - 1);
   };
 
   return (
@@ -137,20 +122,19 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
             >
               <HStack id={`${property_id}_property_carousel_nav_buttons`} width="fit-content" flexWrap="wrap" gap="4px" align="center" justify="center" p="16px">
                 {images?.map((image, index) => (
-                  <Box
-                    key={image}
-                    boxSize={`10px`}
-                    borderRadius={`full`}
-                    cursor={`pointer`}
-                    bg={imageIndex === index ? `Grey.15` : `Grey.4`}
-                    onClick={e => {
-                      e.preventDefault();
-                      selectSlide(index);
-                    }}
-                    transition={`.3s`}
-                    transform={imageIndex === index ? "scale(1)" : "scale(0.7)"}
-                    opacity={imageIndex === index ? `1` : `.65`}
-                  />
+                  <Center key={image || index} as="button" onClick={() => selectSlide(index)} width="12px" height='12px'>
+                    <Box
+                      key={image}
+                      display="block"
+                      boxSize={`10px`}
+                      borderRadius={`full`}
+                      cursor={`pointer`}
+                      transition={`.3s`}
+                      transform={imageIndex === index ? "scale(1)" : "scale(0.7)"}
+                      opacity={imageIndex === index ? `1` : `.65`}
+                      bg={imageIndex === index ? `Grey.15` : `Grey.4`}
+                    />
+                  </Center>
                 ))}
               </HStack>
             </HStack> :
