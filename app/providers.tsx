@@ -17,8 +17,8 @@ export function Providers({children}: {children: React.ReactNode}) {
   return (
       <QueryClientProvider client={queryClient}>
         <ChakraProvider theme={theme}>
-          <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}>
-            <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}>
+          <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ""}>
+            <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""}>
               {children}
             </APIProvider>
           </GoogleOAuthProvider>
