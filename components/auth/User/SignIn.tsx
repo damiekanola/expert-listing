@@ -76,7 +76,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
     const isLoading = formik.isSubmitting || isPending;
 
     return (
-        <VStack width="100%" pt="32px" pb="24px" gap="24px">
+        <VStack width="100%" pt="32px" gap="24px">
             <VStack width="100%" gap="24px" pointerEvents={isLoading ? "none" : "auto"} opacity={isLoading ? 0.6 : 1}>
                 <InputField 
                     name="email" 
