@@ -212,18 +212,9 @@ export const ListingsFilterWithoutSuspense = ({
               />
               <PriceFilter
                 id={id}
-                isShowingOnlyMinPrice
                 selectPrice={selectPrice}
                 price={prices}
-                placeholder="Min price"
-              />
-              <PriceFilter
-                id={id}
-                isHidingLabel
-                isShowingOnlyMaxPrice
-                selectPrice={selectPrice}
-                price={prices}
-                placeholder="Max price"
+                placeholder="Price Range"
               />
 
                 <Center
