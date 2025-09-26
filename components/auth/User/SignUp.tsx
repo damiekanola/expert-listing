@@ -65,18 +65,6 @@ export default function SignUp({ screen, selectScreen, handleGlobalScreen }: Aut
 
     useEffect(() => {
         if (!accessToken) return;
-        submitGoogleAccessToken(accessToken)
-            .then((result) => {
-                console.log(result);
-                // formik.setValues({
-                //     firstName: result.user.first_name,
-                //     lastName: result.user.last_name,
-                //     email: result.user.email
-                // }).then(() => formik.submitForm());
-            })
-            .catch((error) => {
-                console.error(error)
-            });
     }, [accessToken])
 
     const isLoading = formik.isSubmitting || isPending;
