@@ -22,9 +22,9 @@ export default function FileInput({ id, name, file, placeholder, removeFile, han
             setIsUploading(true)
             if (!event.target?.files?.[0]) return;
             let base64File: string | undefined;
-            const file = event.target.files[0];
-            if (isConvertingToBase64) base64File = await convertFileToBase64(file);
-            handleFile(file, base64File);
+            const inputFile = event.target.files[0];
+            if (isConvertingToBase64) base64File = await convertFileToBase64(inputFile);
+            handleFile(inputFile, base64File);
         } catch (error) {
             console.error(error);
         } finally {
@@ -55,7 +55,7 @@ export default function FileInput({ id, name, file, placeholder, removeFile, han
                 roundedBottomRight: "16px"
             }}
         >
-            <Input type="file" id={id} name={name} onChange={handleFileChange} display="none" />
+            {!file ? <Input type="file" id={id} name={name} onChange={handleFileChange} display="none" /> : null}
             <HStack align="center" gap="8px">
                 <DocumentIcon boxSize="24px" baseColor="Green.2" />
                 <Text fontSize="16px" fontWeight="500" lineHeight="24px" color="#3F3F46">{file?.name ? file?.name : placeholder}</Text>

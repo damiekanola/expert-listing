@@ -25,7 +25,7 @@ export default function AgentSignUp({ handleScreen, isOpen, onClose }: { isOpen:
                 </ModalHeader>
                 <ModalBody width="100%" maxWidth="none" p={{ md: "63px 24px", base: "15px 24px 32px" }}>
                     <Box width="100%" maxWidth="500px" mx="auto">
-                        <Screen selectScreen={selectScreen} handleGlobalScreen={handleScreen} />
+                        <Screen screen={screen} selectScreen={selectScreen} handleGlobalScreen={handleScreen} />
                     </Box>
                 </ModalBody>
             </ModalContent>

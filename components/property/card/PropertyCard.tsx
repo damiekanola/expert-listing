@@ -16,20 +16,26 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
 
     const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
         event.preventDefault();
-        const nextButton = document.getElementById(`property_image_next_btn_${selectionId}`);
-        const prevButton = document.getElementById(`property_image_prev_btn_${selectionId}`);
-
-        if (prevButton && nextButton) {
-            const prevButtonRect = prevButton.getBoundingClientRect();
-            const nextButtonRect = nextButton.getBoundingClientRect();
-
-            const leftButtonConstraint = (event.clientX >= prevButtonRect.left && event.clientX <= (prevButtonRect.left + prevButtonRect.width)) && (event.clientY >= prevButtonRect.top && event.clientY <= (prevButtonRect.top + prevButtonRect.height));
-            const rightButtonConstraint = (event.clientY >= nextButtonRect.top && event.clientY <= (nextButtonRect.top + nextButtonRect.height)) && (event.clientX >= nextButtonRect.left && event.clientX <= (nextButtonRect.left + nextButtonRect.width));
-
-            if (!leftButtonConstraint && !rightButtonConstraint && !isUnit) location.href = `/property/${data?.id}`;
-        } else if (!isUnit) {
-            location.href = `/property/${data?.id}`;
+        let isGoingToNavigate = true;
+        const buttons = {
+            nextButton: document.getElementById(`property_image_next_btn_${selectionId}`),
+            prevButton: document.getElementById(`property_image_prev_btn_${selectionId}`),
+            carouselButtons: document.getElementById(`${selectionId}_property_carousel_nav_buttons`),
         };
+
+        for (const [key, element] of Object.entries(buttons)) {
+            if (!element) continue;
+            const buttonRect = element.getBoundingClientRect();
+            const leftConstraint = event.clientX >= buttonRect.left && event.clientX <= (buttonRect.left + buttonRect.width);
+            const rightConstraint = event.clientY >= buttonRect.top && event.clientY <= (buttonRect.top + buttonRect.height);
+
+            if (!leftConstraint || !rightConstraint) continue;
+            if (key === "phoneButton" || key === "whatsAppButton") window.open((element as HTMLButtonElement).value, "_blank");
+            isGoingToNavigate = false;
+            break;
+        }
+
+        if (!isUnit && isGoingToNavigate) location.href = `/property/${data?.id}`;
     }
 
     return (

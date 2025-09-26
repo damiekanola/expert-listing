@@ -1,55 +1,119 @@
 import { Text, VStack } from "@chakra-ui/react";
 import InputField from "../InputField";
-import { useState } from "react";
 import { AuthScreensProps } from "@/utils/types/general";
+import { GoogleAndAppleAuth, ProceedButton } from ".";
 
-export default function SignUp({}: AuthScreensProps) {
-    const [values, setValues] = useState<{ firstName: string; lastName: string; email: string; }>({ firstName: "", lastName: "", email: "" });
+import * as Yup from "yup";
+import { useFormik } from "formik";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
 
-    const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        if (!event.target) return;
-        const fieldName = event.target.name as keyof typeof values;
-        setValues((prev) => ({ ...prev, [fieldName]: event.target.value }));
-    };
+export default function SignUp({ screen, selectScreen, handleGlobalScreen }: AuthScreensProps) {
+
+    const validationSchema = Yup.object({
+        firstName: Yup.string().required("First name is required"),
+        lastName: Yup.string().required("Last name is required"),
+        email: Yup.string().email("Invalid email address").required("Email is required"),   
+    });
+    const formik = useFormik({
+        validationSchema,
+        initialValues: {
+            firstName: "",
+            lastName: "",
+            email: ""
+        },
+        validateOnMount: true,
+        onSubmit: async (values) => {
+              try {
+                await formik.validateForm();
+        
+                if(!formik.isValid) return;
+
+                const body = {
+                  email: values.email,
+                  first_name: values.firstName,
+                  last_name: values.lastName,
+                }
+        
+                await mutateAsync(body);
+              } catch (error) {
+                console.error("Form submission error:", error);
+              }
+
+        }
+    });
+
+    const { isPending, mutateAsync } = useMutation({
+        mutationFn: registerUser,
+        onSuccess: (result) => {
+            localStorage.setItem("registrationEmail", result.email);
+            localStorage.setItem("lastPage", screen);
+            
+            const navigateToOtp = selectScreen("otp");
+            navigateToOtp();
+        },
+        onError: (err) => {
+            console.error('Mutation error:', err.message);
+        },
+    });
+
+    const isLoading = formik.isSubmitting || isPending;
     
     return (
-        <VStack width="100%" pt={{ md: "40px", base: "25px" }} pb="24px" gap="24px">
-            <InputField 
-                name="firstName" 
-                id="sign-up-first-name" 
-                inputType="text" 
-                placeholder="First Name" 
-                value={values.firstName} 
-                onChange={handleChange} 
-            />
-            <InputField 
-                name="lastName" 
-                id="sign-up-last-name" 
-                inputType="text" 
-                placeholder="Last Name" 
-                value={values.lastName} 
-                onChange={handleChange} 
-            />
-            <InputField 
-                name="email" 
-                id="sign-up-email" 
-                inputType="email" 
-                placeholder="Email Address" 
-                value={values.email} 
-                onChange={handleChange} 
-            />
+        <VStack width="100%" pt={{ md: "32px", base: "25px" }} pb="24px" gap="24px">
+            <VStack width="100%" gap="24px" pointerEvents={isLoading ? "none" : "auto"} opacity={isLoading ? 0.6 : 1}>
+                <InputField 
+                    name="firstName" 
+                    id="sign-up-first-name" 
+                    inputType="text" 
+                    placeholder="First Name" 
+                    value={formik.values.firstName} 
+                    onChange={formik.handleChange} 
+                />
+                <InputField 
+                    name="lastName" 
+                    id="sign-up-last-name" 
+                    inputType="text" 
+                    placeholder="Last Name" 
+                    value={formik.values.lastName} 
+                    onChange={formik.handleChange} 
+                />
+                <InputField 
+                    name="email" 
+                    id="sign-up-email" 
+                    inputType="email" 
+                    placeholder="Email Address" 
+                    value={formik.values.email} 
+                    onChange={formik.handleChange} 
+                />
+            </VStack>
+            <VStack width="100%" gap="10px">
+                <ProceedButton onClick={formik.submitForm} isLoading={isLoading} isDisabled={!formik.isValid} />
+                <VStack alignItems="flex-start" gap="16px" width="100%" py="6px" fontSize="14px" fontWeight="500" lineHeight="130%">
+                    <Text color="Grey.20">
+                        <Text as="span">Have an Expert Listing account? </Text>
+                        <Text as="button" onClick={selectScreen("sign-in")} color="Green.2" textDecoration="underline">Sign In</Text>
+                    </Text>
+                    <Text as="button" onClick={handleGlobalScreen("professional")} color="Green.2" textDecoration="underline">I am a professional</Text>
+                </VStack>
+            </VStack>
+            <GoogleAndAppleAuth />
         </VStack>
-    )
+    );
 };
 
-export function SignUpFooterText({ selectScreen, handleGlobalScreen }: AuthScreensProps) {
-    return (
-        <VStack alignItems="flex-start" gap="16px" width="100%" py="10px">
-            <Text fontSize="14px" fontWeight="500" color="Grey.20">
-                <Text as="span">Have an Expert Listing account? </Text>
-                <Text as="button" onClick={selectScreen("sign-in")} color="Green.2" textDecoration="underline">Sign In</Text>
-            </Text>
-            <Text as="button" onClick={handleGlobalScreen("professional")} color="Green.2" textDecoration="underline">I am a professional</Text>
-        </VStack>
-    )
-}
+type User = {first_name: string; last_name: string; email: string; };
+
+const registerUser = (values: User) => new Promise<User>(async (resolve, reject) => {
+    try {
+        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/register/"
+        const response = await axios.post(url, values, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        resolve(response.data);
+    } catch (error) {
+        reject(error);
+    }
+});

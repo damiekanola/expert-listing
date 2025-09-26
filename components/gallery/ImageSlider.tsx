@@ -127,29 +127,32 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
           Number(images?.length) > 1 ? 
             <HStack
               justify="center"
+              align="center"
               left="0"
               bottom="0"
-              p="16px"
               width="100%"
-              gap="4px"
+              p="0"
+              gap="0"
               position="absolute"
             >
-              {images?.map((image, index) => (
-                <Box
-                  key={image}
-                  boxSize={`10px`}
-                  borderRadius={`full`}
-                  cursor={`pointer`}
-                  bg={imageIndex === index ? `Grey.15` : `Grey.4`}
-                  onClick={e => {
-                    e.preventDefault();
-                    selectSlide(index);
-                  }}
-                  transition={`.3s`}
-                  transform={imageIndex === index ? "scale(1)" : "scale(0.7)"}
-                  opacity={imageIndex === index ? `1` : `.65`}
-                />
-              ))}
+              <HStack id={`${property_id}_property_carousel_nav_buttons`} width="fit-content" flexWrap="wrap" gap="4px" align="center" justify="center" p="16px">
+                {images?.map((image, index) => (
+                  <Box
+                    key={image}
+                    boxSize={`10px`}
+                    borderRadius={`full`}
+                    cursor={`pointer`}
+                    bg={imageIndex === index ? `Grey.15` : `Grey.4`}
+                    onClick={e => {
+                      e.preventDefault();
+                      selectSlide(index);
+                    }}
+                    transition={`.3s`}
+                    transform={imageIndex === index ? "scale(1)" : "scale(0.7)"}
+                    opacity={imageIndex === index ? `1` : `.65`}
+                  />
+                ))}
+              </HStack>
             </HStack> :
             null
         }

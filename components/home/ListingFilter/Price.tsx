@@ -1,22 +1,11 @@
 
 import { PriceIcon } from "@/components/assets/home/filter";
-import { Box, Button, Center, HStack, Input, PopoverCloseButton, RangeSlider, RangeSliderFilledTrack, RangeSliderThumb, RangeSliderTrack, Stack, Text, VStack } from "@chakra-ui/react";
+import { Box, Button, Center, HStack, Input, PlacementWithLogical, PopoverCloseButton, RangeSlider, RangeSliderFilledTrack, RangeSliderThumb, RangeSliderTrack, Stack, Text, VStack } from "@chakra-ui/react";
 import React, { useEffect, useMemo, useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
 import { FilterInput } from "./FilterInput";
 import { formatPricesFilter, formatToCurrency, shortenPrice } from "@/utils/formatting/amount";
 import { FaAngleDown } from "react-icons/fa";
-
-const PRICE_TYPES = [
-    {
-        title: "List Price",
-        value: "list-price"
-    },
-    // {
-    //     title: "Monthly Payment",
-    //     value: "monthly-payment"
-    // }
-];
 
 const MIN_PRICE = 0;
 const MAX_PRICE = 999_999_999;
@@ -43,9 +32,10 @@ type PriceFiltersFormProps = {
     placeholder?: string;
     isShowingOnlyMinPrice?: boolean;
     isShowingOnlyMaxPrice?: boolean;
+    placement?: PlacementWithLogical;
 };
 
-export default function Price({ id, placeholder, price = { min: 0, max: 0 }, selectPrice, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters, isHidingLabel, isShowingOnlyMaxPrice, isShowingOnlyMinPrice }: PriceFiltersFormProps) {
+export default function Price({ id, placement, placeholder, price = { min: 0, max: 0 }, selectPrice, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters, isHidingLabel, isShowingOnlyMaxPrice, isShowingOnlyMinPrice }: PriceFiltersFormProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -65,7 +55,7 @@ export default function Price({ id, placeholder, price = { min: 0, max: 0 }, sel
 
     return (
         <FilterInput
-            placement={isSearchFilter || isHeaderFilter || isShowingOnlyMaxPrice ? "bottom-end" : "bottom-start"}
+            placement={placement ? placement : isShowingOnlyMinPrice ? "bottom-start" : "bottom-end"}
             handleOpen={startReset}
             Trigger={
                 <Box position="relative" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
@@ -134,8 +124,6 @@ export default function Price({ id, placeholder, price = { min: 0, max: 0 }, sel
 };
 
 export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isResetting, stopReset, isSubmitting, stopSubmitting, startSubmitting, isSubmittingAllFilters, submitAllFilters }: PriceFiltersFormProps) {
-    const [paymentType, setPaymentType] = useState("list-price");
-
     const [initialValue, setInitialValue] = useState({ min: 0, max: 0 });
     const [finalValue, setFinalValue] = useState({ min: 0, max: 0 });
 
@@ -213,28 +201,7 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
                 boxShadow={isMobileFilter ? "none" : "0 4px 6px -2px rgba(0, 0, 0, 0.05)"}
             >
                 <VStack alignItems="flex-start" gap="0px" width="100%" padding='0'>
-                    <Text width="100%" py="16px" px={{ xl: "16px", base: "20px" }} fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">Price</Text>
-                    <HStack px="16px" display="none" width="100%" justifyContent="flex-start" gap="24px" borderY={isMobileFilter ? "none" : "1px solid"} borderColor="border_color.1">
-                        {
-                            PRICE_TYPES.map(({ title, value }) => (
-                                <Button 
-                                    key={title}
-                                    value={value}
-                                    variant="unstyled"
-                                    position="relative"
-                                    height="44px"
-                                    px="12px"
-                                    rounded="0"
-                                    borderBottom="1.5px solid"
-                                    borderColor={value === paymentType ? "Green.2" : "transparent"}
-                                    color={value === paymentType ? "Green.2" : "Grey.20"}
-                                    onClick={() => setPaymentType(value)}
-                                >
-                                    <Text fontSize="16px" lineHeight="140%" fontWeight="500">{title}</Text>
-                                </Button>
-                            ))
-                        }
-                    </HStack>
+                    <Text width="100%" py="16px" px={{ xl: "16px", base: "20px" }} p={{ xl: "16px 16px 0", base: "16px 20px 0" }} fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">Price</Text>
                     <VStack alignItems="stretch" width="100%" gap="0" padding={isMobileFilter ? "24px 20px" : "20px 16px"}>
                         <HStack justifyContent="stretch" alignItems="center" gap="8px">
                             <Input 
@@ -281,7 +248,7 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
                                 _placeholder={{ color: "Grey.19" }}
                             />
                         </HStack>
-                        <Box px={3} width="100%">
+                        <Box px="12px" width="100%">
                             <RangeSlider
                                 mt="10px"
                                 height="24px"
@@ -307,7 +274,7 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
                 </VStack>
                 {
                     !isMobileFilter ?
-                        <Box width="100%" padding="16px 12px">
+                        <Box width="100%" padding="0 16px 16px">
                             <PopoverCloseButton 
                                 variant="unstyled" 
                                 type="submit" 

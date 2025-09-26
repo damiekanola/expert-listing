@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { AuthScreensProps } from "@/utils/types/general";
 
+import * as Yup from "yup";
+import { useFormik } from "formik";
 
 export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
     const [phone, setPhone] = useState<{countryCode: string; number: string;}>({countryCode: "+234", number: "" });
@@ -13,6 +15,39 @@ export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
         if (!event.target) return;
         setPhone((prev) => ({ ...prev, [event.target.name]: event.target.value }));
     };
+
+    const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/
+        
+    const validationSchema = Yup.object({
+        countryCode: Yup.string().required("Country code is required"),
+        phone: Yup.string().matches(phoneRegExp, 'Phone number is not valid'),
+    });
+    const formik = useFormik({
+        validationSchema,
+        initialValues: {
+            countryCode: "234",
+            phone: ""
+        },
+        validateOnMount: true,
+        onSubmit: async (values) => {
+            try {
+            await formik.validateForm();
+    
+            if(!formik.isValid) return;
+            resetOTP(values.phone);
+            } catch (error) {
+                console.error("Form submission error:", error);
+            }
+        }
+    });
+
+    const resetOTP = (phoneNumber: string) => {
+        localStorage.setItem("registerationPhone", phoneNumber);
+        localStorage.setItem("isResendingOTP", "true");
+        selectScreen("confirm-phone-number");
+    }
+    
+    const isLoading = formik.isSubmitting;
 
     return (
         <VStack width="100%" gap="24px">
@@ -23,12 +58,12 @@ export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
             <PhoneInput 
                 placeholder="Phone Number"
                 disclaimer="This number should be a whatsapp number" 
-                name="number"
+                name="phone"
                 id="development-company-check-phone-number-input"
                 value={phone.number}
                 onChange={handleChange}
             />
-            <ProceedButton onClick={selectScreen("confirm-phone-number")} />
+            <ProceedButton onClick={formik.submitForm} isDisabled={formik.isValid} isLoading={isLoading} />
         </VStack>
     )
 };
@@ -79,4 +114,4 @@ export function PhoneInput({ disclaimer, id, name, value, onChange, placeholder 
             }
         </VStack>
     )
-}
+};

@@ -53,8 +53,6 @@ export default function HomeHero({ transactionType, changeTransactionType }: { t
 
 
     const windowScrollHandler = () => {
-      console.log(containerRect?.top, containerRect?.height, scrollThreshold);
-
       if (window.scrollY > scrollThreshold) {
         setStickyNav(true);
       } else {

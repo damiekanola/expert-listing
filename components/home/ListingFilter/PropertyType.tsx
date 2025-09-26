@@ -190,8 +190,9 @@ export function PropertyTypeFilterForm({ id, value, selectPropertyTypes, isReset
                                             borderColor: "border_color.2"
                                         }}
                                         _peerChecked={{
-                                            bg: "background.1",
-                                            borderColor: "Green.2"
+                                            bg: "#105B4833",
+                                            borderColor: "Green.2",
+                                            color: "Green.2"
                                         }}
                                     >
                                         <Image src={imageSrc} alt={`${title} icon`} width="20px" height="20px" />
