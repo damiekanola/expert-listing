@@ -7,8 +7,14 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
+import { useEffect, useState } from "react";
 
 export default function SignUp({ screen, selectScreen, handleGlobalScreen }: AuthScreensProps) {
+    const [accessToken, setAccessToken] = useState("");
+
+    const handleAccessToken = (value: string) => {
+        setAccessToken(value);
+    }
 
     const validationSchema = Yup.object({
         firstName: Yup.string().required("First name is required"),
@@ -57,10 +63,14 @@ export default function SignUp({ screen, selectScreen, handleGlobalScreen }: Aut
         },
     });
 
+    useEffect(() => {
+        if (!accessToken) return;
+    }, [accessToken])
+
     const isLoading = formik.isSubmitting || isPending;
     
     return (
-        <VStack width="100%" pt={{ md: "32px", base: "25px" }} pb="24px" gap="24px">
+        <VStack width="100%" pt={{ md: "32px", base: "25px" }} gap="24px">
             <VStack width="100%" gap="24px" pointerEvents={isLoading ? "none" : "auto"} opacity={isLoading ? 0.6 : 1}>
                 <InputField 
                     name="firstName" 
@@ -97,7 +107,7 @@ export default function SignUp({ screen, selectScreen, handleGlobalScreen }: Aut
                     <Text as="button" onClick={handleGlobalScreen("professional")} color="Green.2" textDecoration="underline">I am a professional</Text>
                 </VStack>
             </VStack>
-            <GoogleAndAppleAuth />
+            <GoogleAndAppleAuth handleAccessToken={handleAccessToken} />
         </VStack>
     );
 };
@@ -117,3 +127,35 @@ const registerUser = (values: User) => new Promise<User>(async (resolve, reject)
         reject(error);
     }
 });
+
+type Result = {
+    access: string;
+    refresh: string;
+    user: {
+        id: string;
+        email: string;
+        first_name: string;
+        last_name: string;
+        phone_number: string;
+        is_email_verified: boolean;
+        is_phone_verified: boolean;
+        two_factor_enabled: boolean;
+        profile_image: string | null;
+        date_of_birth: string | null;
+        created_at: string;
+        updated_at: string;
+    }
+}
+
+const submitGoogleAccessToken = (token: string) => new Promise<Result>(async (resolve, reject) => {
+    try {
+        const response = await axios.post("https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/google/", { token }, {
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+        resolve(response.data);
+    } catch (error) {
+        reject(error);
+    }
+})
