@@ -3,7 +3,6 @@ import { useState } from "react";
 
 import { Box, Button, Heading, HStack, Icon, Modal, ModalContent, ModalHeader, ModalOverlay, Text, VStack } from "@chakra-ui/react";
 import { FcGoogle } from "react-icons/fc";
-import { FaApple } from "react-icons/fa6";
 
 import { ExpertListingIcon } from "../../assets";
 
@@ -14,6 +13,7 @@ import ConfirmOTP from "./ConfirmOtp";
 import SignUpHeader from "../Header";
 
 import { AuthScreensProps } from "@/utils/types/general";
+import { useGoogleLogin } from "@react-oauth/google";
 
 
 
@@ -61,7 +61,15 @@ function getScreen(screen: string): { headerText?: string; Body: ModalComponent;
     }
 };
 
-export function GoogleAndAppleAuth() {
+export function GoogleAndAppleAuth({ handleAccessToken }: { handleAccessToken?: (accessToken: string) => void; }) {
+    const signInToGoogle = useGoogleLogin({
+        onSuccess: (tokenResponse) => {
+            if (!tokenResponse?.code || !handleAccessToken) return;
+            console.log(tokenResponse);
+            handleAccessToken(tokenResponse.code);
+        },
+        flow: "auth-code"
+    })
 
     return (
         <VStack width="100%" gap="20px">
@@ -71,13 +79,9 @@ export function GoogleAndAppleAuth() {
                 <Box flex="1" height="1px" bg="border_color.1" />
             </HStack>
             <VStack width="100%" gap="12px">
-                <Button variant="unstyled" width="100%" height="56px" rounded="full" border="1px solid" borderColor="border_color.1" display="flex" alignItems="center" justifyContent="center" gap="10px">
+                <Button variant="unstyled" onClick={() => signInToGoogle()} width="100%" height="56px" rounded="full" border="1px solid" borderColor="border_color.1" display="flex" alignItems="center" justifyContent="center" gap="10px">
                     <Icon as={FcGoogle} size={22} boxSize="22px" />
                     <Text fontSize="14px" fontWeight="500" lineHeight="24px" color="Grey.20">Continue with Google</Text>
-                </Button>
-                <Button variant="unstyled" width="100%" height="56px" rounded="full" border="1px solid" borderColor="border_color.1" display="flex" alignItems="center" justifyContent="center" gap="10px">
-                    <Icon as={FaApple} size={22} boxSize="22px" />
-                    <Text fontSize="14px" fontWeight="500" lineHeight="24px" color="Grey.20">Continue with Apple</Text>
                 </Button>
             </VStack>
         </VStack>

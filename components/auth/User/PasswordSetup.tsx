@@ -67,23 +67,8 @@ export default function PasswordSetup({selectScreen, screen}: AuthScreensProps) 
 
         const fieldName = event.target.name == "oldPassword" ? "oldPassword" : "newPassword";
         formik.setFieldValue(fieldName, event.target.value);
-        validatePasswords();
     };
-
-    const validatePasswords = async () => {
-        try {
-            const oldPassword = formik.values.oldPassword;
-            const newPassword = formik.values.newPassword;
-            await validationSchema.validate({ oldPassword, newPassword }, { abortEarly: false });
-        } catch (error) {
-            
-            if (Yup.ValidationError.isError(error)) {
-                const allErrorMessages = error.inner.map((err) => err.message);
-                setValidationErrors(allErrorMessages);
-            }
-        }
-    }
-
+    
     const { isPending, mutateAsync } = useMutation({
         mutationFn: setUpPassword,
         onSuccess: () => {
@@ -101,11 +86,25 @@ export default function PasswordSetup({selectScreen, screen}: AuthScreensProps) 
     const isLoading = isPending || formik.isSubmitting;
 
     useEffect(() => {
-        validatePasswords();
         const email = localStorage.getItem("registrationEmail");
         if (!email) return;
         formik.setFieldValue("email", email);
     }, [screen]);
+
+    useEffect(() => {
+        const oldPassword = formik.values.oldPassword;
+        const newPassword = formik.values.newPassword;
+        const email = localStorage.getItem("registrationEmail");
+
+        validationSchema
+            .validate({ oldPassword, newPassword, email }, { abortEarly: false })
+            .catch((error) => {
+                if (Yup.ValidationError.isError(error)) {
+                    const allErrorMessages = error.inner.map((err) => err.message);
+                    setValidationErrors(allErrorMessages);
+                }
+            });
+    }, [formik.values])
 
     return (
         <VStack width="100%" gap="24px" pt={{ md: "32px", base: "24px" }}>

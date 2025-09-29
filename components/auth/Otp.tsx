@@ -45,7 +45,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
     });
     
     const otpValidation = Yup.array().min(6, "OTP must be 6 digits").max(6, "OTP must be 6 digits").of(
-        Yup.number().nullable().min(0, "Each digit must be between 0 and 9").max(9, "Each digit must be between 0 and 9").required("Each digit is required")
+        Yup.string().max(1, "Only one digit allowed per space").matches(/^[0-9]*$/, 'Digit can only be between 0 - 9').required("Each digit is required")
     );
     const validationSchema = Yup.object({
         otp: otpValidation,
@@ -62,7 +62,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
     const formik = useFormik({
         validationSchema,
         initialValues: {
-            otp: [null, null, null, null, null, null],
+            otp: ["", "", "", "", "", ""],
             email: "",
             phone: ""
         },
@@ -90,15 +90,16 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
 
     const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
         if (!event.target.value) {
-            formik.setFieldValue(`otp[${event.target.name}]`, null);
+            formik.setFieldValue(`otp[${event.target.name}]`, "");
             if ((Number(event.target.name) > 0)) document.getElementById(`otp-field-${Number(event.target.name) - 1}`)?.focus();
+            return;
         }
         else if (!event.target || isNaN(Number(event.target.value)) || isNaN(Number(event.target.name))) return;
         const inputValue = event.target.value;
         const numberValue = Number(event.target.value[inputValue.length - 1]);
 
         formik.setFieldValue(`otp[${event.target.name}]`, numberValue);
-        if (Number(event.target.name) < formik.values.otp.length - 1) document.getElementById(`otp-field-${Number(event.target.name) + 1}`)?.focus();
+        if (Number(event.target.name) < (formik.values.otp.length - 1)) document.getElementById(`otp-field-${Number(event.target.name) + 1}`)?.focus();
     };
 
     const { isPending, mutateAsync } = useMutation({
@@ -146,7 +147,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
                                     key={index}
                                     id={`otp-field-${index}`}
                                     name={String(index)}
-                                    value={formik.values.otp[index] !== null ? String(formik.values.otp[index]) : ""} 
+                                    value={formik.values.otp[index] !== null ? formik.values.otp[index] : ""} 
                                     inputType="text"
                                     placeholder={value !== null ? value : ""}
                                     onChange={handleChange}
