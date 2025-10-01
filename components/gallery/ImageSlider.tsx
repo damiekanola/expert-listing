@@ -43,6 +43,7 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
           ref={galleryRef}
           display="flex"
           height={height}
+          flex="1"
           {...rest}
         >
           <MotionFlexBox 
