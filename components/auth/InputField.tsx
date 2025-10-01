@@ -1,4 +1,4 @@
-import { Button, ChakraProps, HStack, Icon, Input } from "@chakra-ui/react";
+import { Button, ChakraProps, HStack, Icon, Input, InputProps } from "@chakra-ui/react";
 import { LuEye, LuEyeClosed } from "react-icons/lu";
 
 interface InputFieldProps extends ChakraProps { 
@@ -8,22 +8,25 @@ interface InputFieldProps extends ChakraProps {
     inputType?: string;
     value: string; 
     onChange: React.ChangeEventHandler<HTMLInputElement>;
+    onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
     isPassword?: boolean;
     isShowingPassword?: boolean;
     showPassword?: () => void;
     hidePassword?: () => void;
-    inputStyling?: ChakraProps
+    inputStyling?: InputProps;
+    isInvalid?: boolean;
 }
 
-export default function InputField({ id, name, placeholder, inputType, value, onChange, isPassword, isShowingPassword, showPassword, hidePassword, inputStyling = {}, ...wrapperStyling }: InputFieldProps) {
+export default function InputField({ id, name, placeholder, inputType, value, onChange, onKeyDown, isPassword, isInvalid, isShowingPassword, showPassword, hidePassword, inputStyling = {}, ...wrapperStyling }: InputFieldProps) {
     return (
-        <HStack width="100%" gap="0" border="1px solid" bg="#FAFAFA" borderColor="border_color.1" rounded="8px" overflow="hidden" {...wrapperStyling}>
+        <HStack width="100%" gap="0" border="1px solid" bg="#FAFAFA" borderColor={isInvalid ? "Red.9" : "border_color.1"} rounded="8px" overflow="hidden" {...wrapperStyling}>
             <Input 
                 id={id} 
                 name={name} 
                 placeholder={placeholder} 
                 value={value} 
                 onChange={onChange} 
+                onKeyDown={onKeyDown}
                 type={!isShowingPassword ? inputType : "text"} 
                 bg="transparent" 
                 variant="unstyled" 
@@ -32,8 +35,8 @@ export default function InputField({ id, name, placeholder, inputType, value, on
                 textAlign="inherit" 
                 px="12px" 
                 fontSize="16px"
-                color="Grey.2"
-                _placeholder={{ color: "Grey.20" }}
+                color={isInvalid ? "Red.1" : "Grey.2"}
+                _placeholder={{ color: isInvalid ? "Red.5" : "Grey.20" }}
                 {...inputStyling} 
             />
             {
