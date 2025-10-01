@@ -7,6 +7,7 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import axios from "axios";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { getAuthHeaders, getAuthVariable } from ".";
 
 type Props = {
     title?: string;
@@ -23,26 +24,6 @@ type Props = {
 
 export default function Otp({ title, url, selectScreen, isProfessional, screen, nextScreen, wrapperStyling={}, otpResendStyling = {}, receivedFrom = "email" }: Props) {
     const [isResendingOTP, setIsResendingOTP] = useState(false);
-
-    const { isFetching } = useQuery({
-        enabled: isResendingOTP,
-        queryKey: ["resending-otp", isResendingOTP],
-        queryFn: async () => {
-            try {
-                const urlPath = receivedFrom == "phone" ? "/business/resend-phone-otp/" : isProfessional ? "/business/resend-email-otp/" : "/auth/resend-professional-otp/"
-                const url = `https://expertlisting-a5870bda380c.herokuapp.com/api/v1${urlPath}`;
-                const body: { email?: string; whatsapp_no?: string; } = {};
-                if (receivedFrom === "email") body.email = localStorage.getItem("registrationEmail") || undefined;
-                else if (receivedFrom === "phone") body.whatsapp_no = localStorage.getItem("registrationPhone") || undefined;
-
-                await axios.post(url, body, { headers: { "Content-Type": "application/json" } });
-            } catch (error) {
-                console.error(error);
-            } finally {
-                setIsResendingOTP(false);
-            }
-        },
-    });
     
     const otpValidation = Yup.array().min(6, "OTP must be 6 digits").max(6, "OTP must be 6 digits").of(
         Yup.string().max(1, "Only one digit allowed per space").matches(/^[0-9]*$/, 'Digit can only be between 0 - 9').required("Each digit is required")
@@ -86,48 +67,97 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
                 console.error("Form submission error:", error);
             }
         }
-    })
+    });
 
     const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        if (!event.target.value) {
-            formik.setFieldValue(`otp[${event.target.name}]`, "");
-            if ((Number(event.target.name) > 0)) document.getElementById(`otp-field-${Number(event.target.name) - 1}`)?.focus();
-            return;
-        }
-        else if (!event.target || isNaN(Number(event.target.value)) || isNaN(Number(event.target.name))) return;
-        const inputValue = event.target.value;
-        const numberValue = Number(event.target.value[inputValue.length - 1]);
+        reset();
 
-        formik.setFieldValue(`otp[${event.target.name}]`, numberValue);
-        if (Number(event.target.name) < (formik.values.otp.length - 1)) document.getElementById(`otp-field-${Number(event.target.name) + 1}`)?.focus();
+        if (!event.target) return;
+        
+        const inputName = Number(event.target.name);
+        const inputValueString = event.target.value;
+        const inputValue = Number(inputValueString[inputValueString.length - 1]);
+        
+        if (!inputValueString) {
+            formik.setFieldValue(`otp[${inputName}]`, "");
+            return;
+        } else if (inputValueString && !isNaN(inputValue) && !isNaN(inputName)) {
+            formik.setFieldValue(`otp[${inputName}]`, inputValue);
+
+            if (inputName < (formik.values.otp.length - 1)) {
+                document.getElementById(`otp-field-${inputName + 1}`)?.focus();
+            }
+        };
     };
 
-    const { isPending, mutateAsync } = useMutation({
+    const handleKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (event) => {
+        const index = Number(event.currentTarget.name);
+
+        if (event.key === "ArrowLeft" || (event.key === "Backspace" && !event.currentTarget.value)) {
+            if (index > 0) {
+                document.getElementById(`otp-field-${index - 1}`)?.focus();
+            }
+        } else if (event.key === "ArrowRight") {
+            if (index < (formik.values.otp.length - 1)) {
+                document.getElementById(`otp-field-${index + 1}`)?.focus();
+            }
+        }
+    }
+
+    const { isPending, isError, reset, mutateAsync } = useMutation({
         mutationFn: submitOTP,
         onSuccess: () => {
+            const emailShouldPersist = getAuthVariable("emailShouldPersist", "boolean");
+            if (emailShouldPersist && formik.values.email) localStorage.setItem("registrationEmail", formik.values.email);
             if (!selectScreen || !nextScreen) return;
             const navigate = selectScreen(nextScreen);
             navigate();
         },
         onError: (err) => {
+            formik.setFieldValue('otp', ["", "", "", "", "", ""]);
             console.error('Mutation error:', err.message);
+        },
+    });
+
+    const { isFetching } = useQuery({
+        enabled: isResendingOTP && Boolean(formik.values.email || formik.values.phone),
+        queryKey: ["resending-otp", isResendingOTP, formik.values.email, formik.values.phone],
+        queryFn: async () => {
+            try {
+                const urlPath = receivedFrom == "phone" ? 
+                    "/business/resend-phone-otp/" : 
+                    isProfessional ? 
+                        "/business/resend-email-otp/" : 
+                        "/auth/resend-professional-otp/";
+                const url = `https://expertlisting-a5870bda380c.herokuapp.com/api/v1${urlPath}`;
+                const body: { email?: string; whatsapp_no?: string; } = {};
+                if (receivedFrom === "email") body.email = formik.values.email;
+                else if (receivedFrom === "phone") body.whatsapp_no = formik.values.phone;
+
+                await axios.post(url, body, { headers: getAuthHeaders() });
+                formik.setFieldValue("otp", ["", "", "", "", "", ""]);
+            } catch (error) {
+                console.error(error);
+            } finally {
+                setIsResendingOTP(false);
+            }
         },
     });
 
     const isLoading = isPending || formik.isSubmitting;
 
     useEffect(() => {
-        const email = localStorage.getItem("registrationEmail");
-        const phone = localStorage.getItem("registrationPhone");
+        formik.resetForm();
         
-        if (receivedFrom === "email" && email) {
-            formik.setFieldValue("email", email);
-        } else if (receivedFrom === "phone" && phone) {
-            formik.setFieldValue("phone", phone);
+        if (receivedFrom === "phone") {
+            formik.setFieldValue("phone", getAuthVariable("registrationPhone"));
+        } else if (receivedFrom === "email") {
+            formik.setFieldValue("email", getAuthVariable("registrationEmail"));
         }
         
-        setIsResendingOTP(localStorage.getItem("isResendingOTP") === "true");
-    }, [screen]);
+        const authIsResendingOTP = getAuthVariable("isResendingOTP");
+        setIsResendingOTP(authIsResendingOTP === "true");
+    }, [screen, receivedFrom]);
 
     return (
         <VStack width="100%" alignItems="flex-start" gap={{ md: "30px", base: "24px" }} pt="20px" {...wrapperStyling}>
@@ -135,7 +165,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
                 <Heading width="100%" display={title ? "block" : "none"} fontSize={{ md: "25px", base: "24px" }} fontWeight="600" lineHeight="130%" color="text.1">{title}</Heading>
                 <Text width="100%" fontSize="14px" fontWeight="400" lineHeight="140%" color="Grey.20">
                     <Text>We have sent a 6 digit OTP code to your{receivedFrom == "email" ? " email address "  : " phone number "}<Text as="span" fontWeight="600" color="Grey.2">
-                        {receivedFrom === "email" ? formik.values.email || "(yourmail@email.com)" : formik.values.phone || "+234 701 901 1234"}.</Text> Kindly input to verify and continue</Text>
+                        {receivedFrom === "email" ? `(${formik.values.email})` : formik.values.phone}.</Text> Kindly input to verify and continue</Text>
                 </Text>
             </VStack>
             <VStack width="100%" gap="24px">
@@ -145,14 +175,16 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
                             formik.values.otp.map((value, index) => (
                                 <InputField 
                                     key={index}
+                                    inputType="text"
                                     id={`otp-field-${index}`}
                                     name={String(index)}
-                                    value={formik.values.otp[index] !== null ? formik.values.otp[index] : ""} 
-                                    inputType="text"
-                                    placeholder={value !== null ? value : ""}
+                                    placeholder={value}
                                     onChange={handleChange}
-                                    inputStyling={{ px: "4px", fontSize: "32px", textAlign: "center" }}
+                                    onKeyDown={handleKeyDown}
                                     maxWidth="55px"
+                                    isInvalid={isError}
+                                    value={formik.values.otp[index] !== null ? formik.values.otp[index] : ""} 
+                                    inputStyling={{ px: "4px", fontSize: "32px", textAlign: "center", autoComplete: "off" }}
                                 />
                             ))
                         }
@@ -167,7 +199,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
 
 const submitOTP = ({ url, ...values }: { url: string, otp: string; email?: string; phone_number?: string; }) => new Promise(async (resolve, reject) => {
     try {
-        const response = await axios.post(url, values, { headers: { 'Content-Type': 'application/json' } });
+        const response = await axios.post(url, values, { headers: getAuthHeaders() });
         resolve(response.data);
     } catch (error) {
         reject(error)
