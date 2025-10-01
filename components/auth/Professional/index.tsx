@@ -3,12 +3,13 @@ import SignUpHeader from "../Header";
 import InputField from "../InputField";
 import { AssetProps } from "@/components/assets/types";
 import { CraneIcon, IdentificationBadgeIcon, UsersIcon } from "@/components/assets";
-import { GoogleAndAppleAuth, ProceedButton } from "../User";
+import { ProceedButton } from "../User";
 
 import * as Yup from "yup"
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
+import { useEffect } from "react";
 
 
 const INDUSTRY_OPTIONS = [
@@ -35,7 +36,7 @@ const INDUSTRY_OPTIONS = [
     },
 ]
 
-export default function ProfessionalSignUp({ handleScreen, isOpen, onClose }: { handleScreen: (scrn: string) => () => void; isOpen: boolean; onClose: () => void }) {
+export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen, onClose }: { globalScreen: string; handleScreen: (scrn: string) => () => void; isOpen: boolean; onClose: () => void }) {
 
     const validationSchema = Yup.object({
         firstName: Yup.string().required("First name is required"),
@@ -54,19 +55,23 @@ export default function ProfessionalSignUp({ handleScreen, isOpen, onClose }: { 
             isTermsAgreed: false
         },
         validateOnMount: true,
+        validateOnChange: true,
         onSubmit: async (values) => {
               try {
                 await formik.validateForm();
-        
+
                 if(!formik.isValid) return;
 
                 const body = {
                   email: values.email,
                   first_name: values.firstName,
                   last_name: values.lastName,
-                  industry: values.industry
-                }
-        
+                  user_type: "business_member",
+                  business: {
+                    industry: values.industry
+                  }
+                };
+
                 await mutateAsync(body);
               } catch (error) {
                 console.error("Form submission error:", error);
@@ -78,10 +83,15 @@ export default function ProfessionalSignUp({ handleScreen, isOpen, onClose }: { 
     const { isPending, mutateAsync } = useMutation({
         mutationFn: createBusiness,
         onSuccess: (result) => {
-            localStorage.setItem("registrationEmail", result?.data?.email);
-            localStorage.setItem("lastPage", "check-phone-number");
-            handleScreen(formik.values.industry);
+            localStorage.setItem("registrationEmail", result?.user?.email);
+            localStorage.setItem("authSignUpAccessToken", result?.access);
+            localStorage.setItem("authSignUpRefreshToken", result?.refresh);
+            localStorage.setItem("emailShouldPersist", "true");
+
+            const goToScreen = handleScreen(formik.values.industry);
+            
             formik.resetForm();
+            goToScreen();
         },
         onError: (err) => {
             console.error('Mutation error:', err.message);
@@ -89,6 +99,11 @@ export default function ProfessionalSignUp({ handleScreen, isOpen, onClose }: { 
     });
 
     const isLoading = formik.isSubmitting || isPending;
+
+    useEffect(() => {
+        formik.resetForm();
+    }, [globalScreen]);
+
     return (
         <Modal isOpen={isOpen} onClose={onClose}>
             <ModalContent p="0" m="0" w="100%" maxWidth="none" minHeight="100dvh" bg="background.2" border="none" outline="none" rounded="none">
@@ -152,7 +167,6 @@ export default function ProfessionalSignUp({ handleScreen, isOpen, onClose }: { 
                                 </Box>
                             </HStack>
                             <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />
-                            <GoogleAndAppleAuth />
                         </VStack>
                     </Box>
                 </ModalBody>
@@ -192,39 +206,42 @@ function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: 
 
 
 type Result = {
-    detail: string;
-    data: {
-        id: string;
-        deleted_at: string;
-        created_at: string;
-        updated_at: string;
+    message: string;
+    access: string;
+    refresh: string;
+    user: {
         first_name: string;
         last_name: string;
         email: string;
+        user_type: string;
+    };
+    business: {
+        id: number;
+        kyc: string | null;
+        deleted_at: string | null;
+        created_at: string;
+        updated_at: string;
+        business_email: string | null;
         industry: string;
-        whatsapp_no: string;
+        whatsapp_no: string | null;
         country_code: string;
-        name: string;
-        company_email: string;
-        website: string;
-        years_in_business: string;
-        location: string;
-        alternate_phone_number: string;
-        profile_photeo: string;
-        registeration_number: string;
-        profile_photo: string;
-        cac_document: string;
-        personal_id: string;
-        is_email_verified: string;
-        is_phone_number_verified: string;
-        user: string;
+        name: string | null;
+        company_email: string | null;
+        website: string | null;
+        years_in_business: number;
+        location: string | null;
+        alternate_phone_number: string | null;
+        registration_number: string | null;
+        logo: string | null;
+        is_email_verified: boolean;
+        is_phone_number_verified: boolean;
     };
 };
 
-const createBusiness = (values: { first_name: string; last_name: string; email: string; industry: string; }) => new Promise<Result>(async (resolve, reject) => {
+const createBusiness = (values: { first_name: string; last_name: string; email: string; user_type: string; business: { industry: string; } }) => new Promise<Result>(async (resolve, reject) => {
     try {
-        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/"
-        const response = await axios.post(url, values, {
+        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/professional-register/"
+        const response = await axios.post(url, { ...values, whatsapp_no: "08105652062", country_code: "+234" }, {
             headers: {
                 'Content-Type': 'application/json',
             },
