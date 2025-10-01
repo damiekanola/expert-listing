@@ -64,23 +64,21 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
           minHeight={{ md: "200px", base: "258px" }}
           overflow="hidden"
         > 
-          {data?.photos?.length > 1 ? (
-            <Center w={`100%`} h={`100%`}>
+          {
+            data?.photos?.length > 1 ?
               <ImageSlider
+                flex="1"
                 images={data?.photos}
-                height="100%"
-                minHeight={{ md: "200px", base: "258px" }}
+                height={{ md: "200px", base: "258px" }}
                 property_id={selectionId}
+              /> : 
+              <Image
+                fill
+                src={data?.photos?.[0]}
+                alt={data?.photos?.[0]}
+                style={{objectFit: `cover`}}
               />
-            </Center>
-          ) : (
-            <Image
-              src={data?.photos?.[0]}
-              alt={data?.photos?.[0]}
-              fill
-              style={{objectFit: `cover`}}
-            />
-          )}
+          }
           <HStack
             position="absolute"
             top="0"
