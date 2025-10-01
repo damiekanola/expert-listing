@@ -90,7 +90,7 @@ export const ListingsFilterWithoutSuspense = ({
             />}
           >
             <AddressAutocomplete
-              id={id}
+              id={`header-location-filter-${id}`}
               isHeaderFilter
               inputValue={location}
               coordinates={coordinates}
@@ -103,13 +103,13 @@ export const ListingsFilterWithoutSuspense = ({
               handleSuggestionClick={handleSuggestionClick}
             />
             <PropertyTypeFilter
-              id={id}
+              id={`header-property-type-filter-${id}`}
               isHeaderFilter
               value={propertyTypes}
               selectPropertyTypes={selectPropertyType}
             />
             <BedsAndBathsFilter
-              id={id}
+              id={`header-beds-and-baths-filters-${id}`}
               isHeaderFilter
               beds={bedrooms}
               selectBedrooms={selectBedrooms}
@@ -117,7 +117,7 @@ export const ListingsFilterWithoutSuspense = ({
               selectBathrooms={selectBathrooms}
             />
             <PriceFilter
-              id={id}
+              id={`header-price-filter${id}`}
               isHeaderFilter
               selectPrice={selectPrice}
               price={prices}
@@ -131,6 +131,7 @@ export const ListingsFilterWithoutSuspense = ({
         isSearchFilter ?
           <HStack width="100%" gap="12px" display={{ md: "flex", base: "none" }}>
             <ListingTypeFilter
+              id={`${id}-search-listing-type-filter`}
               isSearchFilter
               isSubmittingAllFilters
               submitAllFilters={submitFilters}
@@ -138,7 +139,7 @@ export const ListingsFilterWithoutSuspense = ({
               selectListingType={selectListingType}
             />
             <PropertyTypeFilter
-              id={id}
+              id={`${id}-search-property-type-filter`}
               submitAllFilters={submitFilters}
               isSubmittingAllFilters
               isSearchFilter
@@ -146,7 +147,7 @@ export const ListingsFilterWithoutSuspense = ({
               selectPropertyTypes={selectPropertyType}
             />
             <BedsAndBathsFilter
-              id={id}
+              id={`${id}-search-beds-and-baths-filters`}
               submitAllFilters={submitFilters}
               isSubmittingAllFilters
               isSearchFilter
@@ -159,13 +160,13 @@ export const ListingsFilterWithoutSuspense = ({
               isSearchFilter
               isSubmittingAllFilters
               submitAllFilters={submitFilters}
-              id={id}
+              id={`${id}-search-price-filter`}
               selectPrice={selectPrice}
               price={prices}
             />
           </HStack> :
           <Box
-            id="listings-filter"
+            id={`${id}-default-listings-filter`}
             width={`100%`}
             margin={`0px auto`}
             bg={`background.2`}
@@ -190,6 +191,7 @@ export const ListingsFilterWithoutSuspense = ({
               }
             >
               <AddressAutocomplete
+                id={`default-location-filter-${id}`}
                 inputValue={location}
                 coordinates={coordinates}
                 isLoading={isLoadingSuggestions}
@@ -201,17 +203,19 @@ export const ListingsFilterWithoutSuspense = ({
                 handleSuggestionClick={handleSuggestionClick}
               />
               <PropertyTypeFilter
+                id={`default-property-type-filter-${id}`}
                 value={propertyTypes}
                 selectPropertyTypes={selectPropertyType}
               />
               <BedsAndBathsFilter
+                id={`default-beds-and-baths-filters-${id}`}
                 beds={bedrooms}
                 selectBedrooms={selectBedrooms}
                 bathrooms={bathrooms}
                 selectBathrooms={selectBathrooms}
               />
               <PriceFilter
-                id={id}
+                id={`default-price-filter${id}`}
                 selectPrice={selectPrice}
                 price={prices}
                 placeholder="Price Range"
@@ -232,7 +236,7 @@ export const ListingsFilterWithoutSuspense = ({
           </Box>
     }
     <MobileFilter
-      id={id}
+      id={`mobile-listing-filters-${id}`}
       isShowingAllFilters={isShowingAllFilters}
       displayAllFilters={displayAllFilters}
       hideAllFilters={hideAllFilters}
@@ -246,7 +250,7 @@ export const ListingsFilterWithoutSuspense = ({
       submitFilters={submitFilters}
     />
     <AllFilters
-      id={id}
+      id={`all_filters_${id}`}
       isShowingAllFilters={isShowingAllFilters}
       displayAllFilters={displayAllFilters}
       hideAllFilters={hideAllFilters}
