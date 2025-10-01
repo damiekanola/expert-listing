@@ -2,52 +2,59 @@ import { Button, Center, Heading, HStack, Input, Text, VStack } from "@chakra-ui
 import { IoAlertCircleOutline, IoChevronDown } from "react-icons/io5";
 import { ProceedButton } from "../User";
 import Image from "next/image";
-import { useState } from "react";
 import { AuthScreensProps } from "@/utils/types/general";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+import { getAuthHeaders } from "..";
 
 export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
-    const [phone, setPhone] = useState<{countryCode: string; number: string;}>({countryCode: "+234", number: "" });
-    
-    const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        if (!event.target) return;
-        setPhone((prev) => ({ ...prev, [event.target.name]: event.target.value }));
-    };
-
-    const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/
         
     const validationSchema = Yup.object({
         countryCode: Yup.string().required("Country code is required"),
-        phone: Yup.string().matches(phoneRegExp, 'Phone number is not valid'),
+        phone: Yup.string().min(10, "Phone number can't be less than 10 characters").max(16, "Phone number can't be more than 16 characters").required("Phone number is required"),
     });
     const formik = useFormik({
         validationSchema,
         initialValues: {
-            countryCode: "234",
+            countryCode: "+234",
             phone: ""
         },
         validateOnMount: true,
+        validateOnChange: true,
         onSubmit: async (values) => {
             try {
             await formik.validateForm();
     
             if(!formik.isValid) return;
-            resetOTP(values.phone);
+
+            await mutateAsync(values.phone);
             } catch (error) {
                 console.error("Form submission error:", error);
             }
         }
     });
 
-    const resetOTP = (phoneNumber: string) => {
-        localStorage.setItem("registerationPhone", phoneNumber);
-        localStorage.setItem("isResendingOTP", "true");
-        selectScreen("confirm-phone-number");
-    }
+    const goToConfirmPhoneNumber = selectScreen("confirm-phone-number");
+    const { isPending, mutateAsync } = useMutation({
+        mutationKey: ["send-phone-otp"],
+        mutationFn: (whatsapp_no: string) => new Promise(async function(resolve, reject) {
+            try {
+                const result = await axios.post("https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/resend-phone-otp/", { whatsapp_no }, { headers: getAuthHeaders() });
+                resolve(result.data);
+            } catch (error) {
+                reject(error);
+            }
+        }),
+        onSuccess: () => {
+            localStorage.setItem("registrationPhone", formik.values.phone);
+            goToConfirmPhoneNumber();
+        }
+    })
     
-    const isLoading = formik.isSubmitting;
+    const isLoading = formik.isSubmitting || isPending
 
     return (
         <VStack width="100%" gap="24px">
@@ -60,10 +67,10 @@ export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
                 disclaimer="This number should be a whatsapp number" 
                 name="phone"
                 id="development-company-check-phone-number-input"
-                value={phone.number}
-                onChange={handleChange}
+                value={formik.values.phone}
+                onChange={formik.handleChange}
             />
-            <ProceedButton onClick={formik.submitForm} isDisabled={formik.isValid} isLoading={isLoading} />
+            <ProceedButton onClick={formik.submitForm} isDisabled={!formik.isValid} isLoading={isLoading} />
         </VStack>
     )
 };
