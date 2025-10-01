@@ -188,7 +188,7 @@ export function BedsAndBathsFilter({ id, selectBathrooms, selectBedrooms, beds, 
 
     return (
         <Box as="form" onSubmit={handleSubmit} width={isMobileFilter ? "100%" : "375px"}>
-            <VStack 
+            <VStack
                 position="relative" 
                 justifyContent="flex-start" 
                 gap="0" 
