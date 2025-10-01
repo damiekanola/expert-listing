@@ -1,5 +1,5 @@
 import { LightbulbIcon, UserIcon } from "@/components/assets";
-import { Box, Center, Flex, Heading, HStack, Image, Input, List, ListItem, Text, VStack } from "@chakra-ui/react";
+import { Box, Center, Flex, Heading, HStack, Image, Input, List, ListItem, Text, useToast, VStack } from "@chakra-ui/react";
 import FileInput from "../FileInput";
 import React, { useEffect, useState } from "react";
 import { ProceedButton } from "../User";
@@ -12,8 +12,8 @@ import { TriangleProps } from "react-loader-spinner";
 import axios from "axios";
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
+import { getAuthHeaders, getAuthVariable } from "..";
 
-type Document = {file: File; base64String?: string} | null;
 
 const TIPS = [
     {
@@ -36,21 +36,28 @@ const TIPS = [
             "Direct eye contact"
         ]
     },
-]
+];
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 1MB in bytes
+const SUPPORTED_FORMATS = [
+  "image/jpg",
+  "image/jpeg",
+  "image/png",
+  "application/pdf"
+];
 
 export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensProps) {
-    const [files, setFiles] = useState<{ profilePic: Document; document: Document; companyLogo: Document }>({ profilePic: null, document: null, companyLogo: null });
-
+    const toast = useToast();
+    
+    const [profilePicture, setProfilePicture] = useState("");
     const handleFile = (field: string) => {
-        return (file: File, base64String?: string) => {
-            if (!base64String) return;
-            setFiles((prev) => ({ ...prev, [field]: {file, base64String} }));
-            formik.setFieldValue(field, base64String);
+        return (file: File) => {
+            formik.setFieldValue(field, file);
         }
     };
     const removeFile = (field: string) => {
         return () => {
-            setFiles((prev) => ({ ...prev, [field]: null }));
+            formik.setFieldValue(field, null)
         }
     };
     const handleLogoChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
@@ -59,20 +66,72 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
         const fileReader = new FileReader();
 
         fileReader.readAsDataURL(file);
-        fileReader.onload = () => {
-            setFiles((prev) => ({ ...prev, profilePic: { file, base64String: String(fileReader.result) } }));
-            formik.setFieldValue("profilePic", fileReader.result);
+        fileReader.onloadend = () => {
+            setProfilePicture(String(fileReader.result));
         };
+
+        formik.setFieldValue('profilePic', file);
     }
 
     const validationSchema = Yup.object({
-        companyLogo: Yup.string().required("Company logo is required"),
-        profilePic: Yup.string().required("Profile picture is required"),
-        document: Yup.string().required("Document is required"),   
+        companyLogo: Yup
+            .mixed()
+            .nullable()
+            .required("Company logo is required")
+            .test(
+                "fileSize",
+                "File size must be less than 10MB",
+                (value) => {
+                    return value && (value as File).size <= MAX_FILE_SIZE;
+                }
+            )
+            .test(
+                "fileType",
+                "Unsupported file format (only JPG, PNG, PDF)",
+                (value) => {
+                    return value && SUPPORTED_FORMATS.includes((value as File).type);
+                }
+            ),
+        profilePic: Yup
+            .mixed()
+            .nullable()
+            .required("A Profile picture is required")
+            .test(
+                "fileSize",
+                "File size must be less than 10MB",
+                (value) => {
+                    return value && (value as File).size <= MAX_FILE_SIZE;
+                }
+            )
+            .test(
+                "fileType",
+                "Unsupported file format (only JPG, PNG, PDF)",
+                (value) => {
+                    return value && SUPPORTED_FORMATS.includes((value as File).type);
+                }
+            ),
+        document: Yup
+            .mixed()
+            .nullable()
+            .required("CAC Document is required")
+            .test(
+                "fileSize",
+                "File size must be less than 10MB",
+                (value) => {
+                    return value && (value as File).size <= MAX_FILE_SIZE;
+                }
+            )
+            .test(
+                "fileType",
+                "Unsupported file format (only JPG, PNG, PDF)",
+                (value) => {
+                    return value && SUPPORTED_FORMATS.includes((value as File).type);
+                }
+            ),
         name: Yup.string().required("Company name is required"),
         email: Yup.string().email("Invalid Email Address").required("Company email is required"),
         phone: Yup.string().required("Company phone number is required"),
-        website: Yup.string().required("Company website is required"),
+        website: Yup.string().url("Invalid URL"),
         location: Yup.string().required("Location is required"),
         yearsInBusiness: Yup.number().min(0).required("Years in business is required"),
         registrationNumber: Yup.string().required("Registration number is required")
@@ -80,9 +139,9 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
     const formik = useFormik({
         validationSchema,
         initialValues: {
-            companyLogo: "",
-            profilePic: "",
-            document: "",
+            companyLogo: null,
+            profilePic: null,
+            document: null,
             name: "",
             email: "",
             phone: "",
@@ -97,7 +156,7 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
                 await formik.validateForm();
         
                 if(!formik.isValid) return;
-                const [profilePic, document, companyLogo] = (await Promise.all([values.profilePic, values.document, values.companyLogo].map(uploadBase64))).map((result) => result.file_url);
+                const [profilePic, document, companyLogo] = (await Promise.all([values.profilePic, values.document, values.companyLogo].map(uploadFile))).map((result) => result.file_url);
 
                 const body = {
                     name: values.name,
@@ -125,31 +184,47 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
     const { isPending, mutateAsync } = useMutation({
         mutationFn: registerBusiness,
         onSuccess: () => {
-            localStorage.setItem("developmentCompanyDetails", "");
-            const closeScreen = handleGlobalScreen("");
-            closeScreen();
+            const goToUserScreen = handleGlobalScreen("user");
+            goToUserScreen();
+
+            toast({
+                title: 'Business account created.',
+                description: "You can now explore and use your business account.",
+                status: 'success',
+                duration: 4000,
+                isClosable: true,
+            })
         },
         onError: (err) => {
             console.error('Mutation error:', err.message);
+
+            const errorMessage = (err as Error)?.message || "Your account could not be created. Please try again.";
+            toast({
+                title: 'Something went wrong.',
+                description: errorMessage,
+                status: 'error',
+                duration: 4000,
+                isClosable: true,
+            })
         },
     });
     
     const isLoading = formik.isSubmitting || isPending;
 
     useEffect(() => {
-        const bodyString = localStorage.getItem("developmentCompanyDetails");
-        const bodyObject = JSON.parse(bodyString || "{}");
+        formik.resetForm();
 
-        if (!bodyObject) return;
-        formik.setFieldValue("name", bodyObject.name);
-        formik.setFieldValue("email", bodyObject.company_email);
-        formik.setFieldValue("website", bodyObject.website);
-        formik.setFieldValue("yearsInBusiness", bodyObject.years_in_business);
-        formik.setFieldValue("location", location);
-        formik.setFieldValue("phone", bodyObject.alternate_phone_number);
-        formik.setFieldValue("registrationNumber", bodyObject.registration_number);
-
-    }, [screen])
+        const body = getAuthVariable("developmentCompanyDetails", "object");
+        
+        if (!body) return;
+        formik.setFieldValue("name", body.name);
+        formik.setFieldValue("email", body.company_email);
+        formik.setFieldValue("website", body.website);
+        formik.setFieldValue("yearsInBusiness", body.years_in_business);
+        formik.setFieldValue("location", body.location);
+        formik.setFieldValue("phone", body.alternate_phone_number);
+        formik.setFieldValue("registrationNumber", body.registration_number);
+    }, [screen]);
 
     return (
         <VStack width="100%" gap="24px">
@@ -163,8 +238,8 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
                         <Input type="file" variant="unstyled" display="none" id="dev-comp-logo" name="profilePic" onChange={handleLogoChange} accept="image/*" />
                         <Center width="90px" height="90px" border="2px solid" borderColor="border_color.1" rounded="full" overflow="hidden">
                             {
-                                files.profilePic?.base64String ?
-                                    <Image src={files.profilePic?.base64String} alt="Company logo" flex="1" width="100%" height="100%" objectFit="cover" /> :
+                                profilePicture ?
+                                    <Image src={profilePicture} alt="Company logo" flex="1" width="100%" height="100%" objectFit="cover" /> :
                                     <UserIcon boxSize="40px" baseColor="Grey.1" />
                             }
                         </Center>
@@ -176,22 +251,22 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
                 </HStack>
                 <Box width="100%">
                     <FileInput
-                        isConvertingToBase64
                         id="cac-document-file"
                         name="document"
                         placeholder="CAC Document"
-                        file={files.document?.file}
+                        file={formik.values.document as File | null}
                         handleFile={handleFile('document')}
                         removeFile={removeFile('document')}
+                        accept="image/jpg, image/jpeg, image/png, application/pdf"
                     />
                     <FileInput
-                        isConvertingToBase64
                         id="company-logo-file"
                         name="companyLogo"
                         placeholder="Company Logo"
-                        file={files.companyLogo?.file}
+                        file={formik.values.companyLogo as File | null}
                         handleFile={handleFile('companyLogo')}
                         removeFile={removeFile('companyLogo')}
+                        accept="image/jpg, image/jpeg, image/png, application/pdf"
                     />
                 </Box>
             </VStack>
@@ -310,9 +385,7 @@ const registerBusiness = (values: Params) => new Promise<Result>(async (resolve,
     try {
         const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/";
         const response = await axios.patch(url, values, {
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: getAuthHeaders()
         });
         resolve(response.data);
     } catch (error) {
@@ -323,11 +396,16 @@ const registerBusiness = (values: Params) => new Promise<Result>(async (resolve,
 
 type FileResult = {file_url: string; message: string;};
 
-const uploadBase64 = (value: string) => new Promise<FileResult>(async (resolve, reject) => {
+const uploadFile = (file?: File | null) => new Promise<FileResult>(async (resolve, reject) => {
     try {
-        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/storage/upload/base64/"
-        const response = await axios.post(url, { file_data: value }, { headers: {'Content-Type': "application/json"} });
-        return response.data;
+        if (!file) return reject(new Error("No file provided"));
+
+        const formData = new FormData();
+        formData.append('file', file, file.name);
+
+        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/storage/upload/";
+        const response = await axios.post(url, formData, { headers: { 'Content-Type': "multipart/form-data"} });
+        resolve(response.data);
     } catch (error) {
         reject(error);
     }
