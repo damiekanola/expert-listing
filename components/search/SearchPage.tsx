@@ -151,7 +151,8 @@ export const SearchPage = ({}) => {
               pr={{ lg: "24px", base: "0" }} 
               justifyContent="center"
             >
-              <ListingFilter 
+              <ListingFilter
+                id="search-page-listing-filters"
                 isSearchFilter
                 location={location}
                 coordinates={coordinates}
@@ -224,6 +225,7 @@ export const SearchPage = ({}) => {
           display={{ md: "none", base: "block" }}
         >
           <ListingFilter
+            id="mobile-search-page-listing-filters"
             isSearchFilter
             location={location}
             coordinates={coordinates}

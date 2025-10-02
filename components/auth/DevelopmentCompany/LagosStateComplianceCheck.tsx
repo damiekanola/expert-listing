@@ -5,9 +5,11 @@ import { AuthScreensProps } from "@/utils/types/general";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
+import { getAuthVariable } from "..";
+import { useEffect } from "react";
 
 
-export default function LagosStateComplianceCheck({ selectScreen }: AuthScreensProps) {
+export default function LagosStateComplianceCheck({ selectScreen, screen }: AuthScreensProps) {
     const validationSchema = Yup.object({
         registrationNumber: Yup.string().required("Please input Registration Number")
     });
@@ -15,26 +17,31 @@ export default function LagosStateComplianceCheck({ selectScreen }: AuthScreensP
     const formik = useFormik({
         validationSchema,
         initialValues: {
-            registerationNumber: ""
+            registrationNumber: ""
         },
         validateOnChange: true,
         validateOnMount: true,
         onSubmit: async (values) => {
             try {
                 await formik.validateForm();
-                const bodyString = localStorage.getItem("developmentCompanyDetails");
-                const body = JSON.parse(bodyString || "{}");
+                const body = getAuthVariable("developmentCompanyDetails", "object");
 
                 if (!formik.isValid || typeof body.registration_number !== "string") return;
 
-                body.registration_number = values.registerationNumber;
-                JSON.stringify("developmentCompanyDetails", body);
-                selectScreen("final-step");
+                body.registration_number = values.registrationNumber;
+                localStorage.setItem("developmentCompanyDetails", JSON.stringify(body));
+                goToFinalScreen();
             } catch (error) {
                 console.error(error);
             }
         }
     });
+
+    const goToFinalScreen = selectScreen("final-step");
+
+    useEffect(() => {
+        formik.resetForm();
+    }, [screen]);
 
     return (
         <VStack width="100%" gap="24px">
@@ -44,11 +51,11 @@ export default function LagosStateComplianceCheck({ selectScreen }: AuthScreensP
             </VStack>
             <Box width="100%" pointerEvents={formik.isSubmitting ? "none" : "auto"} opacity={formik.isSubmitting ? 0.6 : 1}>
                 <InputField
-                    name="registerationNumber" 
+                    name="registrationNumber" 
                     id="company-registeration-name" 
                     inputType="text" 
                     placeholder="LASRERA Registration Number" 
-                    value={formik.values.registerationNumber} 
+                    value={formik.values.registrationNumber} 
                     onChange={formik.handleChange} 
                 />
             </Box>

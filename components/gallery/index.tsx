@@ -132,11 +132,11 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery, zIndex = 3
 
 export function MobileGrid({ photos, selectImage }: { photos?: string[], selectImage: (index: number) => void }) {
   const containerRef = useRef<HTMLUListElement>(null);
-  const [containerDimensions, setContainerDimensions] = useState({ absoluteWidth: 0, leftConstraint: 0 });
+  const [leftConstraint, setLeftConstraint] = useState(0);
   const [windowWidth, setWindowWidth] = useState<string|number>("100vw");
   const windowWidthString = useMemo(() => typeof windowWidth === 'string' ? windowWidth : `${windowWidth}px`, [windowWidth]);
 
-  const {handleDragEnd, translateX} = useGetScrollPages({ containerSelector: "#mobile-gallery-carousel-container", contentSelector: "#mobile-gallery-carousel", dependencies: [photos], isMovingOnDragEnd: true });
+  const {translateX, page, pages, handleDragUpdate, handleDragEnd} = useGetScrollPages({ containerSelector: "#mobile-gallery-carousel-container", contentSelector: "#mobile-gallery-carousel", dependencies: [photos], });
 
   useEffect(() => {
     setWindowWidth(window.innerWidth);
@@ -144,7 +144,7 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
 
   useEffect(() => {
     if (!containerRef.current || typeof windowWidth !== 'number') return;
-    setContainerDimensions({ absoluteWidth: containerRef.current.offsetWidth, leftConstraint: windowWidth - containerRef.current.offsetWidth });
+    setLeftConstraint(windowWidth - containerRef.current.offsetWidth);
   }, [windowWidth, photos]);
 
   return (
@@ -157,13 +157,14 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
         gap="0" 
         drag="x"
         animate={{ x: translateX }}
-        dragConstraints={{ left: containerDimensions.leftConstraint, right: 0 }}
-        onDragEnd={handleDragEnd}
+        dragConstraints={{ left: leftConstraint, right: 0 }}
+        onUpdate={handleDragUpdate}
+        onPanEnd={handleDragEnd}
       >
-        <List ref={containerRef} width="fit-content" height="100%" display="flex" alignItems="stretch" gap="0">
+        <List ref={containerRef} width="fit-content" height="100%" display="grid" gridTemplateColumns={`repeat(${photos?.length}, ${windowWidthString})`} gap="0">
           {
             photos?.map((imageSrc, index) => (
-              <ListItem key={index} width={windowWidthString} height="100%" >
+              <ListItem key={index}>
                 <Image src={imageSrc} alt={`Gallery image - ${index + 1}`} width={640} height={640} style={{ objectFit: "cover", width: "100%", height: "100%" }} onClick={() => selectImage(index)} />
               </ListItem>
             ))
@@ -186,7 +187,7 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
           width="fit-content"
         >
           <Icon as={CiCamera} width="16px" size={16} />
-          <Text fontSize="13px" fontWeight="400" lineHeight="150%">1/{photos?.length || 0}</Text>
+          <Text fontSize="13px" fontWeight="400" lineHeight="150%">{page + 1}/{pages?.length || photos?.length}</Text>
         </Center>
       </Flex>
     </Box>

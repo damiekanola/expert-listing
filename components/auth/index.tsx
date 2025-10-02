@@ -35,10 +35,50 @@ export default function Authentications({ buttonStyling = {}, actionAfterButtonC
                 <Text fontSize="16px" fontWeight="500" lineHeight="140%">Sign In</Text>
             </Button>
             <UserAuth isOpen={isOpen && screen == "user"} onClose={onClose} handleScreen={handleScreen} />
-            <ProfessionalAuth isOpen={isOpen && screen == "professional"} onClose={onClose} handleScreen={handleScreen} />
+            <ProfessionalAuth isOpen={isOpen && screen == "professional"} globalScreen={screen} onClose={onClose} handleScreen={handleScreen} />
             <DevelopmentCompanyAuth isOpen={isOpen && screen == "development"} onClose={onClose} handleScreen={handleScreen} />
             <AgentAuth isOpen={isOpen && screen == "agent"} onClose={onClose} handleScreen={handleScreen} />
             <BrokerageCompanyAuth isOpen={isOpen && screen == "brokerage"} onClose={onClose} handleScreen={handleScreen} />
         </>
     );
 };
+
+export function getAuthHeaders() {
+    return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem("authSignUpAccessToken") || ""}`
+    };
+};
+
+export function getAuthVariable (key: string, variableType = "string") {
+    try {
+        const localStorageValue = localStorage.getItem(key);
+        localStorage.removeItem(key);
+        if (!localStorageValue) {
+            throw new Error("No value found in localStorage");
+        }
+        else if (variableType !== "string" && variableType !== "number") {
+            const parsedValue = JSON.parse(localStorageValue);
+            return parsedValue;
+        }
+        else {
+            return localStorageValue;
+        }
+    } catch (error) {
+        const errorMessage = (error as Error).message;
+
+        if (errorMessage !== "No value found in localStorage") {
+            console.error(`Error retrieving or parsing localStorage item with key "${key}":`, (error as Error).message);
+        }
+
+        return variableType === "object" ?
+            {} :
+            variableType === "array" ?
+                [] : 
+                variableType === "number" ?
+                    0 :
+                    variableType === "boolean" ?
+                        false :
+                        "";
+    }
+}

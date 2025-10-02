@@ -1,9 +1,15 @@
 import { ResolvedValues } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 
+type Params = {
+    containerSelector: HTMLElement | string;
+    contentSelector: HTMLElement | string;
+    dependencies: any[];
+}
 
-export function useGetScrollPages({ containerSelector, contentSelector, isMovingOnDragEnd, dependencies }: { containerSelector: HTMLElement | string; contentSelector: HTMLElement | string; isMovingOnDragEnd?: boolean; dependencies: any[] }) {
+
+export function useGetScrollPages({ containerSelector, contentSelector, dependencies }: Params) {
     const [page, setPage] = useState(0);
     const [pages, setPages] = useState<number[]>([]);
     const [translateX, setTranslateX] = useState(0);
@@ -26,14 +32,14 @@ export function useGetScrollPages({ containerSelector, contentSelector, isMoving
     };
         
     const handleDragUpdate = (latest: ResolvedValues) => {
-        const absPages = pages.map((page) => Math.abs(page))
+        const absPages = pages.map((page) => Math.abs(page));
         const xValue = Math.max(0, Math.min(absPages[pages.length -1 ], Math.abs(Number(latest.x))));
-        const currentPageIndex = absPages.findIndex((page) => xValue <= page);
-        selectPage(currentPageIndex >= 0 ? currentPageIndex : 0);
+        const currentPageIndex = Math.max(0, absPages.findIndex((page) => xValue <= page));
+        selectPage(currentPageIndex);
     };
 
     const handleDragEnd = () => {
-        if (isMovingOnDragEnd) moveCarousel(page);
+        moveCarousel(page);
     }
 
     useEffect(() => {
@@ -64,8 +70,8 @@ export function useGetScrollPages({ containerSelector, contentSelector, isMoving
         prevPage,
         translateX,
         moveCarousel,
-        handleDragEnd,
-        handleDragUpdate
+        handleDragUpdate,
+        handleDragEnd
     };
 };
 

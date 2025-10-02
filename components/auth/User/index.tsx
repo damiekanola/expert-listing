@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Box, Button, Heading, HStack, Icon, Modal, ModalContent, ModalHeader, ModalOverlay, Text, VStack } from "@chakra-ui/react";
 import { FcGoogle } from "react-icons/fc";
@@ -16,6 +16,8 @@ import { AuthScreensProps } from "@/utils/types/general";
 import { useGoogleLogin } from "@react-oauth/google";
 
 
+type ModalComponent = ((props: AuthScreensProps) => JSX.Element);
+
 
 export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScreen: (scrn: string) => () => void; isOpen: boolean; onClose: () => void }) {
 
@@ -25,6 +27,23 @@ export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScre
     const selectScreen = (scrn: string) => {
         return () => setScreen(scrn);
     };
+
+    function getScreen(screen: string): { headerText?: string; Body: ModalComponent; } {
+        switch (screen) {
+            case "otp":
+                return { headerText: "We Sent You a Code!", Body: ConfirmOTP };
+            case "password-setup":
+                return { headerText: "Secure Your Account", Body: PasswordSetup };
+            case "sign-up":
+                return { headerText: "Create Account", Body: SignUp };
+            default:
+                return { headerText: "Sign In to unlock the best of Expert Listing", Body: SignIn };
+        }
+    };
+
+    useEffect(() => {
+        if (isOpen) setScreen("sign-in");
+    }, [isOpen]);
 
     return (
         <Modal isOpen={isOpen} onClose={onClose} isCentered={screen === "otp" || screen === "password-setup"}>
@@ -45,31 +64,15 @@ export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScre
     )
 };
 
-
-type ModalComponent = ((props: AuthScreensProps) => JSX.Element);
-
-function getScreen(screen: string): { headerText?: string; Body: ModalComponent; } {
-    switch (screen) {
-        case "otp":
-            return { headerText: "We Sent You a Code!", Body: ConfirmOTP };
-        case "password-setup":
-            return { headerText: "Secure Your Account", Body: PasswordSetup };
-        case "sign-up":
-            return { headerText: "Create Account", Body: SignUp };
-        default:
-            return { headerText: "Sign In to unlock the best of Expert Listing", Body: SignIn };
-    }
-};
-
-export function GoogleAndAppleAuth({ handleAccessToken }: { handleAccessToken?: (accessToken: string) => void; }) {
+export function GoogleAuth({ handleAccessToken }: { handleAccessToken?: (code: string) => void; }) {
     const signInToGoogle = useGoogleLogin({
-        onSuccess: (tokenResponse) => {
-            if (!tokenResponse?.code || !handleAccessToken) return;
-            console.log(tokenResponse);
-            handleAccessToken(tokenResponse.code);
+        onSuccess: (result) => {
+            if (!result || !handleAccessToken) return;
+            handleAccessToken(result.access_token);
         },
-        flow: "auth-code"
-    })
+        onError: (error) => console.error('Login Failed:', error),
+        flow: "implicit",
+    });
 
     return (
         <VStack width="100%" gap="20px">
@@ -79,10 +82,12 @@ export function GoogleAndAppleAuth({ handleAccessToken }: { handleAccessToken?: 
                 <Box flex="1" height="1px" bg="border_color.1" />
             </HStack>
             <VStack width="100%" gap="12px">
-                <Button variant="unstyled" onClick={() => signInToGoogle()} width="100%" height="56px" rounded="full" border="1px solid" borderColor="border_color.1" display="flex" alignItems="center" justifyContent="center" gap="10px">
-                    <Icon as={FcGoogle} size={22} boxSize="22px" />
-                    <Text fontSize="14px" fontWeight="500" lineHeight="24px" color="Grey.20">Continue with Google</Text>
-                </Button>
+                <Box width="100%" height="fit-content" position="relative" overflow="hidden">
+                    <Button onClick={() => signInToGoogle()} variant="unstyled" width="100%" height="56px" rounded="full" border="1px solid" borderColor="border_color.1" display="flex" alignItems="center" justifyContent="center" gap="10px">
+                        <Icon as={FcGoogle} size={22} boxSize="22px" />
+                        <Text fontSize="14px" fontWeight="500" lineHeight="24px" color="Grey.20">Continue with Google</Text>
+                    </Button>
+                </Box>
             </VStack>
         </VStack>
     )
@@ -109,4 +114,4 @@ export function ProceedButton({ onClick, isDisabled, isLoading }: { onClick?: ()
             <Text fontSize="16px" fontWeight="500" lineHeight="130%">Proceed</Text>
         </Button>
     )
-}
+};

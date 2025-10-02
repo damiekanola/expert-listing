@@ -10,11 +10,12 @@ interface Props {
     placeholder?: string;
     removeFile: () => void; 
     handleFile: (file: File, base64File?: string) => void; 
-    file?: File;
+    file?: File | null;
     isConvertingToBase64?: boolean;
+    accept?: string;
 };
 
-export default function FileInput({ id, name, file, placeholder, removeFile, handleFile, isConvertingToBase64 }: Props) {
+export default function FileInput({ id, name, file, placeholder, removeFile, handleFile, accept, isConvertingToBase64 }: Props) {
     const [isUploading, setIsUploading] = useState(false);
 
     const handleFileChange: React.ChangeEventHandler<HTMLInputElement> = async (event) => {
@@ -35,7 +36,7 @@ export default function FileInput({ id, name, file, placeholder, removeFile, han
     return (
         <HStack 
             as="label"
-            htmlFor={id}
+            htmlFor={!file ? id : undefined}
             p="16px" 
             bg="background.2" 
             justify="space-between" 
@@ -55,7 +56,7 @@ export default function FileInput({ id, name, file, placeholder, removeFile, han
                 roundedBottomRight: "16px"
             }}
         >
-            {!file ? <Input type="file" id={id} name={name} onChange={handleFileChange} display="none" /> : null}
+            {<Input type="file" id={!file ? id : undefined} name={name} accept={accept} onChange={handleFileChange} display="none" />}
             <HStack align="center" gap="8px">
                 <DocumentIcon boxSize="24px" baseColor="Green.2" />
                 <Text fontSize="16px" fontWeight="500" lineHeight="24px" color="#3F3F46">{file?.name ? file?.name : placeholder}</Text>

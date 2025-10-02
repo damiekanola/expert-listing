@@ -1,29 +1,34 @@
 
 import { Box, Modal, ModalBody, ModalContent, ModalHeader } from "@chakra-ui/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SignUpHeader from "../Header";
 import CheckPhoneNumber from "./CheckPhoneNumber";
 import { AuthScreensProps } from "@/utils/types/general";
 import ConfirmPhoneNumber from "./ConfirmPhoneNumber";
-import SignUpDevelopmentCompany from "./SignUp";
+import SignUpCompany from "./SignUp"
 import FinalStep from "./FinalStep";
 import ConfirmEmail from "./ConfirmEmail";
+import PasswordSetup from "./PasswordSetup";
 
-export default function AgentSignUp({ handleScreen, isOpen, onClose }: { isOpen: boolean; onClose: () => void; handleScreen: (scrn: string) => () => void; }) {    
-    const [screen, setScreen] = useState("sign-in");
+export default function ProfessionalSignUp({ handleScreen, onClose, isOpen }: { isOpen: boolean; onClose: () => void; handleScreen: (scrn: string) => () => void; }) {    
+    const [screen, setScreen] = useState("");
     const Screen = getScreen(screen);
 
     const selectScreen = (scrn: string) => {
         return () => setScreen(scrn);
     };
 
+    useEffect(() => {
+        if (isOpen) setScreen("confirm-email");
+    }, [isOpen]);
+
     return (
         <Modal isOpen={isOpen} onClose={onClose}>
-            <ModalContent p="0" m="0" w="100%" maxWidth="100%" minHeight="100dvh" bg="background.2" border="none" outline="none" rounded="none">
+            <ModalContent p="0" m="0" w="100%" maxWidth="none" minHeight="100dvh" bg="background.2" border="none" outline="none" rounded="none">
                 <ModalHeader p="0" m="0" position="sticky" top="0">
                     <SignUpHeader closeModal={handleScreen("")} />
                 </ModalHeader>
-                <ModalBody width="100%" maxWidth="none" p={{ md: "63px 24px", base: "15px 24px 32px" }}>
+                <ModalBody width="100%" maxWidth="none" p={{ md: "58px 24px", base: "15px 24px 32px" }}>
                     <Box width="100%" maxWidth="500px" mx="auto">
                         <Screen screen={screen} selectScreen={selectScreen} handleGlobalScreen={handleScreen} />
                     </Box>
@@ -42,8 +47,10 @@ function getScreen(screen: string): ModalBodyComponent {
             return CheckPhoneNumber
         case "confirm-phone-number":
             return ConfirmPhoneNumber;
+        case "password-setup":
+            return PasswordSetup;
         case "register":
-            return SignUpDevelopmentCompany;
+            return SignUpCompany;
         case "final-step":
             return FinalStep;
         default:

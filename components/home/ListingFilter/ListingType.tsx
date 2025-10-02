@@ -123,8 +123,7 @@ export function ListingTypeFilterForm({ id, value, isMobileFilter, selectListing
     };
     const hideOptions = () => {
         setIsShowingOptions(false);
-    }
-
+    };
     const selectValue = (value: string) => {
         if (initialValues.includes(value)) setInitialValues((prev) => prev.filter((item) => item !== value));
         else setInitialValues((prev) => [...prev, value]);
