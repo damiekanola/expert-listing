@@ -7,14 +7,16 @@ import { ProceedButton } from "../User";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
+import { useEffect } from "react";
 
 
-export default function SignUpDevelopmentCompany({ selectScreen }: AuthScreensProps) {    
+export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthScreensProps) {    
     const validationSchema = Yup.object({
         name: Yup.string().required("First name is required"),
-        email: Yup.string().email("Invalid email address").required("Email is required"),   
-        countryCode: Yup.string().required("Last name is required"),
-        website: Yup.string().required("Website is required"),
+        email: Yup.string().email("Invalid email address").required("Email is required"),
+        phone: Yup.string().min(10, "Phone number can't be less than 10 characters").max(16, "Phone number can't be more than 16 characters").required("Phone number is required"),
+        countryCode: Yup.string().required("Country code is required"),
+        website: Yup.string().url("Company website is required"),
         companyAge: Yup.number().min(0).required("Your company has to have age"),
         location: Yup.string().required("Your location is required")
     });
@@ -47,7 +49,7 @@ export default function SignUpDevelopmentCompany({ selectScreen }: AuthScreensPr
                 };
                 
                 localStorage.setItem("developmentCompanyDetails", JSON.stringify(body));
-                selectScreen("lagos-state-compliance");
+                goToLagosStateComplianceScreen();
             } catch (error) {
                 console.error("Form submission error:", error);
             }
@@ -55,12 +57,19 @@ export default function SignUpDevelopmentCompany({ selectScreen }: AuthScreensPr
         }
     });
 
+    const goToLagosStateComplianceScreen = selectScreen("lagos-state-compliance");
+
     const isLoading = formik.isSubmitting;
+
+    useEffect(() => {
+        formik.resetForm();
+        localStorage.removeItem("devlopmentCompanyDetails");
+    }, [screen]);
 
     return (
         <VStack width="100%" gap="24px">
             <Box width="100%" py="10px" gap="24px">
-                <Heading width="100%" fontSize={{ md: "25px", base: "24px" }} fontWeight="600" lineHeight="130%" color="text.1">{`Let’s Get to Know Your Business`}</Heading>
+                <Heading width="100%" fontSize={{ md: "25px", base: "24px" }} fontWeight="600" lineHeight="130%" color="text.1">{`Let’s get to know you`}</Heading>
             </Box>
             <VStack width="100%" gap="24px" opacity={isLoading ? 0.6 : 1} pointerEvents={isLoading ? "none" : "auto"}>
                 <InputField

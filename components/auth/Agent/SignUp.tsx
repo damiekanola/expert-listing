@@ -1,82 +1,107 @@
 import { Box, Heading, VStack } from "@chakra-ui/react";
-import { useState } from "react";
 import InputField from "../InputField";
 import { PhoneInput } from "../DevelopmentCompany/CheckPhoneNumber";
 import SelectInput from "../SelectInput";
 import { AuthScreensProps } from "@/utils/types/general";
 import { ProceedButton } from "../User";
 
+import * as Yup from "yup";
+import { useFormik } from "formik";
+import { useEffect } from "react";
 
-export default function SignUpDevelopmentCompany({ selectScreen }: AuthScreensProps) {
-    const [values, setValues] = useState<{ name: string; email: string; phone: string; countryCode: string; website: string; companyAge: string; location: string; }>({ name: "", email: "", phone: "", countryCode: "+234", website: "", companyAge: "", location: "" });
 
-    const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        if (!event.target) return;
+export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps) {    
+    const validationSchema = Yup.object({
+        name: Yup.string(),
+        phone: Yup.string().min(10, "Phone number can't be less than 10 characters").max(16, "Phone number can't be more than 16 characters").required("Phone number is required"),
+        countryCode: Yup.string().required("Country code is required"),
+        website: Yup.string().url("Invalid URL").required("Website is required"),
+        location: Yup.string().required("Your location is required")
+    });
+    const formik = useFormik({
+        validationSchema,
+        initialValues: {
+            name: "",
+            countryCode: "+234",
+            phone: "",
+            website: "",
+            location: ""
+        },
+        validateOnMount: true,
+        onSubmit: async (values) => {
+                try {
+                await formik.validateForm();
+        
+                if(!formik.isValid) return;
 
-        setValues((prev) => ({ ...prev, [event.target.name]: event.target.value }));
-    };
-    const selectLocation = (location: string) => {
-        if (location) {
+                const body = {
+                    name: values.name,
+                    website: values.website,
+                    location: values.location,
+                    alternate_phone_number: values.phone,
+                    company_email: "",
+                    years_in_business: "",
+                    registration_number: "",
+                };
+                
+                localStorage.setItem("developmentCompanyDetails", JSON.stringify(body));
+                goToLagosStateComplianceScreen();
+            } catch (error) {
+                console.error("Form submission error:", error);
+            }
 
         }
-    };
+    });
+
+    const goToLagosStateComplianceScreen = selectScreen("lagos-state-compliance");
+
+    const isLoading = formik.isSubmitting;
+    
+    useEffect(() => {
+        formik.resetForm();
+        localStorage.removeItem("devlopmentCompanyDetails");
+    }, [screen]);
 
     return (
         <VStack width="100%" gap="24px">
             <Box width="100%" py="10px" gap="24px">
-                <Heading width="100%" fontSize={{ md: "25px", base: "24px" }} fontWeight="600" lineHeight="130%" color="text.1">{`Let’s get to know you`}</Heading>
+                <Heading width="100%" fontSize={{ md: "25px", base: "24px" }} fontWeight="600" lineHeight="130%" color="text.1">{`Let's get to know you`}</Heading>
             </Box>
-            <VStack width="100%" gap="24px">
+            <VStack width="100%" gap="24px" opacity={isLoading ? 0.6 : 1} pointerEvents={isLoading ? "none" : "auto"}>
+                <PhoneInput
+                    placeholder="Alternate Phone Number"
+                    name="phone"
+                    id="agent-phone-number"
+                    value={formik.values.phone}
+                    onChange={formik.handleChange}
+                />
                 <InputField
                     name="name" 
-                    id="company-name" 
+                    id="agent-name" 
                     inputType="text" 
-                    placeholder="Company Name" 
-                    value={values.name} 
-                    onChange={handleChange} 
-                />
-                <InputField 
-                    name="email" 
-                    id="company-email" 
-                    inputType="email" 
-                    placeholder="Company Email Address" 
-                    value={values.email} 
-                    onChange={handleChange} 
-                />
-                <PhoneInput
-                    placeholder="Company's Phone Number"
-                    name="phone"
-                    id="company-phone-number"
-                    value={values.phone}
-                    onChange={handleChange}
+                    placeholder="Name of Agency (Optional)" 
+                    value={formik.values.name} 
+                    onChange={formik.handleChange} 
                 />
                 <InputField 
                     name="website" 
-                    id="company-website" 
+                    id="agent-website" 
                     inputType="url" 
-                    placeholder="Company Website (Optional)" 
-                    value={values.website} 
-                    onChange={handleChange} 
-                />
-                <InputField 
-                    name="companyAge" 
-                    id="company-age" 
-                    inputType="text" 
-                    placeholder="How long have you been in business?" 
-                    value={values.companyAge} 
-                    onChange={handleChange} 
+                    placeholder="Website / Portfolio URL" 
+                    value={formik.values.website} 
+                    onChange={formik.handleChange} 
                 />
                 <SelectInput
                     name="location" 
                     id="company-location" 
                     placeholder="Operating Location" 
-                    value={values.companyAge} 
-                    onChange={handleChange} 
+                    value={formik.values.location} 
+                    onChange={formik.handleChange} 
                     options={[]}
-                    selectOption={selectLocation}
+                    selectOption={formik.handleChange}
                 />
             </VStack>
-            <ProceedButton onClick={selectScreen("lagos-state-compliance")} />
+            <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />
         </VStack>
     );
 };
