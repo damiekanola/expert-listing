@@ -10,7 +10,7 @@ export default function ConfirmPhoneNumber({ selectScreen, screen }: AuthScreens
             url={"https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/verify-phone-otp/"} 
             isProfessional
             screen={screen} 
-            nextScreen="register" 
+            nextScreen="password-setup" 
             receivedFrom="phone"
             title="We’ve Sent You another Code!"
             selectScreen={selectScreen} 
