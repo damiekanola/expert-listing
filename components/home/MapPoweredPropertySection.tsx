@@ -34,9 +34,9 @@ export default function MapPoweredProprtySection() {
                                     aspectRatio="1" 
                                     rounded="full" 
                                     bg="#6393F2" 
-                                    initial={{scale: 0, opacity: 1}}
-                                    animate={{scale: 2, opacity: 0}} 
-                                    transition={{duration: 1, repeat: Infinity, ease: "easeInOut"}}
+                                    initial={{scale: 0, opacity: 0}}
+                                    animate={{scale: 2, opacity: [0, 1, 0]}} 
+                                    transition={{duration: 1, repeat: Infinity, ease: "linear"}}
                                 />
                                 <Center width="23.06px" aspectRatio="1" bg="White" rounded="full" border="1px solid" borderColor="#6393F2" dropShadow="md">
                                     <Box width="16px" aspectRatio="1" bg="#6393F2" rounded="full" />

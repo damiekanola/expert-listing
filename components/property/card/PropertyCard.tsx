@@ -16,7 +16,9 @@ export default function PropertyCard({ data, isUnit, isMapInfoWindow, ...rest }:
 
     const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
         event.preventDefault();
+
         let isGoingToNavigate = true;
+        
         const buttons = {
             nextButton: document.getElementById(`property_image_next_btn_${selectionId}`),
             prevButton: document.getElementById(`property_image_prev_btn_${selectionId}`),
