@@ -1,7 +1,7 @@
-import { Text, VStack } from "@chakra-ui/react";
+import { Text, useToast, VStack } from "@chakra-ui/react";
 import InputField from "../InputField";
 import { AuthScreensProps } from "@/utils/types/general";
-import { GoogleAndAppleAuth, ProceedButton } from ".";
+import { GoogleAuth, ProceedButton } from ".";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
@@ -9,7 +9,8 @@ import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
-export default function SignUp({ screen, selectScreen, handleGlobalScreen }: AuthScreensProps) {
+export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreensProps) {
+    const toast = useToast();
     const [accessToken, setAccessToken] = useState("");
 
     const handleAccessToken = (value: string) => {
@@ -39,6 +40,7 @@ export default function SignUp({ screen, selectScreen, handleGlobalScreen }: Aut
                   email: values.email,
                   first_name: values.firstName,
                   last_name: values.lastName,
+                  user_type: "customer"
                 }
         
                 await mutateAsync(body);
@@ -52,20 +54,45 @@ export default function SignUp({ screen, selectScreen, handleGlobalScreen }: Aut
     const { isPending, mutateAsync } = useMutation({
         mutationFn: registerUser,
         onSuccess: (result) => {
-            localStorage.setItem("registrationEmail", result.email);
-            localStorage.setItem("lastPage", screen);
+            localStorage.setItem("registrationEmail", result.user.email);
+            localStorage.setItem("emailShouldPersist", "true");
+            localStorage.setItem("authSignUpAccessToken", result.access);
+            localStorage.setItem("authSignUpRefreshToken", result.refresh);
             
             const navigateToOtp = selectScreen("otp");
             navigateToOtp();
         },
         onError: (err) => {
-            console.error('Mutation error:', err.message);
+            const errorMessage = (err as Error)?.message || "Your account could not be created. Please try again.";
+
+            toast({
+                title: 'Something went wrong.',
+                description: errorMessage,
+                status: 'error',
+                duration: 4000,
+                isClosable: true,
+            })
         },
     });
 
     useEffect(() => {
         if (!accessToken) return;
-    }, [accessToken])
+
+        submitGoogleAccessToken(accessToken)
+            .then((result) => {
+                localStorage.setItem("registrationEmail", result.user.email);
+                localStorage.setItem("authSignUpAccessToken", result.access);
+                localStorage.setItem("authSignUpRefreshToken", result.refresh);
+
+                handleAccessToken("");
+
+                const navigateToPasswordSetup = selectScreen("password-setup");
+                navigateToPasswordSetup();
+            })
+            .catch((error) => {
+                console.error(error)
+            });
+    }, [accessToken]);
 
     const isLoading = formik.isSubmitting || isPending;
     
@@ -107,14 +134,14 @@ export default function SignUp({ screen, selectScreen, handleGlobalScreen }: Aut
                     <Text as="button" onClick={handleGlobalScreen("professional")} color="Green.2" textDecoration="underline">I am a professional</Text>
                 </VStack>
             </VStack>
-            <GoogleAndAppleAuth handleAccessToken={handleAccessToken} />
+            <GoogleAuth handleAccessToken={handleAccessToken} />
         </VStack>
     );
 };
 
-type User = {first_name: string; last_name: string; email: string; };
+type User = {first_name: string; last_name: string; email: string; user_type: string;};
 
-const registerUser = (values: User) => new Promise<User>(async (resolve, reject) => {
+const registerUser = (values: User) => new Promise<Result>(async (resolve, reject) => {
     try {
         const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/register/"
         const response = await axios.post(url, values, {
@@ -147,9 +174,9 @@ type Result = {
     }
 }
 
-const submitGoogleAccessToken = (token: string) => new Promise<Result>(async (resolve, reject) => {
+export const submitGoogleAccessToken = (access_token: string) => new Promise<Result>(async (resolve, reject) => {
     try {
-        const response = await axios.post("https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/google/", { token }, {
+        const response = await axios.post("https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/google/", { access_token, user_type: "customer" }, {
             headers: {
                 "Content-Type": "application/json"
             }

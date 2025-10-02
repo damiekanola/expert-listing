@@ -1,17 +1,25 @@
-import { HStack, Text, VStack } from "@chakra-ui/react";
+import { Box, HStack, Text, useToast, VStack } from "@chakra-ui/react";
 import InputField from "../InputField";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AuthScreensProps } from "@/utils/types/general";
-import { GoogleAndAppleAuth, ProceedButton } from ".";
+import { GoogleAuth, ProceedButton } from ".";
 
 
 import * as Yup from 'yup';
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
+import { submitGoogleAccessToken } from "./SignUp";
 
 
 export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreensProps) {
+    const toast = useToast();
+    const [accessToken, setAccessToken] = useState("");
+
+    const handleAccessToken = (value: string) => {
+        setAccessToken(value);
+    };
+
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
     const showPassword = () => {
@@ -53,27 +61,73 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
     
     const { isPending, mutateAsync } = useMutation({
         mutationFn: signIn,
-        onSuccess: () => {
-            localStorage.setItem("registrationEmail", "");
-            localStorage.setItem("lastPage", "");
-            
+        onSuccess: (result) => {
+            localStorage.setItem("authAccessToken", result.access);
+            localStorage.setItem("authRefreshToken", result.refresh);
+
             const closeModal = handleGlobalScreen("");
-            const navigateToOtp = selectScreen("");
-            navigateToOtp();
+            const goToDefaultPage = selectScreen("");
+            goToDefaultPage();
             closeModal();
+
+            toast({
+                title: "Signed in successfully",
+                description: ` Welcome back, ${result.user.first_name}!`,
+                status: 'success',
+                duration: 4000,
+                isClosable: true,
+            })
         },
         onError: (err) => {
-            console.error('Mutation error:', err.message);
+            const description = (err as Error)?.message || "Please check your credentials and try again.";
+
+            toast({
+                title: "Could not sign in",
+                description,
+                status: 'error',
+                duration: 4000,
+                isClosable: true,
+            })
         },
     });
 
     const resetOTP = () => {
-        localStorage.setItem("registerationEmail", formik.values.email);
+        localStorage.setItem("registrationEmail", formik.values.email);
         localStorage.setItem("isResendingOTP", "true");
-        selectScreen("otp");
+        localStorage.setItem("isResettingPassword", "true");
+        localStorage.setItem("emailShouldPersist", "true");
+        
+        const goToOTP = selectScreen("otp");
+        goToOTP();
     }
 
     const isLoading = formik.isSubmitting || isPending;
+    
+    useEffect(() => {
+        if (!accessToken) return;
+
+        submitGoogleAccessToken(accessToken)
+            .then((result) => {
+                localStorage.setItem("authAccessToken", result.access);
+                localStorage.setItem("authRefreshToken", result.refresh);
+
+                const closeModal = handleGlobalScreen("");
+                const goToDefaultPage = selectScreen("");
+                goToDefaultPage();
+                closeModal();
+
+                toast({
+                    title: "Signed in successfully",
+                    description: ` Welcome back, ${result.user.first_name}!`,
+                    status: 'success',
+                    duration: 4000,
+                    isClosable: true,
+                });
+            })
+            .catch((error) => {
+                console.error(error)
+            });
+    }, [accessToken]);
 
     return (
         <VStack width="100%" pt="32px" gap="24px">
@@ -99,7 +153,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                         showPassword={showPassword} 
                         hidePassword={hidePassword} 
                     />
-                    <Text fontSize="14px" fontWeight="500" lineHeight="130%" textDecoration="underline " color="Green.2" onClick={resetOTP}>Forgot Password?</Text>
+                    <Box onClick={resetOTP} as="button" fontSize="14px" fontWeight="500" lineHeight="130%" textDecoration="underline " color="Green.2">Forgot Password?</Box>
                 </VStack>
             </VStack>
             <VStack width="100%" gap="10px">
@@ -111,7 +165,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                     </Text>
                 </HStack>
             </VStack>
-            <GoogleAndAppleAuth />
+            <GoogleAuth handleAccessToken={handleAccessToken} />
         </VStack>
     )
 };
