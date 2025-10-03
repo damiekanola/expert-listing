@@ -7,7 +7,8 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import axios from "axios";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { getAuthHeaders, getAuthVariable } from ".";
+import { getAuthHeaders, getAuthVariable } from "@/utils/getters/auth";
+import { submitOTP } from "@/app/api/auth";
 
 type Props = {
     title?: string;
@@ -196,12 +197,3 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
         </VStack>
     )
 };
-
-const submitOTP = ({ url, ...values }: { url: string, otp: string; email?: string; phone_number?: string; }) => new Promise(async (resolve, reject) => {
-    try {
-        const response = await axios.post(url, values, { headers: getAuthHeaders() });
-        resolve(response.data);
-    } catch (error) {
-        reject(error)
-    }
-});
