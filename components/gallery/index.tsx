@@ -3,7 +3,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Box, SimpleGrid, BoxProps, ListItem, List, Center, Icon, Text, Flex} from '@chakra-ui/react';
 import {CiCamera} from "react-icons/ci";
-import {motion, AnimatePresence} from 'framer-motion';
+import {motion, AnimatePresence, cubicBezier} from 'framer-motion';
 import Image from 'next/image';
 import GalleryImage from './GalleryImage';
 import { useGetScrollPages } from '@/utils/hooks/useGetScrollPages';
@@ -30,6 +30,8 @@ const ExpandedBox: React.FC<ExpandedBoxProps> = Box;
 const MotionImage = motion.create(Image);
 const MotionBox = motion.create(ExpandedBox);
 const MotionGrid = motion.create(SimpleGrid);
+
+const EASE = cubicBezier(0.16, 1, 0.3, 1);
 
 const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, images, zIndex}) => {
   const image = images.find((imageSrc, index) => imageSrc && index === selectedImageId);
@@ -149,7 +151,7 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
 
   return (
     <Box id="mobile-gallery-carousel-container" width="100%" maxWidth={windowWidthString} overflow="hidden" rounded={{ md: "16px", base: "none" }} display={{ lg: "none", base: "block" }}>
-      <MotionBox 
+      <MotionBox
         id="mobile-gallery-carousel"
         minWidth="100%" 
         width="fit-content" 
@@ -160,6 +162,7 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
         dragConstraints={{ left: leftConstraint, right: 0 }}
         onUpdate={handleDragUpdate}
         onPanEnd={handleDragEnd}
+        transition={{ duration: 0.5, ease: EASE }}
       >
         <List ref={containerRef} width="fit-content" height="100%" display="grid" gridTemplateColumns={`repeat(${photos?.length}, ${windowWidthString})`} gap="0">
           {
