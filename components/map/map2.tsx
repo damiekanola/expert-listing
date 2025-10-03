@@ -7,7 +7,7 @@ import {motion} from 'framer-motion';
 
 import { PropertyType } from '@/utils/types/property';
 
-export const MotionBox = motion(Box);
+export const MotionBox = motion.create(Box);
 
 export default function MyMap ({properties, location, handleExpand, isShowingJustMarker, isMapExpanded, defaultZoom = 5, ...rest}: { location?: {lat: number; lng:number}; properties: PropertyType[]; isShowingJustMarker?: boolean; isMapExpanded?: boolean; handleExpand?: () => void; defaultZoom?: number; [key: string]: any }) {
 
@@ -29,7 +29,7 @@ export default function MyMap ({properties, location, handleExpand, isShowingJus
           stiffness: 50,
         },
       }}
-      h={`calc(100vh  - calc(${top}px + 32px))`}
+      height="auto"
       w="55%"
       border="1px soild"
       borderColor="Light2"
