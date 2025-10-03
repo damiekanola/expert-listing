@@ -177,7 +177,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
 
 function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: { id: string; name: string; value: string; isSelected: boolean; title: string; onChange: React.ChangeEventHandler<HTMLInputElement>; Icon: (props: AssetProps) => JSX.Element; }) {
     return (
-        <GridItem colSpan={{ md: 1, base: value === "brokerage-company" ? 2 : 1 }} display="flex" justifyContent="stretch" alignItems="stretch" position="relative">
+        <GridItem colSpan={{ md: 1, base: value === "brokerage" ? 2 : 1 }} display="flex" justifyContent="stretch" alignItems="stretch" position="relative">
             <Radio isChecked={isSelected} className="peer" name={name} id={id} value={value} onChange={onChange} position="absolute" display="none" width="100%" height="100%" opacity="0" />
             <VStack 
                 as="label" 
@@ -193,7 +193,7 @@ function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: 
                 gap="8px" 
                 p="12px 4px"
                 minHeight='88px'
-                color="Grey.3"
+                color={isSelected ? "Green.2" : "Grey.3"}
                 _hover={{ bg: "#DFF2ED", borderColor: "#DFF2ED", color: "Green.2" }} 
                 _peerChecked={{ bg: "#DFF2ED", borderColor: "#DFF2ED" }}
             >
