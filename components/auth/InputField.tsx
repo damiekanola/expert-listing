@@ -19,7 +19,7 @@ interface InputFieldProps extends ChakraProps {
 
 export default function InputField({ id, name, placeholder, inputType, value, onChange, onKeyDown, isPassword, isInvalid, isShowingPassword, showPassword, hidePassword, inputStyling = {}, ...wrapperStyling }: InputFieldProps) {
     return (
-        <HStack width="100%" gap="0" border="1px solid" bg="#FAFAFA" borderColor={isInvalid ? "Red.9" : "border_color.1"} rounded="8px" overflow="hidden" {...wrapperStyling}>
+        <HStack width="100%" gap="0" border="1px solid" bg={isInvalid ? "Red.11" : "#FAFAFA"} borderColor={isInvalid ? "Red.9" : "border_color.1"} rounded="8px" overflow="hidden" {...wrapperStyling}>
             <Input 
                 id={id} 
                 name={name} 

@@ -5,6 +5,7 @@ import {theme} from '@/themes';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
 import { APIProvider } from '@vis.gl/react-google-maps';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import { UserProvider } from './context';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -19,7 +20,9 @@ export function Providers({children}: {children: React.ReactNode}) {
         <ChakraProvider theme={theme}>
           <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ""}>
             <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""}>
-              {children}
+              <UserProvider>
+                {children}
+              </UserProvider>
             </APIProvider>
           </GoogleOAuthProvider>
         </ChakraProvider>

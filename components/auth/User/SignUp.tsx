@@ -6,8 +6,8 @@ import { GoogleAuth, ProceedButton } from ".";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
 import { useEffect, useState } from "react";
+import { registerUser, submitGoogleAccessToken } from "@/app/api/auth";
 
 export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreensProps) {
     const toast = useToast();
@@ -56,8 +56,8 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
         onSuccess: (result) => {
             localStorage.setItem("registrationEmail", result.user.email);
             localStorage.setItem("emailShouldPersist", "true");
-            localStorage.setItem("authSignUpAccessToken", result.access);
-            localStorage.setItem("authSignUpRefreshToken", result.refresh);
+            localStorage.setItem("authAccessToken", result.access);
+            localStorage.setItem("authRefreshToken", result.refresh);
             
             const navigateToOtp = selectScreen("otp");
             navigateToOtp();
@@ -81,8 +81,8 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
         submitGoogleAccessToken(accessToken)
             .then((result) => {
                 localStorage.setItem("registrationEmail", result.user.email);
-                localStorage.setItem("authSignUpAccessToken", result.access);
-                localStorage.setItem("authSignUpRefreshToken", result.refresh);
+                localStorage.setItem("authAccessToken", result.access);
+                localStorage.setItem("authRefreshToken", result.refresh);
 
                 handleAccessToken("");
 
@@ -138,51 +138,3 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
         </VStack>
     );
 };
-
-type User = {first_name: string; last_name: string; email: string; user_type: string;};
-
-const registerUser = (values: User) => new Promise<Result>(async (resolve, reject) => {
-    try {
-        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/register/"
-        const response = await axios.post(url, values, {
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        });
-        resolve(response.data);
-    } catch (error) {
-        reject(error);
-    }
-});
-
-type Result = {
-    access: string;
-    refresh: string;
-    user: {
-        id: string;
-        email: string;
-        first_name: string;
-        last_name: string;
-        phone_number: string;
-        is_email_verified: boolean;
-        is_phone_verified: boolean;
-        two_factor_enabled: boolean;
-        profile_image: string | null;
-        date_of_birth: string | null;
-        created_at: string;
-        updated_at: string;
-    }
-}
-
-export const submitGoogleAccessToken = (access_token: string) => new Promise<Result>(async (resolve, reject) => {
-    try {
-        const response = await axios.post("https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/google/", { access_token, user_type: "customer" }, {
-            headers: {
-                "Content-Type": "application/json"
-            }
-        });
-        resolve(response.data);
-    } catch (error) {
-        reject(error);
-    }
-})

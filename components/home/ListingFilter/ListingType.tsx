@@ -192,7 +192,7 @@ export function ListingTypeFilterForm({ id, value, isMobileFilter, selectListing
                         <List ref={containerRef} width="100%" display="flex" flexDirection="column" gap="8px" pt={{ xl: "0", base: "24px" }}>
                             {
                                 FILTERS.map(({ id: itemId, title, value }) => (
-                                    <ListItem key={id} width="100%" display="flex" alignItems="center" justifyContent="space-between" gap="24px">
+                                    <ListItem key={itemId} width="100%" display="flex" alignItems="center" justifyContent="space-between" gap="24px">
                                         <Box as="label" htmlFor={`${id ? id : ''}_${itemId}`} width="100%" height="48px" cursor="pointer" display="flex" alignItems="center" justifyContent="space-between" gap="24px">
                                             <Text fontSize="16px" fontWeight="500" color="Grey.2">{title}</Text>
                                             <Checkbox 

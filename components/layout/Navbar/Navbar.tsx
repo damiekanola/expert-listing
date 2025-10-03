@@ -1,5 +1,5 @@
 import {ExpertListingLogo} from '@/components/assets';
-import {Box, Button, Center, HStack, Icon, Input, List, ListItem, Text} from '@chakra-ui/react';
+import {Box, Button, Center, HStack, Icon, Input, List, ListItem, Popover, PopoverContent, PopoverTrigger, Text, useDisclosure} from '@chakra-ui/react';
 import Link from 'next/link';
 import { IoCloseCircleOutline } from 'react-icons/io5';
 import { BiSearch } from 'react-icons/bi';
@@ -17,9 +17,9 @@ interface NavbarProps {
   suggestions: {place_id: string; description: string}[];
   isSuggestionsOpen: boolean;
   errorFetchingSuggestions: string;
-  handleSuggestionClick: (place: {place_id: string; description: string}) => void;
+  handleSuggestionClick: (place: {place_id: string; description: string}, callback?: () => void) => void;
   removeLocation: () => void;
-  handleLocationChange: React.ChangeEventHandler<HTMLInputElement>;
+  handleLocationChange: (event: React.ChangeEvent<HTMLInputElement>, callback?: () => void) => void;
   submitFilters: () => void;
 };
 
@@ -30,14 +30,17 @@ export const Navbar = ({
   location,
   suggestions,
   isSuggestionsOpen,
-  errorFetchingSuggestions,
   handleSuggestionClick,
   handleLocationChange,
   removeLocation,
-  submitFilters
-}: NavbarProps) => {
+  submitFilters,
+}: NavbarProps) => 
+  {const containerRef = useRef<HTMLDivElement>(null);
+  const [placeSuggestionsContainerWidth, setPlaceSuggestionsContainerWidth] = useState(0);
 
   const [isDisplayingMenu, setIsDisplayingMenu] = useState(false);
+
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   const openMenu = () => {
     setIsDisplayingMenu(true);
@@ -57,6 +60,9 @@ export const Navbar = ({
   useEffect(() => {
     if (!headerRef.current) return;
     setHeaderHeight(headerRef.current.offsetHeight);
+
+    if (!containerRef.current) return;
+    setPlaceSuggestionsContainerWidth(containerRef.current.offsetWidth);
   }, []);
 
   return (
@@ -68,62 +74,89 @@ export const Navbar = ({
               <ExpertListingLogo baseColor="brand_color" height="22px" width="auto" />
             </Center>
             <Box position="relative" flex="1" maxWidth="360px">
-              <HStack as="form" onSubmit={handleSubmit} flex="1" gap="0" pl="3px" pr="2px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
-                <Input onChange={handleLocationChange} value={location} variant="unstyled" flex="1" placeholder="Location" fontSize="16px" px="16px" color="#1E1E1E" bg="transparent" border="none" outline="0" _focus={{ outline: "0" }} />
-                  {
-                    location || coordinates?.lng || coordinates?.lat ?
-                      <Button onClick={removeLocation} display="flex" variant="unstyled" alignItems="center" justifyContent="center" type="button" minWidth="24px" width="24px" height="24px" mr="12px" color="#343330">
-                        <IoCloseCircleOutline size={20} />
-                      </Button> :
-                      null
-                  }
-                <Button variant="unstyled" type="submit" display="flex" alignItems="center" justifyContent="center" minWidth="36px" width="36px" height="36px" rounded="full" bg="Green.2" color="White">
-                  <BiSearch size={20} width="20px" />
-                </Button>
-              </HStack>
-              <List
-                position="absolute"
-                top="calc(100% + 10px)"
-                left="0"
-                width="100%"
-                overflowY="auto"
-                bg="background.2"
-                shadow="lg"
-                display={errorFetchingSuggestions ? "none" : "block"}
-                pointerEvents={isSuggestionsOpen ? 'initial' : 'none'}
-                opacity={isSuggestionsOpen ? 1 : 0}
-                transform={`translateY(${isSuggestionsOpen ? '0px' : '10px'})`}
-                transition="0.3s ease-in-out"
-                zIndex={1}
-                boxShadow="md"
-                borderRadius="16px"
-                borderWidth="0.5px"
-                borderColor="border_color.1"
-                overflow="hidden"
-                mt={1}
-              >
-                {
-                  suggestions.map(place => (
-                    <ListItem
-                      key={place.place_id}
-                      py="8px"
-                      px="24px"
-                      minH="48px"
-                      display="flex"
-                      alignItems="center"
-                      borderTop="1px solid"
-                      borderColor="border_color.1"
-                      _first={{ borderTop: "0" }}
-                      _hover={{bg: 'background.1'}}
-                      color="Grey.2"
-                      cursor="pointer"
-                      onClick={() => handleSuggestionClick(place)}
-                    >
-                      <Text fontSize="13px" fontWeight="500">{place.description}</Text>
-                    </ListItem>
-                  ))
-                }
-              </List>
+              <Popover placement="bottom-start" isOpen={isOpen && isSuggestionsOpen} onOpen={onOpen} onClose={onClose}>
+                <PopoverTrigger>
+                  <HStack as="form" ref={containerRef} onSubmit={handleSubmit} flex="1" gap="0" pl="3px" pr="2px" height="44px" rounded="full" border="1px solid" borderColor="border_color.1" bg="background.1">
+                    <Input 
+                      onChange={(event) => handleLocationChange(event, onOpen)} 
+                      value={location} 
+                      variant="unstyled" 
+                      flex="1" 
+                      placeholder="Location" 
+                      fontSize="16px" 
+                      px="16px" 
+                      color="#1E1E1E" 
+                      bg="transparent" 
+                      border="none" 
+                      outline="0" 
+                      _focus={{ outline: "0" }} 
+                    />
+                      {
+                        location || coordinates?.lng || coordinates?.lat ?
+                          <Button onClick={removeLocation} display="flex" variant="unstyled" alignItems="center" justifyContent="center" type="button" minWidth="24px" width="24px" height="24px" mr="12px" color="#343330">
+                            <IoCloseCircleOutline size={20} />
+                          </Button> :
+                          null
+                      }
+                    <Button variant="unstyled" type="submit" display="flex" alignItems="center" justifyContent="center" minWidth="36px" width="36px" height="36px" rounded="full" bg="Green.2" color="White">
+                      <BiSearch size={20} width="20px" />
+                    </Button>
+                  </HStack>
+                </PopoverTrigger>
+                <PopoverContent
+                    zIndex={2}
+                    bg="transparent" 
+                    m="0" 
+                    outline="0" 
+                    border="0" 
+                    width="fit-content" 
+                    boxShadow="none" 
+                    dropShadow="none" 
+                    _focus={{ boxShadow: 'none', outline: 'none' }}
+                >
+                  <List
+                    width={`${placeSuggestionsContainerWidth}px`}
+                    overflowY="auto"
+                    bg="background.2"
+                    shadow="lg"
+                    transition="0.3s ease-in-out"
+                    zIndex={1}
+                    boxShadow="md"
+                    borderRadius="16px"
+                    borderWidth="0.5px"
+                    borderColor="border_color.1"
+                  >
+                    {
+                      suggestions.map(place => (
+                        <ListItem
+                          key={place.place_id}
+                          width="100%"
+                          borderTop="1px solid"
+                          borderColor="border_color.1"
+                          _first={{ borderTop: "0" }}
+                        >
+                          <Button
+                            variant="unstyled"
+                            display="flex"
+                            alignItems="center"
+                            justifyContent="flex-start"
+                            p="8px 24px"
+                            width="100%"
+                            minHeight="48px"
+                            maxHeight="none"
+                            rounded="none"
+                            color="Grey.2"
+                            _hover={{bg: "background.1"}}
+                            onClick={() => handleSuggestionClick(place, onClose)}
+                          >
+                            <Text fontSize="13px" fontWeight="500" textAlign="left" whiteSpace="wrap">{place.description}</Text>
+                          </Button>
+                        </ListItem>
+                      ))
+                    }
+                  </List>
+                </PopoverContent>
+              </Popover>
             </Box>
           </HStack>
 

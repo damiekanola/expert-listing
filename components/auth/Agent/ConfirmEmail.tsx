@@ -1,4 +1,5 @@
 
+import { BASE_URL } from "@/app/api/auth";
 import Otp from "../Otp";
 import { AuthScreensProps } from "@/utils/types/general";
 
@@ -14,7 +15,7 @@ export default function ConfirmEmail({ selectScreen }: AuthScreensProps) {
             wrapperStyling={{ gap: "24px" }} 
             otpResendStyling={{ mt: { md: "8px", base: "0" } }} 
             title="Email Verification" 
-            url="https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/verify-email-otp/"
+            url={`${BASE_URL}/business/verify-email-otp/`}
         />
     )
 }

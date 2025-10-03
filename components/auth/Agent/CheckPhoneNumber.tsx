@@ -5,10 +5,9 @@ import { AuthScreensProps } from "@/utils/types/general";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import { getAuthHeaders } from "..";
 import { PhoneInput } from "../DevelopmentCompany/CheckPhoneNumber";
 import { useEffect } from "react";
+import { sendOTPToWhatsappNumber } from "@/app/api/auth";
 
 export default function CheckPhoneNumber({ selectScreen, screen }: AuthScreensProps) {
     const validationSchema = Yup.object({
@@ -39,14 +38,7 @@ export default function CheckPhoneNumber({ selectScreen, screen }: AuthScreensPr
     const goToConfirmPhoneNumber = selectScreen("confirm-phone-number");
     const { isPending, mutateAsync } = useMutation({
         mutationKey: ["send-phone-otp"],
-        mutationFn: (whatsapp_no: string) => new Promise(async function(resolve, reject) {
-            try {
-                const result = await axios.post("https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/resend-phone-otp/", { whatsapp_no }, { headers: getAuthHeaders() });
-                resolve(result.data);
-            } catch (error) {
-                reject(error);
-            }
-        }),
+        mutationFn: sendOTPToWhatsappNumber,
         onSuccess: () => {
             localStorage.setItem("registrationPhone", formik.values.phone);
             goToConfirmPhoneNumber();

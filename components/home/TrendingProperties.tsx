@@ -27,7 +27,7 @@ type ListingsCarouselProps = {
 };
 
 
-const MotionBox = motion(HStack);
+const MotionBox = motion.create(HStack);
 
 
 export default function TrendingProperties ({ transactionType }: { transactionType: string }) {

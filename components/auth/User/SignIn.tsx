@@ -1,6 +1,6 @@
 import { Box, HStack, Text, useToast, VStack } from "@chakra-ui/react";
 import InputField from "../InputField";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthScreensProps } from "@/utils/types/general";
 import { GoogleAuth, ProceedButton } from ".";
 
@@ -8,11 +8,12 @@ import { GoogleAuth, ProceedButton } from ".";
 import * as Yup from 'yup';
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import { submitGoogleAccessToken } from "./SignUp";
+import { signIn, submitGoogleAccessToken } from "@/app/api/auth";
+import { UserContext } from "@/app/context";
 
 
 export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreensProps) {
+    const { getUserDetails } = useContext(UserContext);
     const toast = useToast();
     const [accessToken, setAccessToken] = useState("");
 
@@ -69,6 +70,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
             const goToDefaultPage = selectScreen("");
             goToDefaultPage();
             closeModal();
+            getUserDetails();
 
             toast({
                 title: "Signed in successfully",
@@ -76,7 +78,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                 status: 'success',
                 duration: 4000,
                 isClosable: true,
-            })
+            });
         },
         onError: (err) => {
             const description = (err as Error)?.message || "Please check your credentials and try again.";
@@ -115,6 +117,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                 const goToDefaultPage = selectScreen("");
                 goToDefaultPage();
                 closeModal();
+                getUserDetails();
 
                 toast({
                     title: "Signed in successfully",
@@ -169,38 +172,3 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
         </VStack>
     )
 };
-
-
-type Result = {
-    access: string;
-    refresh: string;
-    message: string;
-    user: {
-        id: string;
-        email: string;
-        first_name: string;
-        last_name: string;
-        phone_number: string;
-        is_email_verified: boolean;
-        is_phone_verified: boolean;
-        two_factor_enabled: boolean;
-        profile: string | null;
-        date_of_birth: string | null;
-        created_at: string;
-        updated_at: string;
-    };
-};
-
-const signIn = (values: { email: string; password: string; }) => new Promise<Result>(async (resolve, reject) => {
-    try {
-        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/professional-login/"
-        const response = await axios.post(url, values, {
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        });
-        resolve(response.data);
-    } catch (error) {
-        reject(error);
-    }
-});

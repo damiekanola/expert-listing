@@ -17,7 +17,6 @@ import {IoChevronForward} from 'react-icons/io5';
 import {Navbar} from '../layout/Navbar/Navbar';
 import { GoArrowLeft } from "react-icons/go";
 import { useQuery } from '@tanstack/react-query';
-import { useRef } from 'react';
 import { fetchListingDetails } from '@/app/api/listings';
 import { MobileHeader } from '../home/HomeHeader';
 import Link from 'next/link';
@@ -27,8 +26,6 @@ import MobileDeveloperDetails from './MobileDeveloperDetails';
 import { useFilters } from '@/utils/hooks/useFilters';
 
 export default function PropertyPageComponent ({propertyId}: {propertyId: string;}) {
-  const wrapperRef = useRef<HTMLElement>(null);
-
   const { isFetching, data: property } = useQuery<PropertyMoreType>({
     queryKey: ["listing_details"],
     queryFn: () => fetchListingDetails(propertyId)
@@ -44,7 +41,7 @@ export default function PropertyPageComponent ({propertyId}: {propertyId: string
     handleLocationInputChange,
     removeLocation,
     submitFilters
-  } = useFilters({ wrapperRef });
+  } = useFilters();
 
   if (isFetching) return (
     <Center width="100%" height="90dvh">
