@@ -86,7 +86,25 @@ export default function Sort({ id, selectSort, value, submitFilters }: SortProps
                         {
                             SORT_OPTIONS.map((sortOption) => (
                                 <ListItem key={sortOption.title} width="100%">
-                                    <PopoverCloseButton variant="unstyled" position="relative" top="0" left="0" m="0" as="label" htmlFor={id ? `${id}_${sortOption.inputId}` : sortOption.inputId} width="100%" rounded="none" height="48px" px="16px" py="8px" _hover={{ bg: "background.1" }} display="flex" gap="20px" alignItems="center" justifyContent="space-between">
+                                    <PopoverCloseButton 
+                                        variant="unstyled" 
+                                        position="relative" 
+                                        top="0" 
+                                        left="0" 
+                                        m="0" 
+                                        as="label" 
+                                        htmlFor={id ? `${id}_${sortOption.inputId}` : sortOption.inputId} 
+                                        width="100%" 
+                                        rounded="none" 
+                                        height="48px" 
+                                        px="16px" 
+                                        py="8px" 
+                                        _hover={{ bg: "background.1" }} 
+                                        display="flex" 
+                                        gap="20px" 
+                                        alignItems="center" 
+                                        justifyContent="space-between"
+                                    >
                                         <Text fontSize="16px" fontWeight="500" color="Grey.2">{sortOption.title}</Text>
                                         <Radio 
                                             size="md"

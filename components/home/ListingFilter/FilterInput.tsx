@@ -44,7 +44,16 @@ export const FilterInput = ({children, Trigger, handleOpen, placement = "bottom-
         placement={placement}
       >
         <PopoverTrigger>{Trigger}</PopoverTrigger>
-        <PopoverContent zIndex={2} boxShadow="none" dropShadow="none" width="fit-content" bg="transparent" outline="none" border="none" _focus={{ outline: "none", boxShadow: "none" }}>
+        <PopoverContent 
+          zIndex={2} 
+          boxShadow="none" 
+          dropShadow="none" 
+          width="fit-content" 
+          bg="transparent" 
+          outline="none" 
+          border="none"
+          _focus={{ outline: "none", boxShadow: "none" }}
+        >
           {children}
         </PopoverContent>
       </Popover>
