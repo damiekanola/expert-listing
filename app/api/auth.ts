@@ -129,8 +129,7 @@ export const createBusiness = (values: ProfessionalUser) => new Promise<Result>(
 
 export const getUserDetail = () => new Promise<User>(async (resolve, reject) => {
     try {
-        console.log('aaahhh')
-        const url = `${BASE_URL}/business/`;
+        const url = `${BASE_URL}/auth/profile/`;
         const response = await axios.get(url, { headers: getAuthHeaders() });
         resolve(response.data);
     } catch (error) {
