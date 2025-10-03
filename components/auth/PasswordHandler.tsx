@@ -8,8 +8,8 @@ import { ProceedButton } from "./User";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import { getAuthHeaders, getAuthVariable } from ".";
+import { getAuthVariable } from "@/utils/getters/auth";
+import { setUpPassword } from "@/app/api/auth";
 
 
 interface PasswordSetupProps extends AuthScreensProps {
@@ -191,15 +191,3 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
         </VStack>
     )
 };
-
-const setUpPassword = (values: { email: string; password1: string; password2: string; }) => new Promise<{ message: string }>(async (resolve, reject) => {
-    try {
-        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/set-password/"
-        const response = await axios.post(url, values, {
-            headers: getAuthHeaders(),
-        });
-        resolve(response.data);
-    } catch (error) {
-        reject(error);
-    }
-});
