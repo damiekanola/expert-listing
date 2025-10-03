@@ -5,7 +5,7 @@ import { AuthScreensProps } from "@/utils/types/general";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { getAuthVariable } from "..";
+import { getAuthVariable } from "@/utils/getters/auth";
 import { useEffect } from "react";
 
 

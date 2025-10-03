@@ -1,17 +1,17 @@
 import { UserIcon } from "@/components/assets";
 import { Box, Center, Flex, Heading, HStack, Image, Input, Text, useToast, VStack } from "@chakra-ui/react";
 import FileInput from "../FileInput";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { ProceedButton } from "../User";
 import { AuthScreensProps } from "@/utils/types/general";
 
 import * as Yup from "yup";
-import { TriangleProps } from "react-loader-spinner";
-import axios from "axios";
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
-import { getAuthHeaders, getAuthVariable } from "..";
+import { getAuthVariable } from "@/utils/getters/auth";
 import { Tips } from "../DevelopmentCompany/FinalStep";
+import { registerBusiness, uploadFile } from "@/app/api/auth";
+import { UserContext } from "@/app/context";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 1MB in bytes
 const SUPPORTED_FORMATS = [
@@ -22,6 +22,7 @@ const SUPPORTED_FORMATS = [
 ];
 
 export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensProps) {
+    const { getUserDetails } = useContext(UserContext);
     const toast = useToast();
     
     const [profilePicture, setProfilePicture] = useState("");
@@ -141,8 +142,9 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
     const { isPending, mutateAsync } = useMutation({
         mutationFn: registerBusiness,
         onSuccess: () => {
-            const goToUserScreen = handleGlobalScreen("user");
-            goToUserScreen();
+            const closeScreen = handleGlobalScreen("");
+            getUserDetails();
+            closeScreen();
 
             toast({
                 title: 'Business account created.',
@@ -216,82 +218,3 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
         </VStack>
     )
 };
-
-
-type Params = {
-    name: string;
-    company_email: string;
-    website: string;
-    years_in_business: number;
-    location: string;
-    alternate_phone_number: string;
-    registration_number: string;
-    logo: string;
-    kyc: {
-        cac_document: string;
-        personal_id: string;
-    };
-};
-
-type Result = {
-    details: string;
-    data: {
-        id: number;
-        kyc: {
-            id: number;
-            deleted_at: string | null;
-            created_at: string | null;
-            updated_at: string | null;
-            cac_document: string;
-            personal_id: string;
-            business: number;
-        };
-        deleted_at: string | null;
-        created_at: string | null;
-        updated_at: string | null;
-        business_email: string;
-        industry: string;
-        whatsapp_no: string;
-        country_code: string;
-        name: TriangleProps;
-        company_email: string;
-        website: string;
-        years_in_business: number;
-        location: string;
-        alternate_phone_number: string;
-        registration_number: string;
-        logo: string;
-        is_email_verified: boolean;
-        is_phone_number_verified: boolean;
-    }
-}
-
-const registerBusiness = (values: Params) => new Promise<Result>(async (resolve, reject) => {
-    try {
-        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/";
-        const response = await axios.patch(url, values, {
-            headers: getAuthHeaders()
-        });
-        resolve(response.data);
-    } catch (error) {
-        reject(error);
-    }
-});
-
-
-type FileResult = {file_url: string; message: string;};
-
-const uploadFile = (file?: File | null) => new Promise<FileResult>(async (resolve, reject) => {
-    try {
-        if (!file) return reject(new Error("No file provided"));
-
-        const formData = new FormData();
-        formData.append('file', file, file.name);
-
-        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/storage/upload/";
-        const response = await axios.post(url, formData, { headers: { 'Content-Type': "multipart/form-data"} });
-        resolve(response.data);
-    } catch (error) {
-        reject(error);
-    }
-});

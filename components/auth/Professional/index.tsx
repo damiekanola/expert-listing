@@ -8,8 +8,8 @@ import { ProceedButton } from "../User";
 import * as Yup from "yup"
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
 import { useEffect } from "react";
+import { createBusiness } from "@/app/api/auth";
 
 
 const INDUSTRY_OPTIONS = [
@@ -84,8 +84,8 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
         mutationFn: createBusiness,
         onSuccess: (result) => {
             localStorage.setItem("registrationEmail", result?.user?.email);
-            localStorage.setItem("authSignUpAccessToken", result?.access);
-            localStorage.setItem("authSignUpRefreshToken", result?.refresh);
+            localStorage.setItem("authAccessToken", result?.access);
+            localStorage.setItem("authRefreshToken", result?.refresh);
             localStorage.setItem("emailShouldPersist", "true");
 
             const goToScreen = handleScreen(formik.values.industry);
@@ -203,51 +203,3 @@ function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: 
         </GridItem>
     )
 };
-
-
-type Result = {
-    message: string;
-    access: string;
-    refresh: string;
-    user: {
-        first_name: string;
-        last_name: string;
-        email: string;
-        user_type: string;
-    };
-    business: {
-        id: number;
-        kyc: string | null;
-        deleted_at: string | null;
-        created_at: string;
-        updated_at: string;
-        business_email: string | null;
-        industry: string;
-        whatsapp_no: string | null;
-        country_code: string;
-        name: string | null;
-        company_email: string | null;
-        website: string | null;
-        years_in_business: number;
-        location: string | null;
-        alternate_phone_number: string | null;
-        registration_number: string | null;
-        logo: string | null;
-        is_email_verified: boolean;
-        is_phone_number_verified: boolean;
-    };
-};
-
-const createBusiness = (values: { first_name: string; last_name: string; email: string; user_type: string; business: { industry: string; } }) => new Promise<Result>(async (resolve, reject) => {
-    try {
-        const url = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/professional-register/"
-        const response = await axios.post(url, { ...values, whatsapp_no: "08105652062", country_code: "+234" }, {
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        });
-        resolve(response.data);
-    } catch (error) {
-        reject(error);
-    }
-});
