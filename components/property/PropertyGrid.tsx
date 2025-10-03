@@ -6,7 +6,7 @@ import {motion, AnimatePresence} from 'framer-motion';
 import PropertyCard from './card/PropertyCard';
 import {PropertyOccupationType, PropertyType} from '@/utils/types/property';
 
-const MotionGrid = motion(SimpleGrid);
+const MotionGrid = motion.create(SimpleGrid);
 
 interface PropertyGridProps {
   properties?: PropertyType[];
