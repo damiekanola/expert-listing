@@ -1,3 +1,4 @@
+import { BASE_URL } from "@/app/api/auth";
 import Otp from "../Otp";
 import { AuthScreensProps } from "@/utils/types/general";
 
@@ -7,7 +8,7 @@ export default function ConfirmPhoneNumber({ selectScreen, screen }: AuthScreens
 
     return (
         <Otp 
-            url={"https://expertlisting-a5870bda380c.herokuapp.com/api/v1/business/verify-phone-otp/"} 
+            url={`${BASE_URL}/business/verify-phone-otp/`}
             isProfessional
             screen={screen} 
             nextScreen="password-setup" 
