@@ -1,4 +1,3 @@
-import { PropertyOccupationType } from "./property";
 
 export interface MobileFilterProps {
     id?: string;
@@ -13,9 +12,9 @@ export interface MobileFilterPropsWithLocation extends MobileFilterProps {
     error: string;
     results: {place_id: string; description: string}[];
     isSugOpen: boolean;
-    handleInputChange: React.ChangeEventHandler<HTMLInputElement>;
+    handleInputChange: (event: React.ChangeEvent<HTMLInputElement>, callback?: () => void) => void;
     removeLocation: () => void;
-    handleSuggestionClick: (place: { place_id: string; description: string }) => void;
+    handleSuggestionClick: (place: { place_id: string; description: string }, callback?: () => void) => void;
 }
 
 export interface MobileAllFilterProps extends MobileFilterProps {
