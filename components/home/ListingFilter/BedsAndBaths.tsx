@@ -46,7 +46,6 @@ type BedsAndBathFilterProps = {
     bathrooms: Filter; 
     selectBedrooms: (min?: number, max?: number) => void; 
     selectBathrooms: (min?: number, max?: number) => void;
-    setHandlePopoverClose?: React.Dispatch<React.SetStateAction<() => void>>;
     isMobileFilter?: boolean;
     isResetting?: boolean;
     startReset?: () => void;

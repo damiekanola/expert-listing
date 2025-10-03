@@ -2,7 +2,7 @@
 import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 import { Box, Button, Heading, Text, VStack } from "@chakra-ui/react";
-import { motion, ResolvedValues } from "framer-motion";
+import { cubicBezier, motion, ResolvedValues } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -119,6 +119,7 @@ const FILTERS_2: FilterType[][] = [
     ]
 ];
 
+const EASE = cubicBezier(0.16, 1, 0.3, 1);
 
 export function ListingsYoullLove({ transactionType }: { transactionType: string }) {
     const filters = useMemo(() => transactionType === "sale" ? FILTERS_1 : FILTERS_2, [transactionType]);
@@ -201,7 +202,7 @@ export function ListingsYoullLove({ transactionType }: { transactionType: string
     )
 };
 
-const MotionBox = motion(Box)
+const MotionBox = motion.create(Box)
 
 function FiltersGrid({ transactionType, filterItems, translateX, handleDragUpdate }: { transactionType: string; filterItems: FilterType[][], translateX: number, handleDragUpdate: (latest: ResolvedValues) => void }) {
     const [sliderLeftConstraint, setSliderLeftConstraint] = useState(0);
@@ -242,6 +243,7 @@ function FiltersGrid({ transactionType, filterItems, translateX, handleDragUpdat
             gap="12px" 
             drag="x" 
             dragConstraints={{ left: sliderLeftConstraint, right: 0 }}
+            transition={{ duration: 0.5, ease: EASE }}
             animate={{ x: translateX }}
             onUpdate={handleDragUpdate}
         >

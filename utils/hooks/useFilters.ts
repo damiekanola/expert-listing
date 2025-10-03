@@ -5,7 +5,7 @@ import { formatObjectEntriesToQuery } from "../formatting/string";
 import { useGetAddressAutoComplete } from "@/components/home/ListingFilter/PlaceSelection";
 
 
-export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLElement>; }) {
+export function useFilters() {
   const pathname = usePathname();
   const router = useRouter();
   const filterParams = useGetFilterParams();
@@ -57,7 +57,7 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     isSugOpen: isSuggestionsOpen,
     isLoading: isLoadingSuggestions,
     handleInputChange: handleLocationInputChange,
-  } = useGetAddressAutoComplete({ selectLocation, selectCoordinates, wrapRef: wrapperRef });
+  } = useGetAddressAutoComplete({ selectLocation, selectCoordinates });
 
   const startSubmitting = () => {
     setIsSubmitting(true);
@@ -167,6 +167,6 @@ export function useFilters({ wrapperRef }: { wrapperRef: React.RefObject<HTMLEle
     locationSuggestions,
     isLoadingSuggestions,
     handleSuggestionClick,
-    handleLocationInputChange
+    handleLocationInputChange,
   }
 }

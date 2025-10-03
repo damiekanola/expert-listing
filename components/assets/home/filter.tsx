@@ -60,44 +60,44 @@ export const PropertyTypeIcon = ({
         <path
           d="M3.8913 21.5H21.4413"
           stroke={svgFillColor}
-          stroke-width="1.35"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
         <path
           d="M5.46552 21.5V7.98C5.46552 6.41185 5.46552 5.62778 5.7598 5.02883C6.01866 4.50197 6.4317 4.07363 6.93974 3.80518C7.5173 3.5 8.27337 3.5 9.78552 3.5H10.1455C11.6577 3.5 12.4137 3.5 12.9913 3.80518C13.4993 4.07363 13.9124 4.50197 14.1712 5.02883C14.4655 5.62778 14.4655 6.41186 14.4655 7.98V21.5"
           stroke={svgFillColor}
-          stroke-width="1.35"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
         <path
           d="M10.8671 7.09961H9.06708"
           stroke={svgFillColor}
-          stroke-width="1.35"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
         <path
           d="M10.8671 10.6992H9.06708"
           stroke={svgFillColor}
-          stroke-width="1.35"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
         <path
           d="M10.8671 14.3008H9.06708"
           stroke={svgFillColor}
-          stroke-width="1.35"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
         <path
           d="M19.6855 21.4999V11.9991C19.6855 9.92536 18.9677 9.16602 17.053 9.16602H14.4655"
           stroke={svgFillColor}
-          stroke-width="1.35"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
     </Box>

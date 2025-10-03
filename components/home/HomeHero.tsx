@@ -5,13 +5,12 @@ import { ListingFilter } from "./ListingFilter";
 import { HomeMobileFilter } from "./HomeMobileFilter";
 import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { useFilters } from "@/utils/hooks/useFilters";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ExpertListingLogo } from "../assets";
 import Authentications from "../auth";
 
 
 export default function HomeHero({ transactionType, changeTransactionType }: { transactionType: string; changeTransactionType: (value: string) => void; }) {
-  const wrapperRef = useRef<HTMLElement>(null);
   const {
     location,
     coordinates,
@@ -34,7 +33,7 @@ export default function HomeHero({ transactionType, changeTransactionType }: { t
     isLoadingSuggestions,
     handleSuggestionClick,
     handleLocationInputChange
-  } = useFilters({ wrapperRef });
+  } = useFilters();
 
   const [stickyNav, setStickyNav] = useState(false);
 
@@ -93,7 +92,7 @@ export default function HomeHero({ transactionType, changeTransactionType }: { t
             selectBedrooms={selectBedrooms}
             selectTransactionType={selectTransactionType}
             submitFilters={submitFilters}
-            isSuggestionsOpen={isSuggestionsOpen}
+            isSuggestionsOpen={isSuggestionsOpen && stickyNav}
             removeLocation={removeLocation}
             suggestionFetchError={suggestionFetchError}
             locationSuggestions={locationSuggestions}
@@ -178,7 +177,7 @@ export default function HomeHero({ transactionType, changeTransactionType }: { t
             selectBedrooms={selectBedrooms}
             submitFilters={submitFilters}
             selectTransactionType={selectTransactionType}
-            isSuggestionsOpen={isSuggestionsOpen}
+            isSuggestionsOpen={isSuggestionsOpen && !stickyNav}
             removeLocation={removeLocation}
             suggestionFetchError={suggestionFetchError}
             locationSuggestions={locationSuggestions}
@@ -188,7 +187,15 @@ export default function HomeHero({ transactionType, changeTransactionType }: { t
           />
         </Center>
         <Box display={{ md: "none", base: "block" }} width="100%">
-          <HomeMobileFilter />
+          <HomeMobileFilter
+            location={location}
+            submitFilters={submitFilters}
+            isSuggestionsOpen={isSuggestionsOpen}
+            locationSuggestions={locationSuggestions}
+            suggestionFetchError={suggestionFetchError}
+            handleSuggestionClick={handleSuggestionClick}
+            handleLocationInputChange={handleLocationInputChange}
+          />
         </Box>
       </Box>
     </VStack>

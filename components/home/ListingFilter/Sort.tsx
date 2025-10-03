@@ -69,7 +69,17 @@ export default function Sort({ id, selectSort, value, submitFilters }: SortProps
                 <Icon display={{ xl: "none", base: "block" }} as={LiaAngleDownSolid} color="Green.2" size={14} width="14px" />
             </Center>
           </PopoverTrigger>
-          <PopoverContent zIndex={2} bg="transparent" m="0" outline="0" border="0" width="fit-content" boxShadow="none" dropShadow="none" _focus={{ outline: "none", boxShadow: "none" }}>
+          <PopoverContent 
+            zIndex={2} 
+            bg="transparent"
+            m="0"
+            outline="0"
+            border="0"
+            width="fit-content"
+            boxShadow="none"
+            dropShadow="none"
+            _focus={{ outline: "none", boxShadow: "none" }}
+        >
             <Box width={{ xl: "270px", base: "100%" }} maxWidth="270px">
                 <VStack rounded="24px" overflow="hidden" bg="background.2" border="1px solid" borderColor="border_color.1" boxShadow="0 4px 6px -2px rgba(0, 0, 0, 0.05)">
                     <List display="flex" flexDirection="column" gap="0" width="100%">
