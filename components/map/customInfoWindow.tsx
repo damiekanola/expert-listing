@@ -6,7 +6,7 @@ import {Box} from '@chakra-ui/react';
 import {motion} from 'framer-motion';
 import PropertyCard from '../property/card/PropertyCard';
 
-const MotionBox = motion(Box);
+const MotionBox = motion.create(Box);
 const CustomInfoWindow = ({property, position}: {property: PropertyType; position: {x: number; y: number}}) => {
   if (!position) return;
 
