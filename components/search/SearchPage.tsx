@@ -22,7 +22,6 @@ import { useFilters } from '@/utils/hooks/useFilters';
 const MotionBox = motion.create(Box);
 
 export const SearchPage = ({}) => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
   const listingsRef = useRef<HTMLDivElement>(null);
   const lowerHeaderRef = useRef<HTMLDivElement>(null);
   const prevScroll = useRef(0);
@@ -56,8 +55,8 @@ export const SearchPage = ({}) => {
     locationSuggestions,
     isLoadingSuggestions,
     handleSuggestionClick,
-    handleLocationInputChange
-  } = useFilters({ wrapperRef });
+    handleLocationInputChange,
+  } = useFilters();
 
   const { isFetching, data } = useQuery({
     queryKey: ['listing-with-filters', fetchUrl],
