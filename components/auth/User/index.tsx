@@ -13,7 +13,7 @@ import ConfirmOTP from "./ConfirmOtp";
 import SignUpHeader from "../Header";
 
 import { AuthScreensProps } from "@/utils/types/general";
-import { useGoogleLogin } from "@react-oauth/google";
+// import { GoogleOAuthProvider, useGoogleLogin } from "@react-oauth/google";
 
 
 type ModalComponent = ((props: AuthScreensProps) => JSX.Element);
@@ -65,14 +65,26 @@ export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScre
 };
 
 export function GoogleAuth({ handleAccessToken }: { handleAccessToken?: (code: string) => void; }) {
-    const signInToGoogle = useGoogleLogin({
-        onSuccess: (result) => {
-            if (!result || !handleAccessToken) return;
-            handleAccessToken(result.access_token);
-        },
-        onError: (error) => console.error('Login Failed:', error),
-        flow: "implicit",
-    });
+    return (
+        // <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ""}>
+            <GoogleAuthButton handleAccessToken={handleAccessToken} />
+        // </GoogleOAuthProvider>
+    )
+};
+
+export function GoogleAuthButton({ handleAccessToken }: { handleAccessToken?: (code: string) => void; }) {
+    // const signInToGoogle = useGoogleLogin({
+    //     onSuccess: (result) => {
+    //         if (!result || !handleAccessToken) return;
+    //         handleAccessToken(result.access_token);
+    //     },
+    //     onError: (error) => console.error('Login Failed:', error),
+    //     flow: "implicit",
+    // });
+
+    const signInToGoogle = () => {
+        if (handleAccessToken) handleAccessToken("mock_access_token");
+    }
 
     return (
         <VStack width="100%" gap="20px">
