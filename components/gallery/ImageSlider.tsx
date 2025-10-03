@@ -4,7 +4,7 @@ import React, {useMemo, useRef, useState} from 'react';
 import {Box, Flex, Center, BoxProps, FlexProps, HStack} from '@chakra-ui/react';
 import Image from 'next/image';
 import {IoChevronBack, IoChevronForward} from 'react-icons/io5';
-import { motion } from 'framer-motion';
+import { cubicBezier, motion } from 'framer-motion';
 
 interface ImageSliderProps extends BoxProps {
   images?: string[];
@@ -14,13 +14,16 @@ interface ImageSliderProps extends BoxProps {
 
 const MotionFlexBox = motion.create(Flex);
 
+const EASE = cubicBezier(0.16, 1, 0.3, 1);
+
+
 export const ImageSlider = ({images, height = "260px", property_id, width = "100%", ...rest}: ImageSliderProps) => {
   const galleryRef = useRef();
   const [imageIndex, setImageIndex] = useState(0);
   const translateX = useMemo(() => `-${imageIndex * 100}%`, [imageIndex]);
 
   const selectSlide = (index: number) => {
-    if ((index >= Number(images?.length)) || (index <= 0)) return;
+    if ((index >= Number(images?.length)) || (index < 0)) return;
     setImageIndex(index);
   };
 
@@ -55,6 +58,7 @@ export const ImageSlider = ({images, height = "260px", property_id, width = "100
             height={height}
             width={Boolean(images?.length) ? `${100 * Number(images?.length)}` : '100%'}
             animate={{ x: translateX }}
+            transition={{ duration: 0.5, ease: EASE }}
           >
             {images?.map((slideImage, i) => (
               <Box
