@@ -35,8 +35,8 @@ interface ListingFilterProps {
   suggestionFetchError: string;
   locationSuggestions: {place_id: string; description: string}[];
   isLoadingSuggestions: boolean;
-  handleSuggestionClick: (place: {place_id: string; description: string}) => void;
-  handleLocationInputChange: React.ChangeEventHandler<HTMLInputElement>;
+  handleSuggestionClick: (place: {place_id: string; description: string}, callback?: () => void) => void;
+  handleLocationInputChange: (event: React.ChangeEvent<HTMLInputElement>, callback?: () => void) => void;
 }
 
 export const ListingsFilterWithoutSuspense = ({ 
@@ -297,7 +297,7 @@ export const ListingFilter = ({
   locationSuggestions,
   isLoadingSuggestions,
   handleSuggestionClick,
-  handleLocationInputChange 
+  handleLocationInputChange,
 }: ListingFilterProps) => {
 
   return (
