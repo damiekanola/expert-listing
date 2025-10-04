@@ -86,7 +86,7 @@ export default function UserDropDown() {
                     border="none"
                     _focus={{ outline: "none", boxShadow: "none" }}
                 >
-                    <Box mr="-20px" display="block" width="400px" height="auto" rounded="24px" overflow="hidden" bg="background.2" border="1px solid" borderColor="#F4F4F5" boxShadow="0 0 20px -10px rgba(0, 0, 0, 0.04)">
+                    <Box mr="-20px" display="block" width="400px" height="auto" rounded="24px" overflow="hidden" bg="background.2" border="1px solid" borderColor="#F4F4F5" boxShadow="0 0 20px rgba(0, 0, 0, 0.04)">
                         <HStack p="12px 16px" width="100%" justify="flex-start" align="center" gap="10px" borderBottom="1px solid" borderColor="#F4F4F5" >
                             {
                                 userDetails.profile_image ?
