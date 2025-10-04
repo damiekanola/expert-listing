@@ -59,7 +59,6 @@ export default function TrendingProperties ({ transactionType }: { transactionTy
 };
 
 export function ListingsCarousel({ handleDragUpdate, isLoading, isUnit, properties, translateX = 0, cardStyling = {}, wrapperStyling = {}, loaderWrapperStyling={}, containerId = "property-cards-container", listsId = "property-cards" }: ListingsCarouselProps) {
-    const propertiesList = properties;
     const [containerWidth, setContainerWidth] = useState(0);
     const [leftConstraint, setLeftConstraint] = useState(0);
 
@@ -88,7 +87,7 @@ export function ListingsCarousel({ handleDragUpdate, isLoading, isUnit, properti
                             [1, 2, 3, 4].map((item) => <Skeleton flex="1" minWidth="340px" minHeight="100%" key={item} rounded="24px" />)
                         }
                     </HStack> :
-                    Boolean(propertiesList?.length) ?
+                    Boolean(properties?.length) ?
                         <Box {...wrapperStyling}>
                             <MotionBox 
                                 id={listsId}
@@ -103,7 +102,7 @@ export function ListingsCarousel({ handleDragUpdate, isLoading, isUnit, properti
                                 as="ul"
                             >
                                 {
-                                    propertiesList?.map((data) => (
+                                    properties?.map((data) => (
                                         <PropertyCard key={data.id} data={data} isUnit={isUnit} {...cardStyling} />
                                     ))
                                 }
