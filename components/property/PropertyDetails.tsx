@@ -16,7 +16,7 @@ import { formatListingCreatedAtDate } from "@/utils/formatting/date";
 import { motion } from "framer-motion";
 
 
-export default function PropertyDetails({ property }: { property?: PropertyMoreType}) {
+export default function PropertyDetails({ property, hideReview }: { property?: PropertyMoreType; hideReview?: boolean; }) {
     const [isShowingMapModal, setIsShowingMapModal] = useState(false);
 
     const displayMapModal = () => {
@@ -33,7 +33,7 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                 <PriceAndNumbers property={property} display={{ lg: "flex", base: "none "}} />
                 {
                     property?.longitude && property?.latitude ?
-                        <VStack display={{ md: "none", base: "flex" }} width="100%" alignItems="flex-start" gap="16px" p="24px" borderTop="1px solid" borderColor="border_color.1">
+                        <VStack display={{ md: "none", base: "flex" }} width="100%" alignItems="flex-start" gap="16px" p={{ sm: "24px", base: hideReview ? "24px 16px" : "24px" }} borderTop="1px solid" borderColor="border_color.1">
                             <Heading fontSize="20px" fontWeight="500" lineHeight="130%" color="text.1">Visit the property</Heading>
                             <Stack width="100%" rounded="16px" border="1px solid" overflow="hidden" bg="background.2" borderColor="border_color.1">
                                 <MyMap 
@@ -59,19 +59,19 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                         </VStack> :
                         null
                 }
-                <PropertyInfo property={property} />
+                <PropertyInfo property={property} hideReview={hideReview} />
                 {
                     Boolean(property?.units?.length) && Number(property?.units?.length) > 1 ?
                         <AvailableUnits properties={property?.units?.map((item) => ({ ...item, address: property.address, single_unit: true, created_at: item.created_at || property?.created_at }))} /> :
                         null
                 }
-                <SnaggingCard property={property} />
-                <Reviews />
+                {!hideReview ? <SnaggingCard property={property} /> : null}
+                {!hideReview ? <Reviews /> : null}
             </Stack>
 
             <Stack id="property-owner-and-map" display={{ md: "flex", base: "none" }} flex="2" maxWidth={{ lg: "522px", base: "auto" }} position={{ lg: "sticky", base: "relative" }} top={{ lg: "100px", base: "0" }} gap="24px">
                 <Flex
-                    padding={`24px`}
+                    padding={{sm: `24px`, base: hideReview ? "24px 16px" : "24px" }}
                     gap={`20px`}
                     borderRadius={`24px`}
                     border={`1px solid`}
@@ -87,9 +87,9 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                         position={`relative`}
                         overflow={`hidden`}
                         border={`1px solid`}
+                        as={`a`}
                         borderColor={!property?.published_by ? 'brand_color' : `border_color.1`}
                         bg={!property?.developer_image ? 'brand_color' : ''}
-                        as={`a`}
                         href={property?.developer_website ? property.developer_website : ``}
                         target="_blank"
                         rel="norefferer noopener"
@@ -205,7 +205,7 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
                         ) : null
                     }
             </Stack>
-            <PriceAndNumbers property={property} display={{ lg: "none", base: "flex "}} />
+            <PriceAndNumbers property={property} hideReview={hideReview} display={{ lg: "none", base: "flex "}} />
         </Flex>
         <ExpandedMap property={property} isShowingMapModal={isShowingMapModal} hideMapModal={hideMapModal} />
         </>
@@ -213,10 +213,11 @@ export default function PropertyDetails({ property }: { property?: PropertyMoreT
 };
 
 interface DetailsProps extends ChakraProps {
-    property?: PropertyMoreType
+    property?: PropertyMoreType,
+    hideReview?: boolean;
 };
 
-function PropertyInfo({ property }: DetailsProps) {
+function PropertyInfo({ property, hideReview }: DetailsProps) {
     const [isReadingMore, setIsReadingMore] = useState(false);
 
     const informations = [
@@ -228,18 +229,20 @@ function PropertyInfo({ property }: DetailsProps) {
 
     return (
         <Stack 
-            mb={{ md: "40px", base: "0" }}
+            mb={hideReview ? "0" : { md: "40px", base: "0" }}
             mt={{ lg: "34px", base: "0" }}
-            p="32px" 
+            p={{ md: "32px", sm: "32px 24px", base: hideReview ? "32px 16px" : "32px 24px" }}
             width="100%" 
             gap="32px" 
-            border={{ md: "1px solid", base: "1px 0 1px 0 solid" }}
+            borderX={{ md: "1px solid", base: "0" }}
+            borderTop="1px solid"
+            borderBottom={!hideReview ? "1px solid" : "0"}
             borderColor={{ md: "border_color.1", base: "border_color.1" }}
             bg={{ md: "background.2", base: "transparent" }}
             rounded={{ md: "16px", base: "0" }}
         >
             <VStack width="100%" alignItems="stretch" gap="24px">
-                <HStack justifyContent="flex-start" pb="24px" borderBottom="1px solid" borderColor="border_color.1">
+                <HStack justifyContent="flex-start" pb={{ md: "24px", base: "0" }} borderBottom={{ md: "1px solid", base: "transparent" }} borderColor="border_color.1">
                     <Heading width="100%" fontSize={{ md: "28px", base: "20px" }} fontWeight="600" lineHeight="100%" color="Grey.2">About</Heading>
                 </HStack>
                 <VStack alignItems="flex-start" gap="16px" width="100%">
@@ -249,7 +252,7 @@ function PropertyInfo({ property }: DetailsProps) {
                         <Button onClick={() => setIsReadingMore(!isReadingMore)} variant="unstyled" display="flex" alignItems="center" justifyContent="center" gap="4px" width="fit-content" height="fit-content" color="Green.2">
                             <Text fontSize="16px" fontWeight="500">Read {isReadingMore ? 'Less' : 'More'}</Text>
                             <Center width="20px" height="20px">
-                            <LiaAngleDownSolid size={14} width="14px" />
+                                <LiaAngleDownSolid size={14} width="14px" />
                             </Center>
                         </Button> :
                         null
@@ -275,9 +278,13 @@ function PropertyInfo({ property }: DetailsProps) {
                 <Heading fontSize="19px" lineHeight="100%" fontWeight="600" color="Grey.2">{`What's Special?`}</Heading>
                 <ListingAmenities amenities={property?.amenities} />
             </VStack>
-            <Box width="100%" pt="24px" borderTop="1px solid" borderColor="border_color.1">
-                <Text fontSize="16px" lineHeight="24px" color="Grey.20" fontWeight="500">Want to make this listing better? <Text as="span" color="Green.2" textDecoration="underline">Click here</Text> to suggest an edit. If it&apos;s yours, <Text as="span" color="Green.2" textDecoration="underline">claim it now</Text>.</Text>
-            </Box>
+            {
+                !hideReview ?
+                    <Box width="100%" pt="24px" borderTop="1px solid" borderColor="border_color.1">
+                        <Text fontSize="16px" lineHeight="24px" color="Grey.20" fontWeight="500">Want to make this listing better? <Text as="span" color="Green.2" textDecoration="underline">Click here</Text> to suggest an edit. If it&apos;s yours, <Text as="span" color="Green.2" textDecoration="underline">claim it now</Text>.</Text>
+                    </Box> :
+                    null
+            }
         </Stack>
     )
 };
@@ -353,20 +360,26 @@ function SnaggingCard({ property }: DetailsProps) {
     )
 };
 
-function PriceAndNumbers({ property, ...rest }: DetailsProps) {
+function PriceAndNumbers({ property, hideReview, ...rest }: DetailsProps) {
     return (
-        <VStack alignItems="flex-start" p={{ md: "0", base: "24px" }} gap={{ md: "20px", base: "16px" }} {...rest}>
+        <VStack alignItems="flex-start" p={{ md: "0", sm: "24px", base: hideReview ? "24px 16px" : "24px" }} gap={{ md: "16px", base: "14px" }} {...rest}>
             {
                 property?.transaction_type ?
-                <HStack gap="4px" alignItems="center" justifyContent="flex-start">
-                    <Center color="Green.2">
-                    <FaCircle size={10} width="10px" color="Green.2" />
-                    </Center>
-                    <Text textTransform="uppercase" fontSize={{ md: "14px", base: "13px" }} color="#5E5E5E">For {property.transaction_type}</Text>
+                <HStack justify="flex-start" gap="8px">
+                    <HStack gap="4px" alignItems="center" justifyContent="flex-start">
+                        <Center color="Green.2">
+                        <FaCircle size={10} width="10px" color="Green.2" />
+                        </Center>
+                        <Text textTransform={{ md: "uppercase", base: hideReview ? "capitalize" : "uppercase" }} fontSize={{ md: "14px", base: "13px" }} color="#5E5E5E">For {property.transaction_type}</Text>
+                    </HStack>
+                    <HStack gap="8px" display={{ md: "none", base: hideReview ? "flex" : "none" }} color="Grey.20">
+                        <FaCircle size={6} width="6px" />
+                        <Text fontSize="13px" lineHeight="150%" letterSpacing="2%">Direct to Developer</Text>
+                    </HStack>
                 </HStack> :
                 null
             }
-            <Text fontWeight="600" fontSize={{ md: "40px", base: "30px" }} lineHeight="130%" letterSpacing="0%" color="#1E1E1E">
+            <Text fontWeight="600" fontSize={{ md: "40px", base: "30px" }} lineHeight="100%" letterSpacing="0%" color="#1E1E1E">
                 {formatToCurrency({ amount: property?.price })}
             </Text>
             <HStack gap="12px" color="Grey.20" divider={<FaCircle size={6} width="6px" />}>
@@ -378,7 +391,7 @@ function PriceAndNumbers({ property, ...rest }: DetailsProps) {
                     ))
                 }
             </HStack>
-            <HStack display={{ md: "flex", base: "none" }} justifyContent="flex-start" gap="16px">
+            <HStack display={{ md: "flex", base: "none" }} justify="flex-start" align="center" gap="16px">
                 {
                     [
                         {title: formatPhoneNumber(property?.contact_person_country_code, property?.contact_person_phone_number || property?.contact_whatsapp_number), value: `tel:${property?.contact_person_phone_number || property?.contact_whatsapp_number}`, Icon: <FaPhone size={16} width="16px" />, color: "Grey.2" }, 
