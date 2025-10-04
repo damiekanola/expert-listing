@@ -1,7 +1,7 @@
 import { createBreakpoints } from "@chakra-ui/theme-tools";
 
 export const breakpoints = createBreakpoints({
-    sm: "320px",
+    sm: "480px",
     md: "800px",
     lg: "1080px",
     xl: "1200px",
