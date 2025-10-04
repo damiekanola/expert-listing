@@ -6,7 +6,7 @@ import { useState } from "react";
 import { BsCircle } from "react-icons/bs";
 import { FaStar } from "react-icons/fa6";
 import { PhoneCallIcon, WhatsappIcon } from "../assets/property";
-import { ExpertListingIcon } from "../assets";
+import { ExpertListingIcon, LocationFillIcon } from "../assets";
 
 
 const MotionBox = motion.create(Box);
@@ -29,12 +29,12 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
             justifyContent="flex-end"
             alignItems="flex-end" 
             gap="16px" 
-            p="24px" 
-            position={isDisplayingFullDetails ? "fixed" : "sticky"} 
-            height={isDisplayingFullDetails ? "100dvh" : "auto"} 
-            width="100%"
+            position="fixed"
+            p={isDisplayingFullDetails ? "16px" : "24px" }
+            height={isDisplayingFullDetails ? "100dvh" : "fit-content"} 
+            width={isDisplayingFullDetails ? "100%" : "fit-content"}
             bottom="0"
-            left="0"
+            right="0"
             zIndex={isDisplayingFullDetails ? 4 : 0}
         >
             <Box 
@@ -55,7 +55,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                         <MotionBox width="100%" position="relative">
                             <VStack width="100%" p="16px" bg="background.2" borderRadius="16px" gap="12px">
                                 <HStack width="100%" gap="12px">
-                                    <Flex align="center" justify="center" width="50px" height="50px" rounded="full" bg={property?.developer_image ? "" : "brand_color"}>
+                                    <Flex align="center" justify="center" minWidth={property?.developer_image ? "50px" : "40px"} height={property?.developer_image ? "50px" : "40px"} rounded="full" bg={property?.developer_image ? "transparent" : "brand_color"}>
                                         {
                                             property?.developer_image ?
                                                 <Image
@@ -70,27 +70,41 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                                         borderRadius: "50%"
                                                     }}
                                                 /> :
-                                                <ExpertListingIcon boxSize={"24px"} baseColor="Green.2" />
+                                                <ExpertListingIcon boxSize={"20px"} baseColor="Green.2" />
                                         }
                                     </Flex>
                                     <VStack width="100%" gap="8px">
-                                        <HStack width="100%" justifyContent="flex-start" gap="6px">
-                                            <Text as="a" href={property?.developer_website ? property.developer_website : `#`} target="_blank" fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">{property?.published_by || "Direct to Developer"}</Text>
-                                            <Icon as={BsCircle} size={6} width="6px" color="Grey.2" />
-                                            <Text as="a" href={property?.developer_website ? property.developer_website : `#`} target="_blank" fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">{property?.published_by ? "10 Years Experience" : "Developer"}</Text>
-                                        </HStack>
-                                        <HStack width="100%" justifyContent="flex-start" gap="9px">
-                                            <Text mt="2px" fontWeight="400" fontSize="13px" lineHeight="100%" color="Grey.20">5.0</Text>
-                                            <HStack gap="2px">
-                                            {[1, 2, 3, 4, 5].map((item) => <Icon key={item} as={FaStar} size={16} boxSize="16px" color="Green.2" />)}
-                                            </HStack>
-                                            <Text fontWeight="400" fontSize="13px" lineHeight="100%" color="Grey.20" textDecoration="underline">(9,310 reviews)</Text>
-                                        </HStack>
+                                        {
+                                            property?.published_by ?
+                                                <HStack width="100%" justifyContent="flex-start" gap="6px">
+                                                    <Text as="a" href={property?.developer_website ? property.developer_website : `#`} target="_blank" fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">{property.published_by}</Text>
+                                                    <Icon as={BsCircle} size={6} width="6px" color="Grey.2" />
+                                                    <Text as="a" href={property?.developer_website ? property.developer_website : `#`} target="_blank" fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">{"10 Years Experience"}</Text>
+                                                </HStack> :
+                                                <VStack width="100%" gap="6px" align="flex-start">
+                                                    <Text fontSize="16px" fontWeight="500" lineHeight="100%" color="Grey.1">Direct to Developer</Text>
+                                                    <HStack width="100%" gap="4px" color="Green.2">
+                                                        <LocationFillIcon boxSize="18px" width="18px" height="18px" baseColor="Green.2" />
+                                                        <Text fontSize="12px" fontWeight="400" lineHeight="18px" letterSpacing="0">{property?.address}</Text>
+                                                    </HStack>
+                                                </VStack>
+                                        }
+                                        {
+                                            property?.published_by ?
+                                                <HStack width="100%" justifyContent="flex-start" gap="9px">
+                                                    <Text mt="2px" fontWeight="400" fontSize="13px" lineHeight="100%" color="Grey.20">5.0</Text>
+                                                    <HStack gap="2px">
+                                                        {[1, 2, 3, 4, 5].map((item) => <Icon key={item} as={FaStar} size={16} boxSize="16px" color="Green.2" />)}
+                                                    </HStack>
+                                                    <Text fontWeight="400" fontSize="13px" lineHeight="100%" color="Grey.20" textDecoration="underline">(9,310 reviews)</Text>
+                                                </HStack> :
+                                                null
+                                        }
                                     </VStack>
                                 </HStack>
-                                <HStack gap={`8px`} width="100%">
+                                <HStack gap="8px" width="100%">
                                     <Center
-                                        as={`a`}
+                                        as="a"
                                         href={`tel:${property.contact_person_phone_number || property?.contact_whatsapp_number}`}
                                         target="_blank"
                                         rel="norefferer noopener"
@@ -104,7 +118,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                         <PhoneCallIcon boxSize="24px" baseColor="Green.2" />
                                     </Center>
                                     <Center
-                                        as={`a`}
+                                        as="a"
                                         href={`https://wa.me/${property?.contact_whatsapp_number || property?.contact_person_phone_number}`}
                                         target="_blank"
                                         rel="norefferer noopener"
@@ -135,7 +149,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                 objectFit="cover" 
                                 style={{ objectFit: "cover", borderRadius: "50%", width: "60px", height: "60px" }} 
                             /> :
-                            <ExpertListingIcon boxSize="28px" baseColor="Green.2" />
+                            <PhoneCallIcon boxSize="24px" baseColor="Green.2" />
                     }
                 </Flex>
             </Center>
