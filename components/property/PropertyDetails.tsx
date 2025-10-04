@@ -242,7 +242,7 @@ function PropertyInfo({ property, hideReview }: DetailsProps) {
             rounded={{ md: "16px", base: "0" }}
         >
             <VStack width="100%" alignItems="stretch" gap="24px">
-                <HStack justifyContent="flex-start" pb={{ md: "24px", base: "0" }} borderBottom={{ md: "1px solid", base: "transparent" }} borderColor="border_color.1">
+                <HStack justifyContent="flex-start" pb={{ md: "24px", base: "0" }} borderBottom={{ md: "1px solid", base: "none" }} borderColor={{ md: "border_color.1", base: "transparent" }}>
                     <Heading width="100%" fontSize={{ md: "28px", base: "20px" }} fontWeight="600" lineHeight="100%" color="Grey.2">About</Heading>
                 </HStack>
                 <VStack alignItems="flex-start" gap="16px" width="100%">

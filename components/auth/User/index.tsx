@@ -52,7 +52,7 @@ export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScre
                 <ModalHeader p="0" m="0" position="sticky" top="0" zIndex="1" display={{ md: "none", base: "block" }}>
                     <SignUpHeader closeModal={handleScreen("")} />
                 </ModalHeader>
-                <Box width="100%" maxWidth={{ md: "480px", base: "none" }} bg="background.2" rounded="24px" p={{ md: "40px 32px 32px", base: "37px 24px 40px" }} dropShadow="none" boxShadow="none">
+                <Box width="100%" maxWidth={{ md: "480px", base: "none" }} bg="background.2" rounded={{ md: "24px", base: "0" }} p={{ md: "40px 32px 32px", base: "37px 24px 40px" }} dropShadow="none" boxShadow="none">
                     <VStack width="100%" align="flex-start" gap="20px" >
                         <ExpertListingIcon boxSize="40px" baseColor="Green.2" display={{ md: "block", base: "none" }} />
                         <Heading fontSize={{ md: "25px", base: "24px" }} color="text.1" fontWeight="600" lineHeight="130%" maxWidth="24ch">{headerText}</Heading>
