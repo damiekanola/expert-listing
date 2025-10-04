@@ -140,7 +140,7 @@ export default function PropertyCard({ id, photos, price, address, beds, baths, 
             <Box position="relative" width="100%" height="260px">
                 {
                     photos.length > 1 ?
-                        <ImageSlider id={String(id)} images={photos} width="100%" height="100%" flex="1" /> :
+                        <ImageSlider property_id={selectionId} images={photos} width="100%" height="100%" flex="1" /> :
                         <Image src={photos[0]} alt="Property image" fill objectFit="cover" />
                 }
                 <Box position="absolute" top="0" left="0" width="100%" pointerEvents="none" bg="linear-gradient(#000000, transparent)" p="16px 12px 20px">
@@ -232,12 +232,19 @@ function MobileHeader() {
             left="0" 
             display={{ md: 'none', base: 'block' }} 
             bg="background.2" 
-            height="48px"
-            borderBottom={!isShowingHeaderMenu ? "1px solid" : "none"}
-            borderBottomColor={!isShowingHeaderMenu ? "border_color.1" : "transparent"}
+            height="48px" 
         >
-            <HStack justify="space-between" align="center" gap="24px" width="100%" minHeight="48px" bg="background.2" px={{ sm: "24px", base: "16px" }}>
-                <Link href="/"><ExpertListingLogo height="17px" baseColor="Green.2" /></Link>
+            <HStack 
+                position="relative" 
+                justify="space-between" 
+                align="center" 
+                gap="24px" 
+                width="100%" 
+                minHeight="48px" 
+                bg="background.2" px={{ sm: "24px", base: "16px" }}
+                _before={{ content: isShowingHeaderMenu ? undefined : "''", position: "absolute", bottom: "1px", left: "0", width: "100%", height: "1px", bg: "border_color.1" }}
+            >
+                <Link href="/waitinglist"><ExpertListingLogo height="17px" baseColor="Green.2" /></Link>
                 <Center role="button" onClick={isShowingHeaderMenu ? hideHeaderMenu : displayHeaderMenu} width="24px" height="24px">
                     {
                         isShowingHeaderMenu ?
@@ -258,7 +265,7 @@ function MobileHeader() {
                         ))
                     }
                 </List>
-                <HStack justify="space-between" width="100%" gap="24px" p={{ sm: "24px 16px", base: "24px" }} flexWrap="wrap">
+                <HStack justify="space-between" width="100%" gap="24px" p={{ base: "24px 16px", sm: "24px" }} flexWrap="wrap">
                     <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500" color="Green.2">List your Property</Center>
                     <Authentications actionAfterButtonClick={hideHeaderMenu} />
                 </HStack>
@@ -406,7 +413,7 @@ function FirstForm({ selectScreen, isFormInvalid, email, name, phone, handleChan
     return (
         <VStack width="100%" bg="background.2" border="1px solid" borderColor="border_color.1" p="32px" gap="32px">
             <VStack width="100%" gap="24px">
-                <VStack width="100%" gap="14px">
+                <VStack width="100%" gap="10px">
                     <Text textAlign="center" fontSize="23px" fontWeight="600" lineHeight="130%" letterSpacing="0%" color="Grey.2">One step closer.</Text>
                     <Text textAlign="center" fontSize="13px" fontWeight="400" lineHeight="150%" letterSpacing="2%" color="Grey.20">Help us personalize your early access! Please provide your full name.</Text>
                 </VStack>
@@ -489,6 +496,7 @@ function FirstForm({ selectScreen, isFormInvalid, email, name, phone, handleChan
                 color="White"
                 px="24px"
                 isDisabled={isFormInvalid}
+                pointerEvents={isFormInvalid ? "none" : "auto"}
                 onClick={() => selectScreen('add-review')}
             >
                 <Text fontSize="16px" fontWeight="600" lineHeight="150%">Join Waitlist</Text>
@@ -513,7 +521,7 @@ function AddReviewForm({ isFormInvalid, isLoading, reviewScore, comment, amount,
     return (
         <VStack width="100%" bg="background.2" border="1px solid" borderColor="border_color.1" p="32px" gap="32px">
             <VStack width="100%" gap="24px">
-                <VStack width="100%" gap="14px">
+                <VStack width="100%" gap="10px">
                     <Text textAlign="center" fontSize="23px" fontWeight="600" lineHeight="130%" letterSpacing="0%" color="Grey.2">Help us shape your experience</Text>
                     <Text textAlign="center" fontSize="13px" fontWeight="400" lineHeight="150%" letterSpacing="2%" color="Grey.20">{`Tell us how valuable this service feels to you — and what it’d be worth in your workflow. Your input helps us improve and price better.`}</Text>
                 </VStack>
