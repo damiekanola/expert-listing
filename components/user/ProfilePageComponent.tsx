@@ -9,7 +9,7 @@ import { Navbar } from "../layout/Navbar/Navbar";
 import { useFilters } from "@/utils/hooks/useFilters";
 import { Footer } from "../layout/Footer";
 import Image from "next/image";
-import { FaUser } from "react-icons/fa";
+import { FiUser } from "react-icons/fi";
 
 
 interface ProfileDetail {
@@ -154,7 +154,7 @@ function PropertyPageWithoutSuspenseBoundary() {
                                                                     value ?
                                                                         <Image src={value} alt="Profile picture" width={40} height={40} style={{ width: "40px", height: "40px", borderRadius: "50%" }} /> :
                                                                         <Center width="40px" height="40px" rounded="full" border="1px solid" borderColor="border_color.1" color="Grey.20">
-                                                                            <FaUser size={24} width="24px" />
+                                                                            <FiUser size={24} width="24px" />
                                                                         </Center>
                                                                 ) :
                                                                 value ?
