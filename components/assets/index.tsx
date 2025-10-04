@@ -418,6 +418,26 @@ export const MapIcon = ({
 };
 
 
+export const NairaIcon = ({
+  boxSize = `20px`,
+  baseColor = `Green.2`,
+  color = `Green.2`,
+  ...rest
+}: AssetProps) => {
+  const theme = useTheme();
+  const firstColor = get(theme.colors, baseColor, color);
+
+  return (
+    <Box boxSize={boxSize} {...rest}>
+      <svg width="100%" height="100%" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect y="0.363647" width="20" height="20" rx="4" fill={firstColor} />
+        <path d="M7 15.9496C6.49219 15.9496 6.17969 15.6293 6.17969 15.1058V10.7308H5.55469C5.3125 10.7308 5.125 10.5355 5.125 10.2933C5.125 10.0355 5.3125 9.85583 5.55469 9.85583H6.17969V5.71521C6.17969 5.05896 6.625 4.63708 7.29688 4.63708C7.89844 4.63708 8.27344 4.96521 8.50781 5.47302L10.5781 9.85583H12.1562V5.48083C12.1562 4.9574 12.4688 4.63708 12.9688 4.63708C13.4766 4.63708 13.7891 4.9574 13.7891 5.48083V9.85583H14.4375C14.6797 9.85583 14.8672 10.0355 14.8672 10.2933C14.8672 10.5355 14.6797 10.7308 14.4375 10.7308H13.7891V14.8715C13.7891 15.5277 13.3516 15.9496 12.6719 15.9496C12.0703 15.9496 11.6953 15.6293 11.4609 15.1136L9.38281 10.7308H7.8125V15.1058C7.8125 15.6293 7.50781 15.9496 7 15.9496ZM7.8125 7.55896V9.85583H8.96875L7.88281 7.55896H7.8125ZM12.0859 13.0511H12.1562V10.7308H10.9922L12.0859 13.0511Z" fill="white"/>
+      </svg>
+    </Box>
+  );
+};
+
+
 export const ListIcon = ({
   boxSize = `20px`,
   baseColor = `text.2`,
@@ -454,6 +474,33 @@ export const LightbulbIcon = ({
     </Box>
   );
 };
+
+
+export const LocationFillIcon = ({
+  boxSize = `20px`,
+  baseColor = `text.2`,
+  color = `text.2`,
+  ...rest
+}: AssetProps) => {
+  const theme = useTheme();
+  const firstColor = get(theme.colors, baseColor, color);
+
+  return (
+    <Box boxSize={boxSize} {...rest}>
+      <svg width="100%" height="100%" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_15597_139575)">
+          <path d="M15.4648 6.8375C14.6773 3.3725 11.6548 1.8125 8.99983 1.8125C8.99983 1.8125 8.99983 1.8125 8.99233 1.8125C6.34483 1.8125 3.31483 3.365 2.52733 6.83C1.64983 10.7 4.01983 13.9775 6.16483 16.04C6.95983 16.805 7.97983 17.1875 8.99983 17.1875C10.0198 17.1875 11.0398 16.805 11.8273 16.04C13.9723 13.9775 16.3423 10.7075 15.4648 6.8375ZM8.99983 10.595C7.69483 10.595 6.63733 9.5375 6.63733 8.2325C6.63733 6.9275 7.69483 5.87 8.99983 5.87C10.3048 5.87 11.3623 6.9275 11.3623 8.2325C11.3623 9.5375 10.3048 10.595 8.99983 10.595Z" fill={firstColor}/>
+        </g>
+        <defs>
+        <clipPath id="clip0_15597_139575">
+          <rect width="18" height="18" fill="white" transform="translate(0 0.5)"/>
+        </clipPath>
+        </defs>
+      </svg>
+    </Box>
+  );
+};
+
 
 
 export const UserIcon = ({
