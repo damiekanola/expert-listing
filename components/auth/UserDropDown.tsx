@@ -58,11 +58,11 @@ export default function UserDropDown() {
             >
                 <PopoverTrigger>
                     {
-                        userDetails.logo || userDetails.profile_photo ?
+                        userDetails.profile_image ?
                             <Box cursor="pointer" as="button" width="40px" height="40px" display="block">
                                 <Image 
-                                    src={String(userDetails.logo || userDetails.profile_photo)} 
-                                    alt={userDetails.name ? userDetails.name : userDetails.first_name && userDetails.last_name ? `${userDetails.first_name} ${userDetails.last_name}` : "Profile picture"} 
+                                    src={String(userDetails.profile_image)} 
+                                    alt={userDetails.first_name && userDetails.last_name ? `${userDetails.first_name} ${userDetails.last_name}` : "Profile picture"} 
                                     width={40} 
                                     height={40} 
                                     style={{ width: "40px", height: "40px", borderRadius: "50%" }}
@@ -86,14 +86,14 @@ export default function UserDropDown() {
                     border="none"
                     _focus={{ outline: "none", boxShadow: "none" }}
                 >
-                    <Box mr="-20px" display="block" width="400px" height="auto" rounded="24px" overflow="hidden" bg="background.2" border="1px solid" borderColor="#F4F4F5" boxShadow="0 0 20px -10px rgba(0, 0, 0, 0.04)">
+                    <Box mr="-20px" display="block" width="400px" height="auto" rounded="24px" overflow="hidden" bg="background.2" border="1px solid" borderColor="#F4F4F5" boxShadow="0 0 20px rgba(0, 0, 0, 0.04)">
                         <HStack p="12px 16px" width="100%" justify="flex-start" align="center" gap="10px" borderBottom="1px solid" borderColor="#F4F4F5" >
                             {
-                                userDetails.logo || userDetails.profile_photo ?
+                                userDetails.profile_image ?
                                     <Box width="40px" height="40px" display="block">
                                         <Image 
-                                            src={String(userDetails.logo || userDetails.profile_photo)} 
-                                            alt={userDetails.name ? userDetails.name : userDetails.first_name && userDetails.last_name ? `${userDetails.first_name} ${userDetails.last_name}` : "Profile picture"} 
+                                            src={String(userDetails.profile_image)} 
+                                            alt={userDetails.first_name && userDetails.last_name ? `${userDetails.first_name} ${userDetails.last_name}` : "Profile picture"} 
                                             width={40} 
                                             height={40} 
                                             style={{ width: "40px", height: "40px", borderRadius: "50%" }}
@@ -104,8 +104,8 @@ export default function UserDropDown() {
                                     </Center>
                             }
                             <VStack flex="1" gap="0" align="flex-start" justify="content">
-                                <Text fontSize="16px" fontWeight="500" lineHeight="20px" color="Grey.2">{userDetails.name ? userDetails.name : `${userDetails.first_name || ''} ${userDetails.last_name || ''}`}</Text>
-                                <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="Grey.20">{userDetails.company_email ? userDetails.company_email : userDetails.email}</Text>
+                                <Text fontSize="16px" fontWeight="500" lineHeight="20px" color="Grey.2">{`${userDetails.first_name || ''} ${userDetails.last_name || ''}`}</Text>
+                                <Text fontSize="12px" fontWeight="500" lineHeight="16px" color="Grey.20">{userDetails.email}</Text>
                             </VStack>
                         </HStack>
                         <List width="100%">

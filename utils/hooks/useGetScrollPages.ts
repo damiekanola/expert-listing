@@ -53,7 +53,7 @@ export function useGetScrollPages({ containerSelector, contentSelector, dependen
 
         const arrayLength = Math.ceil(targetElement.offsetWidth / containerElement.offsetWidth);
         
-        if (arrayLength <= 1) return;
+        if (!(arrayLength > 1 && !isNaN(arrayLength) && arrayLength !== Infinity && arrayLength < 100)) return;
 
         const widths = Array.from({ length: arrayLength }, () => containerElement.offsetWidth);
         widths[0] = 0;

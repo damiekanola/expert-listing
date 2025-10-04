@@ -81,7 +81,7 @@ function DesktopHeader() {
     )
 }
 
-export function MobileHeader({ headerIsSticky }: { headerIsSticky?: boolean }) {
+export function MobileHeader({ headerIsSticky, isSearchPage }: { headerIsSticky?: boolean, isSearchPage?: boolean; }) {
     const [isShowingHeaderMenu, setIsShowingHeaderMenu] = useState(false);
 
     const displayHeaderMenu = () => {
@@ -103,6 +103,8 @@ export function MobileHeader({ headerIsSticky }: { headerIsSticky?: boolean }) {
             display={{ md: 'none', base: 'block' }} 
             bg="background.2" 
             height="48px"
+            borderBottom={!isSearchPage || !isShowingHeaderMenu ? "1px solid" : "none"}
+            borderBottomColor={!isSearchPage || !isShowingHeaderMenu ? "border_color.1" : "transparent"}
         >
             <HStack justify="space-between" align="center" gap="24px" width="100%" minHeight="48px" bg="background.2" px="24px">
                 <Link href="/"><ExpertListingLogo height="17px" baseColor="Green.2" /></Link>

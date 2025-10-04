@@ -42,7 +42,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
         },
         validateOnMount: true,
         onSubmit: async (values) => {
-                try {
+            try {
                 await formik.validateForm();
         
                 if(!formik.isValid) return;
@@ -53,9 +53,9 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                 }
         
                 await mutateAsync(body);
-                } catch (error) {
+            } catch (error) {
                 console.error("Form submission error:", error);
-                }
+            }
 
         }
     });

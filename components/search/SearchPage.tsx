@@ -215,7 +215,7 @@ export const SearchPage = ({}) => {
             </VStack>
           </Flex>
         </MotionBox>
-        <MobileHeader />
+        <MobileHeader isSearchPage />
         <Box 
           width="100%" 
           position="sticky" 
