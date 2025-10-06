@@ -46,7 +46,7 @@ export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScre
     }, [isOpen]);
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose} isCentered={screen === "otp" || screen === "password-setup"}>
+        <Modal isOpen={isOpen} onClose={onClose} isCentered={screen === "otp" || screen === "password-setup"} closeOnEsc={false}>
             <ModalOverlay bg="rgba(0, 0, 0, 0.5)" />
             <ModalContent m={{ md: "48px 24px", base: "0" }} p="0" width="100%" maxWidth={{ md: "488px", base: "none" }} height={{ md: "auto", base: "100dvh" }} bg={{ md: "transparent", base: "background.2" }} boxShadow="none" dropShadow="none" border="none">
                 <ModalHeader p="0" m="0" position="sticky" top="0" zIndex="1" display={{ md: "none", base: "block" }}>

@@ -24,7 +24,7 @@ export default function ProfessionalSignUp({ handleScreen, onClose, isOpen }: { 
     }, [isOpen]);
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose}>
+        <Modal isOpen={isOpen} onClose={onClose} closeOnEsc={false}>
             <ModalContent p="0" m="0" w="100%" maxWidth="none" minHeight="100dvh" bg="background.2" border="none" outline="none" rounded="none">
                 <ModalHeader p="0" m="0" position="sticky" top="0">
                     <SignUpHeader closeModal={handleScreen("")} />

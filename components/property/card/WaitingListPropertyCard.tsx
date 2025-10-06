@@ -256,7 +256,7 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
             reviewScore: 0,
             comment: "",
             amount: 0,
-            isGivingConsent: false
+            isTermsAgreed: false
         },
         validateOnMount: true,
         validateOnBlur: true,
@@ -286,16 +286,9 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
 
     const { mutateAsync, isPending } = useMutation({
         mutationFn: addToWaitingList,
-        onSuccess: (result) => {
+        onSuccess: () => {
             formik.resetForm();
-            onClose();
-            toast({
-                title: "Welcome Onboard!",
-                description: ` Congratulations ${result.data.full_name}, you\'ve been added to the Waiting List.`,
-                status: 'success',
-                duration: 4000,
-                isClosable: true,
-            });
+            setScreen("success");
         },
         onError: () => {
             toast({
@@ -332,33 +325,35 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
             <ModalOverlay bg="rgba(0, 0, 0, 0.4)" />
             <ModalContent width="100%" maxWidth={{ md: "494px", base: "none" }} height={{ md: "fit-content", base: "100dvh" }} bg={{ md: "transparent", base: "background.2" }}>
                 <Box display={{ md: "none", base: "block" }} width="100%" p="16px 24px" borderBottom="1px solid" borderColor="border_color.1">
-                    <Center as="button" width="42px" height="42px" border="1px solid" borderColor="border_color.1" rounded="full" boxShadow="2px 3px 12px rgba(0, 0, 0, 0.08)" color="Grey.3">
+                    <Center as="button" onClick={onClose} width="42px" height="42px" border="1px solid" borderColor="border_color.1" rounded="full" boxShadow="2px 3px 12px rgba(0, 0, 0, 0.08)" color="Grey.3">
                         <IoMdClose size={18} />
                     </Center>
                 </Box>
                 {
-                    screen === "add-review" ?
-                        <AddReviewForm 
-                            isFormInvalid={!formik.isValid}
-                            isLoading={formik.isSubmitting || isPending}
-                            reviewScore={formik.values.reviewScore}
-                            comment={formik.values.comment}
-                            amount={formik.values.amount}
-                            handleChange={formik.handleChange}
-                            handleReviewScoreChange={selectReviewScore}
-                            handleAmountChange={handleAmountChange}
-                            submitForm={formik.submitForm}
-                        /> :
-                        <FirstForm 
-                            selectScreen={(scrn: string) => setScreen(scrn)}
-                            isFormInvalid={Boolean(formik.errors.email || formik.errors.name || !formik.values.isGivingConsent || formik.errors.phone)}
-                            email={formik.values.email}
-                            name={formik.values.name}
-                            phone={formik.values.phone}
-                            isGivingConsent={formik.values.isGivingConsent}
-                            handleChange={formik.handleChange}
-                            toggleConsent={() => formik.setFieldValue('isGivingConsent', !formik.values.isGivingConsent)}
-                        />
+                    screen === "success" ?
+                        <FormSubmissionSuccess onClose={onClose} /> :
+                        screen === "add-review" ?
+                            <AddReviewForm 
+                                isFormInvalid={!formik.isValid}
+                                isLoading={formik.isSubmitting || isPending}
+                                reviewScore={formik.values.reviewScore}
+                                comment={formik.values.comment}
+                                amount={formik.values.amount}
+                                handleChange={formik.handleChange}
+                                handleReviewScoreChange={selectReviewScore}
+                                handleAmountChange={handleAmountChange}
+                                submitForm={formik.submitForm}
+                            /> :
+                            <FirstForm 
+                                selectScreen={(scrn: string) => setScreen(scrn)}
+                                isFormInvalid={Boolean(formik.errors.email || formik.errors.name || formik.errors.isTermsAgreed || formik.errors.phone)}
+                                email={formik.values.email}
+                                name={formik.values.name}
+                                phone={formik.values.phone}
+                                isTermsAgreed={formik.values.isTermsAgreed}
+                                handleChange={formik.handleChange}
+                                toggleConsent={() => formik.setFieldValue('isTermsAgreed', !formik.values.isTermsAgreed)}
+                            />
                 }
             </ModalContent>
         </Modal>
@@ -373,11 +368,11 @@ interface FirstFormProps {
     name: string;
     phone: string;
     handleChange: React.ChangeEventHandler<HTMLInputElement>;
-    isGivingConsent: boolean;
+    isTermsAgreed: boolean;
     toggleConsent: () => void;
-}
+};
 
-function FirstForm({ selectScreen, isFormInvalid, isGivingConsent, email, name, phone, handleChange, toggleConsent }: FirstFormProps) {
+function FirstForm({ selectScreen, isFormInvalid, isTermsAgreed, email, name, phone, handleChange, toggleConsent }: FirstFormProps) {
     return (
         <VStack width="100%" bg="background.2" border="1px solid" borderColor={{ md: "border_color.1", base: "background.1" }} py="32px" px={{ md: "32px", base: "24px" }} gap="32px" rounded={{ md: "24px", base: "none" }}>
             <VStack width="100%" gap="24px">
@@ -459,7 +454,7 @@ function FirstForm({ selectScreen, isFormInvalid, isGivingConsent, email, name, 
             <VStack width="100%" gap="20px">
                 <HStack align="flex-start" gap="10px">
                     <Center width="22px" height="22px">
-                        <Checkbox name="isGivingConsent" id="is-giving-consent-waiting-list" isChecked={isGivingConsent} onChange={toggleConsent} _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderRadius: "4px", borderColor: "Green.2" } }} />
+                        <Checkbox name="isTermsAgreed" id="is-giving-consent-waiting-list" isChecked={isTermsAgreed} onChange={toggleConsent} _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderRadius: "4px", borderColor: "Green.2" } }} />
                     </Center>
                     <Center as="label" htmlFor="is-giving-consent-waiting-list" minHeight="24px" flex="1" justifyContent="flex-start">
                         <Text fontSize="13px" fontWeight="400" lineHeight="150%" letterSpacing="2%" color="Grey.20">I agree to be contacted by email about the waitlist and can opt out anytime. I accept the <Text as="span" textDecoration="underline" color="Green.1" fontWeight="500">Terms</Text> and <Text as="span" textDecoration="underline" color="Green.1" fontWeight="500">Privacy Notice</Text>.</Text>
@@ -497,7 +492,8 @@ interface AddReveiwFormProps {
     handleReviewScoreChange: (value: number) => void;
     handleAmountChange: React.ChangeEventHandler<HTMLInputElement>;
     submitForm: () => void;
-}
+};
+
 function AddReviewForm({ isFormInvalid, isLoading, reviewScore, comment, amount, handleChange, handleReviewScoreChange, handleAmountChange, submitForm }: AddReveiwFormProps) {
 
     return (
@@ -595,6 +591,41 @@ function AddReviewForm({ isFormInvalid, isLoading, reviewScore, comment, amount,
         </VStack>
     )
 };
+
+function FormSubmissionSuccess ({ onClose }: { onClose: () => void; }) {
+
+    return (
+        <VStack position="relative" width="100%" bg="background.2" border="1px solid" borderColor={{ md: "border_color.1", base: "background.1" }} py="32px" px={{ md: "32px", base: "24px" }} gap="32px" rounded={{ md: "24px", base: "none" }}>
+            <Center display={{ md: "flex", base: "none" }} position="absolute" top="15px" right="10px" as="button" width="48px" height="48px" rounded="full" onClick={onClose} color="Grey.3" _hover={{ bg: "background.1" }}>
+                <IoMdClose size={24} width="24px" />
+            </Center>
+            <VStack gap="24px">
+                <Center position="relative" width="138px" height="138px" rounded="full" overflow="hidden" border="0.5px solid" borderColor="#DBF301" bg="#E6E799" _after={{ content: "''", position: "absolute", top: "0", left: "0", width: "40%", height: "40%", bg: "#E6E799" }}>
+                    <video controls={false} autoPlay loop muted src={`${IMAGE_BUCKET_URL}/waitlist/success-animation.mp4`} width={140} height={140} style={{ width: "140px", height: "140px", objectFit: "cover" }} />
+                </Center>
+                <VStack textAlign="center" gap="16px">
+                    <Text fontSize="23px" fontWeight="700" lineHeight="100%" letterSpacing="0">{"You’re now on the A - list"}</Text>
+                    <Text fontSize="13px" fontWeight="400" lineHeight="150%" letterSpacing="2%">{"You're on the waitlist for Expert Listing! Get ready for premium access and early updates from top pros."}</Text>
+                </VStack>
+            </VStack>
+            <Button
+                variant="unstyled"
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                height="48px"
+                width="100%"
+                rounded="full"
+                bg="Green.1"
+                color="White"
+                px="24px"
+                onClick={onClose}
+            >
+                <Text fontSize="16px" fontWeight="600" lineHeight="150%">Done</Text>
+            </Button>
+        </VStack>
+    )
+}
 
 interface Payload {
     email: string;
