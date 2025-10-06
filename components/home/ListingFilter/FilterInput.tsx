@@ -6,6 +6,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
+  Portal,
   useDisclosure,
 } from '@chakra-ui/react';
 import React, {ReactNode} from 'react';
@@ -20,7 +21,6 @@ type FilterInputProps = {
 
 export const FilterInput = ({children, Trigger, handleOpen, placement = "bottom-end", isDisabled = false}: FilterInputProps) => {
   const {onOpen, onClose, isOpen} = useDisclosure();
-  const firstFieldRef = React.useRef(null);
 
   function handleOpenEvent() {
     if(handleOpen) handleOpen();
@@ -37,25 +37,26 @@ export const FilterInput = ({children, Trigger, handleOpen, placement = "bottom-
     <>
       <Popover
         isOpen={isOpen}
-        initialFocusRef={firstFieldRef}
         onOpen={handleOpenEvent}
         onClose={onClose}
         closeOnBlur={true}
         placement={placement}
       >
         <PopoverTrigger>{Trigger}</PopoverTrigger>
-        <PopoverContent 
-          zIndex={2} 
-          boxShadow="none" 
-          dropShadow="none" 
-          width="fit-content" 
-          bg="transparent" 
-          outline="none" 
-          border="none"
-          _focus={{ outline: "none", boxShadow: "none" }}
-        >
-          {children}
-        </PopoverContent>
+        <Portal>
+          <PopoverContent 
+            zIndex={2} 
+            boxShadow="none" 
+            dropShadow="none" 
+            width="fit-content" 
+            bg="transparent" 
+            outline="none" 
+            border="none"
+            _focus={{ outline: "none", boxShadow: "none" }}
+          >
+            {children}
+          </PopoverContent>
+        </Portal>
       </Popover>
     </>
   );
