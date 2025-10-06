@@ -1,5 +1,5 @@
 import { ChakraProps, Heading, HStack, Text, VStack } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import InputField from "./InputField";
 import { ProceedButton } from "./User";
 
@@ -103,6 +103,20 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
                 document.getElementById(`otp-field-${index + 1}`)?.focus();
             }
         }
+    };
+
+    const handlePaste: React.ClipboardEventHandler<HTMLInputElement> = (event) => {
+        const element = event.currentTarget as HTMLInputElement;
+        if (!element) return;
+        const inputName = Number(element.name);
+        const pasteData = event.clipboardData?.getData('text/plain') || '';
+        const sanitizedData = pasteData.replace(/[^0-9]/, '').split('').slice(0, 6);
+
+        if (sanitizedData?.length === 1) formik.setFieldValue(`otpName[${inputName}]`, sanitizedData[0])
+        else if (sanitizedData?.length > 1) {
+            const otps = [...sanitizedData, ...formik.values.otp.slice(formik.values.otp.length - 1, )].slice(0, 6);
+            formik.setFieldValue('otp', otps);
+        }
     }
 
     const { isPending, isError, reset, mutateAsync } = useMutation({
@@ -185,7 +199,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
                                     maxWidth="55px"
                                     isInvalid={isError}
                                     value={formik.values.otp[index] !== null ? formik.values.otp[index] : ""} 
-                                    inputStyling={{ px: "4px", fontSize: "32px", textAlign: "center", autoComplete: "off" }}
+                                    inputStyling={{ onPaste: handlePaste, px: "4px", fontSize: "32px", textAlign: "center", autoComplete: "off" }}
                                 />
                             ))
                         }

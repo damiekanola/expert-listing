@@ -2,7 +2,6 @@ import { UserContext } from "@/app/context";
 import { Box, Button, Center, HStack, List, ListItem, Popover, PopoverContent, PopoverTrigger, Text, useDisclosure, VStack } from "@chakra-ui/react";
 import Image from "next/image";
 import { useContext, useRef } from "react";
-import { ExpertListingIcon } from "../assets";
 import { useRouter } from "next/navigation";
 
 
@@ -68,8 +67,8 @@ export default function UserDropDown() {
                                     style={{ width: "40px", height: "40px", borderRadius: "50%" }}
                                  />
                             </Box> :
-                            <Center as="button" cursor="pointer" width="40px" height="40px" bg="background.2" rounded="full" border="1px solid" borderColor="border_color.1">
-                                <ExpertListingIcon boxSize="24px" width="24px" height="24px" baseColor="Green.2" />
+                            <Center as="button" cursor="pointer" width="40px" height="40px" bg="brand_color" color="Green.1" rounded="full" border="1px solid" borderColor="border_color.1">
+                                <Text fontSize="24px" fontWeight="600" lineHeight="100%" textTransform="uppercase">{userDetails.first_name[0]}{userDetails.last_name[0]}</Text>
                             </Center>
                     }
                 </PopoverTrigger>
@@ -99,8 +98,8 @@ export default function UserDropDown() {
                                             style={{ width: "40px", height: "40px", borderRadius: "50%" }}
                                         />
                                     </Box> :
-                                    <Center width="40px" height="40px" bg="background.2" rounded="full" border="1px solid" borderColor="border_color.1">
-                                        <ExpertListingIcon boxSize="24px" width="24px" height="24px" baseColor="Green.2" />
+                                    <Center width="40px" height="40px" bg="brand_color" color="Green.1" rounded="full" border="1px solid" borderColor="border_color.1">
+                                        <Text fontSize="24px" fontWeight="600" lineHeight="100%" textTransform="uppercase">{userDetails.first_name[0]}{userDetails.last_name[0]}</Text>
                                     </Center>
                             }
                             <VStack flex="1" gap="0" align="flex-start" justify="content">
@@ -135,7 +134,7 @@ export default function UserDropDown() {
                                             {
                                                 isNotification && notificationCount ?
                                                     <Center minWidth="20px" height="20px" bg="#F3FEE5" border="1px solid" borderColor="brand_color" rounded="full" px="2px">
-                                                        <Text fontSize="12px" fontWeight="600" lineHeight="150%" letterSpacing="2%" color="Green.2">{notificationCount}</Text>
+                                                        <Text fontSize="12px" fontWeight="600" lineHeight="150%" letterSpacing="2%" color="Green.1">{notificationCount}</Text>
                                                     </Center> :
                                                     null
                                             }

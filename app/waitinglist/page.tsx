@@ -94,7 +94,6 @@ const MotionBox = motion.create(Box);
 
 export default function WaitingListPage() {
     const reasonsContainerRef = useRef<HTMLDivElement>(null);
-    const mobileReasonsContainerRef = useRef<HTMLDivElement>(null);
     const [reasonsContainerWidth, setReasonsContainerWidth] = useState(0);
     const [mobileReasonsIndex, setMobileReasonsIndex] = useState(0);
     const [mobileReasonsPages, setMobileReasonsPages] = useState<number[]>([]);
@@ -103,9 +102,9 @@ export default function WaitingListPage() {
     const [isShowingCTAButton, setIsShowingCTAButton] = useState(false);
 
     const handleContainerScroll = () => {
-        if (!mobileReasonsContainerRef.current || !mobileReasonsPages.length) return;
+        if (!reasonsContainerRef.current || !mobileReasonsPages.length) return;
 
-        const currentIndex = Math.ceil(mobileReasonsContainerRef.current.scrollLeft / reasonsContainerWidth);
+        const currentIndex = Math.ceil(reasonsContainerRef.current.scrollLeft / reasonsContainerWidth);
         setMobileReasonsIndex(Math.max(0, Math.min(mobileReasonsPages.length - 1, currentIndex)));
     };
 
@@ -132,8 +131,8 @@ export default function WaitingListPage() {
     const { isOpen, onOpen, onClose } = useDisclosure();
 
     useEffect(() => {
-        if (!reasonsContainerRef.current?.offsetWidth && !mobileReasonsContainerRef.current) return;
-        setReasonsContainerWidth(Number(reasonsContainerRef.current?.offsetWidth || !mobileReasonsContainerRef.current?.offsetWidth));
+        if (!reasonsContainerRef.current?.offsetWidth) return;
+        setReasonsContainerWidth(Number(reasonsContainerRef.current?.offsetWidth));
 
         setTimeout(() => {
             const containerElement = document.getElementById("why-should-agents-join-mobile");
@@ -168,7 +167,7 @@ export default function WaitingListPage() {
         <Box width="100%">
             <WaitingListHeader onOpen={onOpen} />
             <Box width="100%" bg="#F4F4F4" p={{ xl: "54px 80px 72px", lg: "54px 40px 72px", md: "60x 32px 64px", base: "32px 20px 40px" }}>
-                <Flex width="100%" maxWidth="1360px" mx="auto" gap="40px" align="stretch" justify="space-between" flexDir={{ md: "row", base: "column" }}>
+                <Flex width="100%" maxWidth="1360px" mx="auto" gap="40px" align="stretch" justify="space-between" flexDirection={{ md: "row", base: "column-reverse" }}>
                     <VStack align="flex-start" justify="center" gap="40px">
                         <VStack gap="24px" align="flex-start">
                             <Heading fontSize={{ lg: "48px", md: "36px", base: "28px" }} fontWeight="900" lineHeight={{ lg: "60px", md: "46px", base: "36px" }} color="Green.1">
@@ -230,7 +229,7 @@ export default function WaitingListPage() {
                             </VStack>
                         </VStack>
                     </VStack>
-                    <Box position="relative" flex="1" maxWidth="687px" height={{ lg: "557px", md: "438px", base: "270px" }} rounded="16px" overflow="hidden">
+                    <Box position="relative" flex="1" maxWidth="687px" width={{ md: "auto", base: "100%" }} minHeight="270px" height={{ lg: "557px", md: "438px", base: "auto" }} rounded="16px" overflow="hidden">
                         <Image src={`${IMAGE_BUCKET_URL}/waitlist/Hero-image.jpg`} alt="Hero image" fill objectFit="cover" />
                     </Box>
                 </Flex>
@@ -267,18 +266,18 @@ export default function WaitingListPage() {
                             >
                                 {
                                     REASONS_AGENTS_SHOULD_JOIN.map(({ title, description, backgrounds, styling, Design }) => (
-                                        <VStack as="li" key={title} position="relative" flex="1" gap="24px" minWidth="388px" borderRadius={{ md: "15px", base: "14px" }} overflow="hidden" p={{ md: "30px 23px", base: "28px 20px" }} {...styling}>
+                                        <VStack as="li" key={title} position="relative" flex="1" gap="24px" minWidth="388px" borderRadius="15px" overflow="hidden" p="30px 23px 24px" {...styling}>
                                             {
                                                 backgrounds.map(({ src, styling: backgroundStyling }) => (
                                                     <Image key={src} src={src} alt="Background image for card" width={96} height={96} style={{ position: "absolute", ...backgroundStyling }} />
                                                 ))
                                             }
-                                            <Box position="relative" display="flex" width="100%" aspectRatio={1.2}>
+                                            <Box position="relative" display="flex" width="100%" aspectRatio={1.208852}>
                                                 <Design id="reasons-desktop" />
                                             </Box>
-                                            <VStack align="flex-start" position="relative" width="100%" gap={{ md: "23px", base: "21px" }}>
-                                                <Text fontSize={{ md: "26.91px", base: "25.38px" }} fontWeight="800" lineHeight="100%" letterSpacing="1%">{title}</Text>
-                                                <Text fontSize={{ md: "15.38px", base: "14.5px" }} fontWeight="400" lineHeight="140%" letterSpacing="1%">{description}</Text>
+                                            <VStack align="flex-start" position="relative" width="100%" gap="12px">
+                                                <Text fontSize="26.91px" fontWeight="900" lineHeight="100%" letterSpacing="1%">{title}</Text>
+                                                <Text fontSize="15.38px" fontWeight="400" lineHeight="140%" letterSpacing="1%">{description}</Text>
                                             </VStack>
                                         </VStack>
                                     ))
@@ -288,7 +287,6 @@ export default function WaitingListPage() {
                         <Box id="why-should-agents-join-mobile" display={{ lg: "none", base: "block" }} flex="1">
                             <Box 
                                 onScroll={handleContainerScroll} 
-                                ref={mobileReasonsContainerRef}
                                 width={`${reasonsContainerWidth}px`}
                                 overflowX="auto"
                                 overflowY="hidden"
@@ -306,18 +304,18 @@ export default function WaitingListPage() {
                                 <Box width="fit-content" id="reasons-why-agents-should-join-mobile" px="16px" display="flex" gap="16px" alignItems="stretch" justifyContent="stretch">
                                     {
                                         REASONS_AGENTS_SHOULD_JOIN.map(({ title, description, backgrounds, styling, Design }) => (
-                                            <VStack key={title} position="relative" flex="1" gap="24px" minWidth="372px" borderRadius={{ md: "15px", base: "14px" }} overflow="hidden" p={{ md: "30px 23px", base: "28px 20px" }} {...styling}>
+                                            <VStack key={title} position="relative" flex="1" gap="20px" minWidth="372px" borderRadius="14px" overflow="hidden" p="28px 20px 22px" {...styling}>
                                                 {
                                                     backgrounds.map(({ src, styling: backgroundStyling }) => (
                                                         <Image key={src} src={src} alt="Background image for card" width={96} height={96} style={{ position: "absolute", ...backgroundStyling }} />
                                                     ))
                                                 }
-                                                <Box position="relative" display="flex" width="100%" aspectRatio={1.2}>
+                                                <Box position="relative" display="flex" width="100%" aspectRatio={1.208852}>
                                                     <Design id="reasons-mobile" />
                                                 </Box>
-                                                <VStack align="flex-start" position="relative" width="100%" gap={{ md: "23px", base: "21px" }}>
-                                                    <Text fontSize={{ md: "26.91px", base: "25.38px" }} fontWeight="800" lineHeight="100%" letterSpacing="1%">{title}</Text>
-                                                    <Text fontSize={{ md: "15.38px", base: "14.5px" }} fontWeight="400" lineHeight="140%" letterSpacing="1%">{description}</Text>
+                                                <VStack align="flex-start" position="relative" width="100%" gap="12px">
+                                                    <Text fontSize="25.38px"fontWeight="900" lineHeight="100%" letterSpacing="1%">{title}</Text>
+                                                    <Text fontSize="14.5px" fontWeight="400" lineHeight="140%" letterSpacing="1%">{description}</Text>
                                                 </VStack>
                                             </VStack>
                                         ))
@@ -392,8 +390,8 @@ export default function WaitingListPage() {
 function FirstAnimation() {
 
     return (
-        <Box width="100%" display="flex" flexDirection="column" position="relative" borderRadius="24px" overflow="hidden" height="284px">
-            <Image src={`${IMAGE_BUCKET_URL}/waitlist/map.jpg`} alt="Map image" fill objectFit="cover" />
+        <Box width="100%" display="flex" flexDirection="column" position="relative" borderRadius="24px" overflow="hidden" flex="1" mb="12px">
+            <Image src={`${IMAGE_BUCKET_URL}/waitlist/map-zoomed.jpg`} alt="Map image" fill objectFit="cover" />
             <Box position="relative" width="100%" p="9px 8px">
                 <Image width={400} height={100} src={`${IMAGE_BUCKET_URL}/waitlist/map-detail.png`} alt="Map details image" style={{ width: "100%", height: "auto", objectFit: "contain" }} />
             </Box>
