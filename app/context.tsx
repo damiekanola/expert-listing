@@ -33,11 +33,9 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     }
 
     const getUserDetails = () => {
-        console.log('user details being fetched')
         getAuthDetails()
             .then((user) => setUserDetails(user))
-            .catch((error) => {
-                console.error('Could not get user details:', (error as Error).message);
+            .catch(() => {
                 setUserDetails(null);
         });
     };
