@@ -85,7 +85,7 @@ export default function PropertyPageComponent ({propertyId}: {propertyId: string
               <HStack display={{ md: "flex", base: "none" }} gap="8px" fontSize={`16px`} fontWeight="500">
                 <Text as={Link} href="/" color="Green.1" textTransform="capitalize">{property?.transaction_type && property?.transaction_type !== "sale" ? property?.transaction_type :"Buy"}</Text>
                 <Icon as ={IoChevronForward} color="Grey.2" boxSize="12px" />
-                <Text color="#1E1E1E">{property?.name}</Text>
+                <Text color="#1E1E1E">{property?.name || "Listing details"}</Text>
               </HStack>
               <Center
                 position="relative"
