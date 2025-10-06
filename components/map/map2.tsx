@@ -9,7 +9,18 @@ import { PropertyType } from '@/utils/types/property';
 
 export const MotionBox = motion.create(Box);
 
-export default function MyMap ({properties, location, handleExpand, isShowingJustMarker, isMapExpanded, defaultZoom = 5, ...rest}: { location?: {lat: number; lng:number}; properties: PropertyType[]; isShowingJustMarker?: boolean; isMapExpanded?: boolean; handleExpand?: () => void; defaultZoom?: number; [key: string]: any }) {
+interface MyMapProps { 
+  location?: {lat: number; lng:number}; 
+  properties: PropertyType[]; 
+  isShowingJustMarker?: boolean; 
+  isMapExpanded?: boolean; 
+  handleExpand?: () => void; 
+  defaultZoom?: number; 
+  zoom?: number;
+  [key: string]: any;
+}
+
+export default function MyMap ({properties, location, handleExpand, isShowingJustMarker, isMapExpanded, defaultZoom = 5, zoom, ...rest}: MyMapProps) {
 
   return (
     <MotionBox
@@ -38,8 +49,8 @@ export default function MyMap ({properties, location, handleExpand, isShowingJus
       overflow="hidden"
       {...rest}
     >
-      <Map mapId="Map_id" defaultCenter={properties?.length < 1 ? location : undefined} defaultZoom={defaultZoom} gestureHandling={'greedy'} disableDefaultUI={true}>
-        <MapContent isShowingJustMarker={isShowingJustMarker} isMapExpanded={isMapExpanded} handleExpand={handleExpand} places={properties} />
+      <Map mapId="Map_id" defaultCenter={properties?.length < 1 ? location : undefined} defaultZoom={defaultZoom} zoom={zoom} gestureHandling={'greedy'} disableDefaultUI={true}>
+        <MapContent isShowingJustMarker={isShowingJustMarker} isMapExpanded={isMapExpanded} handleExpand={handleExpand} places={properties} zoom={zoom} />
       </Map>
     </MotionBox>
   );
