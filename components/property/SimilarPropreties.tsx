@@ -17,7 +17,7 @@ export default function SimilarProperties({ propertyId }: { propertyId: string }
     return (
         <Stack width="100%" alignItems="flex-start" pt={{ md: "80px", base: "40px" }} px={{ md: "0", base: "20px" }} pb="50px" gap={{ md: "40px", base: "24px" }}>
             <Heading
-                fontWeight={`600`}
+                fontWeight={`700`}
                 fontSize={{ lg: "40px", md: "32px", base: "20px" }}
                 lineHeight={`130%`}
                 letterSpacing={`0%`}
