@@ -8,11 +8,11 @@ import CustomZoom from './customZoom';
 import { PropertyType } from '@/utils/types/property';
 import CustomInfoWindow from './customInfoWindow';
 
-export default function MapContent ({places, isMapExpanded, isShowingJustMarker, handleExpand}: { places?: PropertyType[]; isShowingJustMarker?: boolean; isMapExpanded?: boolean; handleExpand?: () => void }) {
+export default function MapContent ({places, isMapExpanded, isShowingJustMarker, zoom, handleExpand}: { places?: PropertyType[]; isShowingJustMarker?: boolean; isMapExpanded?: boolean; zoom?: number; handleExpand?: () => void }) {
   const map = useMap();
 
   const [selectedPlace, setSelectedPlace] = useState<PropertyType | null>(null);
-  const [infoWindowPosition, setInfoWindowPosition] = useState<{x: number; y: number} | null>(null);  
+  const [infoWindowPosition, setInfoWindowPosition] = useState<{x: number; y: number; mapWidth: number; mapHeight: number} | null>(null);  
   
   const updateInfoWindowPosition = useCallback(() => {
     if (!map || !selectedPlace) {
@@ -45,7 +45,12 @@ export default function MapContent ({places, isMapExpanded, isShowingJustMarker,
               pixelPosition.y * scale -
               projection.fromLatLngToPoint(bounds.getNorthEast())!.y * scale;
 
-            setInfoWindowPosition({x, y});
+            
+            const mapRect = document.getElementById("search-map-container")?.getBoundingClientRect()
+            const mapWidth = mapRect?.width || 0;
+            const mapHeight = mapRect?.height || 0;
+            
+            setInfoWindowPosition({x, y, mapWidth, mapHeight});
           }
         }
       }
@@ -68,7 +73,7 @@ export default function MapContent ({places, isMapExpanded, isShowingJustMarker,
   };
 
   const handleMarkerClick = (place: PropertyType) => {
-    setSelectedPlace(place);
+    setSelectedPlace({ ...place });
   };
 
   const handleCloseInfoWindow = () => {
@@ -114,6 +119,18 @@ export default function MapContent ({places, isMapExpanded, isShowingJustMarker,
       google.maps.event.removeListener(zoomChangedListener);
     };
   }, [map, selectedPlace, updateInfoWindowPosition]);
+
+  useEffect(() => {
+    if (!map || !zoom || typeof zoom === "number") return;
+    const listener = map.addListener('idle', () => {
+      map.setZoom(zoom);
+      listener.remove()
+    });
+
+    return () => {
+      if (listener) listener.remove();
+    };
+  }, []);
 
   return (
     <>

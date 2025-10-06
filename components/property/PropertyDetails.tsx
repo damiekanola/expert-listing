@@ -24,6 +24,10 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
     };
     const hideMapModal = () => {
         setIsShowingMapModal(false);
+    };
+
+    const navigateToMapURL = () => {
+        window.open(`https://google.com/maps/search/?api=1&query=${property?.latitude},${property?.longitude}`, '_blank');
     }
 
     return (
@@ -37,6 +41,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                             <Heading fontSize="20px" fontWeight="500" lineHeight="130%" color="text.1">Visit the property</Heading>
                             <Stack width="100%" rounded="16px" border="1px solid" overflow="hidden" bg="background.2" borderColor="border_color.1">
                                 <MyMap 
+                                    zoom={15}
                                     width="100%" 
                                     roundedTop="16px" 
                                     roundedBottom="0" 
@@ -48,7 +53,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                                     <Text color="#191E3B" fontWeight={`500`} fontSize={{ md: "15px", base: "14px" }} lineHeight="18px" letterSpacing={`0%`}>
                                         {property.address}
                                     </Text>
-                                    <Button variant="unstyled" color="#1668E3" onClick={displayMapModal} display="flex" alignItems="center" justifyContent="center">
+                                    <Button variant="unstyled" color="#1668E3" onClick={hideReview ? navigateToMapURL : displayMapModal} display="flex" alignItems="center" justifyContent="center">
                                         <Text fontSize="14px" lineHeight="18px" fontWeight="500">View in a map</Text>
                                         <Center width="18px" height="18px">
                                             <FaAngleRight size={10} />
@@ -107,7 +112,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                                     height: "60px"
                                 }}
                             /> :
-                            <ExpertListingIcon boxSize='28px' baseColor="Green.2" />
+                            <ExpertListingIcon boxSize='28px' baseColor="Green.1" />
                         }
                     </Center>
                     <Stack flex="1" lineHeight={`100%`} gap={`12px`}>
@@ -135,7 +140,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                             <HStack justifyContent="flex-start">
                                 <Text mt="2px" fontWeight="400" fontSize="14px" lineHeight="100%" color="Grey.20">5.0</Text>
                                 <HStack gap="2px">
-                                {[1, 2, 3, 4, 5].map((item) => <Icon key={item} as={FaStar} size={16} boxSize="16px" color="Green.2" />)}
+                                {[1, 2, 3, 4, 5].map((item) => <Icon key={item} as={FaStar} size={16} boxSize="16px" color="Green.1" />)}
                                 </HStack>
                                 <Text fontWeight="400" fontSize="14px" lineHeight="100%" color="Grey.20" textDecoration="underline">(9,310 reviews)</Text>
                             </HStack> :
@@ -158,7 +163,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                                 borderColor={`border_color.1`}
                                 cursor={`pointer`}
                             >
-                                <PhoneCallIcon baseColor="Green.2" />
+                                <PhoneCallIcon baseColor="Green.1" />
                             </Center>
                             <Center
                                 as={`a`}
@@ -172,7 +177,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                                 borderColor={`border_color.1`}
                                 cursor={`pointer`}
                             >
-                                <WhatsappIcon baseColor="Green.2" />
+                                <WhatsappIcon baseColor="Green.1" />
                             </Center>
                         </HStack> :
                         null
@@ -183,6 +188,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                     property?.longitude && property?.latitude ? (
                         <Stack width="100%" rounded="16px" border="1px solid" bg="background.2" borderColor="border_color.1">
                             <MyMap 
+                                zoom={15}
                                 width="100%" 
                                 roundedTop="16px" 
                                 roundedBottom="0" 
@@ -194,7 +200,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                                 <Text color="#191E3B" fontWeight={`500`} fontSize={`15px`} lineHeight="18px" letterSpacing={`0%`}>
                                     {property.address}
                                 </Text>
-                                <Button variant="unstyled" color="#1668E3" display="flex" alignItems="center" justifyContent="center" onClick={displayMapModal}>
+                                <Button variant="unstyled" color="#1668E3" display="flex" alignItems="center" justifyContent="center" onClick={hideReview ? navigateToMapURL : displayMapModal}>
                                     <Text fontSize="14px" lineHeight="18px" fontWeight="500">View in a map</Text>
                                     <Center width="18px" height="18px">
                                         <FaAngleRight size={10} />
@@ -230,27 +236,27 @@ function PropertyInfo({ property, hideReview }: DetailsProps) {
     return (
         <Stack 
             mb={hideReview ? "0" : { md: "40px", base: "0" }}
-            mt={{ lg: "34px", base: "0" }}
+            mt={{ lg: "24px", base: "0" }}
             p={{ md: "32px", sm: "32px 24px", base: hideReview ? "32px 16px" : "32px 24px" }}
             width="100%" 
             gap="32px" 
             borderX={{ md: "1px solid", base: "0" }}
             borderTop="1px solid"
-            borderBottom={!hideReview ? "1px solid" : "0"}
+            borderBottom={{ md: "1px", base: !hideReview ? "1px solid" : "0" }}
             borderColor={{ md: "border_color.1", base: "border_color.1" }}
             bg={{ md: "background.2", base: "transparent" }}
             rounded={{ md: "16px", base: "0" }}
         >
             <VStack width="100%" alignItems="stretch" gap="24px">
                 <HStack justifyContent="flex-start" pb={{ md: "24px", base: "0" }} borderBottom={{ md: "1px solid", base: "none" }} borderColor={{ md: "border_color.1", base: "transparent" }}>
-                    <Heading width="100%" fontSize={{ md: "28px", base: "20px" }} fontWeight="600" lineHeight="100%" color="Grey.2">About</Heading>
+                    <Heading width="100%" fontSize={{ md: "28px", base: "20px" }} fontWeight="700" lineHeight="100%" color="Grey.2">About</Heading>
                 </HStack>
                 <VStack alignItems="flex-start" gap="16px" width="100%">
                     <Text width="100%" fontSize="16px" fontWeight="400" color="Grey.20">{property?.description?.substring(0, isReadingMore ? undefined : 200)}</Text>
                     {
                         Number(property?.description?.length) > 200 ?
-                        <Button onClick={() => setIsReadingMore(!isReadingMore)} variant="unstyled" display="flex" alignItems="center" justifyContent="center" gap="4px" width="fit-content" height="fit-content" color="Green.2">
-                            <Text fontSize="16px" fontWeight="500">Read {isReadingMore ? 'Less' : 'More'}</Text>
+                        <Button onClick={() => setIsReadingMore(!isReadingMore)} variant="unstyled" display="flex" alignItems="center" justifyContent="center" gap="4px" width="fit-content" height="fit-content" color="Green.1">
+                            <Text fontSize="16px" fontWeight="600">Read {isReadingMore ? 'Less' : 'More'}</Text>
                             <Center width="20px" height="20px">
                                 <LiaAngleDownSolid size={14} width="14px" />
                             </Center>
@@ -275,13 +281,13 @@ function PropertyInfo({ property, hideReview }: DetailsProps) {
                 }
             </Grid>
             <VStack width="100%" gap="24px" alignItems="flex-start" pt="32px" borderTop="1px solid" borderColor="border_color.1">
-                <Heading fontSize="19px" lineHeight="100%" fontWeight="600" color="Grey.2">{`What's Special?`}</Heading>
+                <Heading fontSize="19px" lineHeight="100%" fontWeight="700" color="Grey.2">{`What's Special?`}</Heading>
                 <ListingAmenities amenities={property?.amenities} />
             </VStack>
             {
                 !hideReview ?
                     <Box width="100%" pt="24px" borderTop="1px solid" borderColor="border_color.1">
-                        <Text fontSize="16px" lineHeight="24px" color="Grey.20" fontWeight="500">Want to make this listing better? <Text as="span" color="Green.2" textDecoration="underline">Click here</Text> to suggest an edit. If it&apos;s yours, <Text as="span" color="Green.2" textDecoration="underline">claim it now</Text>.</Text>
+                        <Text fontSize="16px" lineHeight="24px" color="Grey.20" fontWeight="500">Want to make this listing better? <Text as="span" color="Green.1" textDecoration="underline">Click here</Text> to suggest an edit. If it&apos;s yours, <Text as="span" color="Green.1" textDecoration="underline">claim it now</Text>.</Text>
                     </Box> :
                     null
             }
@@ -329,7 +335,7 @@ function SnaggingCard({ property }: DetailsProps) {
                 gap="24px"
                 rounded="16px" 
                 overflow="hidden"
-                bg="Green.2" 
+                bg="Green.1" 
                 color="White"
             >
                 <Box display={{ md: "block", base: "none" }} position="absolute" top="0" left="0" width="100%" height="100%">
@@ -345,14 +351,14 @@ function SnaggingCard({ property }: DetailsProps) {
                 </Box>
                 <VStack position="relative" flex="1" alignItems="flex-start" justifyContent="space-between" gap="32px" padding={{ md: "24px", base: "24px 20px" }}>
                     <VStack alignItems="flex-start" gap="10px">
-                        <MotionText onViewportEnter={startInterval} fontSize="20px" fontWeight="600" lineHeight="130%">
+                        <MotionText onViewportEnter={startInterval} fontSize="20px" fontWeight="700" lineHeight="130%">
                             <Text as="span">{text}</Text>
                             {!isDisplayingBottomText ? <Box display="inline-block" width="1.5px" height="20px" bg="White" transform="translateY(4px)" /> : null}
                         </MotionText>
                         <MotionText animate={{ opacity: isDisplayingBottomText ? 1 : 0, y: isDisplayingBottomText ? '0' : '50%' }} transition={{ duration: 0.3, ease: 'easeInOut' }} maxWidth="48ch" fontSize="16px" fontWeight="400" lineHeight="130%" color="#FAFAFA">Our experts will assess the property so you can buy with confidence.</MotionText>
                     </VStack>
-                    <Center width="fit-content" height="36px">
-                        <Text height="36px"fontSize="16px" fontWeight="600" textDecor="underline" display="flex" alignItems="center" justifyContent="center" width="fit-content">Book Now</Text>
+                    <Center width="fit-content" height="36px" opacity={isDisplayingBottomText ? 1 : 0} transition="0.3s">
+                        <Text height="36px"fontSize="16px" fontWeight="700" textDecor="underline" display="flex" alignItems="center" justifyContent="center" width="fit-content">Book Now</Text>
                     </Center>
                 </VStack>
             </Flex>
@@ -362,13 +368,13 @@ function SnaggingCard({ property }: DetailsProps) {
 
 function PriceAndNumbers({ property, hideReview, ...rest }: DetailsProps) {
     return (
-        <VStack alignItems="flex-start" p={{ md: "0", sm: "24px", base: hideReview ? "24px 16px" : "24px" }} gap={{ md: "16px", base: "14px" }} {...rest}>
+        <VStack alignItems="flex-start" p={{ md: "0", sm: "24px", base: hideReview ? "24px 16px" : "24px" }} gap="14px" {...rest}>
             {
                 property?.transaction_type ?
                 <HStack justify="flex-start" gap="8px">
                     <HStack gap="4px" alignItems="center" justifyContent="flex-start">
-                        <Center color="Green.2">
-                        <FaCircle size={10} width="10px" color="Green.2" />
+                        <Center color="Green.1">
+                        <FaCircle size={10} width="10px" color="Green.1" />
                         </Center>
                         <Text textTransform={{ md: "uppercase", base: hideReview ? "capitalize" : "uppercase" }} fontSize={{ md: "14px", base: "13px" }} color="#5E5E5E">For {property.transaction_type}</Text>
                     </HStack>
@@ -379,7 +385,7 @@ function PriceAndNumbers({ property, hideReview, ...rest }: DetailsProps) {
                 </HStack> :
                 null
             }
-            <Text fontWeight="600" fontSize={{ md: "40px", base: "30px" }} lineHeight="100%" letterSpacing="0%" color="#1E1E1E">
+            <Text fontWeight="700" fontSize={{ md: "40px", base: "30px" }} lineHeight="100%" letterSpacing="0%" color="#1E1E1E">
                 {formatToCurrency({ amount: property?.price })}
             </Text>
             <HStack gap="12px" color="Grey.20" divider={<FaCircle size={6} width="6px" />}>
@@ -395,11 +401,11 @@ function PriceAndNumbers({ property, hideReview, ...rest }: DetailsProps) {
                 {
                     [
                         {title: formatPhoneNumber(property?.contact_person_country_code, property?.contact_person_phone_number || property?.contact_whatsapp_number), value: `tel:${property?.contact_person_phone_number || property?.contact_whatsapp_number}`, Icon: <FaPhone size={16} width="16px" />, color: "Grey.2" }, 
-                        {title: "Chat on WhatsApp", value: `https://wa.me/${property?.contact_whatsapp_number || property?.contact_person_phone_number}`, Icon: <Image src="/images/icons/Whatsapp.svg" alt="Whatsapp icon" width={18} height={18} objectFit="contain" />, color: "Green.2"}
+                        {title: "Chat on WhatsApp", value: `https://wa.me/${property?.contact_whatsapp_number || property?.contact_person_phone_number}`, Icon: <Image src="/images/icons/Whatsapp.svg" alt="Whatsapp icon" width={18} height={18} objectFit="contain" />, color: "Green.1"}
                     ].map(({ title, Icon, value, color }) => (
                         <Center as="a" display="flex" href={value} target="_blank" fontSize={{ md: "16px", base: "13px" }} key={title} gap="4px" color={color}>
                             {Icon}
-                            <Text>{title}</Text>
+                            <Text fontSize="16px" fontWeight="600" lineHeight="100%">{title}</Text>
                         </Center>
                     ))
                 }
@@ -408,7 +414,7 @@ function PriceAndNumbers({ property, hideReview, ...rest }: DetailsProps) {
     );
 };
 
-function formatPhoneNumber(countryCode?: string | null, value?: string | null) {
+function formatPhoneNumber(countryCode?: string | null, value?: string | null,) {
     if (!value) return "";
     const numberString = /^0/.test(String(value)) ? String(value) : `0${value}`;
     const result = `+${countryCode || "234"} ${numberString.slice(1, 4)} ${numberString.slice(4, 7)} ${numberString.slice(7, 11)}`;
@@ -433,6 +439,7 @@ function ExpandedMap({ isShowingMapModal, property, hideMapModal }: { isShowingM
             <ModalContent m="0" p="0" bg="transparent" boxShadow="none" dropShadow="none" outline="none" border="none" rounded="none" overflow="visible" width="90%" maxWidth="1360px" height={{ md: "760px", base: "90dvh" }} maxHeight="90dvh" display="flex">
                 <Box display="flex" flex="1" p={{ md: "8px", base: "4px" }} bg="background.2" border="1px solid" borderColor="border_color.1" overflow="hidden" rounded={{ md: "24px", base: "20px" }}>
                     <MyMap 
+                        zoom={15}
                         width="100%" 
                         borderRadius="16px"
                         borderRightRadius="16px"

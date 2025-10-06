@@ -71,7 +71,7 @@ export const Navbar = ({
         <HStack width="100%" maxWidth="1360px" mx="auto" gap="24px" justifyContent="space-between">
           <HStack flex="1" justify="flex-start" gap={{ xl: "40px", base: "24px" }}>
             <Center as={Link} href="/">
-              <ExpertListingLogo baseColor="brand_color" height="22px" width="auto" />
+              <ExpertListingLogo baseColor="Green.1" height="22px" width="auto" />
             </Center>
             <Box position="relative" flex="1" maxWidth="360px">
               <Popover placement="bottom-start" isOpen={isOpen && isSuggestionsOpen} onOpen={onOpen} onClose={onClose}>

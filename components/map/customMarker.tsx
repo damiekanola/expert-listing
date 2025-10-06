@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 const MotionBox = motion.create(Box);
 
-const CustomMarker = ({isShowingJustMarker, property, onMouseEnter, onMouseLeave}: { isShowingJustMarker?: boolean; property: PropertyType, onMouseEnter: () => void; onMouseLeave: () => void }) => {
+const CustomMarker = ({isShowingJustMarker, property, onMouseEnter, onMouseLeave}: { isShowingJustMarker?: boolean; property: PropertyType, onMouseEnter: React.MouseEventHandler<HTMLElement>; onMouseLeave: () => void }) => {
   if (isShowingJustMarker) return (
     <AdvancedMarker position={{lng: property.longitude, lat: property.latitude}}>
       <Box width="fit-content" height="fit-content" position="relative">
@@ -39,36 +39,51 @@ const CustomMarker = ({isShowingJustMarker, property, onMouseEnter, onMouseLeave
     </AdvancedMarker>
   );
   else return (
-    <AdvancedMarker onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} position={{lng: property.longitude, lat: property.latitude}}>
-        <VStack
-          position="relative"
-          gap="0"
-          _after={{
-            content: '""',
-            display: "block",
-            position: "relative",
-            width: "10px",
-            height: "10px",
-            roundedBottomRight: "4px",
-            transform: "translateY(-50%) rotate(45deg)",
-            bg: "Green.2",
-            zIndex: 0
+    <AdvancedMarker position={{lng: property.longitude, lat: property.latitude}}>
+      <VStack
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        position="relative"
+        cursor="pointer"
+        className="group"
+        gap="0"
+        _before={{
+          content: '""',
+          display: "block",
+          position: "absolute",
+          bottom: "-5px",
+          left: "50%",
+          transform: "translateX(-50%) rotate(45deg)",
+          width: "10px",
+          height: "10px",
+          roundedBottomRight: "4px",
+          bg: "Green.1",
+          zIndex: 0,
+        }}
+        _hover={{
+          _before: {
+            bg: "Green.2"
+          }
+        }}
+      >
+        <Center 
+          position="relative" 
+          height="20px" 
+          rounded="full" 
+          px="6px"
+          minWidth="32px"
+          bg="Green.1"
+          fontFamily="var(--font-sfpro-rounded)"
+          fontWeight="600"
+          fontSize="13px"
+          color="White"
+          _groupHover={{
+            bg: "Green.2"
           }}
         >
-          <Center 
-            position="relative" 
-            height="20px" 
-            rounded="full" 
-            px="6px"
-            minWidth="24px"
-            bg="Green.2"
-            fontWeight="600"
-            fontSize="13px"
-            color="White"
-          >
-            <Text>{!property?.single_unit ? `${Number(property?.units?.length)} unit${Number(property?.units?.length) > 1 ? 's' : ''}` : shortenPrice(Number(property.price))}</Text>
-          </Center>
-        </VStack>
+          <Text>{!property?.single_unit ? `${Number(property?.units?.length)} unit${Number(property?.units?.length) > 1 ? 's' : ''}` : shortenPrice(Number(property.price))}</Text>
+        </Center>
+      </VStack>
     </AdvancedMarker>
   );
 };

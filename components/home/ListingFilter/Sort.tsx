@@ -65,8 +65,8 @@ export default function Sort({ id, selectSort, value, submitFilters }: SortProps
                 lineHeight="140%"
             >
                 <Text display={{ xl: "block", base: "none" }} color="Grey.2" whiteSpace="nowrap">Sort:</Text>
-                <Text fontSize="16px" whiteSpace="nowrap" color="Green.2">{sortValue?.title || "Recommended for you"}</Text>
-                <Icon display={{ xl: "none", base: "block" }} as={LiaAngleDownSolid} color="Green.2" size={14} width="14px" />
+                <Text fontSize="16px" whiteSpace="nowrap" color="Green.1">{sortValue?.title || "Recommended for you"}</Text>
+                <Icon as={LiaAngleDownSolid} color="Green.1" size={14} width="14px" />
             </Center>
           </PopoverTrigger>
           <PopoverContent 
@@ -116,7 +116,7 @@ export default function Sort({ id, selectSort, value, submitFilters }: SortProps
                                             borderWidth="4px"
                                             _checked={{ 
                                                 opacity: "1",
-                                                borderColor: 'brand_color',
+                                                borderColor: 'Green.1',
                                             }}
                                         />
                                     </PopoverCloseButton>

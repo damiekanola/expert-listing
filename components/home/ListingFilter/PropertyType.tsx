@@ -81,7 +81,7 @@ export default function PropertyTypeFilter({ id, value, selectPropertyTypes, isH
                             width="100%" 
                             bg={isSearchFilter ? "background.2" : "transparent"}
                             height={isHeaderFilter ? "40px" : isSearchFilter ? "50px" : "24px"} 
-                            rounded={isSearchFilter ? "8px" : "none"} 
+                            rounded={isSearchFilter ? "16px" : "none"} 
                             border={isSearchFilter ? "1px solid" : "none"} 
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
                             alignItems="center" 
@@ -191,8 +191,8 @@ export function PropertyTypeFilterForm({ id, value, selectPropertyTypes, isReset
                                         }}
                                         _peerChecked={{
                                             bg: "#105B4833",
-                                            borderColor: "Green.2",
-                                            color: "Green.2"
+                                            borderColor: "Green.1",
+                                            color: "Green.1"
                                         }}
                                     >
                                         <Image src={imageSrc} alt={`${title} icon`} width="20px" height="20px" />
@@ -206,7 +206,7 @@ export function PropertyTypeFilterForm({ id, value, selectPropertyTypes, isReset
                 {
                     !isMobileFilter ?
                         <Box width="100%" padding="0 16px 12px">
-                            <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="White" rounded="full">
+                            <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.1" color="White" rounded="full">
                                 <Text fontSize="16px" fontWeight="500">Apply Filter</Text>
                             </PopoverCloseButton>
                         </Box> :
