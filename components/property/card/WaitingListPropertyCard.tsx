@@ -331,7 +331,7 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
         <Modal isOpen={isOpen} onClose={onClose} isCentered>
             <ModalOverlay bg="rgba(0, 0, 0, 0.4)" />
             <ModalContent width="100%" maxWidth={{ md: "494px", base: "none" }} height={{ md: "fit-content", base: "100dvh" }} bg={{ md: "transparent", base: "background.2" }}>
-                <Box display={{ md: "none", base: "block" }} width="100%" borderBottom="1px solid" borderColor="border_color.1">
+                <Box display={{ md: "none", base: "block" }} width="100%" p="16px 24px" borderBottom="1px solid" borderColor="border_color.1">
                     <Center as="button" width="42px" height="42px" border="1px solid" borderColor="border_color.1" rounded="full" boxShadow="2px 3px 12px rgba(0, 0, 0, 0.08)" color="Grey.3">
                         <IoMdClose size={18} />
                     </Center>
