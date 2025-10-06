@@ -138,7 +138,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
                 data?.published_by && data?.developer_image && data?.developer_website ?
                   <HStack mt={{ md: "0", base: "8px" }}>
                     <Text mt={{ md: "4px", base: "2px" }} fontSize="14px" fontWeight="400" lineHeight="100%" color="Grey.20">5.0</Text>
-                    <HStack justifyContent="flex-start" alignItems="center" gap="2px" color="Green.2">{[1, 2, 3, 4, 5].map((index) => <Icon as={FaStar} key={index} size={16} width="16px" />)}</HStack>
+                    <HStack justifyContent="flex-start" alignItems="center" gap="2px" color="Green.1">{[1, 2, 3, 4, 5].map((index) => <Icon as={FaStar} key={index} size={16} width="16px" />)}</HStack>
                     <Text fontSize="14px" fontWeight="400" color="Grey.20" textDecoration="underline">(9,210 reviews)</Text>
                   </HStack> :
                   null
@@ -154,9 +154,11 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
               border="1px solid"
               borderColor="border_color.1"
               rounded="full"
-              color="Green.2"
+              color="Green.1"
             >
-              <Icon as={AiOutlineHeart} size={20} width="20px" />
+              <Center width="26px" minWidth="26px">
+                <AiOutlineHeart size={20} width="20px" />
+              </Center>
             </Center>
           </HStack>
           <FeaturedAmenities property={data} />
@@ -177,7 +179,7 @@ export function SearchListingCard({ data }: { data: PropertyType }) {
                   height={32}
                   style={{ borderRadius: "50%", objectFit: `cover`, width: "32px", height: "32px" }}
                 /> :
-                <ExpertListingIcon boxSize="32px" baseColor="Green.2" />
+                <ExpertListingIcon boxSize="22px" baseColor="Green.1" />
             }
           </Flex>
           <Text

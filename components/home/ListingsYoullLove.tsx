@@ -143,9 +143,11 @@ export function ListingsYoullLove({ transactionType }: { transactionType: string
                     alignItems="center"
                     justifyContent="center"
                     rounded="full"
-                    opacity="0.8"
+                    opacity={"0.8"}
+                    transition="0.3s"
                     _hover={{ opacity: "1" }}
                     _focus={{ transform: "scale(0.9)" }}
+                    _disabled={{ opacity: 0, pointerEvents: "none" }}
                     display={{ xl: "flex", base: "none" }}
                     isDisabled={page <= 0}
                     aria-label="Previous page"
@@ -167,9 +169,11 @@ export function ListingsYoullLove({ transactionType }: { transactionType: string
                     alignItems="center"
                     justifyContent="center"
                     rounded="full"
-                    opacity="0.8"
+                    opacity=".8"
+                    transition="0.3s"
                     _hover={{ opacity:  "1" }}
                     _focus={{ transform: "scale(0.9)" }}
+                    _disabled={{ opacity: 0, pointerEvents: "none" }}
                     display={{ xl: "flex", base: "none" }}
                     isDisabled={page >= (pages.length - 1)}
                     aria-label="Next page"

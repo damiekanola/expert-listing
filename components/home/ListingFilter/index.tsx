@@ -10,6 +10,7 @@ import PriceFilter from './Price';
 import { FiSearch } from 'react-icons/fi';
 import MobileFilter, { AllFilters } from './MobileFilter';
 import { BiSearch } from 'react-icons/bi';
+import TransactionTypeFilter from './TransactionTypeFilter';
 
 interface ListingFilterProps {
   id?: string;
@@ -130,13 +131,13 @@ export const ListingsFilterWithoutSuspense = ({
         </HStack> :
         isSearchFilter ?
           <HStack width="100%" gap="12px" display={{ md: "flex", base: "none" }}>
-            <ListingTypeFilter
-              id={`${id}-search-listing-type-filter`}
+            <TransactionTypeFilter
+              id={`${id}-search-transactionType-type-filter`}
               isSearchFilter
               isSubmittingAllFilters
               submitAllFilters={submitFilters}
-              value={listingTypes}
-              selectListingType={selectListingType}
+              value={transactionType}
+              selectTransactionType={selectTransactionType}
             />
             <PropertyTypeFilter
               id={`${id}-search-property-type-filter`}
@@ -163,6 +164,14 @@ export const ListingsFilterWithoutSuspense = ({
               id={`${id}-search-price-filter`}
               selectPrice={selectPrice}
               price={prices}
+            />
+            <ListingTypeFilter
+              id={`${id}-search-listing-type-filter`}
+              isSearchFilter
+              isSubmittingAllFilters
+              submitAllFilters={submitFilters}
+              value={listingTypes}
+              selectListingType={selectListingType}
             />
           </HStack> :
           <Box

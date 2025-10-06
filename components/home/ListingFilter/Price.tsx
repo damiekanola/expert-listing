@@ -30,12 +30,10 @@ type PriceFiltersFormProps = {
     submitAllFilters?: () => void;
     isHidingLabel?: boolean;
     placeholder?: string;
-    isShowingOnlyMinPrice?: boolean;
-    isShowingOnlyMaxPrice?: boolean;
     placement?: PlacementWithLogical;
 };
 
-export default function Price({ id, placement, placeholder, price = { min: 0, max: 0 }, selectPrice, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters, isHidingLabel, isShowingOnlyMaxPrice, isShowingOnlyMinPrice }: PriceFiltersFormProps) {
+export default function Price({ id, placement, placeholder, price = { min: 0, max: 0 }, selectPrice, isHeaderFilter, isSearchFilter, isSubmittingAllFilters, submitAllFilters, isHidingLabel }: PriceFiltersFormProps) {
     const [isResetting, setIsResetting] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -55,7 +53,7 @@ export default function Price({ id, placement, placeholder, price = { min: 0, ma
 
     return (
         <FilterInput
-            placement={placement ? placement : isShowingOnlyMinPrice ? "bottom-start" : "bottom-end"}
+            placement={placement}
             handleOpen={startReset}
             Trigger={
                 <Box position="relative" height={isHeaderFilter || isSearchFilter ? "fit-content" : "100%"} flex="1" display="flex" alignItems="center" justifyContent="center">
@@ -70,7 +68,7 @@ export default function Price({ id, placement, placeholder, price = { min: 0, ma
 
                             bg={isSearchFilter ? "background.2" : "transparent"}
                             height={isHeaderFilter ? "40px" : isSearchFilter ? "50px" : "24px"} 
-                            rounded={isSearchFilter ? "8px" : "none"} 
+                            rounded={isSearchFilter ? "16px" : "none"}
                             border={isSearchFilter ? "1px solid" : "none"} 
                             borderColor={isSearchFilter ? "border_color.1" : "transparent"}
 
@@ -84,12 +82,10 @@ export default function Price({ id, placement, placeholder, price = { min: 0, ma
                             >
                                 <Box position="absolute" top="0" left="0" width="100%" height="100%" display="flex" alignItems="center" justifyContent="flex-start">
                                     <Text position="absolute" display="block" width="100%" isTruncated  color={isHeaderFilter && !price.min && !price.max ? "Grey.20" : "text.1"} fontWeight="400" fontSize={isSearchFilter || isHeaderFilter ? "16px" : { xl: "19px", base: "14px" }} textAlign="left">
-                                        {!isShowingOnlyMaxPrice && !isShowingOnlyMinPrice && price.min && !price.max && price.max <= ABS_MAX_PRICE ? `Above ${shortenPrice(price.min)}` : ''}
-                                        {!isShowingOnlyMaxPrice && !isShowingOnlyMinPrice && price.max && price.max <= ABS_MAX_PRICE && !price.min ? `Below ${shortenPrice(price.max)}` : ''}
-                                        {!isShowingOnlyMaxPrice && !isShowingOnlyMinPrice && price.max && price.max <= ABS_MAX_PRICE && price.min ? `${shortenPrice(price.min)} - ${shortenPrice(price.max)}` : ''}
-                                        {!isShowingOnlyMaxPrice && !isShowingOnlyMinPrice && !price.max && !price.min ? (placeholder ? placeholder : 'Price') : ''}
-                                        {isShowingOnlyMaxPrice ? (price.max ? shortenPrice(price.max) : placeholder) : ""}
-                                        {isShowingOnlyMinPrice ? (price.min ? shortenPrice(price.min) : placeholder) : ""}
+                                        {price.min && !price.max && price.max <= ABS_MAX_PRICE ? `Above ${shortenPrice(price.min)}` : ''}
+                                        {price.max && price.max <= ABS_MAX_PRICE && !price.min ? `Below ${shortenPrice(price.max)}` : ''}
+                                        {price.max && price.max <= ABS_MAX_PRICE && price.min ? `${shortenPrice(price.min)} - ${shortenPrice(price.max)}` : ''}
+                                        {!price.max && !price.min ? (placeholder ? placeholder : 'Price') : ''}
                                     </Text>
                                 </Box>
                             </Box>
@@ -116,8 +112,6 @@ export default function Price({ id, placement, placeholder, price = { min: 0, ma
                 stopSubmitting={stopSubmitting}
                 isSubmittingAllFilters={isSubmittingAllFilters}
                 submitAllFilters={submitAllFilters}
-                isShowingOnlyMaxPrice={isShowingOnlyMaxPrice}
-                isShowingOnlyMinPrice={isShowingOnlyMinPrice}
             />
         </FilterInput>
     )
@@ -222,7 +216,7 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
                                 fontWeight="400"
                                 lineHeight="140%"
                                 color="Grey.19"
-                                _focus={{ borderColor: "Green.2" }}
+                                _focus={{ borderColor: "Green.1" }}
                                 _placeholder={{ color: "Grey.19" }}
                             />
                             <Box width="12px" height="1px" border="0" outline="0" bg="border_color.1" />
@@ -244,7 +238,7 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
                                 fontWeight="400"
                                 lineHeight="140%"
                                 color="Grey.19"
-                                _focus={{ borderColor: "Green.2" }}
+                                _focus={{ borderColor: "Green.1" }}
                                 _placeholder={{ color: "Grey.19" }}
                             />
                         </HStack>
@@ -260,10 +254,10 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
                                 value={[Math.max(finalValue.min, MIN_RANGE_VALUE), (finalValue.max ? Math.min(finalValue.max, MAX_RANGE_VALUE) : MAX_RANGE_VALUE)]}
                             >
                                 <RangeSliderTrack height="6px" bg="background.1">
-                                    <RangeSliderFilledTrack bg="Green.2" />
+                                    <RangeSliderFilledTrack bg="Green.1" />
                                 </RangeSliderTrack>
-                                <RangeSliderThumb index={0} boxSize={6} transform="none" border="1.5px solid" borderColor='Green.2' background="background.2" />
-                                <RangeSliderThumb index={1} boxSize={6} border="1.5px solid" borderColor='Green.2' background="background.2" />
+                                <RangeSliderThumb index={0} boxSize={6} transform="none" border="1.5px solid" borderColor='Green.1' background="background.2" />
+                                <RangeSliderThumb index={1} boxSize={6} border="1.5px solid" borderColor='Green.1' background="background.2" />
                             </RangeSlider>
                         </Box>
                         <HStack justifyContent="space-between" gap="24px">
@@ -286,7 +280,7 @@ export function PriceFiltersForm({ id, price, selectPrice, isMobileFilter, isRes
                                 display="flex" 
                                 alignItems="center" 
                                 justifyContent="center" 
-                                bg="Green.2" 
+                                bg="Green.1" 
                                 color="White" 
                                 rounded="full"
                             >
