@@ -1,12 +1,11 @@
 'use client';
 
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Box, SimpleGrid, BoxProps, ListItem, List, Center, Icon, Text, Flex} from '@chakra-ui/react';
 import {CiCamera} from "react-icons/ci";
-import {motion, AnimatePresence, cubicBezier} from 'framer-motion';
+import {motion, AnimatePresence} from 'framer-motion';
 import Image from 'next/image';
 import GalleryImage from './GalleryImage';
-import { useGetScrollPages } from '@/utils/hooks/useGetScrollPages';
 
 type ExpandedViewProps = {
   selectedImageId: number;
@@ -30,8 +29,6 @@ const ExpandedBox: React.FC<ExpandedBoxProps> = Box;
 const MotionImage = motion.create(Image);
 const MotionBox = motion.create(ExpandedBox);
 const MotionGrid = motion.create(SimpleGrid);
-
-const EASE = cubicBezier(0.16, 1, 0.3, 1);
 
 const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, images, zIndex}) => {
   const image = images.find((imageSrc, index) => imageSrc && index === selectedImageId);
@@ -133,48 +130,62 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery, zIndex = 3
 };
 
 export function MobileGrid({ photos, selectImage }: { photos?: string[], selectImage: (index: number) => void }) {
-  const containerRef = useRef<HTMLUListElement>(null);
-  const [leftConstraint, setLeftConstraint] = useState(0);
-  const [windowWidth, setWindowWidth] = useState<string|number>("100vw");
-  const windowWidthString = useMemo(() => typeof windowWidth === 'string' ? windowWidth : `${windowWidth}px`, [windowWidth]);
+  const imagesRef = useRef<HTMLUListElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState("100vw");
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const {translateX, page, pages, handleDragUpdate, handleDragEnd} = useGetScrollPages({ containerSelector: "#mobile-gallery-carousel-container", contentSelector: "#mobile-gallery-carousel", dependencies: [photos], });
+  const handleContainerScroll = () => {
+    if (!containerRef.current || !photos?.length) return;
 
+    const currentIndex = Math.ceil(containerRef.current.scrollLeft / containerRef.current.offsetWidth);
+    setCurrentImageIndex(Math.max(0, Math.min(photos.length - 1, currentIndex)));
+  }
+  
   useEffect(() => {
-    setWindowWidth(window.innerWidth);
-  }, [photos]);
-
-  useEffect(() => {
-    if (!containerRef.current || typeof windowWidth !== 'number') return;
-    setLeftConstraint(windowWidth - containerRef.current.offsetWidth);
-  }, [windowWidth, photos]);
+    if (!containerRef?.current || !photos?.length) return;
+    const newContainerWidth = containerRef.current?.offsetWidth;
+    setContainerWidth(newContainerWidth ? `${newContainerWidth}px` : '100vw');
+  }, [containerRef, setContainerWidth, photos]);
 
   return (
-    <Box id="mobile-gallery-carousel-container" width="100%" maxWidth={windowWidthString} overflow="hidden" rounded={{ md: "16px", base: "none" }} display={{ lg: "none", base: "block" }}>
-      <MotionBox
-        id="mobile-gallery-carousel"
-        minWidth="100%" 
-        width="fit-content" 
-        height={{ md: "515px", base: "348px" }}
-        gap="0" 
-        drag="x"
-        animate={{ x: translateX }}
-        dragConstraints={{ left: leftConstraint, right: 0 }}
-        onUpdate={handleDragUpdate}
-        onPanEnd={handleDragEnd}
-        transition={{ duration: 0.5, ease: EASE }}
+    <Box 
+      id="mobile-gallery-carousel-container" 
+      ref={containerRef}
+      width={containerWidth}
+      onScroll={handleContainerScroll}
+      rounded={{ md: "16px", base: "none" }} 
+      display={{ lg: "none", base: "block" }}
+    >
+      <List 
+        ref={imagesRef}
+        width={containerWidth}
+        height={{ md: "696px", base: "428px" }}  
+        display="grid" 
+        gridTemplateColumns={`repeat(${photos?.length}, ${containerWidth})`}
+        gap="0"
+        overflowX="auto"
+        overflowY="hidden"
+        scrollBehavior="smooth"
+        scrollSnapType="x mandatory"
+        scrollPaddingTop="0"
+        sx={{
+          scrollbarWidth: 'none',
+          '-ms-overflow-style': 'none',
+          '&::-webkit-scrollbar': {
+            display: 'none',
+          },
+        }}
       >
-        <List ref={containerRef} width="fit-content" height="100%" display="grid" gridTemplateColumns={`repeat(${photos?.length}, ${windowWidthString})`} gap="0">
-          {
-            photos?.map((imageSrc, index) => (
-              <ListItem key={index}>
-                <Image src={imageSrc} alt={`Gallery image - ${index + 1}`} width={640} height={640} style={{ objectFit: "cover", width: "100%", height: "100%" }} onClick={() => selectImage(index)} />
-              </ListItem>
-            ))
-          }
-        </List>
-      </MotionBox>
-      <Flex position="relative" width="100%" height="0" justify="flex-end">
+        {
+          photos?.map((imageSrc, index) => (
+            <ListItem key={index} scrollSnapAlign="start" position="relative">
+              <Image src={imageSrc} alt={`Gallery image - ${index + 1}`} fill style={{ objectFit: "cover" }} onClick={() => selectImage(index)} />
+            </ListItem>
+          ))
+        }
+      </List>      
+      <Flex position="relative" right="0" bottom="0" width="100%" height="0" justify="flex-end">
         <Center
           position="absolute"
           right="16px"
@@ -190,7 +201,7 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
           width="fit-content"
         >
           <Icon as={CiCamera} width="16px" size={16} />
-          <Text fontSize="13px" fontWeight="400" lineHeight="150%">{page + 1}/{pages?.length || photos?.length}</Text>
+          <Text fontSize="13px" fontWeight="400" lineHeight="150%">{currentImageIndex + 1}/{photos?.length}</Text>
         </Center>
       </Flex>
     </Box>

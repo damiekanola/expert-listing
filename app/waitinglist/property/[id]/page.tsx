@@ -28,7 +28,7 @@ import { IMAGE_BUCKET_URL } from '@/utils/data';
 
 // TODO
 // phone number and whatsapp number
-// The fields that are required and the ones that aren't, right now al of them are required
+// The fields that are required and the ones that aren't, right now all of them are required
 
 const property: PropertyMoreType = {
   id: 1,
@@ -51,8 +51,8 @@ const property: PropertyMoreType = {
   construction_end_year: 2025,
   created_at: "02/10/2025",
   address: "123 Banana Street, Lagos, Nigeria, 101233",
-  longitude: 2.0222,
-  latitude: -2.0222,
+  longitude: 3.601521,
+  latitude: 6.458985,
   single_unit: true,
   construction_status: "completed",
   stay_duration: "year",
@@ -128,7 +128,7 @@ function SimilarProperties() {
   return (
     <Box width="100%" bg="#FAFAFA" pt={{ lg: "94px", md: "40px", base: "24px" }} pb={{ lg: "94px", base: "80px" }} px={{ xl: "80px", lg: "40px", md: "32px", sm: "24px", base: "16px" }}>
       <VStack width="100%" maxWidth="1360px" mx="auto" gap={{ lg: "40px", md: "32px", base: "34px" }} align="flex-start">
-        <Heading fontSize={{ lg: "48px", md: "36px", base: "28px" }} fontWeight="600" lineHeight="130%" letterSpacing="0%" color="Grey.2">Similar homes you might like</Heading>
+        <Heading fontSize={{ lg: "48px", md: "36px", base: "28px" }} fontWeight="700" lineHeight="130%" letterSpacing="0%" color="Grey.2">Similar homes you might like</Heading>
         <Grid width="100%" columnGap="16px" rowGap="24px" gridTemplateColumns={{ lg: "repeat(3, 1fr)", md: "repeat(2, 1fr)", base: "1fr" }}>
             {
                 PROPERTIES.slice(0, 3).map((property) => (

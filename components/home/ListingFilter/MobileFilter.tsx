@@ -8,7 +8,7 @@ import { PriceFiltersForm } from "./Price";
 import { MobileAllFilterProps, MobileFilterPropsWithLocation } from "@/utils/types/general";
 import { BedsAndBathsFilter } from "./BedsAndBaths";
 import { PropertyTypeFilterForm } from "./PropertyType";
-import { ListingTypeFilterForm } from "./ListingType";
+import { MobileListingTypeFilterForm } from "./ListingType";
 
 export default function MobileFilter({ 
     id, 
@@ -173,7 +173,7 @@ export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms
 
     return (
         <VStack display={{ md: "none", base: isShowingAllFilters ? "flex" : "none" }} zIndex={isShowingAllFilters ? 3 : 0} position="fixed" top="0" left="0" width="100%" height="100dvh" overflowY="auto" bg="background.2">
-            <Grid width="100%" height="74px" px="24px" py="16px" borderBottom="1px solid" borderColor="border_color.1" gridTemplateColumns="1fr auto 1fr" bg="background.2">
+            <Grid width="100%" height="74px" px="24px" py="16px" borderBottom="1px solid" borderColor="border_color.1" gridTemplateColumns="1fr auto 1fr" bg="background.2" position="sticky" top="0">
                 <Flex justify="flex-start" align="center">
                     <Center onClick={closeFilters} role="button" width="42px" height="42px" rounded="full" color="Grey.2" border="1px solid" borderColor="border_color.1" dropShadow="2px 3px 12px rgba(0, 0, 0, 0.08)">
                         <AiOutlineClose size={12} />
@@ -235,8 +235,7 @@ export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms
                     stopSubmitting={stopSubmittingByFieldName('propertyType')} 
                     submitAllFilters={submitAll}
                 />
-                <ListingTypeFilterForm
-                    isMobileFilter 
+                <MobileListingTypeFilterForm
                     id={id || "mobile-listing-filter"} 
                     isResetting={allReset.listingType} 
                     stopReset={stopResetByFieldName('listingType')} 

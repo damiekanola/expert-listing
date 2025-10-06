@@ -143,9 +143,9 @@ export function SecondAnimatedImage() {
 
     return (
         <Box position="relative" width="100%" aspectRatio={{ md: "1.258", base: "auto" }} borderRadius="9.27px" display="flex" gap="23.06px" flexDirection={{ xl: "column", base: "column-reverse" }}>
-            <Box position="relative" width="100%" minHeight={{ md: "auto", base: "380px" }} flex="1" display="flex" alignItems="flex-end" rounded="9.27px" overflow="hidden">
+            <Box position="relative" width="100%" minHeight={{ md: "auto", base: "380px" }} pb="12px" flex="1" display="flex" alignItems="flex-end" rounded="9.27px" overflow="hidden">
                 <Image src={`${IMAGE_BUCKET_URL}/snagging-image-2-1.png`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
-                <MotionBox whileInView={{ y: "0" }} initial={{ y: "100%" }} transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }} position="relative" width="100%" p="12px 6px">
+                <MotionBox whileInView={{ y: "0" }} initial={{ y: "100%" }} transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }} position="relative" width="100%" p="12px 6px" pb="0">
                     <Image src={`${IMAGE_BUCKET_URL}/Container.png`} alt="notification image" width="100%" height="auto" />
                 </MotionBox>
             </Box>
