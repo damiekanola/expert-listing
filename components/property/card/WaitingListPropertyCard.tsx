@@ -223,7 +223,7 @@ function MobileHeader() {
                 width="100%" 
                 minHeight="48px" 
                 bg="background.2" px={{ sm: "24px", base: "16px" }}
-                _before={{ content: "''", position: "absolute", bottom: "1px", left: "0", width: "100%", height: "1px", bg: "border_color.1" }}
+                _before={{ content: "''", position: "absolute", bottom: "0px", left: "0", width: "100%", height: "1px", bg: "border_color.1" }}
             >
                 <Link href="/waitinglist"><ExpertListingLogo height="17px" baseColor="Green.1" /></Link>
             </HStack>
