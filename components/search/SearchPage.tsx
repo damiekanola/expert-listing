@@ -303,7 +303,7 @@ function ListingsAndMap({ transactionType, coordinates, expandMap, collapseMap, 
           id="listings-container" 
           flex="1"
           minWidth={{ xl: "820px", base: "auto" }}
-          p={isMapExpanded ? "0" : { lg: "24px 24px 24px 0", base: "0 20px 100px" }}
+          p={isMapExpanded ? "0" : { lg: "24px 24px 64px 0", base: "0 20px 100px" }}
           display={isMapExpanded ? "none" : "block"}
           minHeight={`${dimensions.height}px`}
         >
