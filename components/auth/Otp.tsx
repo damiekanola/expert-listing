@@ -77,7 +77,13 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
         
         const inputName = Number(event.target.name);
         const inputValueString = event.target.value;
-        const inputValue = Number(inputValueString[inputValueString.length - 1]);
+        const inputValue = inputValueString.length > 1 ? 
+            (
+                inputValueString.slice(-6)[inputName] ?
+                    Number(inputValueString.slice(-6)[inputName]) :
+                    NaN
+            ) :
+            Number(inputValueString[inputValueString.length - 1]);
         
         if (!inputValueString) {
             formik.setFieldValue(`otp[${inputName}]`, "");
@@ -110,13 +116,21 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
         if (!element) return;
         const inputName = Number(element.name);
         const pasteData = event.clipboardData?.getData('text/plain') || '';
-        const sanitizedData = pasteData.replace(/[^0-9]/, '').split('').slice(0, 6);
+        const sanitizedData = pasteData.replace(/[^0-9]/ig, '').split('').slice(0, 6);
 
         if (sanitizedData?.length === 1) formik.setFieldValue(`otpName[${inputName}]`, sanitizedData[0])
         else if (sanitizedData?.length > 1) {
-            const otps = [...sanitizedData, ...formik.values.otp.slice(formik.values.otp.length - 1, )].slice(0, 6);
-            formik.setFieldValue('otp', otps);
+            for (let i = 0; i < sanitizedData.length; i++) {
+                if (i !== inputName) formik.setFieldValue(`otp[${i}]`, sanitizedData[i]);
+                else {
+                    setTimeout(() => {
+                        event.currentTarget.value = sanitizedData[i];
+                        event.currentTarget.dispatchEvent(new Event('change'));
+                    }, 100);
+                }
+            }
         }
+        formik.validateForm();
     }
 
     const { isPending, isError, reset, mutateAsync } = useMutation({
