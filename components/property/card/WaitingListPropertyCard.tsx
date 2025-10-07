@@ -2,6 +2,7 @@ import { BASE_URL } from "@/app/api/auth";
 import { ExpertListingIcon, ExpertListingLogo, NairaIcon } from "@/components/assets";
 import { LocationIcon } from "@/components/assets/home/filter";
 import { BathsIcon, BedsIcon, PropertySizeIcon } from "@/components/assets/property/amenities";
+import InputField from "@/components/auth/InputField";
 import { ImageSliderAlt } from "@/components/gallery/ImageSlider";
 import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { formatToCurrency } from "@/utils/formatting/amount";
@@ -17,6 +18,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AiFillStar, AiOutlineStar } from "react-icons/ai";
 import { FaChevronDown } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
+import { IoAlertCircleOutline } from "react-icons/io5";
 
 import { string as YupString, number as YupNumber, boolean as YupBoolean, object as YupObject } from "yup";
 
@@ -234,6 +236,8 @@ function MobileHeader() {
 export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: boolean; onClose: () => void; passedEmail?: string; }) {
     const toast = useToast();
     const [screen, setScreen] = useState("");
+
+    const [errorMessages, setErrorMessages] = useState<{ email?: string; name?: string; countryCode?: string; phone?: string; reviewScore?: string; comment?: string; amount?: string; isTermsAgreed?: string }>({});
     
     const validationSchema = YupObject({
         email: YupString().email("Please provide a valid email address").required("Your email address is required"),
@@ -317,6 +321,14 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
     };
 
     useEffect(() => {
+        formik
+            .validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            })
+    }, [formik.values]);
+
+    useEffect(() => {
         if (passedEmail) formik.setFieldValue('email', passedEmail);
     }, [passedEmail])
 
@@ -339,6 +351,11 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
                                 reviewScore={formik.values.reviewScore}
                                 comment={formik.values.comment}
                                 amount={formik.values.amount}
+                                errorMessages={errorMessages}
+                                isReviewScoreInvalid={Boolean(formik.touched.reviewScore && errorMessages.reviewScore)}
+                                isCommentInvalid={Boolean(formik.touched.comment && errorMessages.comment)}
+                                isAmountInvalid={Boolean(formik.touched.amount && errorMessages.amount)}
+                                handleBlur={formik.handleBlur}
                                 handleChange={formik.handleChange}
                                 handleReviewScoreChange={selectReviewScore}
                                 handleAmountChange={handleAmountChange}
@@ -351,6 +368,12 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
                                 name={formik.values.name}
                                 phone={formik.values.phone}
                                 isTermsAgreed={formik.values.isTermsAgreed}
+                                errorMessages={errorMessages}
+                                isEmailInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                                isNameInvalid={Boolean(formik.touched.name && errorMessages.name)}
+                                isPhoneInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                                isTermsAgreedInvalid={Boolean(formik.touched.isTermsAgreed && errorMessages.isTermsAgreed)}
+                                handleBlur={formik.handleBlur}
                                 handleChange={formik.handleChange}
                                 toggleConsent={() => formik.setFieldValue('isTermsAgreed', !formik.values.isTermsAgreed)}
                             />
@@ -370,9 +393,15 @@ interface FirstFormProps {
     handleChange: React.ChangeEventHandler<HTMLInputElement>;
     isTermsAgreed: boolean;
     toggleConsent: () => void;
+    errorMessages: { name?: string; email?: string; phone?: string; isTermsAgreed?: string };
+    isEmailInvalid: boolean;
+    isNameInvalid: boolean;
+    isPhoneInvalid: boolean;
+    isTermsAgreedInvalid: boolean;
+    handleBlur: React.FocusEventHandler<HTMLInputElement>;
 };
 
-function FirstForm({ selectScreen, isFormInvalid, isTermsAgreed, email, name, phone, handleChange, toggleConsent }: FirstFormProps) {
+function FirstForm({ selectScreen, isFormInvalid, isTermsAgreed, email, name, phone, errorMessages, isEmailInvalid, isNameInvalid, isPhoneInvalid, isTermsAgreedInvalid, handleBlur, handleChange, toggleConsent }: FirstFormProps) {
     return (
         <VStack width="100%" bg="background.2" border="1px solid" borderColor={{ md: "border_color.1", base: "background.1" }} py="32px" px={{ md: "32px", base: "24px" }} gap="32px" rounded={{ md: "24px", base: "none" }}>
             <VStack width="100%" gap="24px">
@@ -381,80 +410,83 @@ function FirstForm({ selectScreen, isFormInvalid, isTermsAgreed, email, name, ph
                     <Text textAlign="center" fontSize="23px" fontWeight="700" lineHeight="130%" letterSpacing="0%" color="Grey.2">Secure your place on the A-list.</Text>
                 </VStack>
                 <VStack width="100%" gap="16px">
-                    <Input 
+                    <InputField
+                        id="waiting-list-email"
+                        height="51px"
                         name="email"
-                        type="email"
-                        value={email} 
+                        inputType="email"
+                        value={email}
                         onChange={handleChange}
                         placeholder="Email Address"
-                        variant="unstyled" 
-                        width="100%" 
-                        height="51px" 
-                        border="1px solid"
-                        borderColor="border_color.1"
-                        borderRadius="8px"
-                        bg="#FAFAFA"
-                        px="12px"
-                        fontSize="16px"
-                        fontWeight="400"
-                        color="Grey.2"
-                        _placeholder={{ color: "Grey.19" }}
-                        _focus={{ borderColor: "border_color.1" }}
+                        inputStyling={{ onBlur: handleBlur }}
+                        isInvalid={isEmailInvalid}
+                        errorMessage={errorMessages.email}
                     />
-                    <Input 
+                    <InputField
+                        id="waiting-list-name"
+                        height="51px"
                         name="name"
-                        type="text"
+                        inputType="text"
                         value={name}
                         onChange={handleChange}
                         placeholder="Full Name"
-                        variant="unstyled" 
-                        width="100%" 
-                        height="51px" 
-                        border="1px solid"
-                        borderColor="border_color.1"
-                        borderRadius="8px"
-                        bg="#FAFAFA"
-                        px="12px"
-                        fontSize="16px"
-                        fontWeight="400"
-                        color="Grey.2"
-                        _placeholder={{ color: "Grey.19" }}
-                        _focus={{ borderColor: "border_color.1" }}
+                        inputStyling={{ onBlur: handleBlur }}
+                        isInvalid={isNameInvalid}
+                        errorMessage={errorMessages.name}
                     />
-                    <HStack width="100%" gap="0" border="1px solid" borderColor="border_color.1" borderRadius="8px" overflow="hidden" bg="#FAFAFA">
-                        <Center height="51px" px="12px" gap="6px" width="fit-content" borderRight="1px solid" borderColor="border_color.1" rounded="none">
-                            <Center gap="2px">
-                                <ChakraImage src="/images/nigerian-flag.jpg" alt="Nigerian flag" width="20px" height="15px" borderRadius="8px" />
-                                <Text fontSize="16px" fontWeight="16px" lineHeight="140%" color="Grey.20">+234</Text>
+                    <VStack width="100%" gap="6px">
+                        <HStack width="100%" gap="0" border="1px solid" borderColor={isPhoneInvalid ? "Red.9" : "border_color.1"} borderRadius="8px" overflow="hidden" bg={isPhoneInvalid ? "Red.12" : "#FAFAFA"}>
+                            <Center height="51px" px="12px" gap="6px" width="fit-content" borderRight="1px solid" borderColor={isPhoneInvalid ? "Red.9" : "border_color.1"} rounded="none">
+                                <Center gap="2px">
+                                    <ChakraImage src="/images/nigerian-flag.jpg" alt="Nigerian flag" width="20px" height="15px" borderRadius="8px" />
+                                    <Text fontSize="16px" fontWeight="16px" lineHeight="140%" color={isPhoneInvalid ? "Red.6" : "Grey.20"}>+234</Text>
+                                </Center>
+                                <Center width="18px" color={isPhoneInvalid ? "Red.6" : "Grey.20"}>
+                                    <FaChevronDown size={12} />
+                                </Center>
                             </Center>
-                            <Center width="18px" color="Grey.20">
-                                <FaChevronDown size={12} />
-                            </Center>
-                        </Center>
-                        <Input
-                            name="phone"
-                            type="tel"
-                            value={phone}
-                            onChange={handleChange}
-                            placeholder="Phone Number"
-                            variant="unstyled" 
-                            minWidth="none"
-                            flex="1"
-                            height="51px" 
-                            border="none"
-                            bg="transparent"
-                            px="12px"
-                            fontSize="16px"
-                            fontWeight="400"
-                            color="Grey.2"
-                        />
-                    </HStack>
+                            <Input
+                                name="phone"
+                                type="tel"
+                                value={phone}
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                placeholder="Phone Number"
+                                variant="unstyled" 
+                                minWidth="none"
+                                flex="1"
+                                height="51px" 
+                                border="none"
+                                bg="transparent"
+                                px="12px"
+                                fontSize="16px"
+                                fontWeight="400"
+                                color={isPhoneInvalid ? "Red.6" : "Grey.2"}
+                            />
+                        </HStack>
+                        {
+                            isPhoneInvalid ?
+                                <HStack width="100%" gap="4px" color="Red.6">
+                                    <IoAlertCircleOutline size={16} width="16px" />
+                                    <Text fontSize="12px" fontWeight="400" lineHeight="150%">{errorMessages.phone}</Text>
+                                </HStack> :
+                                null
+                        }
+                    </VStack>
                 </VStack>
             </VStack>
             <VStack width="100%" gap="20px">
                 <HStack align="flex-start" gap="10px">
                     <Center width="22px" height="22px">
-                        <Checkbox name="isTermsAgreed" id="is-giving-consent-waiting-list" isChecked={isTermsAgreed} onChange={toggleConsent} _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderRadius: "4px", borderColor: "Green.2" } }} />
+                        <Checkbox 
+                            name="isTermsAgreed" 
+                            id="is-giving-consent-waiting-list" 
+                            isChecked={isTermsAgreed} 
+                            onChange={toggleConsent}
+                            onBlur={handleBlur}
+                            borderColor={isTermsAgreedInvalid ? "Red.9" : undefined}
+                            _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderRadius: "4px", borderColor: "Green.2" } }} 
+                        />
                     </Center>
                     <Center as="label" htmlFor="is-giving-consent-waiting-list" minHeight="24px" flex="1" justifyContent="flex-start">
                         <Text fontSize="13px" fontWeight="400" lineHeight="150%" letterSpacing="2%" color="Grey.20">I agree to be contacted by email about the waitlist and can opt out anytime. I accept the <Text as="span" textDecoration="underline" color="Green.1" fontWeight="500">Terms</Text> and <Text as="span" textDecoration="underline" color="Green.1" fontWeight="500">Privacy Notice</Text>.</Text>
@@ -475,7 +507,7 @@ function FirstForm({ selectScreen, isFormInvalid, isTermsAgreed, email, name, ph
                     pointerEvents={isFormInvalid ? "none" : "auto"}
                     onClick={() => selectScreen('add-review')}
                 >
-                    <Text fontSize="16px" fontWeight="600" lineHeight="150%">Join Waitlist</Text>
+                    <Text fontSize="16px" fontWeight="600" lineHeight="150%">Proceed</Text>
                 </Button>
             </VStack>
         </VStack>
@@ -492,9 +524,19 @@ interface AddReveiwFormProps {
     handleReviewScoreChange: (value: number) => void;
     handleAmountChange: React.ChangeEventHandler<HTMLInputElement>;
     submitForm: () => void;
+    errorMessages: { reviewScore?: string; comment?: string; amount?: string };
+    isReviewScoreInvalid: boolean;
+    isCommentInvalid: boolean;
+    isAmountInvalid: boolean;
+    handleBlur: React.FocusEventHandler<HTMLInputElement | HTMLTextAreaElement>;
 };
 
-function AddReviewForm({ isFormInvalid, isLoading, reviewScore, comment, amount, handleChange, handleReviewScoreChange, handleAmountChange, submitForm }: AddReveiwFormProps) {
+function AddReviewForm({ isFormInvalid, isLoading, reviewScore, comment, amount, errorMessages, isReviewScoreInvalid, isCommentInvalid, isAmountInvalid, handleBlur, handleChange, handleReviewScoreChange, handleAmountChange, submitForm }: AddReveiwFormProps) {
+    const [initialReview, setInitialReview] = useState(0);
+
+    useEffect(() => {
+        setInitialReview(reviewScore);
+    }, [reviewScore])
 
     return (
         <VStack width="100%" bg="background.2" border="1px solid" borderColor={{ md: "border_color.1", base: "background.1" }} py="32px" px={{ md: "32px", base: "24px" }} gap="32px" rounded={{ md: "24px", base: "none" }}>
@@ -504,17 +546,51 @@ function AddReviewForm({ isFormInvalid, isLoading, reviewScore, comment, amount,
                     <Text textAlign="center" fontSize="23px" fontWeight="700" lineHeight="130%" letterSpacing="0%" color="Grey.2">Help us shape your experience</Text>
                 </VStack>
                 <VStack width="100%" gap="16px" opacity={isLoading ? 0.6 : 1} pointerEvents={isLoading ? 'none' : 'auto'}>
+                    <VStack width="100%" gap="6px" align="flex-start">
+                        <Text fontWeight="500" fontSize="16px" lineHeight="24px" letterSpacing="0px" color="Grey.19">How much would you be willing to pay for an exclusive experience.</Text>
+                        <VStack width="100%" gap="6px">
+                            <HStack width="100%" gap="0" border="1px solid" borderColor={isAmountInvalid ? "Red.9" : "border_color.1"} borderRadius="8px" overflow="hidden" bg="#FAFAFA">
+                                <Center height="51px" px="16px" gap="4px" borderRight="1px solid" borderColor={isAmountInvalid ? "Red.9" : "border_color.1"} rounded="none">
+                                    <NairaIcon boxSize="20px" width="20px" height="20px" baseColor="Green.1" />
+                                </Center>
+                                <Input
+                                    name="amount"
+                                    value={amount.toLocaleString().replace(/^0/, '')}
+                                    onChange={handleAmountChange}
+                                    type="text"
+                                    placeholder="0.00"
+                                    variant="unstyled" 
+                                    width="100%" 
+                                    height="51px" 
+                                    border="none"
+                                    bg="transparent"
+                                    px="12px"
+                                    fontSize="16px"
+                                    fontWeight="400"
+                                    color={isAmountInvalid ? "Red.6" : "Grey.2"}
+                                />
+                            </HStack>
+                            {
+                                isAmountInvalid ?
+                                    <HStack width="100%" gap="4px" color="Red.6">
+                                        <IoAlertCircleOutline size={16} width="16px" />
+                                        <Text fontSize="12px" fontWeight="400" lineHeight="150%">{errorMessages.amount}</Text>
+                                    </HStack> :
+                                    null
+                            }
+                        </VStack>
+                    </VStack>
                     <VStack width="100%" gap="12px" align="flex-start">
                         <Text fontWeight="500" fontSize="16px" lineHeight="24px" letterSpacing="0px" color="Grey.19">How would you rate your experience?</Text>
                         <HStack width="100%" justify="flex-start" gap="4px">
                             {
                                 [1, 2, 3, 4, 5].map((num) => (
-                                    <Box key={num} as="label" htmlFor={`review_star_${num}`} display="flex" alignItems="flex-start" justifyContent="center" height="55px" width="55px">
-                                        <Checkbox id={`review_star_${num}`} name="reviewScore" display="none" value={num} onChange={() => {handleReviewScoreChange(num)}} isChecked={num <= reviewScore} className="peer" />
-                                        <Center width="100%" color="Green.1" display="flex" _peerChecked={{ display: "none" }}>
+                                    <Box key={num} as="label" htmlFor={`review_star_${num}`} cursor="pointer" onMouseEnter={() => setInitialReview(num)} onMouseLeave={() => setInitialReview(reviewScore)} display="flex" alignItems="flex-start" justifyContent="center" height="55px" width="55px" transition="0.3s" _active={{ transform: "scale(0.9)" }}>
+                                        <Checkbox id={`review_star_${num}`} name="reviewScore" display="none" value={num} onChange={() => {handleReviewScoreChange(num)}} onBlur={handleBlur} isChecked={num <= initialReview} className="peer" />
+                                        <Center width="100%" color={isReviewScoreInvalid ? "Red.6" : "Green.1"} display="flex" _peerChecked={{ display: "none" }}>
                                             <AiOutlineStar size={30} />
                                         </Center>
-                                        <Center width="100%" color="Green.1" display="none" _peerChecked={{ display: "flex" }}>
+                                        <Center width="100%" color={isReviewScoreInvalid ? "Red.6" : "Green.1"} display="none" _peerChecked={{ display: "flex" }}>
                                             <AiFillStar size={30} />
                                         </Center>
                                     </Box>
@@ -523,50 +599,36 @@ function AddReviewForm({ isFormInvalid, isLoading, reviewScore, comment, amount,
                         </HStack>
                     </VStack>
 
-                    <VStack width="100%" gap="12px" align="flex-start">
+                    <VStack width="100%" gap="6px" align="flex-start">
                         <Text fontWeight="500" fontSize="16px" lineHeight="24px" letterSpacing="0px" color="Grey.19">Write your review</Text>
-                        <Textarea
-                            name="comment"
-                            value={comment}
-                            onChange={handleChange}
-                            variant="unstyled"
-                            width="100%" 
-                            height="151px"
-                            p="20px 12px"
-                            bg="#FAFAFA"
-                            color="Grey.2"
-                            borderRadius="8px"
-                            border="1px solid"
-                            borderColor="border_color.1"
-                            resize="none"
-                            placeholder='Share your thoughts here...'
-                            _placeholder={{ color: "Grey.20" }}
-                        />
-                    </VStack>
-
-                    <VStack width="100%" gap="12px" align="flex-start">
-                        <Text fontWeight="500" fontSize="16px" lineHeight="24px" letterSpacing="0px" color="Grey.19">How much would you be willing to pay monthly?</Text>
-                        <HStack width="100%" gap="0" border="1px solid" borderColor="border_color.1" borderRadius="8px" overflow="hidden" bg="#FAFAFA">
-                            <Center height="51px" px="16px" gap="4px" borderRight="1px solid" borderColor="border_color.1" rounded="none">
-                                <NairaIcon boxSize="20px" width="20px" height="20px" baseColor="Green.1" />
-                            </Center>
-                            <Input
-                                name="amount"
-                                value={amount.toLocaleString().replace(/^0/, '')}
-                                onChange={handleAmountChange}
-                                type="text"
-                                placeholder="0.00"
-                                variant="unstyled" 
+                        <VStack width="100%" gap="6px">
+                            <Textarea
+                                name="comment"
+                                value={comment}
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                variant="unstyled"
                                 width="100%" 
-                                height="51px" 
-                                border="none"
-                                bg="transparent"
-                                px="12px"
-                                fontSize="16px"
-                                fontWeight="400"
+                                height="151px"
+                                p="20px 12px"
                                 color="Grey.2"
+                                borderRadius="8px"
+                                border="1px solid"
+                                borderColor={isCommentInvalid ? "Red.9" : "border_color.1"}
+                                bg={isCommentInvalid ? "Red.12" : "#FAFAFA"}
+                                resize="none"
+                                placeholder='Share your thoughts here...'
+                                _placeholder={{ color: "Grey.20" }}
                             />
-                        </HStack>
+                            {
+                                isCommentInvalid ?
+                                    <HStack width="100%" gap="4px" color="Red.6">
+                                        <IoAlertCircleOutline size={16} width="16px" />
+                                        <Text fontSize="12px" fontWeight="400" lineHeight="150%">{errorMessages.comment}</Text>
+                                    </HStack> :
+                                    null
+                            }
+                        </VStack>
                     </VStack>
                 </VStack>
             </VStack>
@@ -586,7 +648,7 @@ function AddReviewForm({ isFormInvalid, isLoading, reviewScore, comment, amount,
                 isLoading={isLoading}
                 pointerEvents={isFormInvalid || isLoading ? 'none' : 'auto'}
             >
-                <Text fontSize="16px" fontWeight="600" lineHeight="150%">Submit & Join Waitlist</Text>
+                <Text fontSize="16px" fontWeight="600" lineHeight="150%">Submit</Text>
             </Button>
         </VStack>
     )
