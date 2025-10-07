@@ -67,8 +67,8 @@ export default function UserDropDown() {
                                     style={{ width: "40px", height: "40px", borderRadius: "50%" }}
                                  />
                             </Box> :
-                            <Center as="button" cursor="pointer" width="40px" height="40px" bg="brand_color" color="Green.1" rounded="full" border="1px solid" borderColor="border_color.1">
-                                <Text fontSize="24px" fontWeight="600" lineHeight="100%" textTransform="uppercase">{userDetails.first_name[0]}{userDetails.last_name[0]}</Text>
+                            <Center as="button" cursor="pointer" width="40px" height="40px" bg="brand_color" color="Green.1" rounded="full" border="1px solid" borderColor="brand_color">
+                                <Text fontSize="22px" fontWeight="600" lineHeight="100%" textTransform="uppercase">{userDetails.first_name[0]}{userDetails.last_name[0]}</Text>
                             </Center>
                     }
                 </PopoverTrigger>
@@ -98,8 +98,8 @@ export default function UserDropDown() {
                                             style={{ width: "40px", height: "40px", borderRadius: "50%" }}
                                         />
                                     </Box> :
-                                    <Center width="40px" height="40px" bg="brand_color" color="Green.1" rounded="full" border="1px solid" borderColor="border_color.1">
-                                        <Text fontSize="24px" fontWeight="600" lineHeight="100%" textTransform="uppercase">{userDetails.first_name[0]}{userDetails.last_name[0]}</Text>
+                                    <Center width="40px" height="40px" bg="brand_color" color="Green.1" rounded="full" border="1px solid" borderColor="brand_color">
+                                        <Text fontSize="22px" fontWeight="600" lineHeight="100%" textTransform="uppercase">{userDetails.first_name[0]}{userDetails.last_name[0]}</Text>
                                     </Center>
                             }
                             <VStack flex="1" gap="0" align="flex-start" justify="content">
