@@ -155,7 +155,7 @@ export default AddressAutocomplete;
 
 interface PlaceSuggestionParams { 
     selectLocation: (value: string) => void; 
-    selectCoordinates: (value: {lat: number; lng: number;}|null) => void;
+    selectCoordinates?: (value: {lat: number; lng: number;}|null) => void;
 }
 
 export function useGetAddressAutoComplete({
@@ -232,7 +232,7 @@ export function useGetAddressAutoComplete({
             if (placeInstance.location) {
                 const lat = placeInstance.location.lat();
                 const lng = placeInstance.location.lng();
-                selectCoordinates({lat, lng});
+                if (selectCoordinates) selectCoordinates({lat, lng});
                 selectLocation(place.description);
             } else {
                 console.error('No location data found for place');
@@ -244,7 +244,7 @@ export function useGetAddressAutoComplete({
 
     const removeLocation = () => {
         selectLocation("");
-        selectCoordinates(null);
+        if (selectCoordinates) selectCoordinates(null);
     };
 
     const handleSuggestionClick = (place: PlacePrediction, closeCallback?: () => void) => {
