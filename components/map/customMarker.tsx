@@ -1,5 +1,6 @@
 
 import { shortenPrice } from '@/utils/formatting/amount';
+import { cleanNumberString } from '@/utils/formatting/number';
 import { PropertyType } from '@/utils/types/property';
 import {Box, Center, Text, VStack} from '@chakra-ui/react';
 import {AdvancedMarker} from '@vis.gl/react-google-maps';
@@ -81,7 +82,13 @@ const CustomMarker = ({isShowingJustMarker, property, onMouseEnter, onMouseLeave
             bg: "Green.2"
           }}
         >
-          <Text>{!property?.single_unit ? `${Number(property?.units?.length)} unit${Number(property?.units?.length) > 1 ? 's' : ''}` : shortenPrice(Number(property.price))}</Text>
+          <Text>
+            {
+              property?.single_unit || isNaN(Number(property?.units?.length)) ? 
+                shortenPrice(cleanNumberString(property?.price ? String(property?.price) : '0')[0]) : 
+                `${Number(property?.units?.length)} unit${Number(property?.units?.length) > 1 ? 's' : ''}`
+            }
+          </Text>
         </Center>
       </VStack>
     </AdvancedMarker>
