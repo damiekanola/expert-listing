@@ -6,13 +6,13 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
 import { PhoneInput } from "../DevelopmentCompany/CheckPhoneNumber";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { sendOTPToWhatsappNumber } from "@/app/api/auth";
 
 export default function CheckPhoneNumber({ selectScreen, screen }: AuthScreensProps) {
     const validationSchema = Yup.object({
         countryCode: Yup.string().required("Country code is required"),
-        phone: Yup.string().min(10, "Phone number can't be less than 10 characters").max(16, "Phone number can't be more than 16 characters").required("Phone number is required"),
+        phone: Yup.string().min(10, "Phone number can't be less than 10 digits").max(16, "Phone number can't be more than 16 digits").required("Phone number is required"),
     });
     const formik = useFormik({
         validationSchema,
@@ -46,6 +46,15 @@ export default function CheckPhoneNumber({ selectScreen, screen }: AuthScreensPr
     })
     
     const isLoading = formik.isSubmitting || isPending;
+        
+    const [errorMessages, setErrorMessages] = useState<{ phone?: string; }>({});
+    
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
 
     useEffect(() => {
         formik.resetForm();
@@ -64,6 +73,9 @@ export default function CheckPhoneNumber({ selectScreen, screen }: AuthScreensPr
                 id="development-company-check-phone-number-input"
                 value={formik.values.phone}
                 onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                isInvalid={Boolean(errorMessages.phone && formik.touched.phone)}
+                errorMessage={errorMessages.phone}
             />
             <ProceedButton onClick={formik.submitForm} isDisabled={!formik.isValid} isLoading={isLoading} />
         </VStack>

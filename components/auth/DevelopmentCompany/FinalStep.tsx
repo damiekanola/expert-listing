@@ -13,6 +13,7 @@ import { useMutation } from "@tanstack/react-query";
 import { getAuthVariable } from "@/utils/getters/auth";
 import { registerBusiness, uploadFile } from "@/app/api/auth";
 import { UserContext } from "@/app/context";
+import { URL_REGEX } from "./SignUp";
 
 
 const TIPS = [
@@ -30,10 +31,10 @@ const TIPS = [
         title: "Don't Use",
         Icon: GoXCircleFill,
         tips: [
-            "Business Professional Attire", 
-            "Friendly, confident expression",
-            "Well-lit and clear image",
-            "Direct eye contact"
+            "Group Photos",
+            "Casual Photos",
+            "Sunglasses or Hat",
+            "Busy and Cluttered Backgrounds"
         ]
     },
 ];
@@ -132,7 +133,7 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
         name: Yup.string().required("Company name is required"),
         email: Yup.string().email("Invalid Email Address").required("Company email is required"),
         phone: Yup.string().required("Company phone number is required"),
-        website: Yup.string().url("Invalid URL"),
+        website: Yup.string().matches(URL_REGEX, "URL is invalid"),
         location: Yup.string().required("Location is required"),
         yearsInBusiness: Yup.number().min(0).required("Years in business is required"),
         registrationNumber: Yup.string().required("Registration number is required")
@@ -302,8 +303,10 @@ export function Tips() {
                 rounded="21.5px"
                 transition="0.3s"
                 opacity="0"
-                _peerHover={{ opacity: "1" }}
-                _peerFocus={{ opacity: "1" }}
+                pointerEvents="none"
+                _hover={{ opacity: "1", pointerEvents: "auto" }}
+                _peerHover={{ opacity: "1", pointerEvents: "auto" }}
+                _peerFocus={{ opacity: "1", pointerEvents: "auto" }}
             >
                 <Text width="100%" fontSize="17.07px" fontWeight="600" lineHeight="100%" p="20px" borderBottom="1px solid" borderColor="border_color.1">What makes a good profile picture</Text>
                 <VStack width="100%" p="20px" gap="28px">

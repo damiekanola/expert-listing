@@ -7,12 +7,13 @@ import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
 import { PhoneInput } from "../DevelopmentCompany/CheckPhoneNumber";
 import { sendOTPToWhatsappNumber } from "@/app/api/auth";
+import { useEffect, useState } from "react";
 
 export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
         
     const validationSchema = Yup.object({
         countryCode: Yup.string().required("Country code is required"),
-        phone: Yup.string().min(10, "Phone number can't be less than 10 characters").max(16, "Phone number can't be more than 16 characters").required("Phone number is required"),
+        phone: Yup.string().min(10, "Phone number can't be less than 10 digits").max(16, "Phone number can't be more than 16 digits").required("Phone number is required"),
     });
     const formik = useFormik({
         validationSchema,
@@ -43,8 +44,17 @@ export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
             localStorage.setItem("registrationPhone", formik.values.phone);
             goToConfirmPhoneNumber();
         }
-    })
+    });
+        
+    const [errorMessages, setErrorMessages] = useState<{ phone?: string; }>({});
     
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
+
     const isLoading = formik.isSubmitting || isPending
 
     return (
@@ -59,7 +69,10 @@ export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
                 name="phone"
                 id="development-company-check-phone-number-input"
                 value={formik.values.phone}
+                onBlur={formik.handleBlur}
                 onChange={formik.handleChange}
+                isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                errorMessage={errorMessages.phone}
             />
             <ProceedButton onClick={formik.submitForm} isDisabled={!formik.isValid} isLoading={isLoading} />
         </VStack>
