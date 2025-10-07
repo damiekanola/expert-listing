@@ -107,7 +107,7 @@ export default function PropertyPageComponent () {
               >
                 <GoArrowLeft size={18} />
               </Center>
-              <SharePropertyComponent property={property} />
+              <SharePropertyComponent isForWaitingList property={property} />
             </HStack>
           </Box>
 
@@ -118,7 +118,7 @@ export default function PropertyPageComponent () {
       <SimilarProperties />
       <MobileDeveloperDetails property={property} />
       <OnboardingModal onClose={onClose} isOpen={isOpen} />
-      <Footer />
+      <Footer descriptionText="Expert Listing is currently in its early access phase. This is for testing and preview purposes only. Your feedback helps us improve before the public launch." />
     </Box>
   );
 };
