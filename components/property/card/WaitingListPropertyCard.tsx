@@ -295,7 +295,10 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
             setScreen("success");
         },
         onError: (error) => {
-            const emailAlreadyExists = Boolean((error as unknown as any).email?.[0]);
+            const emailAlreadyExists = Boolean((error as unknown as any)?.response?.data?.email?.length);
+            
+            if (emailAlreadyExists) setScreen("");
+
             const title = emailAlreadyExists ?
                 "Email already exists" :
                 "Something went wrong";
