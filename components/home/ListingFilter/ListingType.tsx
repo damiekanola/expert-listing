@@ -195,6 +195,7 @@ export function ListingTypeFilterForm({ id, value, selectListingType, isResettin
 
 export function MobileListingTypeFilterForm({ id, value, selectListingType, isResetting, stopReset, isSubmitting, stopSubmitting, startSubmitting, isSubmittingAllFilters, submitAllFilters}: ListingTypeFilterProps) {
     const containerRef = useRef<HTMLUListElement>(null);
+    const [containerHeight, setContainerHeight] = useState<string | number>("auto");
     const [initialValues, setInitialValues] = useState<string[]>([]);
     const [isShowingOptions, setIsShowingOptions] = useState(false);
 
@@ -230,6 +231,10 @@ export function MobileListingTypeFilterForm({ id, value, selectListingType, isRe
             if (isSubmittingAllFilters && submitAllFilters) submitAllFilters();
         };
     }, [isSubmitting, stopSubmitting, selectListingType, initialValues, isSubmittingAllFilters, submitAllFilters]);
+    useEffect(() => {
+        if (!containerRef.current) return;
+        setContainerHeight(containerRef.current.offsetHeight);
+    }, [containerRef, setContainerHeight]);
 
     return (
         <MotionBox layout as="form" onSubmit={handleSubmit} width="100%">
@@ -251,7 +256,7 @@ export function MobileListingTypeFilterForm({ id, value, selectListingType, isRe
                         overflow="hidden" 
                         transition={{ duration: 0.3, ease: "easeInOut" }} 
                         animate={{
-                            height: isShowingOptions ? containerRef.current?.offsetHeight : "auto"
+                            height: isShowingOptions ? containerHeight : 0
                         }}
                     >
                         <List ref={containerRef} width="100%" display="flex" flexDirection="column" gap="8px" pt={{ xl: "0", base: "24px" }}>
