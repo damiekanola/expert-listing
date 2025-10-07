@@ -12,6 +12,7 @@ import { getAuthVariable } from "@/utils/getters/auth";
 import { Tips } from "../DevelopmentCompany/FinalStep";
 import { registerBusiness, uploadFile } from "@/app/api/auth";
 import { UserContext } from "@/app/context";
+import { URL_REGEX } from "../DevelopmentCompany/SignUp";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 1MB in bytes
 const SUPPORTED_FORMATS = [
@@ -89,7 +90,7 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
         name: Yup.string(),
         email: Yup.string().email("Invalid Email Address"),
         phone: Yup.string().required("Company phone number is required"),
-        website: Yup.string().url("Invalid URL").required("Website is required"),
+        website: Yup.string().matches(URL_REGEX, "Invalid website URL").required("Website is required"),
         location: Yup.string().required("Location is required"),
         yearsInBusiness: Yup.number().min(0),
         registrationNumber: Yup.string().required("Registration number is required")
