@@ -70,6 +70,11 @@ export default function MapContent ({places, isMapExpanded, isShowingJustMarker,
     });
 
     map.fitBounds(bounds, 100);
+
+    if (!zoom) return;
+    google.maps.event.addListenerOnce(map, "bounds_changed", () => {
+      map.setZoom(zoom)
+    })
   };
 
   const handleMarkerClick = (place: PropertyType) => {
@@ -120,29 +125,16 @@ export default function MapContent ({places, isMapExpanded, isShowingJustMarker,
     };
   }, [map, selectedPlace, updateInfoWindowPosition]);
 
-  useEffect(() => {
-    if (!map || !zoom || typeof zoom === "number") return;
-    const listener = map.addListener('idle', () => {
-      map.setZoom(zoom);
-      listener.remove()
-    });
-
-    return () => {
-      if (listener) listener.remove();
-    };
-  }, []);
-
   return (
     <>
       {places?.map((place, index) => (
-            <CustomMarker
-              isShowingJustMarker={isShowingJustMarker}
-              key={index}
-              onMouseEnter={() => handleMarkerClick(place)}
-              onMouseLeave={handleCloseInfoWindow}
-              property={place}
-            />
-              
+        <CustomMarker
+          isShowingJustMarker={isShowingJustMarker}
+          key={index}
+          onMouseEnter={() => handleMarkerClick(place)}
+          onMouseLeave={handleCloseInfoWindow}
+          property={place}
+        /> 
       ))}
       {
         (selectedPlace && infoWindowPosition) ?
