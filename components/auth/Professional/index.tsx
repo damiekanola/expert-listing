@@ -8,7 +8,7 @@ import { ProceedButton } from "../User";
 import * as Yup from "yup"
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createBusiness } from "@/app/api/auth";
 
 
@@ -100,6 +100,15 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
 
     const isLoading = formik.isSubmitting || isPending;
 
+    const [errorMessages, setErrorMessages] = useState<{ firstName?: string; lastName?: string; email?: string; industry?: string; isTermsAgreed?: string; }>({});
+    
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
+
     useEffect(() => {
         formik.resetForm();
     }, [globalScreen]);
@@ -123,6 +132,9 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                                 placeholder="First Name" 
                                 value={formik.values.firstName} 
                                 onChange={formik.handleChange} 
+                                inputStyling={{ onBlur: formik.handleBlur }}
+                                isInvalid={Boolean(formik.touched.firstName && errorMessages.firstName)}
+                                errorMessage={errorMessages.firstName}
                             />
                             <InputField 
                                 name="lastName" 
@@ -131,6 +143,9 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                                 placeholder="Last Name" 
                                 value={formik.values.lastName} 
                                 onChange={formik.handleChange} 
+                                inputStyling={{ onBlur: formik.handleBlur }}
+                                isInvalid={Boolean(formik.touched.lastName && errorMessages.lastName)}
+                                errorMessage={errorMessages.lastName}
                             />
                             <InputField 
                                 name="email" 
@@ -139,6 +154,9 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                                 placeholder="Email Address" 
                                 value={formik.values.email} 
                                 onChange={formik.handleChange} 
+                                inputStyling={{ onBlur: formik.handleBlur }}
+                                isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                                errorMessage={errorMessages.email}
                             />
                             <VStack width="100%" align="flex-start" gap="8px">
                                 <Text fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">Select your industry</Text>
@@ -158,8 +176,11 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                                         id="professional-sign-up-consent" 
                                         name="termsAgreed" 
                                         size="md" 
+                                        onBlur={formik.handleBlur}
                                         onChange={() => formik.setFieldValue('isTermsAgreed', !formik.values.isTermsAgreed)} 
+                                        isInvalid={Boolean(formik.touched.isTermsAgreed && errorMessages.isTermsAgreed)}
                                         _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderColor: "Green.2" } }} 
+                                        _invalid={{ borderWidth: "2px", borderColor: "Red.6", outlineColor: "Red.6" }}
                                     />
                                 </Center>
                                 <Box as="label" htmlFor="professional-sign-up-consent" minHeight="16.8px" flex="1" display="flex" alignItems="center" justifyContent="flex-start">
