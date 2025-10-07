@@ -64,7 +64,7 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
             navigateToOtp();
         },
         onError: (err) => {
-            const emailAlreadyExists = Boolean((err as unknown as any).email?.[0]);
+            const emailAlreadyExists = Boolean((err as unknown as any)?.response?.data?.email?.[0]);
             const title = emailAlreadyExists ?
                 "Email already exists" :
                 "Something went wrong";
