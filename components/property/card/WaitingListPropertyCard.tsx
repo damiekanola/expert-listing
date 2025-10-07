@@ -33,7 +33,7 @@ export const PROPERTIES = [
         beds: "4",
         baths: "3",
         size: "500",
-        payment_frequency: "year",
+        payment_frequency: "month",
         created_at: "02/10/2025"
     },
     {
@@ -45,7 +45,7 @@ export const PROPERTIES = [
         beds: "4",
         baths: "3",
         size: "500",
-        payment_frequency: "year",
+        payment_frequency: "month",
         created_at: "02/10/2025"
     },
     {
@@ -57,7 +57,7 @@ export const PROPERTIES = [
         beds: "4",
         baths: "3",
         size: "500",
-        payment_frequency: "year",
+        payment_frequency: "month",
         created_at: "02/10/2025"
     },
     {
@@ -69,7 +69,7 @@ export const PROPERTIES = [
         beds: "4",
         baths: "3",
         size: "500",
-        payment_frequency: "year",
+        payment_frequency: "month",
         created_at: "02/10/2025"
     },
     {
@@ -81,7 +81,7 @@ export const PROPERTIES = [
         beds: "4",
         baths: "3",
         size: "500",
-        payment_frequency: "year",
+        payment_frequency: "month",
         created_at: "02/10/2025"
     },
     {
@@ -93,7 +93,7 @@ export const PROPERTIES = [
         beds: "4",
         baths: "3",
         size: "500",
-        payment_frequency: "year",
+        payment_frequency: "month",
         created_at: "10/02/2025"
     },
 ] as PropertyType[];
@@ -294,10 +294,17 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
             formik.resetForm();
             setScreen("success");
         },
-        onError: () => {
+        onError: (error) => {
+            const emailAlreadyExists = Boolean((error as unknown as any).email?.[0]);
+            const title = emailAlreadyExists ?
+                "Email already exists" :
+                "Something went wrong";
+            const description = emailAlreadyExists ?
+                "This email address already is already in the waiting list. Please use a different email address." :
+                "Sorry, you could not be added to the waiting list. Please try again."
             toast({
-                title: "Something went went",
-                description: "Sorry, you could not be added to the waiting list. Please try again.",
+                title,
+                description,
                 status: 'error',
                 duration: 4000,
                 isClosable: true,
@@ -477,14 +484,21 @@ function FirstForm({ selectScreen, isFormInvalid, isTermsAgreed, email, name, ph
             </VStack>
             <VStack width="100%" gap="20px">
                 <HStack align="flex-start" gap="10px">
-                    <Center width="22px" height="22px">
+                    <Center as="label" htmlFor="is-giving-consent-waiting-list" width="22px" height="22px">
                         <Checkbox 
                             name="isTermsAgreed" 
                             id="is-giving-consent-waiting-list" 
+                            pointerEvents="none"
                             isChecked={isTermsAgreed} 
                             onChange={toggleConsent}
                             onBlur={handleBlur}
                             borderColor={isTermsAgreedInvalid ? "Red.9" : undefined}
+                            sx={{
+                                '*': {
+                                    WebkitTapHighlightColor: "transparent"
+                                },
+                                WebkitTapHighlightColor: "transparent"
+                            }}
                             _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderRadius: "4px", borderColor: "Green.2" } }} 
                         />
                     </Center>

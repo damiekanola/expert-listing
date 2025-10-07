@@ -64,15 +64,22 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
             navigateToOtp();
         },
         onError: (err) => {
-            const errorMessage = (err as Error)?.message || "Your account could not be created. Please try again.";
-
+            const emailAlreadyExists = Boolean((err as unknown as any).email?.[0]);
+            const title = emailAlreadyExists ?
+                "Email already exists" :
+                "Something went wrong";
+            const description = emailAlreadyExists ?
+                "This email address already is already in the waiting list. Please use a different email address." :
+                    (err as Error).message ?
+                    (err as Error).message :
+                "Your account could not be created. Please try again."
             toast({
-                title: 'Something went wrong.',
-                description: errorMessage,
+                title,
+                description,
                 status: 'error',
                 duration: 4000,
                 isClosable: true,
-            })
+            });
         },
     });
 
