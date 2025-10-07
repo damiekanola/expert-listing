@@ -7,17 +7,21 @@ import { ProceedButton } from "../User";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useGetAddressAutoComplete } from "@/components/home/ListingFilter/PlaceSelection";
 
 
-export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthScreensProps) {    
+export const URL_REGEX = /^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$/;
+
+export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthScreensProps) {
+
     const validationSchema = Yup.object({
         name: Yup.string().required("First name is required"),
         email: Yup.string().email("Invalid email address").required("Email is required"),
         phone: Yup.string().min(10, "Phone number can't be less than 10 characters").max(16, "Phone number can't be more than 16 characters").required("Phone number is required"),
         countryCode: Yup.string().required("Country code is required"),
-        website: Yup.string().url("Company website is required"),
-        companyAge: Yup.number().min(0).required("Your company has to have age"),
+        website: Yup.string().matches(URL_REGEX, "Please use a valid url"),
+        companyAge: Yup.string().matches(/^\d+$/, "Please use only numbers").min(0, "Company age can't be less than zero").required("Your company has to have age"),
         location: Yup.string().required("Your location is required")
     });
     const formik = useFormik({
@@ -45,7 +49,7 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     years_in_business: values.companyAge,
                     location: values.location,
                     alternate_phone_number: values.phone,
-                    registration_number: "",
+                    registration_number: ""
                 };
                 
                 localStorage.setItem("developmentCompanyDetails", JSON.stringify(body));
@@ -58,8 +62,22 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
     });
 
     const goToLagosStateComplianceScreen = selectScreen("lagos-state-compliance");
-
     const isLoading = formik.isSubmitting;
+
+    const selectLocation = (value: string) => {
+        formik.setFieldValue('location', value);
+        formik.setFieldTouched('location', true);
+    };
+    const { handleInputChange, results } = useGetAddressAutoComplete({ selectLocation });
+    
+    const [errorMessages, setErrorMessages] = useState<{ name?: string; email?: string; phone?: string; countryCode?: string; website?: string; companyAge?: string; location?: string }>({});
+    
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
 
     useEffect(() => {
         formik.resetForm();
@@ -78,7 +96,10 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     inputType="text" 
                     placeholder="Company Name" 
                     value={formik.values.name} 
-                    onChange={formik.handleChange} 
+                    onChange={formik.handleChange}
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.name && errorMessages.name)}
+                    errorMessage={errorMessages.name}
                 />
                 <InputField 
                     name="email" 
@@ -87,6 +108,9 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     placeholder="Company Email Address" 
                     value={formik.values.email} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                    errorMessage={errorMessages.email}
                 />
                 <PhoneInput
                     placeholder="Company's Phone Number"
@@ -94,6 +118,9 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     id="company-phone-number"
                     value={formik.values.phone}
                     onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                    errorMessage={errorMessages.phone}
                 />
                 <InputField 
                     name="website" 
@@ -101,24 +128,33 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     inputType="url" 
                     placeholder="Company Website (Optional)" 
                     value={formik.values.website} 
-                    onChange={formik.handleChange} 
+                    onChange={formik.handleChange}
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.website && errorMessages.website)}
+                    errorMessage={errorMessages.website}
                 />
                 <InputField 
                     name="companyAge" 
                     id="company-age" 
-                    inputType="text" 
-                    placeholder="How long have you been in business?" 
+                    inputType="number" 
+                    placeholder="How many years have you been in business?" 
                     value={formik.values.companyAge} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.companyAge && errorMessages.companyAge)}
+                    errorMessage={errorMessages.companyAge}
                 />
                 <SelectInput
                     name="location" 
                     id="company-location" 
                     placeholder="Operating Location" 
                     value={formik.values.location} 
-                    onChange={formik.handleChange} 
-                    options={[]}
-                    selectOption={formik.handleChange}
+                    onChange={handleInputChange} 
+                    onBlur={formik.handleBlur}
+                    options={results}
+                    handleClick={selectLocation}
+                    isInvalid={Boolean(formik.touched.location && formik.errors.location)}
+                    errorMessage={formik.errors.location}
                 />
             </VStack>
             <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />

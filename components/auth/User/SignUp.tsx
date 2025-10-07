@@ -12,6 +12,7 @@ import { registerUser, submitGoogleAccessToken } from "@/app/api/auth";
 export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreensProps) {
     const toast = useToast();
     const [accessToken, setAccessToken] = useState("");
+    const [errorMessages, setErrorMessages] = useState<{ firstName?: string; lastName?: string; email?: string }>({});
 
     const handleAccessToken = (value: string) => {
         setAccessToken(value);
@@ -93,6 +94,13 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                 console.error(error)
             });
     }, [accessToken]);
+    
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
 
     const isLoading = formik.isSubmitting || isPending;
     
@@ -106,6 +114,9 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                     placeholder="First Name" 
                     value={formik.values.firstName} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.firstName && errorMessages.firstName)}
+                    errorMessage={errorMessages.firstName}
                 />
                 <InputField 
                     name="lastName" 
@@ -113,7 +124,10 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                     inputType="text" 
                     placeholder="Last Name" 
                     value={formik.values.lastName} 
-                    onChange={formik.handleChange} 
+                    onChange={formik.handleChange}
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.lastName && errorMessages.lastName)}
+                    errorMessage={errorMessages.lastName} 
                 />
                 <InputField 
                     name="email" 
@@ -122,6 +136,9 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                     placeholder="Email Address" 
                     value={formik.values.email} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                    errorMessage={errorMessages.email}
                 />
             </VStack>
             <VStack width="100%" gap="10px">

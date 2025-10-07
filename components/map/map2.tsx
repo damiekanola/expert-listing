@@ -49,7 +49,7 @@ export default function MyMap ({properties, location, handleExpand, isShowingJus
       overflow="hidden"
       {...rest}
     >
-      <Map mapId="Map_id" defaultCenter={properties?.length < 1 ? location : undefined} defaultZoom={defaultZoom} zoom={zoom} gestureHandling={'greedy'} disableDefaultUI={true}>
+      <Map mapId="Map_id" defaultCenter={properties?.length < 1 ? location : undefined} defaultZoom={zoom || defaultZoom} gestureHandling={'greedy'} disableDefaultUI={true}>
         <MapContent isShowingJustMarker={isShowingJustMarker} isMapExpanded={isMapExpanded} handleExpand={handleExpand} places={properties} zoom={zoom} />
       </Map>
     </MotionBox>

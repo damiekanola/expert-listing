@@ -136,9 +136,9 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const handleContainerScroll = () => {
-    if (!containerRef.current || !photos?.length) return;
+    if (!imagesRef.current || !photos?.length) return;
 
-    const currentIndex = Math.ceil(containerRef.current.scrollLeft / containerRef.current.offsetWidth);
+    const currentIndex = Math.ceil(imagesRef.current.scrollLeft / imagesRef.current.offsetWidth);
     setCurrentImageIndex(Math.max(0, Math.min(photos.length - 1, currentIndex)));
   }
   
@@ -153,13 +153,13 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
       id="mobile-gallery-carousel-container" 
       ref={containerRef}
       width={containerWidth}
-      onScroll={handleContainerScroll}
       rounded={{ md: "16px", base: "none" }} 
       display={{ lg: "none", base: "block" }}
     >
       <List 
         ref={imagesRef}
         width={containerWidth}
+        onScroll={handleContainerScroll}
         height={{ md: "696px", base: "428px" }}  
         display="grid" 
         gridTemplateColumns={`repeat(${photos?.length}, ${containerWidth})`}

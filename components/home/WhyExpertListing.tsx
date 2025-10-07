@@ -111,9 +111,9 @@ function FirstAnimatedImage() {
     return (
         <Box position="relative" width="100%" aspectRatio="1.258" borderRadius="9.27px" display="flex" flexDirection="column" gap="23.06px">
             <Box position="relative" width="100%" flex="1" display="flex" flexDirection="column" rounded="23px" overflow="hidden">
-                <Image src={`${IMAGE_BUCKET_URL}/map.png`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
+                <Image src={`${IMAGE_BUCKET_URL}/waitlist/map-zoomed.jpg`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
                 <MotionBox whileInView={{ y: "0" }} initial={{ y: "-100%" }} transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }} position="relative" width="100%" p="9.5px 7.5px">
-                    <Image src={`${IMAGE_BUCKET_URL}/Container-2.png`} alt="notification image" width="100%" height="auto" />
+                    <Image src={`${IMAGE_BUCKET_URL}/expert-listing-home-card-map-details.png`} alt="notification image" width="100%" height="auto" />
                 </MotionBox>
                 <Center flex="1">
                     <Box position="relative">
@@ -144,13 +144,15 @@ export function SecondAnimatedImage() {
     return (
         <Box position="relative" width="100%" aspectRatio={{ md: "1.258", base: "auto" }} borderRadius="9.27px" display="flex" gap="23.06px" flexDirection={{ xl: "column", base: "column-reverse" }}>
             <Box position="relative" width="100%" minHeight={{ md: "auto", base: "380px" }} pb="12px" flex="1" display="flex" alignItems="flex-end" rounded="9.27px" overflow="hidden">
-                <Image src={`${IMAGE_BUCKET_URL}/snagging-image-2-1.png`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
+                <MotionBox position="absolute" top="0" left="0" width="100%" height="100%" initial={{ scale: 1.2 }} whileInView={{ scale: 1 }} transition={{ duration: 0.5, }}>
+                    <Image src={`${IMAGE_BUCKET_URL}/snagging-image-2-1.png`} alt="background image" position="absolute" top="0" left="0" width="100%" height="100%" objectFit="cover" />
+                </MotionBox>
                 <MotionBox whileInView={{ y: "0" }} initial={{ y: "100%" }} transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }} position="relative" width="100%" p="12px 6px" pb="0">
-                    <Image src={`${IMAGE_BUCKET_URL}/Container.png`} alt="notification image" width="100%" height="auto" />
+                    <Image src={`${IMAGE_BUCKET_URL}/expert-listing-home-card-notifications.png`} alt="notification image" width="100%" height="auto" />
                 </MotionBox>
             </Box>
             <Box>
-                <Image src={`${IMAGE_BUCKET_URL}/Container-3.png`} alt="image" width="100%" height="auto" />
+                <Image src={`${IMAGE_BUCKET_URL}/expert-listing-home-card-companies.png`} alt="image" width="100%" height="auto" />
             </Box>
         </Box>
     )
@@ -158,11 +160,11 @@ export function SecondAnimatedImage() {
 
 export function ThirdAnimatedImage() {
     const CARDS = [
-        `${IMAGE_BUCKET_URL}/profile_1.png`,
-        `${IMAGE_BUCKET_URL}/profile_2.png`,
-        `${IMAGE_BUCKET_URL}/profile_3.png`,
-        `${IMAGE_BUCKET_URL}/profile_4.png`,
-        `${IMAGE_BUCKET_URL}/profile_5.png`
+        `${IMAGE_BUCKET_URL}/expert-listing-home-card-user-profile.png`,
+        `${IMAGE_BUCKET_URL}/expert-listing-home-card-user-profile-1.png`,
+        `${IMAGE_BUCKET_URL}/expert-listing-home-card-user-profile-2.png`,
+        `${IMAGE_BUCKET_URL}/expert-listing-home-card-user-profile-3.png`,
+        `${IMAGE_BUCKET_URL}/expert-listing-home-card-user-profile-4.png`
     ];
     
     const containerRef = useRef<HTMLDivElement>(null);

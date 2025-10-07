@@ -105,7 +105,7 @@ export const dateOrTimeAgo = (time: string, extra?: string) => {
     return `${Math.round(seconds / (365 * 24 * 3600))} year${Math.round(seconds / (365 * 24 * 3600)) == 1 ? '' : 's'} ago`;
   }
   else if (seconds >= 30 * 24 * 3600) {
-    return `${Math.round(seconds / (30 * 24 * 3600))} months${Math.round(seconds / (30 * 24 * 3600)) == 1 ? '' : 's'} ago`;
+    return `${Math.round(seconds / (30 * 24 * 3600))} month${Math.round(seconds / (30 * 24 * 3600)) == 1 ? '' : 's'} ago`;
   }
   else if (seconds >= 7 * 24 * 3600) {
     return `${Math.round(seconds / (7 * 24 * 3600))} week${Math.round(seconds / (7 * 24 * 3600)) == 1 ? '' : 's'} ago`;
