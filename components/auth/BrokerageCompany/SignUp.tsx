@@ -7,7 +7,9 @@ import { ProceedButton } from "../User";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { URL_REGEX } from "../DevelopmentCompany/SignUp";
+import { useGetAddressAutoComplete } from "@/components/home/ListingFilter/PlaceSelection";
 
 
 export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps) {    
@@ -15,8 +17,9 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
         name: Yup.string().required("First name is required"),
         email: Yup.string().email("Invalid email address").required("Email is required"),   
         countryCode: Yup.string().required("Country code is required"),
-        website: Yup.string().url("Invalid URL"),
-        companyAge: Yup.number().min(0).required("Your company has to have age"),
+        phone: Yup.string().min(10, "Phone number cannot be less than 10 digits").max(16, "Phone number cannot be more than 16 digits"),
+        website: Yup.string().matches(URL_REGEX, "Website URL is invalid"),
+        companyAge: Yup.string().matches(/^\d+$/, "Please use only numbers").min(0, "Company age can't be less than zero").required("Your company has to have age"),
         location: Yup.string().required("Your location is required")
     });
     const formik = useFormik({
@@ -57,6 +60,21 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
     });
 
     const goToFinalStep = selectScreen("final-step");
+    
+    const selectLocation = (value: string) => {
+        formik.setFieldValue('location', value);
+        formik.setFieldTouched('location', true);
+    };
+    const { handleInputChange, results } = useGetAddressAutoComplete({ selectLocation });
+        
+    const [errorMessages, setErrorMessages] = useState<{ name?: string; email?: string; phone?: string; countryCode?: string; website?: string; companyAge?: string; location?: string }>({});
+    
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
 
     const isLoading = formik.isSubmitting;
     
@@ -78,6 +96,9 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     placeholder="Company Name" 
                     value={formik.values.name} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.name && errorMessages.name)}
+                    errorMessage={errorMessages.name}
                 />
                 <InputField 
                     name="email" 
@@ -85,7 +106,10 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     inputType="email" 
                     placeholder="Company Email Address" 
                     value={formik.values.email} 
-                    onChange={formik.handleChange} 
+                    onChange={formik.handleChange}
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                    errorMessage={errorMessages.email}
                 />
                 <PhoneInput
                     placeholder="Company's Phone Number"
@@ -93,6 +117,9 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     id="company-phone-number"
                     value={formik.values.phone}
                     onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                    errorMessage={errorMessages.phone}
                 />
                 <InputField 
                     name="website" 
@@ -101,23 +128,32 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     placeholder="Company Website (Optional)" 
                     value={formik.values.website} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.website && errorMessages.website)}
+                    errorMessage={errorMessages.website}
                 />
                 <InputField 
                     name="companyAge" 
                     id="company-age" 
-                    inputType="text" 
-                    placeholder="How long have you been in business?" 
+                    inputType="number" 
+                    placeholder="How many years have you been in business?" 
                     value={formik.values.companyAge} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.companyAge && errorMessages.companyAge)}
+                    errorMessage={errorMessages.companyAge}
                 />
                 <SelectInput
                     name="location" 
                     id="company-location" 
                     placeholder="Operating Location" 
                     value={formik.values.location} 
-                    onChange={formik.handleChange} 
-                    options={[]}
-                    selectOption={formik.handleChange}
+                    onChange={handleInputChange}
+                    onBlur={formik.handleBlur}
+                    options={results}
+                    handleClick={selectLocation}
+                    isInvalid={Boolean(formik.touched.location && errorMessages.location)}
+                    errorMessage={errorMessages.location}
                 />
             </VStack>
             <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />
