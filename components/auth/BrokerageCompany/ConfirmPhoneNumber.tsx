@@ -15,7 +15,6 @@ export default function ConfirmPhoneNumber({ selectScreen, screen }: AuthScreens
             receivedFrom="phone"
             title="We’ve Sent You another Code!"
             selectScreen={selectScreen} 
-            wrapperStyling={{ gap: "24px" }}
             otpResendStyling={{ mt: { md: "8px", base: "0" } }}
         />
     )

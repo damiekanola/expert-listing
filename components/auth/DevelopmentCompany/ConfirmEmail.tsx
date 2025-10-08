@@ -12,7 +12,6 @@ export default function ConfirmEmail({ selectScreen }: AuthScreensProps) {
             isProfessional
             selectScreen={selectScreen} 
             nextScreen="check-phone-number" 
-            wrapperStyling={{ gap: "24px" }} 
             otpResendStyling={{ mt: { md: "8px", base: "0" } }} 
             title="We’ve Sent You a Code!" 
             url={`${BASE_URL}/business/verify-email-otp/`}
