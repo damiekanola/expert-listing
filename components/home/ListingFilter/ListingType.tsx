@@ -34,7 +34,7 @@ type ListingTypeFilterProps = {
     isSubmitting?: boolean;
     startSubmitting?: () => void;
     stopSubmitting?: () => void;
-        isSearchFilter?: boolean;
+    isSearchFilter?: boolean;
     isDisabled?: boolean;
     isSubmittingAllFilters?: boolean;
     submitAllFilters?: () => void;
