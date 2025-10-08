@@ -10,7 +10,7 @@ export default function ConfirmOTP({ screen, selectScreen }: AuthScreensProps) {
             screen={screen} 
             nextScreen="password-setup" 
             selectScreen={selectScreen} 
-            wrapperStyling={{ gap: "40px", pt: "16px" }} 
+            wrapperStyling={{ gap: "14px", pt: "16px" }} 
         />
     )
 }
