@@ -144,7 +144,6 @@ export default function WaitingListPage() {
             const targetWidth = (targetElement as HTMLDivElement).offsetWidth;
             const arrayLength = Math.ceil(targetWidth / containerElement.offsetWidth);
             
-            console.log(arrayLength);
             if (!(arrayLength > 1 && !isNaN(arrayLength) && arrayLength !== Infinity && arrayLength < 100)) return;
 
             const widths = Array.from({ length: arrayLength }, () => containerElement.offsetWidth);

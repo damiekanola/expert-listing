@@ -141,4 +141,4 @@ function SimilarProperties() {
       </VStack>
     </Box>
   )
-}
+};
