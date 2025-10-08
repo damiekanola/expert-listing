@@ -1,6 +1,6 @@
 import { LightbulbIcon, UserIcon } from "@/components/assets";
 import { Box, Center, Flex, Heading, HStack, Image, Input, List, ListItem, Text, useToast, VStack } from "@chakra-ui/react";
-import FileInput from "../FileInput";
+import FileInput, { validateFile } from "../FileInput";
 import React, { useContext, useEffect, useState } from "react";
 import { ProceedButton } from "../User";
 import { GoCheckCircleFill, GoXCircleFill } from "react-icons/go";
@@ -14,6 +14,7 @@ import { getAuthVariable } from "@/utils/getters/auth";
 import { registerBusiness, uploadFile } from "@/app/api/auth";
 import { UserContext } from "@/app/context";
 import { URL_REGEX } from "./SignUp";
+import { IoAlertCircleOutline } from "react-icons/io5";
 
 
 const TIPS = [
@@ -39,7 +40,7 @@ const TIPS = [
     },
 ];
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 1MB in bytes
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB in bytes
 const SUPPORTED_FORMATS = [
   "image/jpg",
   "image/jpeg",
@@ -51,29 +52,57 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
     const { getUserDetails } = useContext(UserContext);
     const toast = useToast();
     
+    const [errorMessages, setErrorMessages] = useState<{ profilePic?: string; document?: string; companyLogo?: string }>({});
+    const [isUploadingFile, setIsUploadingFile] = useState(false);
+    const [progress, setProgress] = useState({ profilePic: 0, document: 0, companyLogo: 0 });
+
     const [profilePicture, setProfilePicture] = useState("");
-    const handleFile = (field: string) => {
-        return (file: File) => {
-            formik.setFieldValue(field, file);
+    const handleFile = (field: string) => (file: File) => {
+        setErrorMessages((prev) => ({ ...prev, [field]: undefined }))
+        formik.setFieldValue(field, file);
+        formik.setFieldTouched(field, true);
+        formik.setFieldError(field, undefined);
+    };
+    const removeFile = (field: string) => () => {
+        formik.setFieldValue(field, null)
+    };
+    const handleError = (field: string) => (errorMessage?: string) => {
+        setErrorMessages((prev) => ({ ...prev, [field]: errorMessage }));
+        formik.setFieldError(field, errorMessage);
+        formik.setFieldValue(field, null);
+        formik.setFieldTouched(field, true);
+    };
+    const handleProgress = (field: string) => (progressValue: number) => {
+        setProgress((prev) => ({ ...prev, [field]: progressValue }));
+    };
+    const resetProgress = () => {
+        setProgress({ profilePic: 0, document: 0, companyLogo: 0 });
+    };
+    const handleLogoChange: React.ChangeEventHandler<HTMLInputElement> = async (event) => {
+        try {
+            formik.setFieldError("profilePic", undefined);
+            formik.setFieldTouched("profilePic", true);
+            setErrorMessages((prev) => ({ ...prev, profilePic: undefined }));
+
+            if (!event.target.files?.[0]) return;
+            const file = event.target.files[0];
+            const fileReader = new FileReader();
+
+            await validateFile(file);
+
+            fileReader.readAsDataURL(file);
+            fileReader.onloadend = () => {
+                setProfilePicture(String(fileReader.result));
+            };
+
+            formik.setFieldValue('profilePic', file);
+        } catch (error) {
+            setProfilePicture("")
+            setErrorMessages((prev) => ({ ...prev, profilePic: (error as Error)?.message }));
+            formik.setFieldValue("profilePic", null);
+            formik.setFieldError("profilePic", (error as Error)?.message);
         }
     };
-    const removeFile = (field: string) => {
-        return () => {
-            formik.setFieldValue(field, null)
-        }
-    };
-    const handleLogoChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        if (!event.target.files?.[0]) return;
-        const file = event.target.files[0];
-        const fileReader = new FileReader();
-
-        fileReader.readAsDataURL(file);
-        fileReader.onloadend = () => {
-            setProfilePicture(String(fileReader.result));
-        };
-
-        formik.setFieldValue('profilePic', file);
-    }
 
     const validationSchema = Yup.object({
         companyLogo: Yup
@@ -135,7 +164,7 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
         phone: Yup.string().required("Company phone number is required"),
         website: Yup.string().matches(URL_REGEX, "URL is invalid"),
         location: Yup.string().required("Location is required"),
-        yearsInBusiness: Yup.number().min(0).required("Years in business is required"),
+        yearsInBusiness: Yup.string().required("Years in business is required"),
         registrationNumber: Yup.string().required("Registration number is required")
     });
     const formik = useFormik({
@@ -156,9 +185,16 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
         onSubmit: async (values) => {
             try {
                 await formik.validateForm();
+                setIsUploadingFile(true);
         
                 if(!formik.isValid) return;
-                const [profilePic, document, companyLogo] = (await Promise.all([values.profilePic, values.document, values.companyLogo].map(uploadFile))).map((result) => result.file_url);
+
+                const filesToUpload = [
+                    { file: values.profilePic, field: "profilePic", handleProgress: handleProgress("profilePic") },
+                    { file: values.document, field: "document", handleProgress: handleProgress("document") },
+                    { file: values.companyLogo, field: "companyLogo", handleProgress: handleProgress("companyLogo") },
+                ];
+                const [profilePic, document, companyLogo] = (await Promise.all(filesToUpload.map(uploadFile))).map((result) => result.file_url);
 
                 const body = {
                     name: values.name,
@@ -175,9 +211,19 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
                     }
                 };
 
-                await mutateAsync(body);
+                mutateAsync(body);
             } catch (error) {
-                console.error("Form submission error:", error);
+                if ((error as Error)?.cause == "Upload Error") {
+                    toast({
+                        title: 'Could not upload files.',
+                        description: "Something went wrong when trying to upload the files, please try again.",
+                        status: 'error',
+                        duration: 4000,
+                        isClosable: true,
+                    })
+                }
+            } finally {
+                setIsUploadingFile(false);
             }
 
         }
@@ -189,6 +235,7 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
             const closeScreen = handleGlobalScreen("");
             closeScreen();
             getUserDetails();
+            resetProgress();
 
             toast({
                 title: 'Business account created.',
@@ -199,7 +246,7 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
             })
         },
         onError: (err) => {
-            console.error('Mutation error:', err.message);
+            resetProgress();
 
             const errorMessage = (err as Error)?.message || "Your account could not be created. Please try again.";
             toast({
@@ -213,6 +260,13 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
     });
     
     const isLoading = formik.isSubmitting || isPending;
+
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
 
     useEffect(() => {
         formik.resetForm();
@@ -239,39 +293,67 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
                 <HStack width="100%" align="center" justify="space-between" gap="24px">
                     <Flex as="label" htmlFor="dev-comp-logo" align="center" gap="10px">
                         <Input type="file" variant="unstyled" display="none" id="dev-comp-logo" name="profilePic" onChange={handleLogoChange} accept="image/*" />
-                        <Center width="90px" height="90px" border="2px solid" borderColor="border_color.1" rounded="full" overflow="hidden">
+                        <Center width="90px" height="90px" border="2px solid" borderColor={errorMessages.profilePic && formik.touched.profilePic ? "Red.9" : "border_color.1"} rounded="full" overflow="hidden">
                             {
                                 profilePicture ?
                                     <Image src={profilePicture} alt="Company logo" flex="1" width="100%" height="100%" objectFit="cover" /> :
-                                    <UserIcon boxSize="40px" baseColor="Grey.1" />
+                                    <UserIcon boxSize="40px" baseColor={errorMessages.profilePic && formik.touched.profilePic ? "Red.6" : "Grey.1"} />
                             }
                         </Center>
-                        <Center height="48px" rounded="full" border="1px solid" borderColor="border_color.1" px="20px">
-                            <Text fontSize="16px" fontWeight="500" lineHeight="24px">Upload Photo</Text>
+                        <Center height="48px" rounded="full" border="1px solid" borderColor={errorMessages.profilePic && formik.touched.profilePic ? "Red.9" : "border_color.1"} color={errorMessages?.profilePic && formik.touched?.profilePic ? "Red.6" : "Grey.2"} px="20px">
+                            <Text fontSize="16px" fontWeight="500" lineHeight="24px">{isUploadingFile ? Math.round(progress.profilePic) >= 100 ? "Uploaded!" : `${progress?.profilePic}%` : formik.values?.profilePic ? "Change Photo" : "Upload Photo"}</Text>
                         </Center>
                     </Flex>
                     <Tips />
                 </HStack>
-                <Box width="100%">
-                    <FileInput
-                        id="cac-document-file"
-                        name="document"
-                        placeholder="CAC Document"
-                        file={formik.values.document as File | null}
-                        handleFile={handleFile('document')}
-                        removeFile={removeFile('document')}
-                        accept="image/jpg, image/jpeg, image/png, application/pdf"
-                    />
-                    <FileInput
-                        id="company-logo-file"
-                        name="companyLogo"
-                        placeholder="Company Logo"
-                        file={formik.values.companyLogo as File | null}
-                        handleFile={handleFile('companyLogo')}
-                        removeFile={removeFile('companyLogo')}
-                        accept="image/jpg, image/jpeg, image/png, application/pdf"
-                    />
-                </Box>
+                <VStack width="100%" gap="6px">
+                    <Box width="100%">
+                        <FileInput
+                            id="cac-document-file"
+                            name="document"
+                            placeholder="CAC Document"
+                            file={formik.values.document as File | null}
+                            onBlur={formik.handleBlur}
+                            handleFile={handleFile('document')}
+                            removeFile={removeFile('document')}
+                            accept="image/jpg, image/jpeg, image/png, application/pdf"
+                            isInvalid={Boolean(formik.touched.document && errorMessages.document)}
+                            handleError={handleError("document")}
+                            isShowingProgress={isUploadingFile}
+                            progress={progress.document}
+                        />
+                        <FileInput
+                            id="company-logo-file"
+                            name="companyLogo"
+                            placeholder="Company Logo"
+                            file={formik.values.companyLogo as File | null}
+                            onBlur={formik.handleBlur}
+                            handleFile={handleFile('companyLogo')}
+                            removeFile={removeFile('companyLogo')}
+                            accept="image/jpg, image/jpeg, image/png, application/pdf"
+                            isInvalid={Boolean(formik.touched.companyLogo && errorMessages.companyLogo)}
+                            handleError={handleError("companyLogo")}
+                            isShowingProgress={isUploadingFile}
+                            progress={progress.companyLogo}
+                        />
+                    </Box>
+                    {
+                        (formik.touched.companyLogo && errorMessages.companyLogo) || (formik.touched.document && errorMessages) ?
+                            <VStack width="100%" gap="4px">
+                                {
+                                    [formik.touched.document ? errorMessages.document : '', formik.touched.companyLogo ? errorMessages.companyLogo : ''].map((message, index) => (
+                                        message ?
+                                            <HStack key={index} width="100%" gap="4px" color="Red.6">
+                                                <IoAlertCircleOutline size={16} width="16px" />
+                                                <Text fontSize="12px" fontWeight="400" lineHeight="150%">{message}</Text>
+                                            </HStack> :
+                                            null
+                                    ))
+                                }
+                            </VStack> :
+                            null
+                    }
+                </VStack>
             </VStack>
             <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />
         </VStack>
