@@ -22,7 +22,7 @@ const FOOTER_SOCIALS = [
   {SocialIcon: TwitterOutlineIcon, title: "Twitter", href: "/"},
 ];
 
-export const Footer = () => {
+export const Footer = ({descriptionText}: {descriptionText?: string}) => {
   return (
     <Box bg={`#0F1010`} color="White" p={{ xl: "80px 80px 32px", base: "32px 24px" }}>
       <Stack w="full" maxWidth="1360px" mx="auto" gap={`40px`}>
@@ -66,8 +66,8 @@ export const Footer = () => {
           pt={{ xl: "24px", base: "12px" }}
         >
           <Text fontSize={{ xl: "16px", base: "13px" }} fontWeight="400" color="#798070">
-            <Text as="span">By using this site you agree to our <Text as={Link} textDecoration="underline" href="/" _hover={{ color: "White" }}>Terms of service</Text>, <Text as={Link} href="/" textDecoration="underline" _hover={{ color: "White" }}>Privacy policy</Text> and <Text as={Link} textDecoration="underline" href="/" _hover={{ color: "White" }}>Cookies.</Text></Text><Box as="br" />
-            <Text as="span">{`Recommendations may use your activity to personalize results. Listings, availability and prices may change; restrictions may apply. Verification and inspections are informational only and not guarantees. Expert Listing is not a broker or party to transactions. External links are third-party; we're not responsible for their content. Payments are processed by third-party providers; review their terms/fees.`}</Text>
+            <Text as="span">By using this site you agree to our <Text as={Link} textDecoration="underline" href="/" _hover={{ color: "White" }}>Terms of service</Text>, <Text as={Link} href="/" textDecoration="underline" _hover={{ color: "White" }}>Privacy policy</Text> and <Text as={Link} textDecoration="underline" href="/" _hover={{ color: "White" }}>Cookies.</Text></Text><Box as="br" /><Box as="br" />
+            <Text as="span">{descriptionText || `Recommendations may use your activity to personalize results. Listings, availability and prices may change; restrictions may apply. Verification and inspections are informational only and not guarantees. Expert Listing is not a broker or party to transactions. External links are third-party; we're not responsible for their content. Payments are processed by third-party providers; review their terms/fees.`}</Text>
           </Text>
           <Flex
             width="100%"
@@ -76,6 +76,16 @@ export const Footer = () => {
             gap={{ xl: "20px", base: "24px" }}
             flexDir={{base: `column`, xl: `row`}}
           >
+            <Text
+              fontWeight={`400`}
+              fontSize={{ xl: "16px", base: "13px" }}
+              lineHeight={`140%`}
+              letterSpacing={`1%`}
+              textAlign={`right`}
+              color="#94998D"
+            >
+              © {new Date().getFullYear()} Expert Listing. All rights reserved.
+            </Text>
             <HStack gap={{ xl: "12px", base: "8px" }  }>
               {
                 FOOTER_SOCIALS.map(({ SocialIcon, title, href }) => (
@@ -102,16 +112,6 @@ export const Footer = () => {
                 ))
               }
             </HStack>
-            <Text
-              fontWeight={`400`}
-              fontSize={{ xl: "16px", base: "13px" }}
-              lineHeight={`140%`}
-              letterSpacing={`1%`}
-              textAlign={`right`}
-              color="#94998D"
-            >
-              © {new Date().getFullYear()} Expert Listing. All rights reserved.
-            </Text>
           </Flex>
         </VStack>
       </Stack>

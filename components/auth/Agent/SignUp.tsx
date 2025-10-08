@@ -7,7 +7,9 @@ import { ProceedButton } from "../User";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { URL_REGEX } from "../DevelopmentCompany/SignUp";
+import { useGetAddressAutoComplete } from "@/components/home/ListingFilter/PlaceSelection";
 
 
 export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps) {    
@@ -15,7 +17,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
         name: Yup.string(),
         phone: Yup.string().min(10, "Phone number can't be less than 10 characters").max(16, "Phone number can't be more than 16 characters").required("Phone number is required"),
         countryCode: Yup.string().required("Country code is required"),
-        website: Yup.string().url("Invalid URL").required("Website is required"),
+        website: Yup.string().matches(URL_REGEX, "Invalid website URL").required("Website is required"),
         location: Yup.string().required("Your location is required")
     });
     const formik = useFormik({
@@ -57,6 +59,21 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
 
     const isLoading = formik.isSubmitting;
     
+    const selectLocation = (value: string) => {
+        formik.setFieldValue('location', value);
+        formik.setFieldTouched('location', true);
+    };
+    const { handleInputChange, results } = useGetAddressAutoComplete({ selectLocation });
+        
+    const [errorMessages, setErrorMessages] = useState<{ name?: string; phone?: string; countryCode?: string; website?: string; location?: string; }>({});
+    
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
+
     useEffect(() => {
         formik.resetForm();
         localStorage.removeItem("devlopmentCompanyDetails");
@@ -74,6 +91,9 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     id="agent-phone-number"
                     value={formik.values.phone}
                     onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                    errorMessage={errorMessages.phone}
                 />
                 <InputField
                     name="name" 
@@ -82,6 +102,9 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     placeholder="Name of Agency (Optional)" 
                     value={formik.values.name} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.name && errorMessages.name)}
+                    errorMessage={errorMessages.name}
                 />
                 <InputField 
                     name="website" 
@@ -90,15 +113,21 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     placeholder="Website / Portfolio URL" 
                     value={formik.values.website} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(formik.touched.website && errorMessages.website)}
+                    errorMessage={errorMessages.website}
                 />
                 <SelectInput
                     name="location" 
                     id="company-location" 
                     placeholder="Operating Location" 
                     value={formik.values.location} 
-                    onChange={formik.handleChange} 
-                    options={[]}
-                    selectOption={formik.handleChange}
+                    onChange={handleInputChange} 
+                    onBlur={formik.handleBlur}
+                    options={results}
+                    handleClick={selectLocation}
+                    isInvalid={Boolean(formik.touched.location && errorMessages.location)}
+                    errorMessage={errorMessages.location}
                 />
             </VStack>
             <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />

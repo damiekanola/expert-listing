@@ -94,6 +94,7 @@ const MotionBox = motion.create(Box);
 
 export default function WaitingListPage() {
     const reasonsContainerRef = useRef<HTMLDivElement>(null);
+    const mobileReasonsContainerRef = useRef<HTMLDivElement>(null);
     const [reasonsContainerWidth, setReasonsContainerWidth] = useState(0);
     const [mobileReasonsIndex, setMobileReasonsIndex] = useState(0);
     const [mobileReasonsPages, setMobileReasonsPages] = useState<number[]>([]);
@@ -102,9 +103,9 @@ export default function WaitingListPage() {
     const [isShowingCTAButton, setIsShowingCTAButton] = useState(false);
 
     const handleContainerScroll = () => {
-        if (!reasonsContainerRef.current || !mobileReasonsPages.length) return;
+        if (!reasonsContainerRef.current || !mobileReasonsContainerRef.current || !mobileReasonsPages.length) return;
 
-        const currentIndex = Math.ceil(reasonsContainerRef.current.scrollLeft / reasonsContainerWidth);
+        const currentIndex = Math.ceil(mobileReasonsContainerRef.current.scrollLeft / reasonsContainerWidth);
         setMobileReasonsIndex(Math.max(0, Math.min(mobileReasonsPages.length - 1, currentIndex)));
     };
 
@@ -143,7 +144,6 @@ export default function WaitingListPage() {
             const targetWidth = (targetElement as HTMLDivElement).offsetWidth;
             const arrayLength = Math.ceil(targetWidth / containerElement.offsetWidth);
             
-            console.log(arrayLength);
             if (!(arrayLength > 1 && !isNaN(arrayLength) && arrayLength !== Infinity && arrayLength < 100)) return;
 
             const widths = Array.from({ length: arrayLength }, () => containerElement.offsetWidth);
@@ -286,6 +286,7 @@ export default function WaitingListPage() {
                         </Box>
                         <Box id="why-should-agents-join-mobile" display={{ lg: "none", base: "block" }} flex="1">
                             <Box 
+                                ref={mobileReasonsContainerRef}
                                 onScroll={handleContainerScroll} 
                                 width={`${reasonsContainerWidth}px`}
                                 overflowX="auto"
@@ -381,7 +382,7 @@ export default function WaitingListPage() {
                 <ChakraImage src={`${IMAGE_BUCKET_URL}/waitlist/Profiles.png`} alt="Profile images" height="24px" width="auto" objectFit="contain" />
                 <Text fontSize="16px" fontWeight="600" lineHeight="150%" letterSpacing="0%">Get Early Access</Text>
             </Button>
-            <Footer />
+            <Footer descriptionText="Expert Listing is currently in its early access phase. This is for testing and preview purposes only. Your feedback helps us improve before the public launch." />
             <OnboardingModal onClose={onClose} isOpen={isOpen} passedEmail={email} />
         </Box>
     )

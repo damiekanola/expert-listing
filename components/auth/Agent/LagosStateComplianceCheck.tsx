@@ -6,7 +6,7 @@ import { AuthScreensProps } from "@/utils/types/general";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import { getAuthVariable } from "@/utils/getters/auth";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 
 export default function LagosStateComplianceCheck({ selectScreen, screen }: AuthScreensProps) {
@@ -39,6 +39,15 @@ export default function LagosStateComplianceCheck({ selectScreen, screen }: Auth
 
     const goToFinalScreen = selectScreen("final-step");
     
+    const [errorMessages, setErrorMessages] = useState<{ registrationNumber?: string; }>({});
+    
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
+    
     useEffect(() => {
         formik.resetForm();
     }, [screen]);
@@ -57,6 +66,9 @@ export default function LagosStateComplianceCheck({ selectScreen, screen }: Auth
                     placeholder="LASRERA Registration Number" 
                     value={formik.values.registrationNumber} 
                     onChange={formik.handleChange} 
+                    inputStyling={{ onBlur: formik.handleBlur }}
+                    isInvalid={Boolean(errorMessages.registrationNumber && formik.touched.registrationNumber)}
+                    errorMessage={errorMessages.registrationNumber}
                 />
             </Box>
             <ProceedButton isDisabled={!formik.isValid} isLoading={formik.isSubmitting} onClick={formik.submitForm} />
