@@ -149,7 +149,7 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                 <InputField 
                     id="create-password"
                     name="oldPassword"
-                    inputType="password"
+                    inputType={isShowingPassword ? "text" : "password"}
                     value={formik.values.oldPassword}
                     placeholder="Create Password"
                     onChange={handleChange}
@@ -162,7 +162,7 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                     <InputField 
                         id="confirm-password"
                         name="newPassword"
-                        inputType="password"
+                        inputType={isShowingPassword ? "text" : "password"}
                         value={formik.values.newPassword}
                         placeholder="Confirm Password"
                         onChange={handleChange}
