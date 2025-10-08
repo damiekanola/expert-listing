@@ -222,7 +222,7 @@ export const submitOTP = ({ url, ...values }: { url: string, otp: string; email?
     }
 });
 
-export const uploadFile = (file?: File | null) => new Promise<FileResult>(async (resolve, reject) => {
+export const uploadFile = ({ file, field, handleProgress }: { file?: File | null; field?: string; handleProgress?: (value: number, field?: string) => void; }) => new Promise<FileResult>(async (resolve, reject) => {
     try {
         if (!file) return reject(new Error("No file provided"));
 
@@ -230,9 +230,32 @@ export const uploadFile = (file?: File | null) => new Promise<FileResult>(async 
         formData.append('file', file, file.name);
 
         const url = `${BASE_URL}/storage/upload/`;
-        const response = await axios.post(url, formData, { headers: { 'Content-Type': "multipart/form-data"} });
-        resolve(response.data);
+
+        const xhr = new XMLHttpRequest();
+
+
+        xhr.upload.addEventListener('progress', function(event) {
+            if (!event.lengthComputable || !handleProgress) return;
+            const percent = Math.round((event.loaded / event.total) * 100);
+            handleProgress(percent, field)
+        });
+
+        xhr.addEventListener('load', function() {
+            if (handleProgress) handleProgress(100, field);
+            resolve(xhr.response);
+        });
+
+        xhr.addEventListener('error', function(error) {
+            if (handleProgress) handleProgress(0, field);
+            reject(error)
+        });
+
+        xhr.responseType = 'json';
+        xhr.open('POST', url, true);
+        xhr.send(formData);
     } catch (error) {
-        reject(error);
+        const modifiedError = (error as Error);
+        modifiedError.cause = "Upload Error";
+        reject(modifiedError);
     }
 });
