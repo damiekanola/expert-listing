@@ -6,7 +6,7 @@ type BusinessDetails = {
     name: string;
     company_email: string;
     website: string;
-    years_in_business: number;
+    years_in_business: string;
     location: string;
     alternate_phone_number: string;
     registration_number: string;
@@ -219,43 +219,5 @@ export const submitOTP = ({ url, ...values }: { url: string, otp: string; email?
         resolve(response.data);
     } catch (error) {
         reject(error)
-    }
-});
-
-export const uploadFile = ({ file, field, handleProgress }: { file?: File | null; field?: string; handleProgress?: (value: number, field?: string) => void; }) => new Promise<FileResult>(async (resolve, reject) => {
-    try {
-        if (!file) return reject(new Error("No file provided"));
-
-        const formData = new FormData();
-        formData.append('file', file, file.name);
-
-        const url = `${BASE_URL}/storage/upload/`;
-
-        const xhr = new XMLHttpRequest();
-
-
-        xhr.upload.addEventListener('progress', function(event) {
-            if (!event.lengthComputable || !handleProgress) return;
-            const percent = Math.round((event.loaded / event.total) * 100);
-            handleProgress(percent, field)
-        });
-
-        xhr.addEventListener('load', function() {
-            if (handleProgress) handleProgress(100, field);
-            resolve(xhr.response);
-        });
-
-        xhr.addEventListener('error', function(error) {
-            if (handleProgress) handleProgress(0, field);
-            reject(error)
-        });
-
-        xhr.responseType = 'json';
-        xhr.open('POST', url, true);
-        xhr.send(formData);
-    } catch (error) {
-        const modifiedError = (error as Error);
-        modifiedError.cause = "Upload Error";
-        reject(modifiedError);
     }
 });
