@@ -1,7 +1,7 @@
-import { UserIcon } from "@/components/assets";
-import { Box, Center, Flex, Heading, HStack, Image, Input, Text, useToast, VStack } from "@chakra-ui/react";
-import FileInput, { validateFile } from "../FileInput";
-import React, { useContext, useEffect, useState } from "react";
+
+import { Box, Heading, HStack, Text, useToast, VStack } from "@chakra-ui/react";
+import FileInput, { CustomFile, DefaultFileStateProps, SelectedFileStateProps, UploadedFileLink } from "../FileInput";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { ProceedButton } from "../User";
 import { AuthScreensProps } from "@/utils/types/general";
 
@@ -9,134 +9,76 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
 import { getAuthVariable } from "@/utils/getters/auth";
-import { Tips } from "../DevelopmentCompany/FinalStep";
-import { registerBusiness, uploadFile } from "@/app/api/auth";
+import { ProfilePictureInput } from "../DevelopmentCompany/FinalStep";
+import { registerBusiness } from "@/app/api/auth";
 import { UserContext } from "@/app/context";
 import { URL_REGEX } from "../DevelopmentCompany/SignUp";
 import { IoAlertCircleOutline } from "react-icons/io5";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB in bytes
-const SUPPORTED_FORMATS = [
-  "image/jpg",
-  "image/jpeg",
-  "image/png",
-  "application/pdf"
-];
 
 export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensProps) {
     const { getUserDetails } = useContext(UserContext);
     const toast = useToast();
 
-    const [errorMessages, setErrorMessages] = useState<{ profilePic?: string; passport?: string }>({});
-        
-    const [isUploadingFile, setIsUploadingFile] = useState(false);
-    const [progress, setProgress] = useState({ profilePic: 0, passport: 0 });
+    const uploadedFileLinks = useRef<{ profilePic?: string; personalID?: string }>({});
+    const formValues = useRef({ name: "", company_email: "", website: "", years_in_business: "", location: "", alternate_phone_number: "", registration_number: "", logo: "", kyc: { cac_document: "", personal_id: "" }});
+    const [isUploading, setIsUploading] = useState({ profilePic: false, personalID: false });
+    const [errorMessages, setErrorMessages] = useState<{ profilePic?: string; document?: string; personalID?: string }>({});
 
-    const resetProgress = () => {
-        setProgress({ profilePic: 0, passport: 0 });
-    };
+    const startUploading = () => setIsUploading({ profilePic: true, personalID: true });
+    const stopUploading = (field: string) => () => setIsUploading((prev) => ({ ...prev, [field]: false }));
 
-    const [profilePicture, setProfilePicture] = useState("");
-    const handleFile = (field: string) => (file: File) => {
-        setErrorMessages((prev) => ({ ...prev, [field]: undefined }));
-        formik.setFieldValue(field, file);
+    const handleFile = (field: string) => (file: CustomFile[]) => {
+        setErrorMessages((prev) => ({ ...prev, [field]: undefined }))
+        formik.setFieldValue(field, file[0]?.file?.name || null);
         formik.setFieldTouched(field, true);
         formik.setFieldError(field, undefined);
     };
-    const removeFile = (field: string) => () => {
-        formik.setFieldValue(field, null);
-    };
     const handleError = (field: string) => (errorMessage?: string) => {
+        setErrorMessages((prev) => ({ ...prev, [field]: errorMessage }));
         formik.setFieldError(field, errorMessage);
         formik.setFieldValue(field, null);
         formik.setFieldTouched(field, true);
-        setErrorMessages((prev) => ({ ...prev, [field]: errorMessage }));
     };
-    const handleProgress = (field: string) => (progressValue: number) => {
-        setProgress((prev) => ({ ...prev, [field]: progressValue }));
-    };
-    const handleLogoChange: React.ChangeEventHandler<HTMLInputElement> = async (event) => {
-        try {
-            formik.setFieldError("profilePic", undefined);
-            formik.setFieldTouched('profilePic', true);
-            setErrorMessages((prev) => ({ ...prev, profilePic: undefined }));
-
-            if (!event.target.files?.[0]) return;
-            const file = event.target.files[0];
-            const fileReader = new FileReader();
-
-            await validateFile(file);
-
-            fileReader.readAsDataURL(file);
-            fileReader.onloadend = () => {
-                setProfilePicture(String(fileReader.result));
-            };
-
-            formik.setFieldValue('profilePic', file);
-        } catch (error) {
-            setProfilePicture("");
-            formik.setFieldValue("profilePic", null);
-            formik.setFieldError("profilePic", (error as Error)?.message);
-            setErrorMessages((prev) => ({ ...prev, profilePic: (error as Error)?.message }));
+    const onUploadSuccess = (files: UploadedFileLink[]) => {
+        const file = files[0];
+        uploadedFileLinks.current[file.category as keyof typeof uploadedFileLinks.current] = file.link;
+        
+        stopUploading(file.category)();
+        if (uploadedFileLinks.current.personalID && uploadedFileLinks.current.profilePic) {
+            formValues.current.logo = uploadedFileLinks.current.personalID;
+            formValues.current.kyc.personal_id = uploadedFileLinks.current.profilePic;
+            uploadedFileLinks.current = {};
+            mutateAsync(formValues.current);
         }
+    };
+    const onUploadFailed = () => {
+        setIsUploading({ profilePic: false, personalID: false });
     };
 
     const validationSchema = Yup.object({
-        profilePic: Yup
-            .mixed()
-            .nullable()
-            .required("Profile picture is required")
-            .test(
-                "fileSize",
-                "File size must be less than 10MB",
-                (value) => {
-                    return value && (value as File).size <= MAX_FILE_SIZE;
-                }
-            )
-            .test(
-                "fileType",
-                "Unsupported file format (only JPG, PNG, PDF)",
-                (value) => {
-                    return value && SUPPORTED_FORMATS.includes((value as File).type);
-                }
-            ),
-        passport: Yup
-            .mixed()
-            .nullable()
-            .required("Please provide your passport")
-            .test(
-                "fileSize",
-                "File size must be less than 10MB",
-                (value) => {
-                    return value && (value as File).size <= MAX_FILE_SIZE;
-                }
-            )
-            .test(
-                "fileType",
-                "Unsupported file format (only JPG, PNG, PDF)",
-                (value) => {
-                    return value && SUPPORTED_FORMATS.includes((value as File).type);
-                }
-            ),
+        personalID: Yup.string().nullable().required("Personal ID / Passport is required"),
+        profilePic: Yup.string().nullable().required("A Profile picture is required"),
         name: Yup.string(),
         email: Yup.string().email("Invalid Email Address"),
         phone: Yup.string().required("Company phone number is required"),
         website: Yup.string().matches(URL_REGEX, "Invalid website URL").required("Website is required"),
         location: Yup.string().required("Location is required"),
-        yearsInBusiness: Yup.number().min(0),
+        yearsInBusiness: Yup.string(),
         registrationNumber: Yup.string().required("Registration number is required")
     });
     const formik = useFormik({
         validationSchema,
         initialValues: {
             profilePic: null,
-            passport: null,
+            personalID: null,
             name: "",
             email: "",
             phone: "",
             website: "",
             location: "",
-            yearsInBusiness: 0,
+            yearsInBusiness: "",
             registrationNumber: ""
         },
         validateOnMount: true,
@@ -144,16 +86,8 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
         onSubmit: async (values) => {
             try {
                 await formik.validateForm();
-                setIsUploadingFile(true);
-
-                if (!formik.isValid) return;
-                const filesToUpload = [
-                    { file: values.profilePic, field: "profilePic", handleProgress: handleProgress("profilePic") },
-                    { file: values.passport, field: "passport", handleProgress: handleProgress("passport") },
-                ];
-                const [profilePic, passport] = (await Promise.all(filesToUpload.map(uploadFile))).map((result) => result.file_url);
-
-                const body = {
+                if(!formik.isValid) return;
+                formValues.current = {
                     name: values.name,
                     company_email: values.email,
                     website: values.website,
@@ -161,25 +95,23 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
                     location: values.location,
                     alternate_phone_number: values.phone,
                     registration_number: values.registrationNumber,
-                    logo: profilePic,
+                    logo: "",
                     kyc: {
                         cac_document: "",
-                        personal_id: passport
+                        personal_id: ""
                     }
                 };
-                mutateAsync(body);
+                startUploading();
             } catch (error) {
-                if ((error as Error)?.cause == "Upload Error") {
-                    toast({
-                        title: 'Could not upload files.',
-                        description: "Something went wrong when trying to upload the files, please try again.",
-                        status: 'error',
-                        duration: 4000,
-                        isClosable: true,
-                    })
-                }
-            } finally {
-                setIsUploadingFile(false);
+                const description = (error as any)?.response?.data?.detail?.[0] || "Something went wrong when trying to submit the form, please try again.";
+                toast({
+                    position: "top-right",
+                    title: 'Form submission failed.',
+                    description,
+                    status: 'error',
+                    duration: 4000,
+                    isClosable: true,
+                })
             }
         }
     });
@@ -188,11 +120,10 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
         mutationFn: registerBusiness,
         onSuccess: () => {
             const closeScreen = handleGlobalScreen("");
-            getUserDetails();
             closeScreen();
-            resetProgress();
-
+            getUserDetails();
             toast({
+                position: "top-right",
                 title: 'Business account created.',
                 description: "You can now explore and use your business account.",
                 status: 'success',
@@ -201,19 +132,20 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
             });
         },
         onError: (err) => {
-            resetProgress();
             const errorMessage = (err as Error)?.message || "Your account could not be created. Please try again.";
             toast({
+                position: "top-right",
                 title: 'Something went wrong.',
                 description: errorMessage,
                 status: 'error',
                 duration: 4000,
                 isClosable: true,
             })
-        },
+        }
     });
     
-    const isLoading = formik.isSubmitting || isPending;
+    const isProfilePicInvalid = Boolean(formik.touched.profilePic && errorMessages.profilePic && formik.dirty)
+    const isLoading = formik.isSubmitting || isPending || isUploading.personalID || isUploading.profilePic;
     
     useEffect(() => {
         formik.validateForm()
@@ -240,44 +172,41 @@ export default function FinalStep({ screen, handleGlobalScreen }: AuthScreensPro
                 <Text width="100%" fontSize="14px" fontWeight="400" lineHeight="140%" color="Grey.20">Upload your documents to complete your verification and build trust with potential clients.</Text>
             </VStack>
             <VStack gap="20px" width="100%" pointerEvents={isLoading ? "none" : "auto"} opacity={isLoading ? 0.6 : 1}>
-                <HStack width="100%" align="center" justify="space-between" gap="24px">
-                    <Flex as="label" htmlFor="dev-comp-logo" align="center" gap="10px">
-                        <Input type="file" variant="unstyled" display="none" id="dev-comp-logo" name="profilePic" onChange={handleLogoChange} accept="image/*" />
-                        <Center width="90px" height="90px" border="2px solid" borderColor={errorMessages.profilePic && formik.touched.profilePic ? "Red.9" : "border_color.1"} rounded="full" overflow="hidden">
-                            {
-                                profilePicture ?
-                                    <Image src={profilePicture} alt="Company logo" flex="1" width="100%" height="100%" objectFit="cover" /> :
-                                    <UserIcon boxSize="40px" baseColor={errorMessages.profilePic && formik.touched.profilePic ? "Red.6" : "Grey.1"} />
-                            }
-                        </Center>
-                        <Center height="48px" rounded="full" border="1px solid" borderColor={errorMessages.profilePic && formik.touched.profilePic ? "Red.9" : "border_color.1"} color={errorMessages?.profilePic && formik.touched?.profilePic ? "Red.6" : "Grey.2"} px="20px">
-                            <Text fontSize="16px" fontWeight="500" lineHeight="24px">{isUploadingFile ? Math.round(progress.profilePic) >= 100 ? "Uploaded!" : `${Math.round(progress.profilePic)}%` : formik.values?.profilePic ? "Change Photo" : "Upload Photo"}</Text>
-                        </Center>
-                    </Flex>
-                    <Tips />
-                </HStack>
+                <FileInput
+                    category="profilePic"
+                    placeholder="Upload Photo"
+                    handleFileChange={handleFile('profilePic')}
+                    handleFileError={handleError('profilePic')}
+                    onUploadSuccess={onUploadSuccess}
+                    onUploadFailed={onUploadFailed}
+                    acceptedFileTypes="image/jpg, image/jpeg, image/png"
+                    isInvalid={isProfilePicInvalid}
+                    renderDefaultState={ProfilePictureInput as unknown as (props: DefaultFileStateProps) => JSX.Element}
+                    renderSelectedState={ProfilePictureInput as unknown as (props: SelectedFileStateProps) => JSX.Element}
+                    parentIsUploading={isUploading.profilePic}
+                    errorMessage={errorMessages.profilePic}
+                    maxFileSize={MAX_FILE_SIZE}
+                />
                 <VStack width="100%" gap="6px">
                     <Box width="100%">
                         <FileInput
-                            id="passport-file"
-                            name="passport"
+                            category="personalID"
                             placeholder="ID / Passport"
-                            file={formik.values.passport as File | null}
-                            onBlur={formik.handleBlur}
-                            handleFile={handleFile('passport')}
-                            removeFile={removeFile('passport')}
-                            accept="image/jpg, image/jpeg, image/png, application/pdf"
-                            isInvalid={Boolean(formik.touched.passport && errorMessages.passport)}
-                            handleError={handleError("passport")}
-                            isShowingProgress={isUploadingFile}
-                            progress={progress.passport}
+                            handleFileChange={handleFile('personalID')}
+                            handleFileError={handleError('personalID')}
+                            onUploadSuccess={onUploadSuccess}
+                            onUploadFailed={onUploadFailed}
+                            acceptedFileTypes="image/jpg, image/jpeg, image/png, application/pdf"
+                            isInvalid={Boolean(formik.dirty && formik.touched.personalID && errorMessages.personalID)}
+                            parentIsUploading={isUploading.personalID}
+                            maxFileSize={MAX_FILE_SIZE}
                         />
                     </Box>
                     {
-                        (formik.touched.passport && errorMessages.passport) ?
+                        (formik.touched.personalID && errorMessages.personalID && formik.dirty) ?
                             <VStack width="100%" gap="4px">
                                 {
-                                    [formik.touched.passport ? errorMessages.passport : ''].map((message, index) => (
+                                    [formik.touched.personalID ? errorMessages.personalID : ''].map((message, index) => (
                                         message ?
                                             <HStack key={index} width="100%" gap="4px" color="Red.6">
                                                 <IoAlertCircleOutline size={16} width="16px" />
