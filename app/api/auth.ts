@@ -6,7 +6,7 @@ type BusinessDetails = {
     name: string;
     company_email: string;
     website: string;
-    years_in_business: number;
+    years_in_business: string;
     location: string;
     alternate_phone_number: string;
     registration_number: string;
@@ -219,20 +219,5 @@ export const submitOTP = ({ url, ...values }: { url: string, otp: string; email?
         resolve(response.data);
     } catch (error) {
         reject(error)
-    }
-});
-
-export const uploadFile = (file?: File | null) => new Promise<FileResult>(async (resolve, reject) => {
-    try {
-        if (!file) return reject(new Error("No file provided"));
-
-        const formData = new FormData();
-        formData.append('file', file, file.name);
-
-        const url = `${BASE_URL}/storage/upload/`;
-        const response = await axios.post(url, formData, { headers: { 'Content-Type': "multipart/form-data"} });
-        resolve(response.data);
-    } catch (error) {
-        reject(error);
     }
 });

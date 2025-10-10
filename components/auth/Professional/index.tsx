@@ -1,4 +1,4 @@
-import { Box, Center, Checkbox, Grid, GridItem, Heading, HStack, Modal, ModalBody, ModalContent, ModalHeader, Radio, Text, VStack } from "@chakra-ui/react";
+import { Box, Center, Checkbox, Grid, GridItem, Heading, HStack, Modal, ModalBody, ModalContent, ModalHeader, Radio, Text, useToast, VStack } from "@chakra-ui/react";
 import SignUpHeader from "../Header";
 import InputField from "../InputField";
 import { AssetProps } from "@/components/assets/types";
@@ -37,6 +37,7 @@ const INDUSTRY_OPTIONS = [
 ]
 
 export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen, onClose }: { globalScreen: string; handleScreen: (scrn: string) => () => void; isOpen: boolean; onClose: () => void }) {
+    const toast = useToast();
 
     const validationSchema = Yup.object({
         firstName: Yup.string().required("First name is required"),
@@ -72,7 +73,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                   }
                 };
 
-                await mutateAsync(body);
+                mutateAsync(body);
               } catch (error) {
                 console.error("Form submission error:", error);
               }
@@ -94,7 +95,22 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
             goToScreen();
         },
         onError: (err) => {
-            console.error('Mutation error:', err.message);
+            const emailAlreadyExists = Boolean((err as unknown as any)?.response?.data?.email?.[0]);
+            const title = emailAlreadyExists ?
+                "Email already exists" :
+                "Something went wrong";
+            const description = emailAlreadyExists ?
+                "This email address already has an account linked to it. Please use a different email address." :
+                    (err as Error).message ?
+                    (err as Error).message :
+                "Your professional account could not be created. Please try again."
+            toast({
+                title,
+                description,
+                status: 'error',
+                duration: 4000,
+                isClosable: true,
+            });
         },
     });
 

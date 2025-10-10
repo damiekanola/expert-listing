@@ -19,7 +19,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
         countryCode: Yup.string().required("Country code is required"),
         phone: Yup.string().min(10, "Phone number cannot be less than 10 digits").max(16, "Phone number cannot be more than 16 digits"),
         website: Yup.string().matches(URL_REGEX, "Website URL is invalid"),
-        companyAge: Yup.string().matches(/^\d+$/, "Please use only numbers").min(0, "Company age can't be less than zero").required("Your company has to have age"),
+        companyAge: Yup.string().required("Please input how long your business has been operating"),
         location: Yup.string().required("Your location is required")
     });
     const formik = useFormik({
@@ -135,7 +135,6 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                 <InputField 
                     name="companyAge" 
                     id="company-age" 
-                    inputType="number" 
                     placeholder="How many years have you been in business?" 
                     value={formik.values.companyAge} 
                     onChange={formik.handleChange} 

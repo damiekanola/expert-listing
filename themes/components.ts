@@ -1,4 +1,26 @@
+import { switchAnatomy } from "@chakra-ui/anatomy";
+import { createMultiStyleConfigHelpers } from "@chakra-ui/react";
+
+const { definePartsStyle, defineMultiStyleConfig } = createMultiStyleConfigHelpers(switchAnatomy.keys);
+const Switch = defineMultiStyleConfig({
+  baseStyle: definePartsStyle({
+    track: {
+      bg: 'Grey.20',
+      _checked: {
+        bg: 'Green.2'
+      },
+    },
+    thumb: {
+      bg: 'White',
+      _checked: {
+        bg: 'White',
+      },
+    },
+  }),
+})
+
 export const components = {
+  Switch,
   Text: {
     variants: {
       neue_haas: {

@@ -199,15 +199,15 @@ export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms
                     stopSubmitting={stopSubmittingByFieldName('transactionType')} 
                 />
                 <HStack width="100%" justify="space-between" align="center" gap="24px" px="20px" pt="16px" pb="24px">
-                    <Text fontSize="16px" fontWeight="500" color="#A1A1AA" lineHeight="140%">Show commercial propertyies only</Text>
+                    <Text fontSize="16px" fontWeight="500" color="#A1A1AA" lineHeight="140%">Show commercial properties only</Text>
                     <Switch size="md" />
                 </HStack>
                 <PriceFiltersForm 
-                    id={id || "mobile-price-filter"} 
+                    id={id || "mobile-price-filter"}
                     isMobileFilter 
                     isSubmittingAllFilters
                     isResetting={allReset.price} 
-                    stopReset={stopResetByFieldName('price')} 
+                    stopReset={stopResetByFieldName('price')}
                     price={price} 
                     selectPrice={selectPrice} 
                     isSubmitting={allSubmit.price}

@@ -69,7 +69,7 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                 "Email already exists" :
                 "Something went wrong";
             const description = emailAlreadyExists ?
-                "This email address already is already in the waiting list. Please use a different email address." :
+                "This email address already has an account. Please use a different email address." :
                     (err as Error).message ?
                     (err as Error).message :
                 "Your account could not be created. Please try again."

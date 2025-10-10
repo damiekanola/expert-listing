@@ -117,7 +117,8 @@ export function ProceedButton({ onClick, isDisabled, isLoading }: { onClick?: ()
             display="flex" 
             alignItems="center" 
             justifyContent="center"
-            pointerEvents={isLoading || isDisabled ? "none" : "auto"}
+            _disabled={{ pointerEvents: "none", opacity: "0.5" }}
+            _loading={{ pointerEvents: "none", opacity: "0.5" }}
         >
             <Text fontSize="16px" fontWeight="500" lineHeight="130%">Proceed</Text>
         </Button>
