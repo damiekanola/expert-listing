@@ -1,9 +1,13 @@
+import { AxiosHeaders } from "axios";
 
 export function getAuthHeaders() {
-    return {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem("authAccessToken") || ""}`
-    };
+    const headers = new AxiosHeaders();
+    const authAccessToken = localStorage.getItem("authAccessToken");
+
+    headers.set("Content-Type", "application/json");
+    if (authAccessToken) headers.set("Authorization", `Bearer ${authAccessToken}`);
+
+    return headers;
 };
 
 export function getAuthVariable (key: string, variableType = "string") {

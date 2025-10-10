@@ -46,8 +46,8 @@ export default function SelectInput({ id, name, placeholder, value, options, isI
                             textAlign="inherit" 
                             px="12px" 
                             fontSize="16px"
-                            color="Grey.2"
-                            _placeholder={{ color: "Grey.20" }}
+                            color={isInvalid ? "Red.6" : "Grey.2"}
+                            _placeholder={{ color: isInvalid ? "Red.7" : "Grey.20" }}
                             {...wrapperStyling} 
                         />
                         {

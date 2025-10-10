@@ -382,7 +382,7 @@ export default function WaitingListPage() {
                 <ChakraImage src={`${IMAGE_BUCKET_URL}/waitlist/Profiles.png`} alt="Profile images" height="24px" width="auto" objectFit="contain" />
                 <Text fontSize="16px" fontWeight="600" lineHeight="150%" letterSpacing="0%">Get Early Access</Text>
             </Button>
-            <Footer descriptionText="Expert Listing is currently in its early access phase. This is for testing and preview purposes only. Your feedback helps us improve before the public launch." />
+            <Footer hideNavLinks descriptionText="Expert Listing is currently in its early access phase. This is for testing and preview purposes only. Your feedback helps us improve before the public launch." />
             <OnboardingModal onClose={onClose} isOpen={isOpen} passedEmail={email} />
         </Box>
     )
