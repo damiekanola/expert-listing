@@ -14,19 +14,27 @@ type GalleryImageProperties = {
     expandGallery: () => void;
     collapseGallery: () => void;
     isShowingFullGallery?: boolean;
+    imagesToShow: number;
 };
 
 const MotionBox = motion.create(Box);
 const MotionButton = motion.create(Button);
 const MotionGridItem = motion.create(GridItem);
 
-export default function GalleryImage({ index, imageSrc, images, selectImage, isGalleryExpanded, isShowingFullGallery, expandGallery, collapseGallery }: GalleryImageProperties) {
+export default function GalleryImage({ index, imageSrc, images, selectImage, imagesToShow, isGalleryExpanded, isShowingFullGallery, expandGallery, collapseGallery }: GalleryImageProperties) {
 
     const imgLength = images.length;
     const columnSpan = imgLength == 1 ? 2 : 1;
     const rowSpan = (index == 0 || imgLength <= 2) && !isGalleryExpanded ? 2 : 1;
     const displayExpandCollapseButton =  imgLength > 3 && !isShowingFullGallery &&
-      ((isGalleryExpanded && ((index + 1) === imgLength)) || (!isGalleryExpanded && index == 2))
+      ((isGalleryExpanded && ((index + 1) === imagesToShow)) || (!isGalleryExpanded && index == 2));
+    const buttonText = isGalleryExpanded ? 
+      imagesToShow < images.length ?
+        "Show more photos" :
+        `Collapse Gallery` : 
+        images.length > 9 ?
+          "See more photos" :
+          `See all ${images?.length} photos`;
 
     return (
       <MotionGridItem
@@ -34,7 +42,7 @@ export default function GalleryImage({ index, imageSrc, images, selectImage, isG
         colSpan={columnSpan}
         rowSpan={rowSpan}
         position={`relative`}
-        display={!isGalleryExpanded && index > 2 ? `none` : `block`}
+        display={index < imagesToShow ? `block` : `none`}
       >
         <MotionBox
           key={index}
@@ -61,11 +69,11 @@ export default function GalleryImage({ index, imageSrc, images, selectImage, isG
                     _hover={{ transform: "scale(1.02)" }}
                     onClick={(event) => {
                       (event).stopPropagation();
-                      if (isGalleryExpanded) collapseGallery();
-                      else expandGallery();
+                      if (imagesToShow < images?.length) expandGallery();
+                      else collapseGallery();
                     }}
                   >
-                    {isGalleryExpanded ? `Collapse Gallery` : `See all ${images?.length} photos`}
+                    {buttonText}
                   </MotionButton> :
                     null
             }
