@@ -128,7 +128,7 @@ export function CarouselPages({ pages, page, selectPage }: { pages: number[], pa
                         height="10px" 
                         rounded="full" 
                         minWidth={index === page ? '40px' : '10px'} 
-                        backgroundColor={index === page ? 'Green.2' : 'rgba(0, 0, 0, 0.16)'} 
+                        backgroundColor={index === page ? 'Green.1' : 'rgba(0, 0, 0, 0.16)'} 
                     />
                 ))
             }
