@@ -33,7 +33,7 @@ export default function WhyExpertListingMobile() {
             <SecondAnimatedImage />
             <Text fontSize="24px" fontWeight="800" lineHeight="100%">Get pre-qualified for Rental Loan</Text>
             <Text fontSize="16px" fontWeight="400" lineHeight="140%">Explore listings geographically with Google Map integration</Text>
-            <Center width="fit-content" height="48px" rounded="full" bg="Green.2" color="White" px="24px">
+            <Center width="fit-content" height="48px" rounded="full" bg="Green.1" color="White" px="24px">
                 <Text fontSize="16px" fontWeight="600" lineHeight="150%">Get Pre-qualified</Text>
             </Center>
         </VStack>
