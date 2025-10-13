@@ -38,7 +38,6 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
             .email("Please use a valid email address")
             .required("An email address is required"),
         oldPassword: Yup.string()
-            .nullable()
             .required("Password is required")
             .min(8, "At least 8 characters")
             .matches(/^(?=.*[a-zA-Z])(?=.*[0-9])/, "Mix of letters and numbers")
@@ -71,14 +70,6 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
             }
         }
     });
-
-    const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        if (!event.target) return;
-        setValidationErrors([]);
-
-        const fieldName = event.target.name == "oldPassword" ? "oldPassword" : "newPassword";
-        formik.setFieldValue(fieldName, event.target.value);
-    };
     
     const { isPending, mutateAsync } = useMutation({
         mutationFn: setUpPassword,
@@ -97,6 +88,7 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                         "You can now sign in with your password.";
 
             toast({
+                position: "top-right",
                 title,
                 description,
                 status: 'success',
@@ -108,6 +100,7 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
             const description = isResettingPassword ? "Could not reset password" : "Could not set up password";
 
             toast({
+                position: "top-right",
                 title: "Something went wrong.",
                 description,
                 status: 'error',
@@ -152,7 +145,7 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                     inputType={isShowingPassword ? "text" : "password"}
                     value={formik.values.oldPassword}
                     placeholder="Create Password"
-                    onChange={handleChange}
+                    onChange={formik.handleChange}
                     isPassword
                     isShowingPassword={isShowingPassword}
                     showPassword={showPassword}
@@ -165,7 +158,7 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                         inputType={isShowingPassword ? "text" : "password"}
                         value={formik.values.newPassword}
                         placeholder="Confirm Password"
-                        onChange={handleChange}
+                        onChange={formik.handleChange}
                         isPassword
                         isShowingPassword={isShowingPassword}
                         showPassword={showPassword}
