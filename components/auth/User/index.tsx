@@ -12,14 +12,14 @@ import SignIn from "./SignIn";
 import ConfirmOTP from "./ConfirmOtp";
 import SignUpHeader from "../Header";
 
-import { AuthScreensProps } from "@/utils/types/general";
+import { AuthScreenModalProps, AuthScreensProps } from "@/utils/types/general";
 import { GoogleOAuthProvider, useGoogleLogin } from "@react-oauth/google";
 
 
 type ModalComponent = ((props: AuthScreensProps) => JSX.Element);
 
 
-export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScreen: (scrn: string) => () => void; isOpen: boolean; onClose: () => void }) {
+export default function UserAuth({ handleGlobalScreen, isOpen, onClose }: AuthScreenModalProps) {
 
     const [screen, setScreen] = useState("sign-in");
     const { headerText, Body } = getScreen(screen);
@@ -50,14 +50,14 @@ export default function UserAuth({ handleScreen, isOpen, onClose }: { handleScre
             <ModalOverlay bg="rgba(0, 0, 0, 0.5)" />
             <ModalContent m={{ md: "48px 24px", base: "0" }} p="0" width="100%" maxWidth={{ md: "488px", base: "none" }} height={{ md: "auto", base: "100dvh" }} bg={{ md: "transparent", base: "background.2" }} boxShadow="none" dropShadow="none" border="none">
                 <ModalHeader p="0" m="0" position="sticky" top="0" zIndex="1" display={{ md: "none", base: "block" }}>
-                    <SignUpHeader closeModal={handleScreen("")} />
+                    <SignUpHeader closeModal={handleGlobalScreen("")} />
                 </ModalHeader>
                 <Box width="100%" maxWidth={{ md: "480px", base: "none" }} bg="background.2" rounded={{ md: "24px", base: "0" }} p={{ md: "40px 32px 32px", base: "37px 24px 40px" }} dropShadow="none" boxShadow="none">
                     <VStack width="100%" align="flex-start" gap="20px" >
-                        <ExpertListingIcon boxSize="40px" baseColor="Green.2" display={{ md: "block", base: "none" }} />
-                        <Heading fontSize={{ md: "25px", base: "24px" }} color="text.1" fontWeight="600" lineHeight="130%" maxWidth="24ch">{headerText}</Heading>
+                        <ExpertListingIcon boxSize="40px" baseColor="Green.1" display={{ md: "block", base: "none" }} />
+                        <Heading fontSize={{ md: "25px", base: "24px" }} maxWidth={{ md: !["otp", "password-setup", "sign-up"].includes(screen) ? "20ch" : "none", base: "none" }} color="text.1" fontWeight="600" lineHeight="130%">{headerText}</Heading>
                     </VStack>
-                    <Body screen={screen} selectScreen={selectScreen} handleGlobalScreen={handleScreen} />
+                    <Body screen={screen} selectScreen={selectScreen} handleGlobalScreen={handleGlobalScreen} />
                 </Box>
             </ModalContent>
         </Modal>
@@ -101,7 +101,7 @@ export function GoogleAuthButton({ handleAccessToken }: { handleAccessToken?: (c
     )
 };
 
-export function ProceedButton({ onClick, isDisabled, isLoading }: { onClick?: () => void; isDisabled?: boolean; isLoading?: boolean; }) {
+export function ProceedButton({ onClick, isDisabled, isLoading, buttonText = "Proceed" }: { onClick?: () => void; isDisabled?: boolean; isLoading?: boolean; buttonText?: string }) {
     return (
         <Button 
             onClick={onClick} 
@@ -112,7 +112,7 @@ export function ProceedButton({ onClick, isDisabled, isLoading }: { onClick?: ()
             height="48px" 
             rounded="full" 
             px="20px" 
-            bg="Green.2" 
+            bg="Green.1" 
             color="White" 
             display="flex" 
             alignItems="center" 
@@ -120,7 +120,7 @@ export function ProceedButton({ onClick, isDisabled, isLoading }: { onClick?: ()
             _disabled={{ pointerEvents: "none", opacity: "0.5" }}
             _loading={{ pointerEvents: "none", opacity: "0.5" }}
         >
-            <Text fontSize="16px" fontWeight="500" lineHeight="130%">Proceed</Text>
+            <Text fontSize="16px" fontWeight="500" lineHeight="130%">{buttonText}</Text>
         </Button>
     )
 };
