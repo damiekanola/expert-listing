@@ -253,7 +253,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
                             ))
                         }
                     </HStack>
-                    <Text fontSize="12px" fontWeight="500" lineHeight='130%' {...otpResendStyling}>{`Didn’t receive OTP? `}<Text as='button' onClick={() => setIsResendingOTP(true)} color="Green.2" textDecoration="underline">Resend OTP</Text></Text>
+                    <Text fontSize="12px" fontWeight="500" lineHeight='130%' {...otpResendStyling}>{`Didn’t receive OTP? `}<Text as='button' onClick={() => setIsResendingOTP(true)} color="Green.1" textDecoration="underline">Resend OTP</Text></Text>
                 </VStack>
                 <ProceedButton onClick={formik.submitForm} isLoading={isLoading} isDisabled={isFetching || !formik.isValid} />
             </VStack>
