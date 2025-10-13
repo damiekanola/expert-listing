@@ -52,7 +52,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                     password: values.password
                 }
         
-                await mutateAsync(body);
+                mutateAsync(body);
             } catch (error) {
                 console.error("Form submission error:", error);
             }
@@ -73,6 +73,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
             getUserDetails();
 
             toast({
+                position: "top-right",
                 title: "Signed in successfully",
                 description: ` Welcome back, ${result.user.first_name}!`,
                 status: 'success',
@@ -84,6 +85,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
             const description = (err as Error)?.message || "Please check your credentials and try again.";
 
             toast({
+                position: 'top-right',
                 title: "Could not sign in",
                 description,
                 status: 'error',
@@ -120,6 +122,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                 getUserDetails();
 
                 toast({
+                    position: "top-right",
                     title: "Signed in successfully",
                     description: ` Welcome back, ${result.user.first_name}!`,
                     status: 'success',
@@ -156,7 +159,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                         showPassword={showPassword} 
                         hidePassword={hidePassword} 
                     />
-                    <Box onClick={resetOTP} as="button" fontSize="14px" fontWeight="500" lineHeight="130%" textDecoration="underline " color="Green.2">Forgot Password?</Box>
+                    <Box onClick={resetOTP} as="button" fontSize="14px" fontWeight="500" lineHeight="130%" textDecoration="underline " color="Green.1">Forgot Password?</Box>
                 </VStack>
             </VStack>
             <VStack width="100%" gap="10px">
@@ -164,7 +167,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                 <HStack width="100%" py="10px" justify="center">
                     <Text fontSize="14px" lineHeight="100%" fontWeight="500" color="Grey.20" textAlign="center">
                         <Text as="span">New? </Text>
-                        <Text as="button"  cursor="pointer" color="Green.2" textDecoration="underline" onClick={selectScreen("sign-up")}>Register here</Text>
+                        <Text as="button"  cursor="pointer" color="Green.1" textDecoration="underline" onClick={selectScreen("sign-up")}>Register here</Text>
                     </Text>
                 </HStack>
             </VStack>
