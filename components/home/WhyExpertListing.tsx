@@ -7,7 +7,7 @@ const ITEMS = [
     {
         title: "Map - powered property discovery",
         description: "Explore listings geographically with Google Maps integration",
-        backgroundColor: "Green.2",
+        backgroundColor: "Green.1",
         textColor: "White",
         Component: FirstAnimatedImage,
         backgroundImages: [
