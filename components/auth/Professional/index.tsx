@@ -9,7 +9,8 @@ import * as Yup from "yup"
 import { useFormik } from "formik";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { createBusiness } from "@/app/api/auth";
+import { convertToBusinessAccount, createBusiness } from "@/app/api/auth";
+import { AuthScreenModalProps } from "@/utils/types/general";
 
 
 const INDUSTRY_OPTIONS = [
@@ -36,7 +37,12 @@ const INDUSTRY_OPTIONS = [
     },
 ]
 
-export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen, onClose }: { globalScreen: string; handleScreen: (scrn: string) => () => void; isOpen: boolean; onClose: () => void }) {
+export default function ProfessionalSignUp({ isEdittingProfessionalDetails, handleGlobalScreen, globalScreen, isOpen, onClose }: AuthScreenModalProps) {
+    if (isEdittingProfessionalDetails) return <PartialSignUp handleGlobalScreen={handleGlobalScreen} onClose={onClose} isOpen={isOpen} globalScreen={globalScreen} />;
+    else return <FullSignUp handleGlobalScreen={handleGlobalScreen} onClose={onClose} isOpen={isOpen} globalScreen={globalScreen} />;
+};
+
+function FullSignUp({ handleGlobalScreen, globalScreen, isOpen, onClose }: AuthScreenModalProps) {
     const toast = useToast();
 
     const validationSchema = Yup.object({
@@ -73,7 +79,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                   }
                 };
 
-                mutateAsync(body);
+                mutateProfessionalRegistration(body);
               } catch (error) {
                 console.error("Form submission error:", error);
               }
@@ -81,7 +87,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
         }
     });
 
-    const { isPending, mutateAsync } = useMutation({
+    const { isPending, mutate: mutateProfessionalRegistration } = useMutation({
         mutationFn: createBusiness,
         onSuccess: (result) => {
             localStorage.setItem("registrationEmail", result?.user?.email);
@@ -89,7 +95,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
             localStorage.setItem("authRefreshToken", result?.refresh);
             localStorage.setItem("emailShouldPersist", "true");
 
-            const goToScreen = handleScreen(formik.values.industry);
+            const goToScreen = handleGlobalScreen(formik.values.industry);
             
             formik.resetForm();
             goToScreen();
@@ -105,6 +111,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                     (err as Error).message :
                 "Your professional account could not be created. Please try again."
             toast({
+                position: "top-right",
                 title,
                 description,
                 status: 'error',
@@ -133,7 +140,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
         <Modal isOpen={isOpen} onClose={onClose} closeOnEsc={false}>
             <ModalContent p="0" m="0" w="100%" maxWidth="none" minHeight="100dvh" bg="background.2" border="none" outline="none" rounded="none">
                 <ModalHeader p="0" m="0" position="sticky" top="0" zIndex="1">
-                    <SignUpHeader closeModal={handleScreen("")} />
+                    <SignUpHeader closeModal={handleGlobalScreen("")} />
                 </ModalHeader>
                 <ModalBody width="100%" maxWidth="none" p={{ md: "63px 24px", base: "25px 24px 32px" }}>
                     <Box display="flex" flexDirection="column" gap="24px" width="100%" maxWidth={{ md: "500px", base: "none" }} mx="auto">
@@ -149,7 +156,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                                 value={formik.values.firstName} 
                                 onChange={formik.handleChange} 
                                 inputStyling={{ onBlur: formik.handleBlur }}
-                                isInvalid={Boolean(formik.touched.firstName && errorMessages.firstName)}
+                                isInvalid={Boolean(formik.dirty && formik.touched.firstName && errorMessages.firstName)}
                                 errorMessage={errorMessages.firstName}
                             />
                             <InputField 
@@ -160,7 +167,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                                 value={formik.values.lastName} 
                                 onChange={formik.handleChange} 
                                 inputStyling={{ onBlur: formik.handleBlur }}
-                                isInvalid={Boolean(formik.touched.lastName && errorMessages.lastName)}
+                                isInvalid={Boolean(formik.dirty && formik.touched.lastName && errorMessages.lastName)}
                                 errorMessage={errorMessages.lastName}
                             />
                             <InputField 
@@ -171,7 +178,7 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                                 value={formik.values.email} 
                                 onChange={formik.handleChange} 
                                 inputStyling={{ onBlur: formik.handleBlur }}
-                                isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                                isInvalid={Boolean(formik.dirty && formik.touched.email && errorMessages.email)}
                                 errorMessage={errorMessages.email}
                             />
                             <VStack width="100%" align="flex-start" gap="8px">
@@ -193,14 +200,14 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
                                         name="termsAgreed" 
                                         size="md" 
                                         onBlur={formik.handleBlur}
+                                        borderWidth="2px"
                                         onChange={() => formik.setFieldValue('isTermsAgreed', !formik.values.isTermsAgreed)} 
-                                        isInvalid={Boolean(formik.touched.isTermsAgreed && errorMessages.isTermsAgreed)}
-                                        _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderColor: "Green.2" } }} 
-                                        _invalid={{ borderWidth: "2px", borderColor: "Red.6", outlineColor: "Red.6" }}
+                                        isInvalid={Boolean(formik.dirty && formik.touched.isTermsAgreed && errorMessages.isTermsAgreed)}
+                                        _invalid={{ borderColor: "Red.9", outlineColor: "Red.9" }}
                                     />
                                 </Center>
                                 <Box as="label" htmlFor="professional-sign-up-consent" minHeight="16.8px" flex="1" display="flex" alignItems="center" justifyContent="flex-start">
-                                    <Text flex="1" fontSize="14px" fontWeight="400" lineHeight="120%">I agree to the <Text as="span" fontWeight="600" color="Green.2">Terms of Service</Text> and <Text as="span" fontWeight="600" color="Green.2">Privacy Policy</Text> of Expert Listings.</Text>
+                                    <Text flex="1" fontSize="14px" fontWeight="400" lineHeight="120%">I agree to the <Text as="span" fontWeight="600" color="Green.1">Terms of Service</Text> and <Text as="span" fontWeight="600" color="Green.1">Privacy Policy</Text> of Expert Listings.</Text>
                                 </Box>
                             </HStack>
                             <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />
@@ -211,6 +218,133 @@ export default function ProfessionalSignUp({ handleScreen, globalScreen, isOpen,
         </Modal>
     )
 };
+
+function PartialSignUp({ handleGlobalScreen, globalScreen, isOpen, onClose }: AuthScreenModalProps) {
+    const toast = useToast();
+
+    const validationSchema = Yup.object({
+        industry: Yup.string().required("Last name is required"),
+        isTermsAgreed: Yup.boolean().oneOf([true], "You must accept the terms and conditions.")
+    });
+    const formik = useFormik({
+        validationSchema,
+        initialValues: {
+            industry: "",
+            isTermsAgreed: false
+        },
+        validateOnMount: true,
+        validateOnChange: true,
+        onSubmit: async (values) => {
+              try {
+                await formik.validateForm();
+
+                if(!formik.isValid) return;
+
+                const body = {
+                  user_type: "business_member",
+                  business: {
+                    industry: values.industry
+                  }
+                };
+
+                mutateAsync(body);
+              } catch (error) {
+                console.error("Form submission error:", error);
+              }
+
+        }
+    });
+
+    const { isPending, mutateAsync } = useMutation({
+        mutationFn: convertToBusinessAccount,
+        onSuccess: () => {
+            const goToScreen = handleGlobalScreen(formik.values.industry);
+            
+            formik.resetForm();
+            goToScreen();
+        },
+        onError: (err) => {
+            const emailAlreadyExists = Boolean((err as unknown as any)?.response?.data?.email?.[0]);
+            const title = emailAlreadyExists ?
+                "Email already exists" :
+                "Something went wrong";
+            const description = emailAlreadyExists ?
+                "This email address already has an account linked to it. Please use a different email address." :
+                    (err as Error).message ?
+                    (err as Error).message :
+                "Your professional account could not be created. Please try again."
+            toast({
+                position: "top-right",
+                title,
+                description,
+                status: 'error',
+                duration: 4000,
+                isClosable: true,
+            });
+        },
+    });
+
+    const isLoading = formik.isSubmitting || isPending;
+
+    const [errorMessages, setErrorMessages] = useState<{ firstName?: string; lastName?: string; email?: string; industry?: string; isTermsAgreed?: string; }>({});
+    
+    useEffect(() => {
+        formik.validateForm()
+            .then((result) => {
+                setErrorMessages(result);
+            });
+    }, [formik.values]);
+
+    useEffect(() => {
+        formik.resetForm();
+    }, [globalScreen]);
+
+    return (
+        <Modal isOpen={isOpen} onClose={onClose} closeOnEsc={false}>
+            <ModalContent p="0" m="0" w="100%" maxWidth="none" minHeight="100dvh" bg="background.2" border="none" outline="none" rounded="none">
+                <ModalHeader p="0" m="0" position="sticky" top="0" zIndex="1">
+                    <SignUpHeader closeModal={handleGlobalScreen("")} />
+                </ModalHeader>
+                <ModalBody width="100%" maxWidth="none" p={{ md: "108px 24px 63px", base: "25px 24px 32px" }}>
+                    <Box display="flex" flexDirection="column" gap="24px" width="100%" maxWidth={{ md: "500px", base: "none" }} mx="auto">
+                        <VStack width="100%" align="flex-start" gap="20px" pointerEvents={isLoading ? 'none' : 'auto'} opacity={isLoading ? 0.6 : 1}>
+                            <Heading fontSize="25px" fontWeight="600" lineHeight="130%" letterSpacing="0%" color="text.1">Select Account Type</Heading>
+                            <Grid gridTemplateColumns="repeat(2, 1fr)" gap="8px" width="100%">
+                                {
+                                    INDUSTRY_OPTIONS.map((option) => (
+                                        option.value != "brokerage" ?
+                                            <IndustryRadio key={option.title} isSelected={formik.values.industry === option.value} {...option} onChange={formik.handleChange} /> :
+                                            null
+                                    ))
+                                }
+                            </Grid>
+                        </VStack>
+                        <VStack width="100%" gap="10px">
+                            <HStack width="100%" gap="12px" align="flex-start" pointerEvents={isLoading ? 'none' : 'auto'} opacity={isLoading ? 0.6 : 1}>
+                                <Center height="16.8px">
+                                    <Checkbox 
+                                        id="professional-sign-up-consent" 
+                                        name="termsAgreed" 
+                                        size="md" 
+                                        onBlur={formik.handleBlur}
+                                        borderWidth="2px"
+                                        onChange={() => formik.setFieldValue('isTermsAgreed', !formik.values.isTermsAgreed)} 
+                                        isInvalid={Boolean(formik.dirty && formik.touched.isTermsAgreed && errorMessages.isTermsAgreed)}
+                                        _invalid={{ borderColor: "Red.9", outlineColor: "Red.9" }}
+                                    />
+                                </Center>
+                                <Box as="label" htmlFor="professional-sign-up-consent" minHeight="16.8px" flex="1" display="flex" alignItems="center" justifyContent="flex-start">
+                                    <Text flex="1" fontSize="14px" fontWeight="400" lineHeight="120%">I agree to the <Text as="span" fontWeight="600" color="Green.1">Terms of Service</Text> and <Text as="span" fontWeight="600" color="Green.1">Privacy Policy</Text> of Expert Listings.</Text>
+                                </Box>
+                            </HStack>
+                            <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />
+                        </VStack>
+                    </Box>
+                </ModalBody>
+            </ModalContent>
+        </Modal>
+    )
+}
 
 function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: { id: string; name: string; value: string; isSelected: boolean; title: string; onChange: React.ChangeEventHandler<HTMLInputElement>; Icon: (props: AssetProps) => JSX.Element; }) {
     return (
@@ -230,11 +364,11 @@ function IndustryRadio ({ id, name, value, isSelected, title, Icon, onChange }: 
                 gap="8px" 
                 p="12px 4px"
                 minHeight='88px'
-                color={isSelected ? "Green.2" : "Grey.3"}
-                _hover={{ bg: "#DFF2ED", borderColor: "#DFF2ED", color: "Green.2" }} 
+                color={isSelected ? "Green.1" : "Grey.3"}
+                _hover={{ bg: "#DFF2ED", borderColor: "#DFF2ED", color: "Green.1" }} 
                 _peerChecked={{ bg: "#DFF2ED", borderColor: "#DFF2ED" }}
             >
-                <Icon boxSize="24px" width="24px" height="24px" baseColor="Green.2" />
+                <Icon boxSize="24px" width="24px" height="24px" baseColor="Green.1" />
                 <Text fontSize="13px" fontWeight="500" lineHeight="120%" textAlign="center">{title}</Text>
             </VStack>
         </GridItem>
