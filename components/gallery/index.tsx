@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Box, SimpleGrid, BoxProps, ListItem, List, Center, Icon, Text, Flex} from '@chakra-ui/react';
 import {CiCamera} from "react-icons/ci";
 import {motion, AnimatePresence} from 'framer-motion';
@@ -78,7 +78,20 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({selectedImageId, onDismiss, 
 export const Gallery: React.FC<GalleryProps> = ({images, fullGallery, zIndex = 3}) => {
   const [secondColumnWidth, setSecondColumnWidth] = useState(522);
   const [selectedImageId, setSelectedImageId] = useState<number | null>(null);
-  const [expandGallery, setExpandGallery] = useState(fullGallery || false);
+
+  const [imagesToShow, setImagesToShow] = useState(3);
+  const isGalleryExpanded = useMemo(() => imagesToShow > 3, [imagesToShow]);
+
+  const expandGallery = () => {
+    setImagesToShow((prev) => (
+      images?.length > 3 && prev < images.length ?
+        Math.min(images.length, prev + 9) :
+        prev
+    ));
+  };
+  const collapseGallery = () => {
+    setImagesToShow(3);
+  };
 
   useEffect(() => {
     const mapsAndDeveloperDetails = document.getElementById("property-owner-and-map");
@@ -92,8 +105,8 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery, zIndex = 3
         display={{ lg: "grid", base: "none" }}
         gap={{ xl: "20px", base: "12px" }}
         width="full"
-        gridTemplateColumns={expandGallery ? 'repeat(3, 1fr)' : `1fr ${secondColumnWidth}px`}
-        gridTemplateRows={expandGallery ? `repeat(${Math.ceil(images?.length / 3)}, 320px)` : "240px 240px"}
+        gridTemplateColumns={isGalleryExpanded ? 'repeat(3, 1fr)' : `1fr ${secondColumnWidth}px`}
+        gridTemplateRows={isGalleryExpanded ? `repeat(${Math.ceil(imagesToShow / 3)}, 320px)` : "240px 240px"}
       >
         {images.map((image, index) => (
             <GalleryImage
@@ -101,10 +114,11 @@ export const Gallery: React.FC<GalleryProps> = ({images, fullGallery, zIndex = 3
               index={index} 
               imageSrc={image} 
               images={images} 
-              isGalleryExpanded={expandGallery} 
+              isGalleryExpanded={isGalleryExpanded} 
               selectImage={(index: number) => setSelectedImageId(index)}
-              expandGallery={() => setExpandGallery(true)}
-              collapseGallery={() => setExpandGallery(false)}
+              expandGallery={expandGallery}
+              collapseGallery={collapseGallery}
+              imagesToShow={imagesToShow}
               isShowingFullGallery={fullGallery} 
             />
           ))
@@ -160,7 +174,7 @@ export function MobileGrid({ photos, selectImage }: { photos?: string[], selectI
         ref={imagesRef}
         width={containerWidth}
         onScroll={handleContainerScroll}
-        height={{ md: "696px", base: "428px" }}  
+        height={{ md: "696px", base: "428px" }}
         display="grid" 
         gridTemplateColumns={`repeat(${photos?.length}, ${containerWidth})`}
         gap="0"
