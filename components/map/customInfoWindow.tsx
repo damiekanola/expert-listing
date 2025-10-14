@@ -16,23 +16,25 @@ const CustomInfoWindow = ({property, position}: {property: PropertyType; positio
   useEffect(() => {
     if (!containerRef.current || !position) return;
 
-    const shouldShowAtBottom = position.y < ((window.innerHeight - 80) / 2);
-    const shouldShowAtRight= (position.mapWidth - (position.x + (containerRef.current.offsetWidth / 2))) < 1;
+    const shouldShowAtBottom = position.y < (containerRef.current.offsetHeight + 36);
+    const shouldShowAtRight= position.mapWidth < (position.x + (containerRef.current.offsetWidth / 2));
+    const shouldShowAtLeft = position.x < (containerRef.current.offsetWidth / 2);
+
     const origin = shouldShowAtBottom && shouldShowAtRight ?
       "100% 0%" :
       !shouldShowAtBottom && shouldShowAtRight ?
         "100% 100%" :
         shouldShowAtBottom && !shouldShowAtRight ?
-          "50% 0%" :
-          !shouldShowAtBottom && !shouldShowAtRight ?
-          "50% 100%" :
-          "50% 50%"
+          `${shouldShowAtLeft ? "0%" : "50%"} 0%` :
+            !shouldShowAtBottom && !shouldShowAtRight ?
+              `${shouldShowAtLeft ? "0%" : "50%"} 100%` :
+              "50% 50%"
 
     setTransformOrigin(origin);
     setCustomInfoWindowPosition({
       x: shouldShowAtRight ? 
         position.x + 40 - (containerRef.current.offsetWidth) :
-        position.x - (containerRef.current.offsetWidth / 2),
+        position.x - (shouldShowAtLeft ? 24 : (containerRef.current.offsetWidth / 2)),
       y: shouldShowAtBottom ?
         position.y + 10 :
         position.y - (containerRef.current.offsetHeight + 24)
