@@ -98,7 +98,7 @@ export const Navbar = ({
                           </Button> :
                           null
                       }
-                    <Button variant="unstyled" type="submit" display="flex" alignItems="center" justifyContent="center" minWidth="36px" width="36px" height="36px" rounded="full" bg="Green.2" color="White">
+                    <Button variant="unstyled" type="submit" display="flex" alignItems="center" justifyContent="center" minWidth="36px" width="36px" height="36px" rounded="full" bg="Green.1" color="White">
                       <BiSearch size={20} width="20px" />
                     </Button>
                   </HStack>

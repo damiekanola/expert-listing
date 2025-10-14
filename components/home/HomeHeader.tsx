@@ -107,7 +107,7 @@ export function MobileHeader({ headerIsSticky, isSearchPage }: { headerIsSticky?
             borderBottomColor={!isSearchPage || !isShowingHeaderMenu ? "border_color.1" : "transparent"}
         >
             <HStack justify="space-between" align="center" gap="24px" width="100%" minHeight="48px" bg="background.2" px="24px">
-                <Link href="/"><ExpertListingLogo height="17px" baseColor="Green.2" /></Link>
+                <Link href="/"><ExpertListingLogo height="17px" baseColor="Green.1" /></Link>
                 <Center role="button" onClick={isShowingHeaderMenu ? hideHeaderMenu : displayHeaderMenu} width="24px" height="24px">
                     {
                         isShowingHeaderMenu ?
@@ -121,7 +121,7 @@ export function MobileHeader({ headerIsSticky, isSearchPage }: { headerIsSticky?
                     {
                         NAV_LINKS.map(({ title, href }) => (
                             <ListItem key={title} width="100%">
-                                <Box as={Link} onClick={hideHeaderMenu} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.2">
+                                <Box as={Link} onClick={hideHeaderMenu} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.1">
                                     <Text fontSize="19px" fontWeight="500" lineHeight="130%">{title}</Text>
                                 </Box>
                             </ListItem>
@@ -129,7 +129,7 @@ export function MobileHeader({ headerIsSticky, isSearchPage }: { headerIsSticky?
                     }
                 </List>
                 <HStack justify="space-between" width="100%" gap="24px" p="24px" flexWrap="wrap">
-                    <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500" color="Green.2">List your Property</Center>
+                    <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500" color="Green.1">List your Property</Center>
                     <Authentications actionAfterButtonClick={hideHeaderMenu} />
                 </HStack>
             </VStack>

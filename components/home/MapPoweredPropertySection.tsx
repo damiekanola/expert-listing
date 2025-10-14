@@ -7,7 +7,7 @@ const MotionBox = motion.create(Box);
 
 export default function MapPoweredProprtySection() {
     return (
-        <Box display={{ base: "block", md: "none" }} bg="Green.2" color="White">
+        <Box display={{ base: "block", md: "none" }} bg="Green.1" color="White">
             <VStack alignItems="flex-start" gap="24px" width="100%" pt="40px" px="16px">
                 <Heading fontSize="28px" fontWeight="800" lineHeight="100%">Map - powered property discovery</Heading>
                 <Text fontSize="16px" fontWeight="400" lineHeight="140%">Explore listings geographically with Google Maps integration</Text>

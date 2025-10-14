@@ -25,7 +25,7 @@ const FOOTER_SOCIALS = [
 export const Footer = ({ descriptionText, hideNavLinks }: {descriptionText?: string; hideNavLinks?: boolean;}) => {
   return (
     <Box bg={`#0F1010`} color="White" p={{ xl: "80px 80px 32px", lg: "80px 40px 32px", base: "32px 24px" }}>
-      <Stack w="full" maxWidth="1360px" mx="auto" gap={`40px`}>
+      <Stack w="full" maxWidth="1360px" mx="auto" gap={{ md: `40px`, base: "24px" }}>
         <Flex
           direction={{base: `column`, md: `row`}}
           justify="space-between"

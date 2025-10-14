@@ -138,7 +138,7 @@ export function ListingsYoullLove({ transactionType }: { transactionType: string
                     zIndex={1}
                     width="56px"
                     height="56px"
-                    bg="Green.2"
+                    bg="Green.1"
                     color="White"
                     alignItems="center"
                     justifyContent="center"
@@ -164,7 +164,7 @@ export function ListingsYoullLove({ transactionType }: { transactionType: string
                     zIndex={1}
                     width="56px"
                     height="56px"
-                    bg="Green.2"
+                    bg="Green.1"
                     color="White"
                     alignItems="center"
                     justifyContent="center"
@@ -192,7 +192,7 @@ export function ListingsYoullLove({ transactionType }: { transactionType: string
                                     layout
                                     role="button"
                                     display="block"
-                                    bg={index === page ? 'Green.2' : 'rgba(0, 0, 0, 0.16)'}
+                                    bg={index === page ? 'Green.1' : 'rgba(0, 0, 0, 0.16)'}
                                     animate={{ minWidth: index === page ? "40px" : "10px" }}
                                     h="10px"
                                     rounded="full"
