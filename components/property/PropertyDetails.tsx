@@ -11,9 +11,10 @@ import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { Reviews } from "./Reviews";
 import Image from "next/image";
 import { PhoneCallIcon, WhatsappIcon } from "../assets/property";
-import { ExpertListingIcon } from "../assets";
+import { ArticleIcon, BuildingsIcon, ClockIcon, ExpertListingIcon, HammerIcon, LandIcon } from "../assets";
 import { formatListingCreatedAtDate } from "@/utils/formatting/date";
 import { motion } from "framer-motion";
+import { ModifiedProperty } from "@/constants/waitinglistproperties";
 
 
 export default function PropertyDetails({ property, hideReview }: { property?: PropertyMoreType; hideReview?: boolean; }) {
@@ -127,7 +128,7 @@ export default function PropertyDetails({ property, hideReview }: { property?: P
                                 letterSpacing={`0%`}
                                 color="#1E1E1E"
                             >
-                                {property?.published_by || "Direct to developer"}
+                                {property?.published_by ? property.published_by : property?.transaction_type === "sale" ? "Direct to developer" : "Direct to Principal"}
                             </Text>
                             {
                                 property?.published_by && property?.developer_image && property?.developer_website ?
@@ -227,10 +228,12 @@ function PropertyInfo({ property, hideReview }: DetailsProps) {
     const [isReadingMore, setIsReadingMore] = useState(false);
 
     const informations = [
-        {iconSrc: "/images/icons/Buildings.svg", title: "Property Type", value: property?.property_type?.replace(/[^a-z]/ig, ' ')},
-        {iconSrc: "/images/icons/Hammer.svg", title: "Year Built", value: property?.construction_end_year},
-        {iconSrc: "/images/icons/Buildings-1.svg", title: "Size", value: property?.size },
-        {iconSrc: "/images/icons/Clock.svg", title: "on Expert Listing", value: formatListingCreatedAtDate(property?.created_at) }
+        {Icon: BuildingsIcon, title: "Property Type", value: property?.property_type?.replace(/[^a-z]/ig, ' ')},
+        {Icon: HammerIcon, title: "Year Built", value: property?.construction_end_year},
+        {Icon: LandIcon, title: "Size", value: `${property?.size}${!/[a-z]/i.test(String(property?.size)) ? ' Sqm' : ''}`},
+        {Icon: ClockIcon, title: "on Expert Listing", value: formatListingCreatedAtDate(property?.created_at)},
+        {Icon: ArticleIcon, title: "Title", value: (property as ModifiedProperty)?.governor_consent},
+        {Icon: ArticleIcon, title: "Permit", value: (property as ModifiedProperty)?.plan_approval}
     ]
 
     return (
@@ -252,12 +255,12 @@ function PropertyInfo({ property, hideReview }: DetailsProps) {
                     <Heading width="100%" fontSize={{ md: "28px", base: "20px" }} fontWeight="700" lineHeight="100%" color="Grey.2">About</Heading>
                 </HStack>
                 <VStack alignItems="flex-start" gap="16px" width="100%">
-                    <Text width="100%" fontSize="16px" fontWeight="400" color="Grey.20">{property?.description?.substring(0, isReadingMore ? undefined : 200)}</Text>
+                    <Text width="100%" fontSize="16px" fontWeight="400" color="Grey.20" letterSpacing="2%">{property?.description?.substring(0, isReadingMore ? undefined : 200)}{!isReadingMore && Number(property?.description?.length) > 200 ? "..." : ""}</Text>
                     {
                         Number(property?.description?.length) > 200 ?
                         <Button onClick={() => setIsReadingMore(!isReadingMore)} variant="unstyled" display="flex" alignItems="center" justifyContent="center" gap="4px" width="fit-content" height="fit-content" color="Green.1">
                             <Text fontSize="16px" fontWeight="600">Read {isReadingMore ? 'Less' : 'More'}</Text>
-                            <Center width="20px" height="20px">
+                            <Center width="20px" height="20px" transform={`rotate(${isReadingMore ? '180deg' : '0deg'})`}>
                                 <LiaAngleDownSolid size={14} width="14px" />
                             </Center>
                         </Button> :
@@ -267,13 +270,15 @@ function PropertyInfo({ property, hideReview }: DetailsProps) {
             </VStack>
             <Grid gridTemplateColumns="repeat(2, 1fr)" rowGap="16px" columnGap="8px">
                 {
-                    informations.map(({ iconSrc, title, value }) => (
+                    informations.map(({ Icon, title, value }) => (
                         value ? 
-                        <GridItem key={title} display="flex" alignItems="flex-start" justifyContent="flex-start" gap="12px" minHeight="62px" padding="6px 12px">
-                            <Image src={iconSrc} alt="Feature icon" width={24} height={24} objectFit="contain" />
+                        <GridItem key={title} colSpan={{ md: 1, base: title === "Title" || title === "Permit" ? 2 : 1 }} display="flex" alignItems="flex-start" justifyContent="flex-start" gap="12px" minHeight="62px" padding="6px 12px">
+                            <Center width="24px" height="24px" minWidth="24px">
+                                <Icon baseColor="Green.1" boxSize="24px" width="24px" />
+                            </Center>
                             <Stack alignItems="flex-start" gap="8px">
-                                <Text color="#2A2A33" fontSize="23px" lineHeight="100%" fontWeight="500" textTransform="capitalize">{value}</Text>
-                                <Text color="Grey.20" fontSize="13px" fontWeight="400" lineHeight="150%">{title}</Text>
+                                <Text color="#2A2A33" fontSize={{ md: "23px", base: "16px" }} lineHeight="100%" fontWeight="500" textTransform={title == "Title" || title == "Permit" ? undefined : "capitalize"}>{value}</Text>
+                                <Text color="Grey.20" fontSize="13px" fontWeight="400" lineHeight="150%" letterSpacing="2%">{title}</Text>
                             </Stack>
                         </GridItem> :
                         null
@@ -282,7 +287,7 @@ function PropertyInfo({ property, hideReview }: DetailsProps) {
             </Grid>
             <VStack width="100%" gap="24px" alignItems="flex-start" pt="32px" borderTop="1px solid" borderColor="border_color.1">
                 <Heading fontSize="19px" lineHeight="100%" fontWeight="700" color="Grey.2">{`What's Special?`}</Heading>
-                <ListingAmenities amenities={property?.amenities} />
+                <ListingAmenities amenities={property?.amenities} hideAvailableText={hideReview} />
             </VStack>
             {
                 !hideReview ?
@@ -371,26 +376,26 @@ function PriceAndNumbers({ property, hideReview, ...rest }: DetailsProps) {
         <VStack alignItems="flex-start" p={{ md: "0", sm: "24px", base: hideReview ? "24px 16px" : "24px" }} gap="14px" {...rest}>
             {
                 property?.transaction_type ?
-                <HStack justify="flex-start" gap="8px">
-                    <HStack gap="4px" alignItems="center" justifyContent="flex-start">
-                        <Center color="Green.1">
-                        <FaCircle size={10} width="10px" color="Green.1" />
-                        </Center>
-                        <Text textTransform={{ md: "uppercase", base: hideReview ? "capitalize" : "uppercase" }} fontSize={{ md: "14px", base: "13px" }} color="#5E5E5E">For {property.transaction_type}</Text>
-                    </HStack>
-                    <HStack gap="8px" display={{ md: "none", base: hideReview ? "flex" : "none" }} color="Grey.20">
-                        <FaCircle size={6} width="6px" />
-                        <Text fontSize="13px" lineHeight="150%" letterSpacing="2%">Direct to Developer</Text>
-                    </HStack>
-                </HStack> :
-                null
+                    <HStack justify="flex-start" gap="8px">
+                        <HStack gap="4px" alignItems="center" justifyContent="flex-start">
+                            <Center color="Green.1">
+                            <FaCircle size={10} width="10px" color="Green.1" />
+                            </Center>
+                            <Text textTransform={{ md: "uppercase", base: hideReview ? "capitalize" : "uppercase" }} fontSize={{ md: "14px", base: "13px" }} color="#5E5E5E">For {property.transaction_type}</Text>
+                        </HStack>
+                        <HStack gap="8px" display={{ md: "none", base: hideReview ? "flex" : "none" }} color="Grey.20">
+                            <FaCircle size={6} width="6px" />
+                            <Text fontSize="13px" lineHeight="150%" letterSpacing="2%">{property?.transaction_type === "sale" ? "Direct to Developer" : "Direct to Principal"}</Text>
+                        </HStack>
+                    </HStack> :
+                    null
             }
             <Text fontWeight="700" fontSize={{ md: "40px", base: "30px" }} lineHeight="100%" letterSpacing="0%" color="#1E1E1E">
                 {formatToCurrency({ amount: property?.price })}
             </Text>
             <HStack gap="12px" color="Grey.20" divider={<FaCircle size={6} width="6px" />}>
                 {
-                    [{ title: "Beds", value: property?.bedrooms || property?.beds }, { title: "Baths", value: property?.bathrooms || property?.beds }, { title: "", value: property?.size }].map(({ title, value }, index) => (
+                    [{ title: "Beds", value: property?.bedrooms || property?.beds }, { title: "Baths", value: property?.bathrooms || property?.beds }, { title: !/[a-z]/.test(String(property?.size)) ? "Sqm" : "'", value: property?.size }].map(({ title, value }, index) => (
                         value ?
                         <Text key={index} color="Grey.2" fontSize={{ md: "16px", base: "13px" }}><Text as="span" fontWeight="600">{value}</Text> {title}</Text> :
                         null

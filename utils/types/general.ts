@@ -52,6 +52,15 @@ export interface AuthScreensProps {
     handleGlobalScreen: (scrn: string) => () => void;
 };
 
+export interface AuthScreenModalProps {
+    isEdittingProfessionalDetails?: boolean;
+    isOpen: boolean;
+    onClose: () => void;
+    resetProfile?: () => void;
+    handleGlobalScreen: (screen: string) => () => void;
+    globalScreen: string;
+}
+
 export interface User {
     id: string;
     email: string;

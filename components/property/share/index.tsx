@@ -99,7 +99,7 @@ const ExpandedShareView = ({
         boxShadow={{ md: "2xl", base: "none" }}
         gap="0"
       >
-        <ModalHeader p={{ md: "32px", base: "24px 24px 32px" }} m="0" bg={{ md: "transparent", base: "backgound.1" }} zIndex={2} width="100%" borderBottom="1px solid" borderColor={{ md: "transparent", base: "border_color.1" }} position={{ md: "relative", base: "sticky" }}>
+        <ModalHeader p={{ md: "32px", base: "12px 24px 12px" }} m="0" bg={{ md: "transparent", base: "backgound.1" }} zIndex={2} width="100%" borderBottom="1px solid" borderColor={{ md: "transparent", base: "border_color.1" }} position={{ md: "relative", base: "sticky" }}>
           <HStack
             width="100%"
             alignItems="flex-start"

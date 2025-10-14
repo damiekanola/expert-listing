@@ -2,8 +2,7 @@
 import {Center, Icon, Stack} from '@chakra-ui/react';
 import React from 'react';
 import {FiMinus, FiPlus} from 'react-icons/fi';
-import {CgArrowsExpandRight} from "react-icons/cg";
-import { BsArrowsAngleContract } from 'react-icons/bs';
+import { TbArrowsDiagonal2, TbArrowsDiagonalMinimize2 } from 'react-icons/tb';
 
 const CustomZoom = ({handleZoomOut, handleZoomIn, isMapExpanded, handleExpand}: { handleZoomIn: () => void; handleZoomOut: () => void; isMapExpanded?: boolean; handleExpand?: () => void; }) => {
   return (
@@ -53,7 +52,7 @@ const CustomZoom = ({handleZoomOut, handleZoomIn, isMapExpanded, handleExpand}: 
         display={{ lg: handleExpand ? "flex" : "none", base: "none" }}
         onClick={handleExpand}
       >
-        <Icon as={!isMapExpanded  ? CgArrowsExpandRight : BsArrowsAngleContract} color="#1E1E1E" boxSize="20px" />
+        <Icon as={isMapExpanded  ? TbArrowsDiagonalMinimize2 : TbArrowsDiagonal2} color="#1E1E1E" boxSize="24px" />
       </Center>
     </Stack>
   );
