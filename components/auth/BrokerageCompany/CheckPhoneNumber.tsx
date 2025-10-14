@@ -71,7 +71,7 @@ export default function CheckPhoneNumber({ selectScreen }: AuthScreensProps) {
                 value={formik.values.phone}
                 onBlur={formik.handleBlur}
                 onChange={formik.handleChange}
-                isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                isInvalid={Boolean(formik.touched.phone && errorMessages.phone && formik.dirty)}
                 errorMessage={errorMessages.phone}
             />
             <ProceedButton onClick={formik.submitForm} isDisabled={!formik.isValid} isLoading={isLoading} />

@@ -97,7 +97,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.name} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.name && errorMessages.name)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.name && errorMessages.name)}
                     errorMessage={errorMessages.name}
                 />
                 <InputField 
@@ -108,7 +108,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.email} 
                     onChange={formik.handleChange}
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.email && errorMessages.email)}
                     errorMessage={errorMessages.email}
                 />
                 <PhoneInput
@@ -118,7 +118,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.phone}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.phone && errorMessages.phone)}
                     errorMessage={errorMessages.phone}
                 />
                 <InputField 
@@ -129,7 +129,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.website} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.website && errorMessages.website)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.website && errorMessages.website)}
                     errorMessage={errorMessages.website}
                 />
                 <InputField 
@@ -139,7 +139,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.companyAge} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.companyAge && errorMessages.companyAge)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.companyAge && errorMessages.companyAge)}
                     errorMessage={errorMessages.companyAge}
                 />
                 <SelectInput
@@ -151,7 +151,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     onBlur={formik.handleBlur}
                     options={results}
                     handleClick={selectLocation}
-                    isInvalid={Boolean(formik.touched.location && errorMessages.location)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.location && errorMessages.location)}
                     errorMessage={errorMessages.location}
                 />
             </VStack>

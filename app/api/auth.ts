@@ -107,11 +107,33 @@ export interface ProfessionalResult {
     };
 };
 
+interface UpdateProfilePayload {
+    first_name?: string; 
+    last_name?: string; 
+    phone_number?: string; 
+    is_email_verified?: boolean; 
+    is_phone_verified?: boolean; 
+    two_factor_enabled?: boolean; 
+    profile_image?: string; 
+    date_of_birth?: string; 
+};
 
 interface UserParams {first_name: string; last_name: string; email: string; user_type: string;};
 interface ProfessionalUser extends UserParams { business: { industry: string; }; }
 
 export const BASE_URL = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1";
+
+export const changePassword = (values: { old_password: string; new_password: string; new_password_confirm: string; }) => new Promise<{ message: string }>(async (resolve, reject) => {
+    try {
+        const url = `${BASE_URL}/auth/change-password/`
+        const response = await axios.post(url, values, {
+            headers: getAuthHeaders(),
+        });
+        resolve(response.data);
+    } catch (error) {
+        reject(error);
+    }
+});
 
 export const createBusiness = (values: ProfessionalUser) => new Promise<Result>(async (resolve, reject) => {
     try {
@@ -120,6 +142,30 @@ export const createBusiness = (values: ProfessionalUser) => new Promise<Result>(
             headers: {
                 'Content-Type': 'application/json',
             },
+        });
+        resolve(response.data);
+    } catch (error) {
+        reject(error);
+    }
+});
+
+export const convertToBusinessAccount = (values: { user_type: string; business: { industry: string }}) => new Promise(async (resolve, reject) => {
+    try {
+        const url = `${BASE_URL}/auth/professional-register/`;
+        const response = await axios.post(url, { ...values, whatsapp_no: "08105652062", country_code: "+234" }, {
+            headers: getAuthHeaders(),
+        });
+        resolve(response.data);
+    } catch (error) {
+        reject(error);
+    }
+});
+
+export const deactivateAccount = (body: { reasons: string[]; feedback: string; }) => new Promise(async (resolve, reject) => {
+    try {
+        const url = `${BASE_URL}/auth/deactivate-account/`;
+        const response = await axios.post(url, body, {
+            headers: getAuthHeaders(),
         });
         resolve(response.data);
     } catch (error) {
@@ -214,6 +260,17 @@ export const submitGoogleAccessToken = (access_token: string) => new Promise<Res
 export const submitOTP = ({ url, ...values }: { url: string, otp: string; email?: string; phone_number?: string; }) => new Promise(async (resolve, reject) => {
     try {
         const response = await axios.post(url, values, { 
+            headers: getAuthHeaders() 
+        });
+        resolve(response.data);
+    } catch (error) {
+        reject(error)
+    }
+});
+
+export const updateProfile = (body: UpdateProfilePayload) => new Promise(async (resolve, reject) => {
+    try {
+        const response = await axios.patch(`${BASE_URL}/auth/profile/update/`, body, { 
             headers: getAuthHeaders() 
         });
         resolve(response.data);

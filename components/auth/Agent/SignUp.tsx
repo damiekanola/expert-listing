@@ -92,7 +92,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.phone}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                    isInvalid={Boolean(formik.touched.phone && errorMessages.phone && formik.dirty)}
                     errorMessage={errorMessages.phone}
                 />
                 <InputField
@@ -103,7 +103,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.name} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.name && errorMessages.name)}
+                    isInvalid={Boolean(formik.touched.name && errorMessages.name && formik.dirty)}
                     errorMessage={errorMessages.name}
                 />
                 <InputField 
@@ -114,7 +114,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.website} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.website && errorMessages.website)}
+                    isInvalid={Boolean(formik.touched.website && errorMessages.website && formik.dirty)}
                     errorMessage={errorMessages.website}
                 />
                 <SelectInput
@@ -126,7 +126,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     onBlur={formik.handleBlur}
                     options={results}
                     handleClick={selectLocation}
-                    isInvalid={Boolean(formik.touched.location && errorMessages.location)}
+                    isInvalid={Boolean(formik.touched.location && errorMessages.location && formik.dirty)}
                     errorMessage={errorMessages.location}
                 />
             </VStack>

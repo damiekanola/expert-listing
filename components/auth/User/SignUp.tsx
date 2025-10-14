@@ -46,7 +46,14 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
         
                 await mutateAsync(body);
               } catch (error) {
-                console.error("Form submission error:", error);
+                toast({
+                    title: "Submission failed!",
+                    description: (error as Error)?.message || "Could not submit form",
+                    position: "top-right",
+                    status: 'error',
+                    duration: 4000,
+                    isClosable: true,
+                });
               }
 
         }
@@ -76,6 +83,7 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
             toast({
                 title,
                 description,
+                position: "top-right",
                 status: 'error',
                 duration: 4000,
                 isClosable: true,
@@ -122,7 +130,7 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                     value={formik.values.firstName} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.firstName && errorMessages.firstName)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.firstName && errorMessages.firstName)}
                     errorMessage={errorMessages.firstName}
                 />
                 <InputField 
@@ -133,7 +141,7 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                     value={formik.values.lastName} 
                     onChange={formik.handleChange}
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.lastName && errorMessages.lastName)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.lastName && errorMessages.lastName)}
                     errorMessage={errorMessages.lastName} 
                 />
                 <InputField 
@@ -144,7 +152,7 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                     value={formik.values.email} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.email && errorMessages.email)}
                     errorMessage={errorMessages.email}
                 />
             </VStack>
@@ -153,9 +161,9 @@ export default function SignUp({ selectScreen, handleGlobalScreen }: AuthScreens
                 <VStack alignItems="flex-start" gap="16px" width="100%" py="6px" fontSize="14px" fontWeight="500" lineHeight="130%">
                     <Text color="Grey.20">
                         <Text as="span">Have an Expert Listing account? </Text>
-                        <Text as="button" onClick={selectScreen("sign-in")} color="Green.2" textDecoration="underline">Sign In</Text>
+                        <Text as="button" onClick={selectScreen("sign-in")} color="Green.1" textDecoration="underline">Sign In</Text>
                     </Text>
-                    <Text as="button" onClick={handleGlobalScreen("professional")} color="Green.2" textDecoration="underline">I am a professional</Text>
+                    <Text as="button" onClick={handleGlobalScreen("professional")} color="Green.1" textDecoration="underline">I am a professional</Text>
                 </VStack>
             </VStack>
             <GoogleAuth handleAccessToken={handleAccessToken} />

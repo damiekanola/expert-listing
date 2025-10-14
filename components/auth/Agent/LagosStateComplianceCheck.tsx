@@ -67,7 +67,7 @@ export default function LagosStateComplianceCheck({ selectScreen, screen }: Auth
                     value={formik.values.registrationNumber} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(errorMessages.registrationNumber && formik.touched.registrationNumber)}
+                    isInvalid={Boolean(errorMessages.registrationNumber && formik.touched.registrationNumber && formik.dirty)}
                     errorMessage={errorMessages.registrationNumber}
                 />
             </Box>
