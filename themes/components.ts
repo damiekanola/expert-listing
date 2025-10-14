@@ -1,9 +1,10 @@
-import { switchAnatomy } from "@chakra-ui/anatomy";
+import { checkboxAnatomy, switchAnatomy } from "@chakra-ui/anatomy";
 import { createMultiStyleConfigHelpers } from "@chakra-ui/react";
 
-const { definePartsStyle, defineMultiStyleConfig } = createMultiStyleConfigHelpers(switchAnatomy.keys);
-const Switch = defineMultiStyleConfig({
-  baseStyle: definePartsStyle({
+const SwitchConfig= createMultiStyleConfigHelpers(switchAnatomy.keys);
+const CheckboxConfig = createMultiStyleConfigHelpers(checkboxAnatomy.keys);
+const Switch = SwitchConfig.defineMultiStyleConfig({
+  baseStyle: SwitchConfig.definePartsStyle({
     track: {
       bg: 'Grey.20',
       _checked: {
@@ -17,9 +18,29 @@ const Switch = defineMultiStyleConfig({
       },
     },
   }),
+});
+
+const Checkbox = CheckboxConfig.defineMultiStyleConfig({
+  baseStyle: CheckboxConfig.definePartsStyle({
+    control: {
+      _checked: {
+        bg: "Green.1",
+        borderColor: "Green.1",
+        _hover: {
+          bg: "Green.1",
+          borderColor: "Green.1"
+        }
+      },
+      _focus: {
+        boxShadow: "none",
+        outline: "none"
+      }
+    }
+  })
 })
 
 export const components = {
+  Checkbox,
   Switch,
   Text: {
     variants: {
