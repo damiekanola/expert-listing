@@ -86,7 +86,7 @@ export function NavbarTabletMenu({ headerHeight, isShowingHeaderMenu, hideHeader
             }
         </List>
         <HStack justify="space-between" width="100%" gap="24px" p="24px" flexWrap="wrap">
-          <Authentications actionAfterButtonClick={hideHeaderMenu} buttonStyling={{ bg: "Green.1", color: "White" }} />
+          <Authentications buttonStyling={{ bg: "Green.1", color: "White" }} />
         </HStack>
     </VStack>
   )
