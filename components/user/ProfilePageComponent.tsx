@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Button, Center, Heading, HStack, Skeleton, Text, useToast, VStack } from "@chakra-ui/react";
+import { Box, Button, Center, Heading, Grid, HStack, Skeleton, Text, useToast, VStack } from "@chakra-ui/react";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
 import { useRouter } from "next/navigation";
@@ -15,6 +15,7 @@ import { getUserDetail, updateProfile } from "@/app/api/auth";
 import { object as YupObject, string as YupString } from "yup";
 import FileInput, { CustomFile, DefaultFileStateProps, SelectedFileStateProps, UploadedFileLink } from "../auth/FileInput";
 import { useFormik } from "formik";
+import { MobileHeader } from "../home/HomeHeader";
 
 
 interface ProfileDetail {
@@ -22,6 +23,7 @@ interface ProfileDetail {
     description: string;
     isImage?: boolean;
     buttonText: string;
+    buttonMobileText?: string;
     buttonAction?: () => void;
     value?: string;
     hideBorder?: boolean;
@@ -35,6 +37,7 @@ interface ProfileInformation {
 function PropertyPageWithoutSuspenseBoundary() {
     const router = useRouter();
     const [screen, setScreen] = useState("");
+
     const handleScreen = (scrn: string) => () => setScreen(scrn);
     
     const {
@@ -48,11 +51,11 @@ function PropertyPageWithoutSuspenseBoundary() {
         removeLocation,
         submitFilters
     } = useFilters();
-
-    const { isFetching, isError, data, refetch } = useQuery({
-        queryKey: ["get-user-detail"],
-        queryFn: getUserDetail,
-    })
+    
+    const { isFetching, data, refetch } = useQuery({
+        queryKey: ['get-user-details'],
+        queryFn: getUserDetail
+    });
 
     const pageInformations: ProfileInformation[] = useMemo(() => [
         {
@@ -62,7 +65,6 @@ function PropertyPageWithoutSuspenseBoundary() {
                     label: "Name",
                     description: "Your first and last given names.",
                     buttonText: 'Edit',
-                    buttonAction: handleScreen("edit-full-name"),
                     value: `${data?.first_name || ''} ${data?.last_name || ''}`
                 },
                 {
@@ -70,7 +72,7 @@ function PropertyPageWithoutSuspenseBoundary() {
                     description: "Your display name",
                     buttonText: 'Edit',
                     buttonAction: handleScreen("edit-display-name"),
-                    value: `${data?.first_name || ''} ${data?.last_name || ''}`
+                    value: data?.display_name
                 },
                 {
                     label: "Profile Photo",
@@ -105,18 +107,19 @@ function PropertyPageWithoutSuspenseBoundary() {
                     label: "Deactivate my account",
                     description: "This will shut down your account, but retain your information. You won't be able to sign in again until your account is reactivated.",
                     buttonText: "Deactivate my Account",
+                    buttonMobileText: "Deactivate Account",
                     buttonAction: handleScreen("deactivate-account")
                 },
             ]
         }
     ], [data]);
 
-    if (isError) {
+    if (!data && !isFetching) {
         router.push('/');
         return null;
     } else return (
         <>
-        <Box width="100%" bg="#FAFAFA">
+        <Box width="100%" bg={{ md: "#FAFAFA", base: "background.2" }}>
             <Navbar 
                 id="property-page-navbar" 
                 isSticky
@@ -130,15 +133,16 @@ function PropertyPageWithoutSuspenseBoundary() {
                 removeLocation={removeLocation}
                 submitFilters={submitFilters}
             />
-            <Box width="100%" pt="26px" pb="64px" px={{ xl: "80px", lg: "40px", md: "32px", base: "24px" }}>
+            <MobileHeader isSticky />
+            <Box width="100%" pt={{ md: "26px", base: "0" }} pb={{ md: "64px", base: "0" }} px={{ xl: "80px", lg: "40px", md: "32px", base: "0" }}>
                 {
                     isFetching ?
                         <VStack width="100%" maxWidth="1360px" mx="auto" gap="28px">
-                            <VStack width="100%" gap="10px" align="flex-start">
+                            <VStack pt={{ md: "0", base: "24px" }} px={{ md: "0", base: "24px" }} width="100%" gap="10px" align="flex-start">
                                 <Skeleton width="100%" maxWidth="200px" height="32px" rounded="lg" />
                                 <Skeleton width="100%" maxWidth="280px" height="16px" rounded="md" />
                             </VStack>
-                            <VStack width="100%" gap="24px" border="1px solid" bg="background.2" borderColor="border_color.1" p="24px">
+                            <VStack width="100%" gap="24px" borderTop="1px solid" borderX={{ md: "1px solid", base: "0" }} borderBottom={{ md: "1px solid", base: "0" }} bg="background.2" borderColor={{ md: "border_color.1", base: "border_color.1" }} p="24px">
                                 {
                                     [
                                         [["64px", "280px", "64px"], ["80px", "200px", "100px"], ["80px", "320px", "64px"], ["64px", "280px", "84px"]], 
@@ -164,24 +168,24 @@ function PropertyPageWithoutSuspenseBoundary() {
                                 }
                             </VStack>
                         </VStack> :
-                        <VStack width="100%" maxWidth="1360px" mx="auto" gap="28px">
-                            <VStack width="100%" alignItems="flex-start" gap="10px">
+                        <VStack width="100%" maxWidth="1360px" mx="auto" gap={{ md: "28px", base: "0" }}>
+                            <VStack width="100%" alignItems="flex-start" gap="10px" p={{ md: "0", base: "24px" }}>
                                 <Heading fontSize="32px" fontWeight="600" lineHeight="100%" letterSpacing="0%" color="text.1">Profile</Heading>
                                 <Text color="Grey.20" fontSize="16px" fontWeight="500" lineHeight="100%" letterSpacing="0%">Manage your account details and preferences.</Text>
                             </VStack>
-                            <VStack width="100%" gap="24px" bg="background.2" border="1px solid" borderColor="border_color.1" p="24px">
+                            <VStack width="100%" gap="24px" bg={{ md: "background.2", base: "transparent" }} borderTop="1px solid" borderX={{ md: "1px solid", base: "0" }} borderBottom={{ md: "1px solid", base: "0" }} borderColor={{ md: "border_color.1", base: "border_color.1" }} p="24px">
                                 {
                                     pageInformations.map(({ heading, details }, index) => (
                                         <VStack key={heading} width="100%" gap="24px" align="flex-start">
-                                            <Text fontSize="24px" fontWeight="600" lineHeight="100%" letterSpacing="0%" color="text.1">{heading}</Text>
+                                            <Text fontSize={{ md: "24px", base: "20px" }} fontWeight="600" lineHeight="100%" letterSpacing="0%" color="text.1">{heading}</Text>
                                             <VStack width="100%" gap="16px">
                                                 {
-                                                    details.map(({ label, description, isImage, buttonText, buttonAction, value }) => (
+                                                    details.map(({ label, description, isImage, buttonText, buttonMobileText, buttonAction, value }) => (
                                                         <HStack 
                                                             key={label}
                                                             align="center" 
                                                             justify="space-between" 
-                                                            gap="24px"
+                                                            gap="12px"
                                                             pb="16px" 
                                                             width="100%"
                                                             borderBottom="1px solid" 
@@ -192,21 +196,39 @@ function PropertyPageWithoutSuspenseBoundary() {
                                                                     undefined
                                                             }}
                                                         >
-                                                            <VStack align="flex-start" gap="8px">
-                                                                <Text fontSize="16px" fontWeight="600" lineHeight="100%" color="Grey.3">{label}</Text>
-                                                                <Text fontSize="16px" fontWeight="400" lineHeight="100%" color="Grey.20">{description}</Text>
+                                                            <VStack flex="1" align="flex-start" gap="8px" width={{ md: "100%", base: "auto" }}>
+                                                                <Text fontSize={{ md: "16px", base: "14px" }} fontWeight="600" lineHeight="100%" color="Grey.3">{label}</Text>
+                                                                <Grid width="100%" columnGap="16px" rowGap="4px" gridTemplateColumns={{ md: "1fr", base: "1fr auto" }}>
+                                                                    <Text fontSize={{ md: "16px", base: "14px" }} fontWeight="400" lineHeight="110%" color="Grey.20">{description}</Text>
+                                                                        {
+                                                                            isImage ?
+                                                                                <ProfilePicture imageSrc={data?.profile_image} resetProfile={refetch} /> :
+                                                                                    <>
+                                                                                    <Box>
+                                                                                        <Button onClick={buttonAction} display={{ md: "none", base: "block" }} variant="unstyled"  height="fit-content" lineHeight="100%" width="fit-content" color="Green.1" fontSize="16px" fontWeight="600">{buttonMobileText ? buttonMobileText : buttonText}</Button>  
+                                                                                    </Box>                                                                              
+                                                                                    {
+                                                                                        value ?
+                                                                                            <Text display={{ md: "none", base: "block" }} pt="4px" fontSize="16px" fontWeight="500" lineHeight="100%" letterSpacing="0%" color="Grey.2">{value}</Text> :
+                                                                                            null
+                                                                                    }
+                                                                                    </>
+                                                                        }
+                                                                </Grid>
                                                             </VStack>
                                                             {
                                                                 isImage ?
-                                                                    <ProfilePicture imageSrc={data?.profile_image} resetProfile={refetch} /> :
-                                                                    <HStack gap="12px" align="center">
-                                                                        {
-                                                                            value ?
-                                                                                <Text fontSize="16px" fontWeight="500" lineHeight="100%" letterSpacing="0%" color="Grey.2">{value}</Text> :
-                                                                                null
-                                                                        }
-                                                                        <Button onClick={buttonAction} variant="unstyled" width="fit-content" color="Green.1" fontSize="16px" fontWeight="600">{buttonText}</Button>
-                                                                    </HStack>
+                                                                    <HStack display={{ md: "flex", base: "none" }} gap="12px">
+                                                                        <ProfilePicture imageSrc={data?.profile_image} resetProfile={refetch} /> 
+                                                                    </HStack>:
+                                                                        <>
+                                                                            {
+                                                                                value ?
+                                                                                    <Text display={{ md: "block", base: "none" }} fontSize="16px" fontWeight="500" lineHeight="100%" letterSpacing="0%" color="Grey.2">{value}</Text> :
+                                                                                    null
+                                                                            }
+                                                                            <Button display={{ md: "block", base: "none" }} onClick={buttonAction} variant="unstyled" width="fit-content" color="Green.1" fontSize="16px" fontWeight="600">{buttonText}</Button>
+                                                                        </>
                                                             }
                                                         </HStack>
                                                     ))
@@ -320,7 +342,7 @@ function ProfilePicture({ imageSrc, resetProfile }: { imageSrc?: string; resetPr
     }, [formik.values]);
 
     return (
-        <HStack gap="12px">
+        <>
             <FileInput
                 category="profilePicture"
                 placeholder="Change"
@@ -340,7 +362,7 @@ function ProfilePicture({ imageSrc, resetProfile }: { imageSrc?: string; resetPr
                 canSubmit ?
                     <Button 
                         onClick={formik.submitForm} 
-                        isLoading={isLoading} 
+                        isLoading={isLoading}
                         variant="unstyled"
                         display="flex" 
                         alignItems="center" 
@@ -357,19 +379,27 @@ function ProfilePicture({ imageSrc, resetProfile }: { imageSrc?: string; resetPr
                     </Button> :
                     null
             }
-        </HStack>
+        </>
     )
 };
 
 function ProfilePictureDefaultState({ placeholder, getInputProps, getRootProps }: DefaultFileStateProps) {
     return (
+        <>
         <HStack gap="12px"{...getRootProps()}>
             <input {...getInputProps()} />
-            <Center width="40px" height="40px" cursor="pointer" rounded="full" border="1px solid" borderColor="border_color.1" color="Grey.20">
+            <Center display={{ md: "flex", base: "none" }} width="40px" height="40px" cursor="pointer" rounded="full" border="1px solid" borderColor="border_color.1" color="Grey.20">
                 <FiUser size={24} width="24px" />
             </Center>
             <Box width="fit-content" cursor="pointer" color="Green.1" fontSize="16px" fontWeight="600">{placeholder}</Box>
         </HStack>
+        <Box display={{ md: "none", base: "block" }}>
+            <Center width="40px" height="40px" cursor="pointer" rounded="full" border="1px solid" borderColor="border_color.1" color="Grey.20" {...getRootProps()}>
+                <input {...getInputProps()} />
+                <FiUser size={24} width="24px" />
+            </Center>
+        </Box>
+        </>
     )
 }
 
@@ -377,7 +407,21 @@ function ProfilePictureSelectedState({ files, getRootProps, getInputProps }: Sel
     const file = files[0];
 
     return (
+        <>
         <HStack gap="12px" {...getRootProps()}>
+            <input {...getInputProps()} />
+            <Box display={{ md: "block", base: "none" }}>
+                {
+                    file?.preview ?
+                        <Image src={file.preview} alt="Profile picture" width={40} height={40} style={{ width: "40px", height: "40px", objectFit: "cover", borderRadius: "50%", cursor: "pointer" }} /> :
+                        <Center cursor="pointer" width="40px" height="40px" rounded="full" border="1px solid" borderColor="border_color.1" color="Grey.20">
+                            <FiUser size={24} width="24px" />
+                        </Center>
+                }
+            </Box>
+            <Box width="fit-content" color="Green.1" fontSize="16px" fontWeight="600" cursor="pointer">Change</Box>
+        </HStack>
+        <Box display={{ md: "none", base: "block" }} {...getRootProps()}>
             <input {...getInputProps()} />
             {
                 file?.preview ?
@@ -386,8 +430,8 @@ function ProfilePictureSelectedState({ files, getRootProps, getInputProps }: Sel
                         <FiUser size={24} width="24px" />
                     </Center>
             }
-            <Box width="fit-content" color="Green.1" fontSize="16px" fontWeight="600" cursor="pointer">Change</Box>
-        </HStack>
+        </Box>
+        </>
     )
 }
 
