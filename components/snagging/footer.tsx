@@ -9,8 +9,10 @@ import {
   TwitterOutlineIcon,
 } from '../assets';
 import Link from 'next/link';
+import {useRouter} from 'next/navigation';
 
 const SnaggingFooter = ({}) => {
+  const router = useRouter();
   return (
     <Box
       bg={`#0F1010`}
@@ -71,7 +73,7 @@ const SnaggingFooter = ({}) => {
             <VStack align={{base: `flex-start`, md: `stretch`}} gap={`22px`}>
               <Text
                 as={Link}
-                href="/"
+                href="/legal/privacy"
                 fontSize={'16px'}
                 fontWeight={400}
                 lineHeight={'22.4px'}
@@ -84,7 +86,7 @@ const SnaggingFooter = ({}) => {
               </Text>
               <Text
                 as={Link}
-                href="/"
+                href="/legal/terms"
                 fontSize={'16px'}
                 fontWeight={400}
                 lineHeight={'22.4px'}
@@ -106,8 +108,15 @@ const SnaggingFooter = ({}) => {
           letterSpacing={'0.16px'}
           color="#94998D"
         >
-          By using this site you agree to our <Text as="span">Terms of service</Text>, 
-          <Text as="span">Privacy policy</Text> and <Text as="span"> Cookies</Text>.
+          By using this site you agree to our 
+          <Text as="span" onClick={() => router.push('/legal/terms')}>
+            Terms of service
+          </Text>
+          , 
+          <Text as="span" onClick={() => router.push('/legal/privacy')}>
+            Privacy policy
+          </Text>{' '}
+          and <Text as="span"> Cookies</Text>.
           <Text mt="20px">
             {`Recommendations may use your activity to personalize results. Listings, availability and
             prices may change; restrictions may apply. Verification and inspections are
