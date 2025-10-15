@@ -1,5 +1,5 @@
 import { AuthScreenModalProps, AuthScreensProps } from "@/utils/types/general";
-import { Box, Center, Checkbox, Heading, HStack, List, ListItem, Modal, ModalContent, ModalOverlay, Text, Textarea, useToast, VStack } from "@chakra-ui/react";
+import { Box, Center, Checkbox, HStack, List, ListItem, Modal, ModalContent, ModalOverlay, Text, Textarea, useToast, VStack } from "@chakra-ui/react";
 import React, { useContext, useEffect, useState } from "react";
 import { ProceedButton } from "../User";
 import { BsCircleFill } from "react-icons/bs";
@@ -10,6 +10,7 @@ import { deactivateAccount } from "@/app/api/auth";
 import { IoAlertCircleOutline } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import { UserContext } from "@/app/context";
+import { Header } from ".";
 
 const LIST = [
     "Once completed, your account will be immediately deactivated.",
@@ -123,19 +124,9 @@ export default function DeactivateAccount({ isOpen, onClose, globalScreen, handl
     return (
         <Modal isOpen={isOpen} onClose={onClose} isCentered>
             <ModalOverlay bg="rgba(0, 0, 0, 0.4)" />
-            <ModalContent p="0" m="0" w="100%" maxWidth={{ md: "488px", base: "none" }} height="fit-content" bg="transparent" border="none" outline="none" rounded="none">
-                <VStack width="100%" gap="0" p="0" rounded="24px" bg="background.2">
-                    <Box p="22px 24px" width="100%" borderBottom="1px solid" borderColor="border_color.1">
-                        <Heading width="100%" fontSize="17px" fontWeight="700" lineHeight="100%" color="text.1">
-                            {
-                                screen === "confirm" ?
-                                    "Deactivate my Account" :
-                                    screen === "feedback" ?
-                                        "Your Feedback Matters" :
-                                        ""
-                            }
-                        </Heading>
-                    </Box>
+            <ModalContent p="0" m="0" w="100%" maxWidth={{ md: "488px", base: "none" }} height={{ md: "fit-content", base: "100dvh" }} bg={{ md: "transparent", base: "background.2" }} border="none" outline="none" rounded="none">
+                <VStack width="100%" gap="0" p="0" rounded={{ md: "24px", base: "none" }} bg={{ md: "background.2", base: "transparent" }}>
+                    <Header closeModal={onClose} title={screen === "confirm" ? "Deactivate my Account" : "Your Feedback Matters"} />
                     <VStack width="100%" gap="24px" p="20px 24px 32px">
                         {
                             screen === "confirm" ?
