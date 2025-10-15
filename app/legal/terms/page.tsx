@@ -111,7 +111,7 @@ const Page = () => {
 
         <Box w={{base: 'full', md: 'calc(100% - 370px)'}} mt={{base: '36px', md: '0'}}>
           {sections.map(section => (
-            <Box scrollMarginTop={scrollMT} id={section.id}>
+            <Box key={section.id} scrollMarginTop={scrollMT} id={section.id}>
               {section.comp}
             </Box>
           ))}
