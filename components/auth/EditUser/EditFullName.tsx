@@ -1,5 +1,5 @@
 import { AuthScreenModalProps } from "@/utils/types/general";
-import { Box, Heading, Modal, ModalContent, ModalOverlay, useToast, VStack } from "@chakra-ui/react";
+import { Modal, ModalContent, ModalOverlay, useToast, VStack } from "@chakra-ui/react";
 import { ProceedButton } from "../User";
 
 import { string as YupString, object as YupObject } from "yup";
@@ -7,6 +7,7 @@ import { useFormik } from "formik";
 import InputField from "../InputField";
 import { updateProfile } from "@/app/api/auth";
 import { useMutation } from "@tanstack/react-query";
+import { Header } from ".";
 
 
 export default function EditFullName({ isOpen, onClose, resetProfile }: AuthScreenModalProps) {
@@ -83,11 +84,9 @@ export default function EditFullName({ isOpen, onClose, resetProfile }: AuthScre
     return (
         <Modal isOpen={isOpen} onClose={onClose} isCentered>
             <ModalOverlay bg="rgba(0, 0, 0, 0.4)" />
-            <ModalContent p="0" m="0" w="100%" maxWidth={{ md: "488px", base: "none" }} height="fit-content" bg="transparent" border="none" outline="none" rounded="none">
-                <VStack width="100%" gap="0" p="0" rounded="24px" bg="background.2">
-                    <Box p="22px 24px" width="100%" borderBottom="1px solid" borderColor="border_color.1">
-                        <Heading width="100%" fontSize="17px" fontWeight="700" lineHeight="100%" color="text.1">Edit Name</Heading>
-                    </Box>
+            <ModalContent p="0" m="0" w="100%" maxWidth={{ md: "488px", base: "none" }} height={{ md: "fit-content", base: "100dvh" }} bg={{ md: "transparent", base: "background.2" }} border="none" outline="none" rounded="none">
+                <VStack width="100%" gap="0" p="0" rounded={{ md: "24px", base: "none" }} bg={{ md: "background.2", base: "transparent" }}>
+                    <Header title="Edit Name" closeModal={onClose} />
                     <VStack width="100%" gap="24px" p="20px 24px 32px">
                         <VStack width="100%" gap="16px" pointerEvents={isLoading ? 'none' : 'auto'} opacity={isLoading ? 0.6 : 1}>
                             <InputField 

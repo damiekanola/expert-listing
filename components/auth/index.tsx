@@ -41,7 +41,7 @@ export default function Authentications({ buttonStyling = {}, actionAfterButtonC
         <>
             {
                 userDetails ?
-                    <UserDropDown /> :
+                    <UserDropDown actionAfterButtonClick={actionAfterButtonClick} /> :
                     <Button variant="unstyled" onClick={openUser} display="flex" alignItems="center" justifyContent="center" height="40px" px="18px" bg="Green.2" color="White" rounded="full" {...buttonStyling}>
                         <Text fontSize="16px" fontWeight="500" lineHeight="140%">Sign In</Text>
                     </Button>

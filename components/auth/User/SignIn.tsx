@@ -82,11 +82,16 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
             });
         },
         onError: (err) => {
-            const description = (err as Error)?.message || "Please check your credentials and try again.";
+            const isUserDeactivated = (err as any)?.response?.data?.code?.includes("user_inactive");
+            const description = isUserDeactivated ?
+                "Your account has been deactivated. Please contact support for assistance." :
+                (err as any)?.response?.data?.error?.[0]?.includes("credentials") ?
+                    "Email address or password is incorrect" :
+                    (err as Error)?.message || "Please check your credentials and try again.";
 
             toast({
                 position: 'top-right',
-                title: "Could not sign in",
+                title: "Sign in failed!",
                 description,
                 status: 'error',
                 duration: 4000,
@@ -130,8 +135,15 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                     isClosable: true,
                 });
             })
-            .catch((error) => {
-                console.error(error)
+            .catch(() => {
+                toast({
+                    position: "top-right",
+                    title: "Google sign in failed",
+                    description: "We could not sign you in with your Google account, please try again.",
+                    status: 'error',
+                    duration: 4000,
+                    isClosable: true,
+                });
             });
     }, [accessToken]);
 
@@ -150,7 +162,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                     <InputField 
                         name="password" 
                         id="sign-in-password" 
-                        inputType="password" 
+                        inputType={isPasswordVisible ? "text" : "password"}
                         placeholder="Password" 
                         value={formik.values.password} 
                         onChange={formik.handleChange} 

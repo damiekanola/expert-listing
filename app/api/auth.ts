@@ -108,6 +108,7 @@ export interface ProfessionalResult {
 };
 
 interface UpdateProfilePayload {
+    display_name?: string;
     first_name?: string; 
     last_name?: string; 
     phone_number?: string; 

@@ -1,5 +1,5 @@
 import { AuthScreenModalProps } from "@/utils/types/general";
-import { Box, Heading, List, ListItem, Modal, ModalContent, ModalOverlay, Text, useToast, VStack } from "@chakra-ui/react";
+import { Center, List, ListItem, Modal, ModalContent, ModalOverlay, Text, useToast, VStack } from "@chakra-ui/react";
 import { ProceedButton } from "../User";
 import { changePassword } from "@/app/api/auth";
 import { useMutation } from "@tanstack/react-query";
@@ -9,9 +9,10 @@ import { ref as YupRef, object as YupObject, string as YupString, ValidationErro
 import { useFormik } from "formik";
 import InputField from "../InputField";
 import { FaCircle } from "react-icons/fa";
+import { Header } from ".";
 
 
-export default function ChangePassword({ isOpen, handleGlobalScreen, onClose }: AuthScreenModalProps) {
+export default function ChangePassword({ isOpen, onClose }: AuthScreenModalProps) {
     const toast = useToast();
     const [validationErrors, setValidationErrors] = useState<string[]>([]);
     const [isShowingPassword, setIsShowingPassword] = useState(false);
@@ -31,7 +32,8 @@ export default function ChangePassword({ isOpen, handleGlobalScreen, onClose }: 
             .min(8, "At least 8 characters")
             .matches(/^(?=.*[a-zA-Z])(?=.*[0-9])/, "New password must contain a mix of letters and numbers")
             .matches(/(?=.*[a-z])(?=.*[A-Z])/, "New password must contain at least one lowercase letter and one uppercase letter")
-            .matches(/[^a-zA-Z0-9]/, "New password muts contain at least one special character"),
+            .matches(/[^a-zA-Z0-9]/, "New password muts contain at least one special character")
+            .notOneOf([YupRef('oldPassword')], 'New password can\'t has to be different from the old password'),
         confirmPassword: YupString()
             .oneOf([YupRef('newPassword')], 'New passwords must match')
             .required("Please confirm your new password")
@@ -85,8 +87,7 @@ export default function ChangePassword({ isOpen, handleGlobalScreen, onClose }: 
                 duration: 4000,
                 isClosable: true,
             });
-
-            handleGlobalScreen("")();
+            onClose();
         },
         onError: (error) => {
             const isPasswordWrong = (error as any)?.response?.data?.old_password?.[0]?.includes('invalid');
@@ -124,11 +125,9 @@ export default function ChangePassword({ isOpen, handleGlobalScreen, onClose }: 
     return (
         <Modal isOpen={isOpen} onClose={onClose} isCentered>
             <ModalOverlay bg="rgba(0, 0, 0, 0.4)" />
-            <ModalContent p="0" m="0" w="100%" maxWidth={{ md: "488px", base: "none" }} height="fit-content" bg="transparent" border="none" outline="none" rounded="none">
-                <VStack width="100%" gap="0" p="0" rounded="24px" bg="background.2">
-                    <Box p="22px 24px" width="100%" borderBottom="1px solid" borderColor="border_color.1">
-                        <Heading width="100%" fontSize="17px" fontWeight="700" lineHeight="100%" color="text.1">Change Password</Heading>
-                    </Box>
+            <ModalContent p="0" m="0" w="100%" maxWidth={{ md: "488px", base: "none" }} height={{ md: "fit-content", base: "100dvh" }} bg={{ md: "transparent", base: "background.2" }} border="none" outline="none" rounded="none">
+                <VStack width="100%" gap="0" p="0" rounded={{ md: "24px", base: "none" }} bg={{ md: "background.2", base: "transparent" }}>
+                    <Header title="Change Password" closeModal={onClose} />
                     <VStack width="100%" gap="24px" p="20px 24px 32px">
                         <VStack width="100%" gap="16px" pointerEvents={isLoading ? 'none' : 'auto'} opacity={isLoading ? 0.6 : 1}>
                             <InputField
@@ -173,8 +172,10 @@ export default function ChangePassword({ isOpen, handleGlobalScreen, onClose }: 
                                         <List display="flex" flexDirection="column" gap="10px" width="100%">
                                             {
                                                 validationErrors.map((constraint, key) => (
-                                                    <ListItem  key={key} width="100%" display="flex" justifyContent="flex-start" alignItems="center" gap="8px" pl="8px" color="Grey.20">
-                                                        <FaCircle size={4} width="4px" />
+                                                    <ListItem  key={key} width="100%" display="flex" justifyContent="flex-start" alignItems="flex-start" gap="8px" pl="8px" color="Grey.20">
+                                                        <Center boxSize="15.6px">
+                                                            <FaCircle size={4} width="4px" />
+                                                        </Center>
                                                         <Text flex="1" fontSize="12px" fontWeight="400" lineHeight="130%">{constraint}</Text>
                                                     </ListItem>
                                                 ))

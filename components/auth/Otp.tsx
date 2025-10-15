@@ -50,6 +50,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
             email: "",
             phone: ""
         },
+        validateOnChange: true,
         validateOnMount: true,
         onSubmit: async (values) => {
             try {
@@ -79,7 +80,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
         setOtpIsInvalid(false);
         
         const inputName = Number(event.target.name);
-        const inputValueString = event.target.value;
+        const inputValueString = event.target.value?.replace(/[^0-9]/ig, '');
         const inputValue = inputValueString.length > 1 ? 
             (
                 inputValueString.slice(-6)[inputName] ?
@@ -234,7 +235,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
             </Text>
             <VStack width="100%" gap="24px">
                 <VStack width="100%" gap="16px" pointerEvents={isFetching || isLoading ? "none" : "auto"} opacity={isFetching || isLoading ? 0.6 : 1}>
-                    <HStack width="100%" justify="space-between" gap="0">
+                    <HStack width="100%" justify="space-between" gap="6px">
                         {
                             formik.values.otp.map((value, index) => (
                                 <InputField 
