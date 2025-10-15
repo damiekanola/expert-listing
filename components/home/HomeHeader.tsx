@@ -19,7 +19,7 @@ export default function HomeHeader() {
     return (
         <>
             <DesktopHeader />
-            <MobileHeader headerIsSticky />
+            <MobileHeader isSticky />
         </>
     )
 };
@@ -81,27 +81,27 @@ function DesktopHeader() {
     )
 }
 
-export function MobileHeader({ headerIsSticky, isSearchPage }: { headerIsSticky?: boolean, isSearchPage?: boolean; }) {
+export function MobileHeader({ isSticky, isSearchPage }: { isSticky?: boolean, isSearchPage?: boolean; }) {
     const [isShowingHeaderMenu, setIsShowingHeaderMenu] = useState(false);
 
     const displayHeaderMenu = () => {
         setIsShowingHeaderMenu(true);
-        if (!headerIsSticky) window.scrollTo(0, 0);
+        if (!isSticky) window.scrollTo(0, 0);
     };
     const hideHeaderMenu = () => {
         setIsShowingHeaderMenu(false);
-        if (!headerIsSticky) window.scrollTo(0, 0);
+        if (!isSticky) window.scrollTo(0, 0);
     };
 
     return (
         <Box 
             width="100%" 
-            position={isShowingHeaderMenu || headerIsSticky ? "sticky" : "relative"} 
-            zIndex={isShowingHeaderMenu ? 9 : headerIsSticky ? 2 : 0} 
+            position={isShowingHeaderMenu || isSticky ? "sticky" : "relative"} 
+            zIndex={isShowingHeaderMenu ? 9 : isSticky ? 2 : 0} 
             top="0" 
             left="0" 
             display={{ md: 'none', base: 'block' }} 
-            bg="background.2" 
+            bg="background.2"
             height="48px"
             borderBottom={!isSearchPage || !isShowingHeaderMenu ? "1px solid" : "none"}
             borderBottomColor={!isSearchPage || !isShowingHeaderMenu ? "border_color.1" : "transparent"}
