@@ -1,4 +1,4 @@
-import { ChakraProps, Heading, List, ListItem, Text, useToast, VStack } from "@chakra-ui/react";
+import { Center, ChakraProps, Heading, List, ListItem, Text, useToast, VStack } from "@chakra-ui/react";
 import InputField from "./InputField";
 import { useEffect, useMemo, useState } from "react";
 import { FaCircle } from "react-icons/fa6";
@@ -169,8 +169,10 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                             <List display="flex" flexDirection="column" gap="10px" width="100%">
                                 {
                                     validationErrors.map((constraint, key) => (
-                                        <ListItem  key={key} width="100%" display="flex" justifyContent="flex-start" alignItems="center" gap="8px" pl="8px" color="Grey.20">
-                                            <FaCircle size={4} width="4px" />
+                                        <ListItem  key={key} width="100%" display="flex" justifyContent="flex-start" alignItems="flex-start" gap="8px" pl="8px" color="Grey.20">
+                                            <Center boxSize="15.6px">
+                                                <FaCircle size={4} width="4px" />
+                                            </Center>
                                             <Text flex="1" fontSize="12px" fontWeight="400" lineHeight="130%">{constraint}</Text>
                                         </ListItem>
                                     ))
