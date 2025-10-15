@@ -122,7 +122,9 @@ interface UpdateProfilePayload {
 interface UserParams {first_name: string; last_name: string; email: string; user_type: string;};
 interface ProfessionalUser extends UserParams { business: { industry: string; }; }
 
-export const BASE_URL = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1";
+export const BASE_URL = process.env.NEXT_PUBLIC_ENV === 'dev' ?
+    "https://expertlisting-a5870bda380c.herokuapp.com/api/v1" : 
+    "https://staging.expertlisting.ng/api/v1"
 
 export const changePassword = (values: { old_password: string; new_password: string; new_password_confirm: string; }) => new Promise<{ message: string }>(async (resolve, reject) => {
     try {
