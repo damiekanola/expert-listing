@@ -1,6 +1,5 @@
 import axios from "axios";
-
-const BASE_URL = "https://expertlisting-a5870bda380c.herokuapp.com/api/v1";
+import { BASE_URL } from "./auth";
 
 export async function fetchListings(url?: string, query?: string) {
     try {
