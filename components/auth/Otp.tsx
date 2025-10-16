@@ -8,7 +8,7 @@ import { useFormik } from "formik";
 import axios from "axios";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { getAuthHeaders, getAuthVariable } from "@/utils/getters/auth";
-import { submitOTP } from "@/app/api/auth";
+import { BASE_URL, submitOTP } from "@/app/api/auth";
 
 type Props = {
     title?: string;
@@ -176,7 +176,7 @@ export default function Otp({ title, url, selectScreen, isProfessional, screen, 
                     isProfessional ? 
                         "/business/resend-email-otp/" : 
                         "/auth/resend-professional-otp/";
-                const url = `https://expertlisting-a5870bda380c.herokuapp.com/api/v1${urlPath}`;
+                const url = `${BASE_URL}${urlPath}`;
                 const body: { email?: string; whatsapp_no?: string; } = {};
                 if (receivedFrom === "email") body.email = formik.values.email;
                 else if (receivedFrom === "phone") body.whatsapp_no = formik.values.phone;

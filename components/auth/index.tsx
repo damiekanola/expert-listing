@@ -11,7 +11,7 @@ import { UserContext } from "@/app/context";
 import UserDropDown from "./UserDropDown";
 
 
-export default function Authentications({ buttonStyling = {}, actionAfterButtonClick }: { actionAfterButtonClick?: () => void; buttonStyling?: ChakraProps }) {
+export default function Authentications({ buttonStyling = {} }: { buttonStyling?: ChakraProps }) {
     const { userDetails, getUserDetails } = useContext(UserContext);
 
     const [screen, setScreen] = useState("");
@@ -21,8 +21,6 @@ export default function Authentications({ buttonStyling = {}, actionAfterButtonC
     const openUser = () => {
         setScreen("user");
         onOpen();
-
-        if (actionAfterButtonClick) actionAfterButtonClick();
     }
 
     const handleScreen = (scrn: string) => {
@@ -41,7 +39,7 @@ export default function Authentications({ buttonStyling = {}, actionAfterButtonC
         <>
             {
                 userDetails ?
-                    <UserDropDown actionAfterButtonClick={actionAfterButtonClick} /> :
+                    <UserDropDown /> :
                     <Button variant="unstyled" onClick={openUser} display="flex" alignItems="center" justifyContent="center" height="40px" px="18px" bg="Green.2" color="White" rounded="full" {...buttonStyling}>
                         <Text fontSize="16px" fontWeight="500" lineHeight="140%">Sign In</Text>
                     </Button>

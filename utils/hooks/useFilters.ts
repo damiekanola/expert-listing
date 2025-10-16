@@ -3,6 +3,7 @@ import { useGetFilterParams } from "./useGetFilterParams";
 import { useEffect, useState } from "react";
 import { formatObjectEntriesToQuery } from "../formatting/string";
 import { useGetAddressAutoComplete } from "@/components/home/ListingFilter/PlaceSelection";
+import { BASE_URL } from "@/app/api/auth";
 
 
 export function useFilters() {
@@ -136,7 +137,7 @@ export function useFilters() {
       .filter((value) => Boolean(value))
       .join('&');
 
-    setFetchUrl(`https://expertlisting-a5870bda380c.herokuapp.com/api/v1/listings/customer/listings/?${query}`);
+    setFetchUrl(`${BASE_URL}/listings/customer/listings/?${query}`);
   }, [filterParams]);
   
   return {
