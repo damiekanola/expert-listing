@@ -13,7 +13,6 @@ import {
   useDisclosure,
   VStack,
 } from '@chakra-ui/react';
-import {PropertyMoreType } from '@/utils/types/property';
 import {Gallery} from '@/components/gallery';
 import {Footer} from '@/components/layout/Footer';
 import {SharePropertyComponent} from '@/components/property/share';
@@ -22,49 +21,17 @@ import { GoArrowLeft } from "react-icons/go";
 import Link from 'next/link';
 import PropertyDetails from '@/components/property/PropertyDetails';
 import MobileDeveloperDetails from '@/components/property/MobileDeveloperDetails';
-import PropertyCard, { OnboardingModal, PROPERTIES, WaitingListHeader } from '@/components/property/card/WaitingListPropertyCard';
+import PropertyCard, { OnboardingModal, WaitingListHeader } from '@/components/property/card/WaitingListPropertyCard';
+import { PROPERTIES } from '@/constants/waitinglistproperties';
 import { useRouter } from 'next/navigation';
-import { IMAGE_BUCKET_URL } from '@/utils/data';
-
-// TODO
-// phone number and whatsapp number
-// The fields that are required and the ones that aren't, right now all of them are required
-
-const property: PropertyMoreType = {
-  id: 1,
-  name: "Google's Lodge",
-  currency: "NGN",
-  price: 802200000,
-  beds: "4",
-  baths: "3",
-  bathrooms: "8",
-  bedrooms: "8",
-  size: "600 Sqm",
-  contact_person_country_code: "234",
-  contact_person_phone_number: "08105652062",
-  contact_whatsapp_number: "08105652062",
-  amenities: ["Fully equipped kitchen", "Private swimming pool", "Garden & patio", "2-car garage", "Smart home system", "Home office space", "24/7 security", "Ocean view"],
-  status: "sold",
-  payment_frequency: "year",
-  property_type: "villa",
-  transaction_type: "sale",
-  construction_end_year: 2025,
-  created_at: "02/10/2025",
-  address: "123 Banana Street, Lagos, Nigeria, 101233",
-  longitude: 3.601521,
-  latitude: 6.458985,
-  single_unit: true,
-  construction_status: "completed",
-  stay_duration: "year",
-  photos: [`${IMAGE_BUCKET_URL}/waitlist/building-image-1.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-2.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-3.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-4.jpg`],
-  description: `Discover luxury and comfort in this beautifully designed 4-bedroom villa, nestled in a quiet and secure neighborhood of Victoria Island. With high ceilings, floor-to-ceiling windows, and a seamless indoor-outdoor flow, this home offers the perfect blend of elegance and functionality.
-The villa features a spacious living area, modern kitchen with island, ensuite bedrooms, private garden, and smart home integration. Ideal for families or professionals looking for upscale coastal living.`
-}
 
 
-export default function PropertyPageComponent () {
+export default function PropertyPageComponent ({ params }: { params: {id: string} }) {
   const { onOpen, onClose, isOpen } = useDisclosure();
   const router = useRouter();
+
+  const foundProperty = PROPERTIES.find(({ id }) => id == params.id) || PROPERTIES[0];
+  const property = { ...foundProperty, photos: foundProperty.large_photos };
   
   return (
     <Box color={`text.1`} background={{ xl: `#FAFAFA`, base: "background.2" }}>
@@ -87,7 +54,7 @@ export default function PropertyPageComponent () {
               width="100%"
             >
               <HStack display={{ md: "flex", base: "none" }} gap="8px" fontSize={`16px`} fontWeight="500">
-                <Text as={Link} href="/" color="Green.1" textTransform="capitalize">{property?.transaction_type && property?.transaction_type !== "sale" ? property?.transaction_type :"Buy"}</Text>
+                <Text as={Link} href="/waitinglist" color="Green.1" textTransform="capitalize">{property?.transaction_type && property?.transaction_type !== "sale" ? property?.transaction_type :"Buy"}</Text>
                 <Icon as ={IoChevronForward} color="Grey.2" boxSize="12px" />
                 <Text color="#1E1E1E">{property?.name || "Property details"}</Text>
               </HStack>
@@ -115,15 +82,15 @@ export default function PropertyPageComponent () {
           <PropertyDetails property={property} hideReview />
         </Stack>
       </Box>
-      <SimilarProperties />
+      <SimilarProperties propertyId={Number(property.id)} />
       <MobileDeveloperDetails property={property} />
       <OnboardingModal onClose={onClose} isOpen={isOpen} />
-      <Footer descriptionText="Expert Listing is currently in its early access phase. This is for testing and preview purposes only. Your feedback helps us improve before the public launch." />
+      <Footer hideNavLinks descriptionText="Expert Listing is currently in its early access phase. This is for testing and preview purposes only. Your feedback helps us improve before the public launch." />
     </Box>
   );
 };
 
-function SimilarProperties() {
+function SimilarProperties({propertyId}: { propertyId: number }) {
 
   return (
     <Box width="100%" bg="#FAFAFA" pt={{ lg: "94px", md: "40px", base: "24px" }} pb={{ lg: "94px", base: "80px" }} px={{ xl: "80px", lg: "40px", md: "32px", sm: "24px", base: "16px" }}>
@@ -131,9 +98,9 @@ function SimilarProperties() {
         <Heading fontSize={{ lg: "48px", md: "36px", base: "28px" }} fontWeight="700" lineHeight="130%" letterSpacing="0%" color="Grey.2">Similar homes you might like</Heading>
         <Grid width="100%" columnGap="16px" rowGap="24px" gridTemplateColumns={{ lg: "repeat(3, 1fr)", md: "repeat(2, 1fr)", base: "1fr" }}>
             {
-                PROPERTIES.slice(0, 3).map((property) => (
+                PROPERTIES?.filter(({ id }) => id !== propertyId).slice(0, 3).map((property) => (
                     <GridItem key={property.id} display="flex">
-                        <PropertyCard {...property} />
+                        <PropertyCard {...({...property, photos: property.small_photos})} />
                     </GridItem>
                 ))
             }

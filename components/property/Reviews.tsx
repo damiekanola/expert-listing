@@ -27,7 +27,7 @@ export function Reviews() {
                     <Text color="text.1" fontSize="16px" fontWeight="500">Excellent</Text>
                     <HStack mt="8px" gap="9px">
                         <HStack gap="2px">
-                            {[1, 2, 3, 4, 5].map((item) => (<Icon key={item} as={FaStar} boxSize="16px" color="Green.2" />))}
+                            {[1, 2, 3, 4, 5].map((item) => (<Icon key={item} as={FaStar} boxSize="16px" color="Green.1" />))}
                         </HStack>
                         <Text fontSize="16px" color="Grey.20" fontWeight="400" lineHeight="100%">(9,210) reviews</Text>
                     </HStack>
@@ -48,7 +48,7 @@ export function Reviews() {
                                     height="8px"
                                     rounded="full"
                                 >
-                                    <Box height="100%" rounded="full" width={`${progress}%`} bg="Green.2" />
+                                    <Box height="100%" rounded="full" width={`${progress}%`} bg="Green.1" />
                                 </Box>
                                 <Text width="72px" color="Grey.20" fontSize="16px" fontWeight="500">{value}</Text>
                             </HStack>
@@ -70,12 +70,12 @@ export function Reviews() {
                     </Center>
                 </HStack>
                 <HStack justifyContent="flex-start" gap="2px">
-                    {[1, 2, 3, 4, 5].map((item) => (<Icon key={item} as={FaStar} boxSize="16px" size={16} color="Green.2" />))}
+                    {[1, 2, 3, 4, 5].map((item) => (<Icon key={item} as={FaStar} boxSize="16px" size={16} color="Green.1" />))}
                 </HStack>
                 <Text fontSize="16px" fontWeight="500" color="text.1">Great Experience, 10/10 Apartment</Text>
                 <Text fontSize="16px" lineHeight="20px" fontWeight="400" color="Grey.20">
                     <Text as="span">{`I recently inspected this apartment and it was truly impressive! As soon as my daughters and I arrived, we were captivated. They exclaimed, "It feels like we stepped into a fairytale, this can't be real!" The apartment was tastefully decorated and had all the amenities we could need. I would...`}</Text>
-                    <Center width="fit-content" gap="4px" role="button" display="flex" alignItems="center" height="20px" color="Green.2">
+                    <Center width="fit-content" gap="4px" role="button" display="flex" alignItems="center" height="20px" color="Green.1">
                         <Text fontSize="16px" fontWeight="500">Read more</Text>
                         <Icon as={LiaAngleDownSolid} size={20} boxSize="20px" />
                     </Center>

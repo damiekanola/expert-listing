@@ -1,5 +1,14 @@
 import {formatInTimeZone, format as formatTz} from 'date-fns-tz';
 
+
+const ONE_MINUTE_IN_MILLISECONDS = 60000;
+const ONE_HOUR_IN_MILLISECONDS = 3600000;
+const ONE_DAY_IN_MILLISECONDS = 86400000;
+const ONE_WEEK_IN_MILLISECONDS = 604800000;
+const ONE_MONTH_IN_MILLISECONDS = 2592000000;
+const ONE_YEAR_IN_MILLISECONDS = 31536000000;
+const TWO_DAYS_IN_MILLISECONDS = 172800000;
+
 const defaultTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone; // Get user's local timezone as default
 
 export const changeDateFormat = (string: string, extra?: string, timezone = defaultTimezone) => {
@@ -96,36 +105,65 @@ export const changeDateFormat = (string: string, extra?: string, timezone = defa
 };
 
 export const dateOrTimeAgo = (time: string, extra?: string) => {
-  const d = new Date(); // Gets the current time
-  const ts = Math.floor(new Date(time).getTime() / 1000);
-  const nowTs = Math.floor(d.getTime() / 1000); // getTime() returns milliseconds, and we need seconds, hence the Math.floor and division by 1000
-  const seconds = nowTs - ts;
+  const timeInMilliseconds = new Date(time).getTime();
+  const todayInMilliseconds = Date.now();
+  const timePassed = todayInMilliseconds - timeInMilliseconds;
 
-  if (seconds >= 365 * 24 * 3600) {
-    return `${Math.round(seconds / (365 * 24 * 3600))} year${Math.round(seconds / (365 * 24 * 3600)) == 1 ? '' : 's'} ago`;
+  if (timePassed >= ONE_YEAR_IN_MILLISECONDS) {
+    return `${Math.round(timePassed / (ONE_YEAR_IN_MILLISECONDS))} year${Math.round(timePassed / ONE_YEAR_IN_MILLISECONDS) == 1 ? '' : 's'} ago`;
   }
-  else if (seconds >= 30 * 24 * 3600) {
-    return `${Math.round(seconds / (30 * 24 * 3600))} month${Math.round(seconds / (30 * 24 * 3600)) == 1 ? '' : 's'} ago`;
+  else if (timePassed >= ONE_MONTH_IN_MILLISECONDS) {
+    return `${Math.round(timePassed / ONE_MONTH_IN_MILLISECONDS)} month${Math.round(timePassed / ONE_MONTH_IN_MILLISECONDS) == 1 ? '' : 's'} ago`;
   }
-  else if (seconds >= 7 * 24 * 3600) {
-    return `${Math.round(seconds / (7 * 24 * 3600))} week${Math.round(seconds / (7 * 24 * 3600)) == 1 ? '' : 's'} ago`;
+  else if (timePassed >= ONE_WEEK_IN_MILLISECONDS) {
+    return `${Math.round(timePassed / ONE_WEEK_IN_MILLISECONDS)} week${Math.round(timePassed / ONE_WEEK_IN_MILLISECONDS) == 1 ? '' : 's'} ago`;
   }
-  else if (seconds > 24 * 3600) {
+  else if (timePassed >= TWO_DAYS_IN_MILLISECONDS) {
+    return `${Math.round(timePassed / ONE_DAY_IN_MILLISECONDS)} day${Math.round(timePassed / ONE_DAY_IN_MILLISECONDS) == 1 ? '' : 's'} ago`;
+  }
+  else if (timePassed >= ONE_DAY_IN_MILLISECONDS) {
     return 'Yesterday';
   }
-  else if (seconds > 3600) {
-    const h = seconds / 3600;
-    return `${Math.round(h)} hour${Math.round(h) == 1 ? '' : 's'} ago`;
-  } else if (seconds > 60) {
-    const m = seconds / 60;
+  else if (timePassed > ONE_HOUR_IN_MILLISECONDS) {
+    const hours = timePassed / ONE_HOUR_IN_MILLISECONDS;
+    return `${Math.round(hours)} hour${Math.round(hours) == 1 ? '' : 's'} ago`;
+  } else if (timePassed > ONE_MINUTE_IN_MILLISECONDS) {
+    const m = timePassed / ONE_MINUTE_IN_MILLISECONDS;
     return `${Math.round(m)} minute${Math.round(m) == 1 ? '' : 's'} ago`;
-  } else if (seconds < 60) {
+  } else if (timePassed < ONE_MINUTE_IN_MILLISECONDS) {
     return `now`;
   } else {
     return changeDateFormat(time, extra);
   }
 };
 
+export const dateOrTimeLeft = (time: string) => {
+  const timeInMilliseconds = new Date(time).getTime();
+  const todayInMilliseconds = Date.now();
+  const timePassed = timeInMilliseconds - todayInMilliseconds;
+
+  if (timePassed >= ONE_YEAR_IN_MILLISECONDS) {
+    return `${Math.round(timePassed / (ONE_YEAR_IN_MILLISECONDS))} year${Math.round(timePassed / ONE_YEAR_IN_MILLISECONDS) == 1 ? '' : 's'} left`;
+  }
+  else if (timePassed >= ONE_MONTH_IN_MILLISECONDS) {
+    return `${Math.round(timePassed / ONE_MONTH_IN_MILLISECONDS)} month${Math.round(timePassed / ONE_MONTH_IN_MILLISECONDS) == 1 ? '' : 's'} left`;
+  }
+  else if (timePassed >= ONE_WEEK_IN_MILLISECONDS) {
+    return `${Math.round(timePassed / ONE_WEEK_IN_MILLISECONDS)} week${Math.round(timePassed / ONE_WEEK_IN_MILLISECONDS) == 1 ? '' : 's'} left`;
+  }
+  else if (timePassed >= ONE_DAY_IN_MILLISECONDS) {
+    return `${Math.round(timePassed / ONE_DAY_IN_MILLISECONDS)} day${Math.round(timePassed / ONE_DAY_IN_MILLISECONDS) == 1 ? '' : 's'} left`;
+  }
+  else if (timePassed > ONE_HOUR_IN_MILLISECONDS) {
+    const hours = timePassed / ONE_HOUR_IN_MILLISECONDS;
+    return `${Math.round(hours)} hour${Math.round(hours) == 1 ? '' : 's'} left`;
+  } else if (timePassed > ONE_MINUTE_IN_MILLISECONDS) {
+    const minutes = timePassed / ONE_MINUTE_IN_MILLISECONDS;
+    return `${Math.round(minutes)} minute${Math.round(minutes) == 1 ? '' : 's'} left`;
+  } else {
+    return "-"
+  }
+};
 export const formatDateStringDayFirst = (numericValue: string) => {
   const day = numericValue.substr(0, 2);
   const month = numericValue.substr(2, 2);
@@ -152,7 +190,7 @@ export const formatTimeToAMPM = (time24: string) => {
   let hour = parseInt(hourStr, 10);
   const ampm = hour >= 12 ? 'PM' : 'AM';
 
-  hour = hour % 12 || 12; // convert 0 -> 12, 13 -> 1, etc.
+  hour = hour % 12 || 12;
 
   return `${hour}:${minute}${ampm}`;
 };
@@ -160,9 +198,26 @@ export const formatTimeToAMPM = (time24: string) => {
 
 export const formatListingCreatedAtDate = (date?: string) => {
   if (!date) return "";
-  const oneDayInMilliseconds = 1000 * 60 * 60 * 24;
   const timePassedInMilliseconds = (new Date()).getTime() - (new Date(date)).getTime();
-  const daysPassed = Math.max(1, Math.ceil(timePassedInMilliseconds / oneDayInMilliseconds));
+  const daysPassed = Math.max(1, Math.ceil(timePassedInMilliseconds / ONE_DAY_IN_MILLISECONDS));
 
   return `${daysPassed} Day${daysPassed > 1 ? 's' : ''}`;
+}
+
+export const formatNotificationDateTime = (date: string) => {
+  try {
+    const dateClass = new Date(date);
+    const dateInMilliseconds = dateClass.getTime();
+    const todayInMilliseconds = Date.now();
+    const timePassed = todayInMilliseconds - dateInMilliseconds;
+
+    if (timePassed >= 0 && timePassed < ONE_MINUTE_IN_MILLISECONDS) return 'now';
+    else if (timePassed >= ONE_MINUTE_IN_MILLISECONDS && timePassed < ONE_HOUR_IN_MILLISECONDS) return `${Math.round(timePassed / ONE_MINUTE_IN_MILLISECONDS)} ${Math.round(timePassed / ONE_MINUTE_IN_MILLISECONDS) > 1 ? 'mins' : 'min'} ago`;
+    else if (timePassed >= ONE_HOUR_IN_MILLISECONDS && timePassed < ONE_DAY_IN_MILLISECONDS) return (dateClass.getHours() < 10 ? '0' : '') + (dateClass.toLocaleTimeString().replace(/:\d\d /, ' '));
+    else if (timePassed >= ONE_DAY_IN_MILLISECONDS) return changeDateFormat(date, timePassed >= ONE_YEAR_IN_MILLISECONDS ? 'month,day,year-no suffix' : "monthandday");
+    else throw new Error("Could not get notifcation date");
+  } catch (error) {
+    console.error((error as Error).message);
+    return "-";
+  }
 }

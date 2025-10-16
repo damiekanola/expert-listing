@@ -22,84 +22,7 @@ import { IoAlertCircleOutline } from "react-icons/io5";
 
 import { string as YupString, number as YupNumber, boolean as YupBoolean, object as YupObject } from "yup";
 
-
-export const PROPERTIES = [
-    {
-        id: 1,
-        photos: [`${IMAGE_BUCKET_URL}/waitlist/building-image-1.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-2.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-3.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-4.jpg`],
-        price: 5400000,
-        single_unit: true,
-        address: "Lekki Phase 1, Lagos",
-        beds: "4",
-        baths: "3",
-        size: "500",
-        payment_frequency: "month",
-        created_at: "02/10/2025"
-    },
-    {
-        id: 5,
-        photos: [`${IMAGE_BUCKET_URL}/waitlist/building-image-1.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-2.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-3.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-4.jpg`],
-        price: 5400000,
-        single_unit: true,
-        address: "Lekki Phase 1, Lagos",
-        beds: "4",
-        baths: "3",
-        size: "500",
-        payment_frequency: "month",
-        created_at: "02/10/2025"
-    },
-    {
-        id: 6,
-        photos: [`${IMAGE_BUCKET_URL}/waitlist/building-image-1.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-2.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-3.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-4.jpg`],
-        price: 5400000,
-        single_unit: true,
-        address: "Lekki Phase 1, Lagos",
-        beds: "4",
-        baths: "3",
-        size: "500",
-        payment_frequency: "month",
-        created_at: "02/10/2025"
-    },
-    {
-        id: 2,
-        photos: [`${IMAGE_BUCKET_URL}/waitlist/building-image-1.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-2.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-3.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-4.jpg`],
-        price: 5400000,
-        single_unit: true,
-        address: "Lekki Phase 1, Lagos",
-        beds: "4",
-        baths: "3",
-        size: "500",
-        payment_frequency: "month",
-        created_at: "02/10/2025"
-    },
-    {
-        id: 3,
-        photos: [`${IMAGE_BUCKET_URL}/waitlist/building-image-1.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-2.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-3.jpg`, `${IMAGE_BUCKET_URL}/waitlist/building-image-4.jpg`],
-        price: 5400000,
-        single_unit: true,
-        address: "Lekki Phase 1, Lagos",
-        beds: "4",
-        baths: "3",
-        size: "500",
-        payment_frequency: "month",
-        created_at: "02/10/2025"
-    },
-    {
-        id: 4,
-        photos: [`${IMAGE_BUCKET_URL}/waitlist/building-image-1.jpg`],
-        price: 5400000,
-        single_unit: true,
-        address: "Lekki Phase 1, Lagos",
-        beds: "4",
-        baths: "3",
-        size: "500",
-        payment_frequency: "month",
-        created_at: "10/02/2025"
-    },
-] as PropertyType[];
-
-
-export default function PropertyCard({ id, photos, price, address, beds, baths, size, payment_frequency, created_at }: PropertyType) {
+export default function PropertyCard({ id, photos, price, address, beds, baths, size, payment_frequency, transaction_type, created_at }: PropertyType) {
     const selectionId = useMemo(() => `${id}_${Date.now()}`, [id]);
 
     const navigateToProperty: React.MouseEventHandler<HTMLDivElement> = (event) => {
@@ -133,7 +56,7 @@ export default function PropertyCard({ id, photos, price, address, beds, baths, 
             <Box position="relative" width="100%" height="260px">
                 {
                     photos.length > 1 ?
-                        <ImageSliderAlt property_id={selectionId} images={photos} width="100%" height="100%" flex="1" /> :
+                        <ImageSliderAlt property_id={selectionId} images={photos?.slice(0, 5)} width="100%" height="100%" flex="1" /> :
                         <Image src={photos[0]} alt="Property image" fill objectFit="cover" />
                 }
                 <Box position="absolute" top="0" left="0" width="100%" pointerEvents="none" bg="linear-gradient(#000000, transparent)" p="16px 12px 20px">
@@ -146,11 +69,15 @@ export default function PropertyCard({ id, photos, price, address, beds, baths, 
                 <VStack width="100%" gap="6px" align="flex-start">
                     <Text fontSize="22px" fontWeight="600" lineHeight="140%" letterSpacing="0%" color="Grey.2">
                         <Text as="span">{formatToCurrency({ amount: price })}</Text>
-                        <Text as="span" fontSize="16px" fontWeight="400" color="Grey.19">
-                            <Text as="span" display={{ md: "inline", base: "none" }}> per </Text>
-                            <Text as="span" display={{ md: "none", base: "inline" }}>/</Text>
-                            <Text as="span">{payment_frequency}</Text>
-                        </Text>
+                        {
+                            transaction_type === "rent" ?
+                                <Text as="span" fontSize="16px" fontWeight="400" color="Grey.19">
+                                    <Text as="span" display={{ md: "inline", base: "none" }}> per </Text>
+                                    <Text as="span" display={{ md: "none", base: "inline" }}>/</Text>
+                                    <Text as="span">{payment_frequency}</Text>
+                                </Text> :
+                                null
+                        }
                     </Text>
                     <HStack justify="flex-start" align="center" gap="8px">
                         <LocationIcon boxSize="12px" height="12px" width="12px" baseColor="Grey.20" />
@@ -308,6 +235,7 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
             toast({
                 title,
                 description,
+                position: "top-right",
                 status: 'error',
                 duration: 4000,
                 isClosable: true,
@@ -362,9 +290,9 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
                                 comment={formik.values.comment}
                                 amount={formik.values.amount}
                                 errorMessages={errorMessages}
-                                isReviewScoreInvalid={Boolean(formik.touched.reviewScore && errorMessages.reviewScore)}
-                                isCommentInvalid={Boolean(formik.touched.comment && errorMessages.comment)}
-                                isAmountInvalid={Boolean(formik.touched.amount && errorMessages.amount)}
+                                isReviewScoreInvalid={Boolean(formik.dirty && formik.touched.reviewScore && errorMessages.reviewScore)}
+                                isCommentInvalid={Boolean(formik.dirty && formik.touched.comment && errorMessages.comment)}
+                                isAmountInvalid={Boolean(formik.dirty && formik.touched.amount && errorMessages.amount)}
                                 handleBlur={formik.handleBlur}
                                 handleChange={formik.handleChange}
                                 handleReviewScoreChange={selectReviewScore}
@@ -379,10 +307,10 @@ export function OnboardingModal({ isOpen, onClose, passedEmail }: { isOpen: bool
                                 phone={formik.values.phone}
                                 isTermsAgreed={formik.values.isTermsAgreed}
                                 errorMessages={errorMessages}
-                                isEmailInvalid={Boolean(formik.touched.email && errorMessages.email)}
-                                isNameInvalid={Boolean(formik.touched.name && errorMessages.name)}
-                                isPhoneInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
-                                isTermsAgreedInvalid={Boolean(formik.touched.isTermsAgreed && errorMessages.isTermsAgreed)}
+                                isEmailInvalid={Boolean(formik.dirty && formik.touched.email && errorMessages.email)}
+                                isNameInvalid={Boolean(formik.dirty && formik.touched.name && errorMessages.name)}
+                                isPhoneInvalid={Boolean(formik.dirty && formik.touched.phone && errorMessages.phone)}
+                                isTermsAgreedInvalid={Boolean(formik.dirty && formik.touched.isTermsAgreed && errorMessages.isTermsAgreed)}
                                 handleBlur={formik.handleBlur}
                                 handleChange={formik.handleChange}
                                 toggleConsent={() => formik.setFieldValue('isTermsAgreed', !formik.values.isTermsAgreed)}
@@ -502,7 +430,7 @@ function FirstForm({ selectScreen, isFormInvalid, isTermsAgreed, email, name, ph
                                 },
                                 WebkitTapHighlightColor: "transparent"
                             }}
-                            _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderRadius: "4px", borderColor: "Green.2" } }} 
+                            _checked={{ "& .chakra-checkbox__control": { background: "Green.1", borderRadius: "4px", borderColor: "Green.1" } }} 
                         />
                     </Center>
                     <Center as="label" htmlFor="is-giving-consent-waiting-list" minHeight="24px" flex="1" justifyContent="flex-start">

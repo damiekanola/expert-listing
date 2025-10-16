@@ -72,7 +72,7 @@ export default function HomeHero({ transactionType, changeTransactionType }: { t
       <HStack gap="32px" width="100%" height="88px" maxWidth="1360px" mx="auto" justify="space-between">
         <HStack flex="1" align="center" gap={{ xl: "88px", lg: "40px", md: "32px" }}>
           <Box display="block" width="fit-content" as="a" href="#">
-            <ExpertListingLogo height="22px" width="auto" baseColor="Green.2" />
+            <ExpertListingLogo height="22px" width="auto" baseColor="Green.1" />
           </Box>
           <ListingFilter
             id="header_fixed_filters"

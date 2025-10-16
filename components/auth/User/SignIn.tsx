@@ -52,7 +52,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                     password: values.password
                 }
         
-                await mutateAsync(body);
+                mutateAsync(body);
             } catch (error) {
                 console.error("Form submission error:", error);
             }
@@ -73,6 +73,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
             getUserDetails();
 
             toast({
+                position: "top-right",
                 title: "Signed in successfully",
                 description: ` Welcome back, ${result.user.first_name}!`,
                 status: 'success',
@@ -81,10 +82,16 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
             });
         },
         onError: (err) => {
-            const description = (err as Error)?.message || "Please check your credentials and try again.";
+            const isUserDeactivated = (err as any)?.response?.data?.code?.includes("user_inactive");
+            const description = isUserDeactivated ?
+                "Your account has been deactivated. Please contact support for assistance." :
+                (err as any)?.response?.data?.error?.[0]?.includes("credentials") ?
+                    "Email address or password is incorrect" :
+                    (err as Error)?.message || "Please check your credentials and try again.";
 
             toast({
-                title: "Could not sign in",
+                position: 'top-right',
+                title: "Sign in failed!",
                 description,
                 status: 'error',
                 duration: 4000,
@@ -120,6 +127,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                 getUserDetails();
 
                 toast({
+                    position: "top-right",
                     title: "Signed in successfully",
                     description: ` Welcome back, ${result.user.first_name}!`,
                     status: 'success',
@@ -127,8 +135,15 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                     isClosable: true,
                 });
             })
-            .catch((error) => {
-                console.error(error)
+            .catch(() => {
+                toast({
+                    position: "top-right",
+                    title: "Google sign in failed",
+                    description: "We could not sign you in with your Google account, please try again.",
+                    status: 'error',
+                    duration: 4000,
+                    isClosable: true,
+                });
             });
     }, [accessToken]);
 
@@ -147,7 +162,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                     <InputField 
                         name="password" 
                         id="sign-in-password" 
-                        inputType="password" 
+                        inputType={isPasswordVisible ? "text" : "password"}
                         placeholder="Password" 
                         value={formik.values.password} 
                         onChange={formik.handleChange} 
@@ -156,7 +171,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                         showPassword={showPassword} 
                         hidePassword={hidePassword} 
                     />
-                    <Box onClick={resetOTP} as="button" fontSize="14px" fontWeight="500" lineHeight="130%" textDecoration="underline " color="Green.2">Forgot Password?</Box>
+                    <Box onClick={resetOTP} as="button" fontSize="14px" fontWeight="500" lineHeight="130%" textDecoration="underline " color="Green.1">Forgot Password?</Box>
                 </VStack>
             </VStack>
             <VStack width="100%" gap="10px">
@@ -164,7 +179,7 @@ export default function SignIn({ selectScreen, handleGlobalScreen }: AuthScreens
                 <HStack width="100%" py="10px" justify="center">
                     <Text fontSize="14px" lineHeight="100%" fontWeight="500" color="Grey.20" textAlign="center">
                         <Text as="span">New? </Text>
-                        <Text as="button"  cursor="pointer" color="Green.2" textDecoration="underline" onClick={selectScreen("sign-up")}>Register here</Text>
+                        <Text as="button"  cursor="pointer" color="Green.1" textDecoration="underline" onClick={selectScreen("sign-up")}>Register here</Text>
                     </Text>
                 </HStack>
             </VStack>

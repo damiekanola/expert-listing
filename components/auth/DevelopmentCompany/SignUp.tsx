@@ -21,7 +21,7 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
         phone: Yup.string().min(10, "Phone number can't be less than 10 characters").max(16, "Phone number can't be more than 16 characters").required("Phone number is required"),
         countryCode: Yup.string().required("Country code is required"),
         website: Yup.string().matches(URL_REGEX, "Please use a valid url"),
-        companyAge: Yup.string().matches(/^\d+$/, "Please use only numbers").min(0, "Company age can't be less than zero").required("Your company has to have age"),
+        companyAge: Yup.string().required("Please input how long your business has been operating."),
         location: Yup.string().required("Your location is required")
     });
     const formik = useFormik({
@@ -98,7 +98,7 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     value={formik.values.name} 
                     onChange={formik.handleChange}
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.name && errorMessages.name)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.name && errorMessages.name)}
                     errorMessage={errorMessages.name}
                 />
                 <InputField 
@@ -109,7 +109,7 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     value={formik.values.email} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.email && errorMessages.email)}
                     errorMessage={errorMessages.email}
                 />
                 <PhoneInput
@@ -119,7 +119,7 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     value={formik.values.phone}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.phone && errorMessages.phone)}
                     errorMessage={errorMessages.phone}
                 />
                 <InputField 
@@ -130,18 +130,17 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     value={formik.values.website} 
                     onChange={formik.handleChange}
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.website && errorMessages.website)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.website && errorMessages.website)}
                     errorMessage={errorMessages.website}
                 />
                 <InputField 
                     name="companyAge" 
                     id="company-age" 
-                    inputType="number" 
                     placeholder="How many years have you been in business?" 
                     value={formik.values.companyAge} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.companyAge && errorMessages.companyAge)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.companyAge && errorMessages.companyAge)}
                     errorMessage={errorMessages.companyAge}
                 />
                 <SelectInput
@@ -153,8 +152,8 @@ export default function SignUpDevelopmentCompany({ selectScreen, screen }: AuthS
                     onBlur={formik.handleBlur}
                     options={results}
                     handleClick={selectLocation}
-                    isInvalid={Boolean(formik.touched.location && formik.errors.location)}
-                    errorMessage={formik.errors.location}
+                    isInvalid={Boolean(formik.dirty && formik.touched.location && formik.errors.location)}
+                    errorMessage={errorMessages.location}
                 />
             </VStack>
             <ProceedButton isLoading={isLoading} isDisabled={!formik.isValid} onClick={formik.submitForm} />

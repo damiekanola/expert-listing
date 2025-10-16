@@ -14,14 +14,15 @@ interface InputFieldProps extends ChakraProps {
     isShowingPassword?: boolean;
     showPassword?: () => void;
     hidePassword?: () => void;
+    containerStyling?: ChakraProps;
     inputStyling?: InputProps;
     isInvalid?: boolean;
     errorMessage?: string;
 }
 
-export default function InputField({ id, name, placeholder, inputType, value, onChange, onKeyDown, isPassword, isInvalid, errorMessage, isShowingPassword, showPassword, hidePassword, inputStyling = {}, ...wrapperStyling }: InputFieldProps) {
+export default function InputField({ id, name, placeholder, inputType, value, onChange, onKeyDown, isPassword, isInvalid, errorMessage, isShowingPassword, showPassword, hidePassword, inputStyling = {}, containerStyling = {}, ...wrapperStyling }: InputFieldProps) {
     return (
-        <VStack gap="6px" width="100%">
+        <VStack gap="6px" width="100%" {...containerStyling}>
             <HStack width="100%" gap="0" border="1px solid" bg={isInvalid ? "Red.12" : "#FAFAFA"} borderColor={isInvalid ? "Red.9" : "border_color.1"} rounded="8px" overflow="hidden" {...wrapperStyling}>
                 <Input 
                     id={id} 

@@ -1,4 +1,4 @@
-import { ChakraProps, Heading, List, ListItem, Text, useToast, VStack } from "@chakra-ui/react";
+import { Center, ChakraProps, Heading, List, ListItem, Text, useToast, VStack } from "@chakra-ui/react";
 import InputField from "./InputField";
 import { useEffect, useMemo, useState } from "react";
 import { FaCircle } from "react-icons/fa6";
@@ -38,7 +38,6 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
             .email("Please use a valid email address")
             .required("An email address is required"),
         oldPassword: Yup.string()
-            .nullable()
             .required("Password is required")
             .min(8, "At least 8 characters")
             .matches(/^(?=.*[a-zA-Z])(?=.*[0-9])/, "Mix of letters and numbers")
@@ -71,14 +70,6 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
             }
         }
     });
-
-    const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
-        if (!event.target) return;
-        setValidationErrors([]);
-
-        const fieldName = event.target.name == "oldPassword" ? "oldPassword" : "newPassword";
-        formik.setFieldValue(fieldName, event.target.value);
-    };
     
     const { isPending, mutateAsync } = useMutation({
         mutationFn: setUpPassword,
@@ -97,6 +88,7 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                         "You can now sign in with your password.";
 
             toast({
+                position: "top-right",
                 title,
                 description,
                 status: 'success',
@@ -108,6 +100,7 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
             const description = isResettingPassword ? "Could not reset password" : "Could not set up password";
 
             toast({
+                position: "top-right",
                 title: "Something went wrong.",
                 description,
                 status: 'error',
@@ -149,10 +142,10 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                 <InputField 
                     id="create-password"
                     name="oldPassword"
-                    inputType="password"
+                    inputType={isShowingPassword ? "text" : "password"}
                     value={formik.values.oldPassword}
                     placeholder="Create Password"
-                    onChange={handleChange}
+                    onChange={formik.handleChange}
                     isPassword
                     isShowingPassword={isShowingPassword}
                     showPassword={showPassword}
@@ -162,10 +155,10 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                     <InputField 
                         id="confirm-password"
                         name="newPassword"
-                        inputType="password"
+                        inputType={isShowingPassword ? "text" : "password"}
                         value={formik.values.newPassword}
                         placeholder="Confirm Password"
-                        onChange={handleChange}
+                        onChange={formik.handleChange}
                         isPassword
                         isShowingPassword={isShowingPassword}
                         showPassword={showPassword}
@@ -176,8 +169,10 @@ export default function PasswordHandler({selectScreen, screen, nextScreen, title
                             <List display="flex" flexDirection="column" gap="10px" width="100%">
                                 {
                                     validationErrors.map((constraint, key) => (
-                                        <ListItem  key={key} width="100%" display="flex" justifyContent="flex-start" alignItems="center" gap="8px" pl="8px" color="Grey.20">
-                                            <FaCircle size={4} width="4px" />
+                                        <ListItem  key={key} width="100%" display="flex" justifyContent="flex-start" alignItems="flex-start" gap="8px" pl="8px" color="Grey.20">
+                                            <Center boxSize="15.6px">
+                                                <FaCircle size={4} width="4px" />
+                                            </Center>
                                             <Text flex="1" fontSize="12px" fontWeight="400" lineHeight="130%">{constraint}</Text>
                                         </ListItem>
                                     ))

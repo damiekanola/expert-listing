@@ -60,7 +60,7 @@ export default function MobileFilter({
                                     </Center> :
                                     null
                             }
-                            <Center onClick={submitFilters} role="button" width="36px" height="36px" rounded="full" bg="Green.2" color="White">
+                            <Center onClick={submitFilters} role="button" width="36px" height="36px" rounded="full" bg="Green.1" color="White">
                                 <BiSearch size={20} />
                             </Center>
                         </HStack>
@@ -184,7 +184,7 @@ export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms
                 </Center>
                 <Flex justify="flex-end" align="center">
                     <Center onClick={resetFilters} role="button" width="fit-content" height="36px">
-                        <Text color="Green.2" fontSize="16px" fontWeight="700" lineHeight="24px">Reset</Text>
+                        <Text color="Green.1" fontSize="16px" fontWeight="700" lineHeight="24px">Reset</Text>
                     </Center>
                 </Flex>
             </Grid>
@@ -199,15 +199,15 @@ export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms
                     stopSubmitting={stopSubmittingByFieldName('transactionType')} 
                 />
                 <HStack width="100%" justify="space-between" align="center" gap="24px" px="20px" pt="16px" pb="24px">
-                    <Text fontSize="16px" fontWeight="500" color="#A1A1AA" lineHeight="140%">Show commercial propertyies only</Text>
+                    <Text fontSize="16px" fontWeight="500" color="#A1A1AA" lineHeight="140%">Show commercial properties only</Text>
                     <Switch size="md" />
                 </HStack>
                 <PriceFiltersForm 
-                    id={id || "mobile-price-filter"} 
+                    id={id || "mobile-price-filter"}
                     isMobileFilter 
                     isSubmittingAllFilters
                     isResetting={allReset.price} 
-                    stopReset={stopResetByFieldName('price')} 
+                    stopReset={stopResetByFieldName('price')}
                     price={price} 
                     selectPrice={selectPrice} 
                     isSubmitting={allSubmit.price}
@@ -246,7 +246,7 @@ export function AllFilters({ id, isShowingAllFilters, price, bathrooms, bedrooms
                 />
             </VStack>
             <HStack position="sticky" bottom="0" left="0" width="100%" p="24px 20px" bg="background.2" borderTop="1px solid" borderColor="border_color.1">
-                <Center role="button" onClick={submitAll} width="100%" height="50px" border="1px solid" borderColor="Green.2" bg="Green.2" color="White" px="24px" rounded="full">
+                <Center role="button" onClick={submitAll} width="100%" height="50px" border="1px solid" borderColor="Green.1" bg="Green.1" color="White" px="24px" rounded="full">
                     <Text fontSize="16px" fontWeight="600">See 1,200 Homes</Text>
                 </Center>
             </HStack>
@@ -302,7 +302,7 @@ function TransactionTypeFilter({ id, transactionType, changeTransactionType, isR
                             height="40px" 
                             rounded="full"
                             px="24px" 
-                            bg={value === initialTransactionType ? "Green.2" : "transparent"} 
+                            bg={value === initialTransactionType ? "Green.1" : "transparent"} 
                             color={value === initialTransactionType ? "White" : "#3F3F46"}
                             onClick={() => selectInitialTransactionType(value)}
                         >

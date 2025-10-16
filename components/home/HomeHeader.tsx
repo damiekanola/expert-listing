@@ -1,11 +1,15 @@
-import { Box, Center, Grid, GridItem, HStack, Icon, List, ListItem, Text, VStack } from "@chakra-ui/react";
+import { Box, Center, Grid, GridItem, HStack, Icon, List, ListItem, Modal, ModalBody, ModalContent, ModalHeader, Text, useDisclosure } from "@chakra-ui/react";
 import { ExpertListingLogo } from "../assets";
 import { LuMenu } from "react-icons/lu";
 import { NavbarMenu, NavbarTabletMenu } from "../layout/Navbar/NavbarMenu";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import Link from "next/link";
 import Authentications from "../auth";
+import { UserContext } from "@/app/context";
+import { NotificationsModal } from "../user/Notifications";
+import Snagging from "../user/Snagging";
+import { HeaderWithUserDptions } from "../auth/UserDropDown";
 
 const NAV_LINKS = [
     { title: "Rent", value: "rent", href: "/search" },
@@ -19,7 +23,7 @@ export default function HomeHeader() {
     return (
         <>
             <DesktopHeader />
-            <MobileHeader headerIsSticky />
+            <MobileHeader isSticky />
         </>
     )
 };
@@ -81,58 +85,78 @@ function DesktopHeader() {
     )
 }
 
-export function MobileHeader({ headerIsSticky, isSearchPage }: { headerIsSticky?: boolean, isSearchPage?: boolean; }) {
-    const [isShowingHeaderMenu, setIsShowingHeaderMenu] = useState(false);
+export function MobileHeader({ isSticky, isSearchPage }: { isSticky?: boolean, isSearchPage?: boolean; }) {
+    const { userDetails, isShowingNotifications, isShowingSnagging, removeUserDetails, displayNotifications, hideNotifications, displaySnagging, hideSnagging } = useContext(UserContext);
+    const { isOpen, onOpen, onClose } = useDisclosure();
 
-    const displayHeaderMenu = () => {
-        setIsShowingHeaderMenu(true);
-        if (!headerIsSticky) window.scrollTo(0, 0);
-    };
-    const hideHeaderMenu = () => {
-        setIsShowingHeaderMenu(false);
-        if (!headerIsSticky) window.scrollTo(0, 0);
-    };
+    const handleClose = () => {
+        onClose();
+        hideNotifications();
+        hideSnagging();
+    }
 
     return (
-        <Box 
-            width="100%" 
-            position={isShowingHeaderMenu || headerIsSticky ? "sticky" : "relative"} 
-            zIndex={isShowingHeaderMenu ? 9 : headerIsSticky ? 2 : 0} 
-            top="0" 
-            left="0" 
-            display={{ md: 'none', base: 'block' }} 
-            bg="background.2" 
-            height="48px"
-            borderBottom={!isSearchPage || !isShowingHeaderMenu ? "1px solid" : "none"}
-            borderBottomColor={!isSearchPage || !isShowingHeaderMenu ? "border_color.1" : "transparent"}
-        >
-            <HStack justify="space-between" align="center" gap="24px" width="100%" minHeight="48px" bg="background.2" px="24px">
-                <Link href="/"><ExpertListingLogo height="17px" baseColor="Green.2" /></Link>
-                <Center role="button" onClick={isShowingHeaderMenu ? hideHeaderMenu : displayHeaderMenu} width="24px" height="24px">
-                    {
-                        isShowingHeaderMenu ?
-                            <IoMdClose size={16} /> :
-                            <LuMenu size={16} />
-                    }
-                </Center>
-            </HStack>
-            <VStack display={isShowingHeaderMenu ? "flex" : "none"} alignItems="stretch" width="100%" height="calc(100dvh - 48px)" bg="background.2">
-                <List width="100%" flex="1" display="flex" flexDirection="column" gap="24px" py="36px">
-                    {
-                        NAV_LINKS.map(({ title, href }) => (
-                            <ListItem key={title} width="100%">
-                                <Box as={Link} onClick={hideHeaderMenu} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.2">
-                                    <Text fontSize="19px" fontWeight="500" lineHeight="130%">{title}</Text>
-                                </Box>
-                            </ListItem>
-                        ))
-                    }
-                </List>
-                <HStack justify="space-between" width="100%" gap="24px" p="24px" flexWrap="wrap">
-                    <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500" color="Green.2">List your Property</Center>
-                    <Authentications actionAfterButtonClick={hideHeaderMenu} />
+        <>
+            <Box 
+                width="100%" 
+                position={isSticky ? "sticky" : "relative"} 
+                zIndex={isSticky ? 2 : 0} 
+                top="0" 
+                left="0" 
+                display={{ md: 'none', base: 'block' }} 
+                bg="background.2"
+                height="48px"
+                borderBottom={!isSearchPage ? "1px solid" : "none"}
+                borderBottomColor={!isSearchPage ? "border_color.1" : "transparent"}
+            >
+                <HStack justify="space-between" align="center" gap="24px" width="100%" minHeight="48px" bg="background.2" px="24px">
+                    <Link href="/"><ExpertListingLogo height="17px" baseColor="Green.1" /></Link>
+                    <Center role="button" onClick={onOpen} width="24px" height="24px">
+                        <LuMenu size={16} />
+                    </Center>
                 </HStack>
-            </VStack>
-        </Box>
+            </Box>
+            {
+                userDetails ?
+                    isShowingNotifications ?
+                        <NotificationsModal isOpen={isOpen} onClose={handleClose} /> :
+                        isShowingSnagging ?
+                            <Snagging isOpen={isOpen} onClose={handleClose} /> :
+                            <HeaderWithUserDptions onClose={onClose} removeUser={removeUserDetails} displaySnagging={displaySnagging} displayNotifications={displayNotifications} user={userDetails} isOpen={isOpen} /> :
+                    <MobileHeaderWithoutUserDetails isOpen={isOpen} onClose={onClose} />
+            }
+        </>
     )
 };
+
+function MobileHeaderWithoutUserDetails ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+    return (
+        <Modal onClose={onClose} isOpen={isOpen}>
+            <ModalContent width="100%" maxWidth="none" p="0" m="0" border="none" dropShadow="none" boxShadow="none" height="100dvh" display="flex" flexDirection="column" rounded="none" bg="background.2">
+                <ModalHeader position="sticky" top="0" m="0" display="flex" justifyContent="space-between" alignItems="center" gap="24px" width="100%" minHeight="48px" bg="background.2" px="24px">
+                    <Link href="/"><ExpertListingLogo height="17px" baseColor="Green.1" /></Link>
+                    <Center role="button" onClick={onClose} width="24px" height="24px">
+                        <IoMdClose size={16} />
+                    </Center>
+                </ModalHeader>
+                <ModalBody flex="1" p="0" m="0" display="flex" flexDirection="column" gap="24px" width="100%">
+                    <List width="100%" flex="1" display="flex" flexDirection="column" gap="24px" py="36px">
+                        {
+                            NAV_LINKS.map(({ title, href }) => (
+                                <ListItem key={title} width="100%">
+                                    <Box as={Link} onClick={onClose} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.1">
+                                        <Text fontSize="19px" fontWeight="500" lineHeight="130%">{title}</Text>
+                                    </Box>
+                                </ListItem>
+                            ))
+                        }
+                    </List>
+                    <HStack justify="space-between" width="100%" gap="24px" p="24px" flexWrap="wrap">
+                        <Center h="40px" px="12px" rounded="full" fontSize="16px" fontWeight="500" color="Green.1">List your Property</Center>
+                        <Authentications />
+                    </HStack>
+                </ModalBody>
+            </ModalContent>
+        </Modal>
+    )
+}

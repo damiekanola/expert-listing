@@ -125,7 +125,7 @@ export const ListingsFilterWithoutSuspense = ({
               placeholder="Price Range"
             />
           </HStack>
-          <Button onClick={submitFilters} variant="unstyled" display="flex" alignItems="center" justifyContent="center" width="40px" minWidth="40px" height="40px" rounded="full" bg="Green.2" color="White">
+          <Button onClick={submitFilters} variant="unstyled" display="flex" alignItems="center" justifyContent="center" width="40px" minWidth="40px" height="40px" rounded="full" bg="Green.1" color="White">
             <Icon as={BiSearch} boxSize="20px" minWidth="20px" size={20} />
           </Button>
         </HStack> :

@@ -55,7 +55,7 @@ export const SnaggingServiceCard = () => {
         width="100%"
         maxWidth="1360px"
         mx="auto"
-        bg="Green.2"
+        bg="Green.1"
         height={{ xl: "618px", base: "auto" }}
         padding={{ xl: "50px 54px", md: "25px 21px", base: "24px 16px" }}
         position="relative"
@@ -130,7 +130,7 @@ export const SnaggingServiceCard = () => {
             SNAGS.map(({ title, image, styling }) => (
               <HStack key={title} px={{ xl: "15px", base: "10px" }} bg="#E8FECB" borderRadius="8px" width="fit-content" gap="6px" height={{ xl: "44px", base: "30px" }} position="absolute" {...styling}>
                 <ChakraImage src={image} width={{ xl: "30px", base: "15px" }} height={{ xl: "30px", base: "20px" }} objectFit="contain" />
-                <Text color="Green.2" fontSize={{ xl: "22.31px", base: "11px" }} fontWeight="600" whiteSpace="nowrap">{title}</Text>
+                <Text color="Green.1" fontSize={{ xl: "22.31px", base: "11px" }} fontWeight="600" whiteSpace="nowrap">{title}</Text>
               </HStack>
             ))
           }

@@ -19,7 +19,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
         countryCode: Yup.string().required("Country code is required"),
         phone: Yup.string().min(10, "Phone number cannot be less than 10 digits").max(16, "Phone number cannot be more than 16 digits"),
         website: Yup.string().matches(URL_REGEX, "Website URL is invalid"),
-        companyAge: Yup.string().matches(/^\d+$/, "Please use only numbers").min(0, "Company age can't be less than zero").required("Your company has to have age"),
+        companyAge: Yup.string().required("Please input how long your business has been operating"),
         location: Yup.string().required("Your location is required")
     });
     const formik = useFormik({
@@ -97,7 +97,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.name} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.name && errorMessages.name)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.name && errorMessages.name)}
                     errorMessage={errorMessages.name}
                 />
                 <InputField 
@@ -108,7 +108,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.email} 
                     onChange={formik.handleChange}
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.email && errorMessages.email)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.email && errorMessages.email)}
                     errorMessage={errorMessages.email}
                 />
                 <PhoneInput
@@ -118,7 +118,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.phone}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    isInvalid={Boolean(formik.touched.phone && errorMessages.phone)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.phone && errorMessages.phone)}
                     errorMessage={errorMessages.phone}
                 />
                 <InputField 
@@ -129,18 +129,17 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     value={formik.values.website} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.website && errorMessages.website)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.website && errorMessages.website)}
                     errorMessage={errorMessages.website}
                 />
                 <InputField 
                     name="companyAge" 
                     id="company-age" 
-                    inputType="number" 
                     placeholder="How many years have you been in business?" 
                     value={formik.values.companyAge} 
                     onChange={formik.handleChange} 
                     inputStyling={{ onBlur: formik.handleBlur }}
-                    isInvalid={Boolean(formik.touched.companyAge && errorMessages.companyAge)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.companyAge && errorMessages.companyAge)}
                     errorMessage={errorMessages.companyAge}
                 />
                 <SelectInput
@@ -152,7 +151,7 @@ export default function SignUpCompany({ selectScreen, screen }: AuthScreensProps
                     onBlur={formik.handleBlur}
                     options={results}
                     handleClick={selectLocation}
-                    isInvalid={Boolean(formik.touched.location && errorMessages.location)}
+                    isInvalid={Boolean(formik.dirty && formik.touched.location && errorMessages.location)}
                     errorMessage={errorMessages.location}
                 />
             </VStack>

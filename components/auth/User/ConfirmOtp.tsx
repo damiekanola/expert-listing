@@ -1,16 +1,17 @@
 import { AuthScreensProps } from "@/utils/types/general";
 import Otp from "../Otp";
+import { BASE_URL } from "@/app/api/auth";
 
 
 export default function ConfirmOTP({ screen, selectScreen }: AuthScreensProps) {
 
     return (
         <Otp 
-            url={"https://expertlisting-a5870bda380c.herokuapp.com/api/v1/auth/verify-professional-otp/"} 
+            url={`${BASE_URL}/auth/verify-professional-otp/`} 
             screen={screen} 
             nextScreen="password-setup" 
             selectScreen={selectScreen} 
-            wrapperStyling={{ gap: "40px", pt: "16px" }} 
+            wrapperStyling={{ gap: "14px", pt: "16px" }} 
         />
     )
 }

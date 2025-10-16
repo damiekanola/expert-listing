@@ -78,7 +78,7 @@ export function NavbarTabletMenu({ headerHeight, isShowingHeaderMenu, hideHeader
             {
                 NAV_LINKS.map(({ title, href }) => (
                     <ListItem key={title} width="100%">
-                        <Box as={Link} onClick={hideHeaderMenu} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.2">
+                        <Box as={Link} onClick={hideHeaderMenu} href={href} width="100%" display="flex" px="24px" height="52px" alignItems="center" justifyContent="flex-start" color="Green.1">
                             <Text fontSize="19px" fontWeight="500" lineHeight="130%">{title}</Text>
                         </Box>
                     </ListItem>
@@ -86,7 +86,7 @@ export function NavbarTabletMenu({ headerHeight, isShowingHeaderMenu, hideHeader
             }
         </List>
         <HStack justify="space-between" width="100%" gap="24px" p="24px" flexWrap="wrap">
-          <Authentications actionAfterButtonClick={hideHeaderMenu} buttonStyling={{ bg: "Green.1", color: "White" }} />
+          <Authentications buttonStyling={{ bg: "Green.1", color: "White" }} />
         </HStack>
     </VStack>
   )

@@ -34,7 +34,7 @@ type ListingTypeFilterProps = {
     isSubmitting?: boolean;
     startSubmitting?: () => void;
     stopSubmitting?: () => void;
-        isSearchFilter?: boolean;
+    isSearchFilter?: boolean;
     isDisabled?: boolean;
     isSubmittingAllFilters?: boolean;
     submitAllFilters?: () => void;
@@ -184,7 +184,7 @@ export function ListingTypeFilterForm({ id, value, selectListingType, isResettin
                     </Box>
                 </VStack>
                 <Box width="100%" padding="12px 16px">
-                    <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.2" color="White" rounded="full">
+                    <PopoverCloseButton variant="unstyled" type="submit" position="relative" left="0" top="0" width="100%" height="46px" display="flex" alignItems="center" justifyContent="center" bg="Green.1" color="White" rounded="full">
                         <Text fontSize="16px" fontWeight="500">Apply Filter</Text>
                     </PopoverCloseButton>
                 </Box>
@@ -233,7 +233,8 @@ export function MobileListingTypeFilterForm({ id, value, selectListingType, isRe
     }, [isSubmitting, stopSubmitting, selectListingType, initialValues, isSubmittingAllFilters, submitAllFilters]);
     useEffect(() => {
         if (!containerRef.current) return;
-        setContainerHeight(containerRef.current.offsetHeight);
+        console.log(containerRef.current.getBoundingClientRect().height, containerRef.current.offsetHeight);
+        setContainerHeight(containerRef.current.getBoundingClientRect().height);
     }, [containerRef, setContainerHeight]);
 
     return (
@@ -244,7 +245,7 @@ export function MobileListingTypeFilterForm({ id, value, selectListingType, isRe
                 width="100%"
             >
                 <VStack alignItems="flex-start" gap={{ xl: "16px", base: "0" }} width="100%" padding={{ xl: '20px 16px', base: "24px 20px" }}>
-                    <HStack width="100%" onClick={isShowingOptions ? hideOptions : displayOptions} justify="space-between" gap="16px">
+                    <HStack width="100%" as="button" type="button" onClick={isShowingOptions ? hideOptions : displayOptions} justify="space-between" gap="16px">
                         <Text fontSize="19px" fontWeight="600" lineHeight="130%" color="#1E1E1E">Listing Type</Text>
                         <Center width="24px" height="24px" transition="0.3s" transform={isShowingOptions ? "rotate(180deg)" : "rotate(0)"}>
                             <LiaAngleDownSolid size={16} />
@@ -259,7 +260,7 @@ export function MobileListingTypeFilterForm({ id, value, selectListingType, isRe
                             height: isShowingOptions ? containerHeight : 0
                         }}
                     >
-                        <List ref={containerRef} width="100%" display="flex" flexDirection="column" gap="8px" pt={{ xl: "0", base: "24px" }}>
+                        <List ref={containerRef} width="100%" height="fit-content" display="flex" flexDirection="column" gap="8px" pt={{ xl: "0", base: "24px" }}>
                             {
                                 FILTERS.map(({ id: itemId, title, value }) => (
                                     <ListItem key={itemId} width="100%" display="flex" alignItems="center" justifyContent="space-between" gap="24px">
@@ -272,7 +273,7 @@ export function MobileListingTypeFilterForm({ id, value, selectListingType, isRe
                                                 value={value} 
                                                 size="lg" 
                                                 rounded="4px" 
-                                                _checked={{ "& .chakra-checkbox__control": { background: "Green.2", borderRadius: "4px", borderColor: "Green.2" } }}
+                                                _checked={{ "& .chakra-checkbox__control": { background: "Green.1", borderRadius: "4px", borderColor: "Green.1" } }}
                                             />
                                         </Box>
                                     </ListItem>

@@ -70,7 +70,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                                         borderRadius: "50%"
                                                     }}
                                                 /> :
-                                                <ExpertListingIcon boxSize={"20px"} baseColor="Green.2" />
+                                                <ExpertListingIcon boxSize={"20px"} baseColor="Green.1" />
                                         }
                                     </Flex>
                                     <VStack width="100%" gap="8px">
@@ -82,9 +82,9 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                                     <Text as="a" href={property?.developer_website ? property.developer_website : `#`} target="_blank" fontSize="16px" fontWeight="500" lineHeight="140%" color="Grey.2">{"10 Years Experience"}</Text>
                                                 </HStack> :
                                                 <VStack width="100%" gap="6px" align="flex-start">
-                                                    <Text fontSize="16px" fontWeight="500" lineHeight="100%" color="Grey.1">Direct to Developer</Text>
-                                                    <HStack width="100%" gap="4px" color="Green.2">
-                                                        <LocationFillIcon boxSize="18px" width="18px" height="18px" baseColor="Green.2" />
+                                                    <Text fontSize="16px" fontWeight="500" lineHeight="100%" color="Grey.1">{property?.transaction_type === "sale" ? "Direct to Developer" : "Direct to Principal"}</Text>
+                                                    <HStack width="100%" gap="4px" color="Green.1">
+                                                        <LocationFillIcon boxSize="18px" width="18px" height="18px" baseColor="Green.1" />
                                                         <Text fontSize="12px" fontWeight="400" lineHeight="18px" letterSpacing="0">{property?.address}</Text>
                                                     </HStack>
                                                 </VStack>
@@ -94,7 +94,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                                 <HStack width="100%" justifyContent="flex-start" gap="9px">
                                                     <Text mt="2px" fontWeight="400" fontSize="13px" lineHeight="100%" color="Grey.20">5.0</Text>
                                                     <HStack gap="2px">
-                                                        {[1, 2, 3, 4, 5].map((item) => <Icon key={item} as={FaStar} size={16} boxSize="16px" color="Green.2" />)}
+                                                        {[1, 2, 3, 4, 5].map((item) => <Icon key={item} as={FaStar} size={16} boxSize="16px" color="Green.1" />)}
                                                     </HStack>
                                                     <Text fontWeight="400" fontSize="13px" lineHeight="100%" color="Grey.20" textDecoration="underline">(9,310 reviews)</Text>
                                                 </HStack> :
@@ -115,7 +115,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                         borderColor="border_color.1"
                                         cursor="pointer"
                                     >
-                                        <PhoneCallIcon boxSize="24px" baseColor="Green.2" />
+                                        <PhoneCallIcon boxSize="24px" baseColor="Green.1" />
                                     </Center>
                                     <Center
                                         as="a"
@@ -129,7 +129,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                         borderColor="border_color.1"
                                         cursor="pointer"
                                     >
-                                        <WhatsappIcon boxSize="24px" baseColor="Green.2" />
+                                        <WhatsappIcon boxSize="24px" baseColor="Green.1" />
                                     </Center>
                                 </HStack> :
                             </VStack>
@@ -149,7 +149,7 @@ export default function MobileDeveloperDetails({ property }: { property?: Proper
                                 objectFit="cover" 
                                 style={{ objectFit: "cover", borderRadius: "50%", width: "60px", height: "60px" }} 
                             /> :
-                            <PhoneCallIcon boxSize="24px" baseColor="Green.2" />
+                            <PhoneCallIcon boxSize="24px" baseColor="Green.1" />
                     }
                 </Flex>
             </Center>

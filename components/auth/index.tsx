@@ -11,7 +11,7 @@ import { UserContext } from "@/app/context";
 import UserDropDown from "./UserDropDown";
 
 
-export default function Authentications({ buttonStyling = {}, actionAfterButtonClick }: { actionAfterButtonClick?: () => void; buttonStyling?: ChakraProps }) {
+export default function Authentications({ buttonStyling = {} }: { buttonStyling?: ChakraProps }) {
     const { userDetails, getUserDetails } = useContext(UserContext);
 
     const [screen, setScreen] = useState("");
@@ -21,8 +21,6 @@ export default function Authentications({ buttonStyling = {}, actionAfterButtonC
     const openUser = () => {
         setScreen("user");
         onOpen();
-
-        if (actionAfterButtonClick) actionAfterButtonClick();
     }
 
     const handleScreen = (scrn: string) => {
@@ -46,11 +44,11 @@ export default function Authentications({ buttonStyling = {}, actionAfterButtonC
                         <Text fontSize="16px" fontWeight="500" lineHeight="140%">Sign In</Text>
                     </Button>
             }
-            <UserAuth isOpen={isOpen && !userDetails && screen == "user"} onClose={onClose} handleScreen={handleScreen} />
-            <ProfessionalAuth isOpen={isOpen && !userDetails && screen == "professional"} globalScreen={screen} onClose={onClose} handleScreen={handleScreen} />
-            <DevelopmentCompanyAuth isOpen={isOpen && !userDetails && screen == "development"} onClose={onClose} handleScreen={handleScreen} />
-            <AgentAuth isOpen={isOpen && !userDetails && screen == "agent"} onClose={onClose} handleScreen={handleScreen} />
-            <BrokerageCompanyAuth isOpen={isOpen && !userDetails && screen == "brokerage"} onClose={onClose} handleScreen={handleScreen} />
+            <UserAuth isOpen={isOpen && !userDetails && screen == "user"} globalScreen={screen} onClose={onClose} handleGlobalScreen={handleScreen} />
+            <ProfessionalAuth isOpen={isOpen && !userDetails && screen == "professional"} globalScreen={screen} onClose={onClose} handleGlobalScreen={handleScreen} />
+            <DevelopmentCompanyAuth isOpen={isOpen && !userDetails && screen == "development"} globalScreen={screen} onClose={onClose} handleGlobalScreen={handleScreen} />
+            <AgentAuth isOpen={isOpen && !userDetails && screen == "agent"} onClose={onClose} globalScreen={screen} handleGlobalScreen={handleScreen} />
+            <BrokerageCompanyAuth isOpen={isOpen && !userDetails && screen == "brokerage"} globalScreen={screen} onClose={onClose} handleGlobalScreen={handleScreen} />
         </>
     );
 };

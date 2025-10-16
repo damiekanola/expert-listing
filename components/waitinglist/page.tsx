@@ -3,7 +3,7 @@
 import { CarouselPages } from "@/components/home/TrendingProperties";
 import { Footer } from "@/components/layout/Footer";
 import PropertyCard, { OnboardingModal, WaitingListHeader } from "@/components/property/card/WaitingListPropertyCard";
-import { PROPERTIES } from "@/components/property/card/WaitingListPropertyCard";
+import { PROPERTIES } from "@/constants/waitinglistproperties";
 import { IMAGE_BUCKET_URL } from "@/utils/data";
 import { useGetScrollPages } from "@/utils/hooks/useGetScrollPages";
 import { Box, Button, Center, Image as ChakraImage, Flex, Grid, GridItem, Heading, HStack, Input, Text, useDisclosure, VStack } from "@chakra-ui/react";
@@ -241,7 +241,7 @@ export default function WaitingListPage() {
                         {
                             PROPERTIES.map((property) => (
                                 <GridItem key={property.id} display="flex">
-                                    <PropertyCard {...property} />
+                                    <PropertyCard {...({ ...property, photos: property.small_photos })} />
                                 </GridItem>
                             ))
                         }
@@ -382,7 +382,7 @@ export default function WaitingListPage() {
                 <ChakraImage src={`${IMAGE_BUCKET_URL}/waitlist/Profiles.png`} alt="Profile images" height="24px" width="auto" objectFit="contain" />
                 <Text fontSize="16px" fontWeight="600" lineHeight="150%" letterSpacing="0%">Get Early Access</Text>
             </Button>
-            <Footer descriptionText="Expert Listing is currently in its early access phase. This is for testing and preview purposes only. Your feedback helps us improve before the public launch." />
+            <Footer hideNavLinks descriptionText="Expert Listing is currently in its early access phase. This is for testing and preview purposes only. Your feedback helps us improve before the public launch." />
             <OnboardingModal onClose={onClose} isOpen={isOpen} passedEmail={email} />
         </Box>
     )
