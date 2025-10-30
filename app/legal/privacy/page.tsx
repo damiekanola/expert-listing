@@ -56,7 +56,7 @@ const Page = () => {
           px={{base: '24px', md: '80px'}}
           bg="#fff"
           w="full"
-          border={{base: 'none', md: '1px solid #E4E4E7'}}
+          border={'1px solid #E4E4E7'}
         >
           <Text
             cursor={'pointer'}

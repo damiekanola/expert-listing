@@ -115,8 +115,11 @@ const SnaggingFooter = ({}) => {
           , 
           <Text as="span" onClick={() => router.push('/legal/privacy')}>
             Privacy policy
-          </Text>{' '}
-          and <Text as="span"> Cookies</Text>.
+          </Text>,
+          <Text as="span" onClick={() => router.push('/legal/subscription')}>
+            Subscription Agreement
+          </Text>
+          and <Text as="span" onClick={() => router.push('/legal/cookies')}> Cookies</Text>.
           <Text mt="20px">
             {`Recommendations may use your activity to personalize results. Listings, availability and
             prices may change; restrictions may apply. Verification and inspections are

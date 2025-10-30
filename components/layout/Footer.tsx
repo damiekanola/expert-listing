@@ -117,9 +117,23 @@ export const Footer = ({
                 _hover={{color: 'White'}}
               >
                 Privacy policy
+              </Text>
+              ,{' '}
+              <Text
+                as={Link}
+                href="/legal/subscription"
+                textDecoration="underline"
+                _hover={{color: 'White'}}
+              >
+                Subscription Agreement
               </Text>{' '}
               and{' '}
-              <Text as={Link} textDecoration="underline" href="/" _hover={{color: 'White'}}>
+              <Text
+                as={Link}
+                textDecoration="underline"
+                href="/legal/cookies"
+                _hover={{color: 'White'}}
+              >
                 Cookies.
               </Text>
             </Text>

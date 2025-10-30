@@ -1,4 +1,4 @@
-import {Box, ListItem, Text, UnorderedList} from '@chakra-ui/react';
+import {Box, ListItem, Text, UnorderedList, Link} from '@chakra-ui/react';
 
 const headerStyle = {
   fontSize: '28px',
@@ -248,14 +248,14 @@ const sections = [
               <ListItem>
                 <Text as="span" {...boldStyle}>
                   Service providers:
-                </Text>
+                </Text>{' '}
                 Hosting, analytics, payment processors, and KYC vendors under strict confidentiality
                 obligations;
               </ListItem>
               <ListItem>
                 <Text as="span" {...boldStyle}>
                   Other users:
-                </Text>
+                </Text>{' '}
                 When necessary for transactions (e.g., sharing contact info with a landlord or
                 artisan);
               </ListItem>
@@ -268,7 +268,7 @@ const sections = [
               <ListItem>
                 <Text as="span" {...boldStyle}>
                   Corporate affiliates or acquirers:
-                </Text>
+                </Text>{' '}
                 In the event of a reorganization, merger, or sale.
               </ListItem>
             </UnorderedList>
@@ -315,8 +315,10 @@ const sections = [
           <Text {...headerStyle}>Your Rights</Text>
 
           <Text {...paraStyle}>
-            <Text mt={'24px'}>Subject to applicable law, you have the following rights:</Text>
-            <UnorderedList pl="10px" mt={{base: '18px', md: '24px'}}>
+            <Text mt={'24px'} textTransform={'uppercase'}>
+              Subject to applicable law, you have the following rights:
+            </Text>
+            <UnorderedList textTransform={'uppercase'} pl="10px" mt={{base: '18px', md: '24px'}}>
               <ListItem>Right to access your personal data;</ListItem>
               <ListItem>Right to rectify inaccurate or incomplete data;</ListItem>
               <ListItem>
@@ -329,7 +331,7 @@ const sections = [
                 other relevant authority.
               </ListItem>
             </UnorderedList>
-            <Text mt={{base: '18px', md: '24px'}}>
+            <Text textTransform={'uppercase'} mt={{base: '18px', md: '24px'}}>
               Requests to exercise these rights may be made via our contact details below.
             </Text>
           </Text>
@@ -445,7 +447,7 @@ const sections = [
             <Text mt="24px" {...boldStyle}>
               Data Protection Officer (DPO)
             </Text>
-            <Text mt={{base: '18px', md: '24px'}}>
+            <Text>
               Expert Listing Limited
               <br />
               HSE C, Alternative Route, Off Chevron Drive, Lekki, Lagos State, Nigeria.
@@ -454,7 +456,7 @@ const sections = [
               <Text as="span" {...boldStyle}>
                 Email:
               </Text>{' '}
-              privacy@expertlisting.com
+              <Link href="mailto:privacy@expertlisting.com">privacy@expertlisting.com</Link>
             </Text>
           </Text>
         </Box>

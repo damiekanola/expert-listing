@@ -1,4 +1,4 @@
-import {Box, ListItem, Text, UnorderedList} from '@chakra-ui/react';
+import {Box, ListItem, Text, UnorderedList, Link} from '@chakra-ui/react';
 
 const headerStyle = {
   fontSize: '28px',
@@ -70,6 +70,11 @@ const sections = [
               <ListItem>Advanced messaging tools, chatbots, or integrations;</ListItem>
               <ListItem>Reporting dashboards and portfolio management utilities.</ListItem>
             </UnorderedList>
+            <Text mt={{base: '18px', md: '24px'}}>
+              The nature and configuration of services available to a Subscriber are based on the
+              selected subscription tier as paid for and described on the Expert Listing pricing
+              portal, and may vary from time to time.
+            </Text>
             <Text mt={{base: '18px', md: '24px'}}>
               Expert Listing shall be entitled to make product or feature modifications, additions,
               or removals in its sole discretion. Such changes shall not entitle Subscriber to any
@@ -183,10 +188,6 @@ const sections = [
               <ListItem>
                 Use automated bots or circumvent visibility rules or subscriptions.
               </ListItem>
-              <ListItem>
-                Send service updates, transaction alerts, and (where permitted) marketing
-                communications.
-              </ListItem>
             </UnorderedList>
 
             <Text mt={{base: '18px', md: '24px'}}>
@@ -195,10 +196,6 @@ const sections = [
             </Text>
             <UnorderedList pl="10px" {...boldStyle}>
               <ListItem>Violates applicable laws, regulations, or this Agreement;</ListItem>
-              <ListItem>
-                Solicit or process payments outside the Platform, unless unprecedented or in
-                situations of platform failure;
-              </ListItem>
               <ListItem>Undermines user experience or platform integrity;</ListItem>
               <ListItem>Involves fraud, harassment, impersonation, or brand abuse.</ListItem>
             </UnorderedList>
@@ -323,7 +320,7 @@ const sections = [
     comp: (
       <>
         <Box w={{base: 'full', md: '675px'}}>
-          <Text {...headerStyle}>Limitation of liability'</Text>
+          <Text {...headerStyle}>Limitation of liability</Text>
 
           <Text {...paraStyle}>
             <Text mt={'24px'}>
@@ -399,7 +396,7 @@ const sections = [
             </Text>
           </Text>
         </Box>
-        <Box mt={{base: '20px', md: '24px'}} />
+        <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
     ),
   },
@@ -438,7 +435,7 @@ const sections = [
     comp: (
       <>
         <Box w={{base: 'full', md: '675px'}}>
-          <Text {...headerStyle}>Changes to this policy</Text>
+          <Text {...headerStyle}>Entire Agreement and non-reliance</Text>
 
           <Text {...paraStyle}>
             <Text mt={'24px'}>
@@ -456,7 +453,7 @@ const sections = [
             </Text>
           </Text>
         </Box>
-        <Box mt={{base: '20px', md: '24px'}} />
+        <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
     ),
   },
@@ -474,7 +471,9 @@ const sections = [
               Listing Legal Team
             </Text>
             <Text>HSE C, Alternative Route, Off Chevron Drive, Lekki, Lagos State, Nigeria</Text>
-            <Text>Email: legal@expertliXXX</Text>
+            <Text>
+              Email: <Link href="mailto:hello@expertlisting.ng">hello@expertlisting.ng</Link> 
+            </Text>
           </Text>
         </Box>
         <Box mt={{base: '20px', md: '24px'}} />
