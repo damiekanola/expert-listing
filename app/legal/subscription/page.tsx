@@ -18,7 +18,7 @@ const Page = () => {
         });
       },
       {
-        rootMargin: `-${88 + 88 + 52}px 0px -50% 0px`,
+        rootMargin: `-${88 + 88 + 52}px 0px -30% 0px`,
         threshold: 0.3,
       }
     );

@@ -1,4 +1,4 @@
-import {Box, ListItem, Text, UnorderedList, Link} from '@chakra-ui/react';
+import {Box, ListItem, Text, UnorderedList, Link, Stack} from '@chakra-ui/react';
 
 const headerStyle = {
   fontSize: '28px',
@@ -25,10 +25,10 @@ const sections = [
     title: 'Introduction',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Introduction</Text>
 
-          <Text {...paraStyle}>
+          <Stack {...paraStyle}>
             <Text mt={'24px'}>Welcome to Expert Listing!</Text>
 
             <Text mt={{base: '18px', md: '24px'}}>
@@ -36,7 +36,7 @@ const sections = [
               similar technologies on our website. By registering with and making use of our
               Website, you unequivocally consent to the use of cookies as described in this Policy.
             </Text>
-          </Text>
+          </Stack>
         </Box>
         <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
@@ -47,10 +47,10 @@ const sections = [
     title: 'What are Cookies?',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>What are Cookies?</Text>
 
-          <Text {...paraStyle}>
+          <Stack {...paraStyle}>
             <Text mt={'24px'}>
               Cookies are small text files stored on your device when you visit a website. They
               enable the site to remember your actions and preferences over time to help us improve
@@ -59,7 +59,7 @@ const sections = [
               your website to help customize your experience with us.
             </Text>
 
-            <Text mt={{base: '18px', md: '24px'}}>
+            <Stack mt={{base: '18px', md: '24px'}}>
               <Text fontWeight={'700'}>We use these Cookies to:</Text>
               <UnorderedList pl="10px">
                 <ListItem>Enable essential website function </ListItem>
@@ -69,8 +69,8 @@ const sections = [
                 <ListItem>Display relevant advertisements and property recommendations</ListItem>
                 <ListItem>Improve our services</ListItem>
               </UnorderedList>
-            </Text>
-          </Text>
+            </Stack>
+          </Stack>
         </Box>
         <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
@@ -81,10 +81,10 @@ const sections = [
     title: 'Type of Cookies We Use',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Type of Cookies We Use</Text>
 
-          <Text {...paraStyle}>
+          <Stack {...paraStyle}>
             <Text mt={'24px'}>
               We make use of the following types of cookies to best memorize and improve your User
               experience.
@@ -114,7 +114,7 @@ const sections = [
               However, the personal information we store about You may be linked to the information
               stored in and obtained from Cookies.
             </Text>
-          </Text>
+          </Stack>
         </Box>
         <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
@@ -125,10 +125,10 @@ const sections = [
     title: 'Managing Cookies',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Managing Cookies</Text>
 
-          <Text {...paraStyle}>
+          <Stack {...paraStyle}>
             <Text mt={'24px'}>
               You can control and manage cookies in your browser settings. Most browsers are
               initially set up to accept cookies automatically unless you choose to refuse to accept
@@ -144,7 +144,7 @@ const sections = [
               However, please note that disabling cookies that are strictly necessary will likely
               affect our Websites functionality or performance.
             </Text>
-          </Text>
+          </Stack>
         </Box>
         <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
@@ -155,16 +155,16 @@ const sections = [
     title: 'Policy Updates',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Policy Updates</Text>
 
-          <Text {...paraStyle}>
+          <Stack {...paraStyle}>
             <Text mt={'24px'}>
               We may update this Cookie Policy periodically to reflect changes in technology, legal
               requirements, website updates or our business practices. Any updates will be duly
               communicated to you via this Website.
             </Text>
-          </Text>
+          </Stack>
         </Box>
         <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
@@ -175,10 +175,10 @@ const sections = [
     title: 'Contact Us',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Contact Us</Text>
 
-          <Text {...paraStyle}>
+          <Stack {...paraStyle}>
             <Text mt={'24px'}>
               If you have any questions about our cookie policy or use of cookies, please contact us
               at:
@@ -191,7 +191,7 @@ const sections = [
                 <Link href="mailto:hello@expertlisting.ng">hello@expertlisting.ng</Link> 
               </ListItem>
             </UnorderedList>
-          </Text>
+          </Stack>
         </Box>
         <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>

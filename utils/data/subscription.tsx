@@ -27,7 +27,7 @@ const sections = [
     title: 'Introduction',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Introduction</Text>
 
           <Text {...paraStyle}>
@@ -56,7 +56,7 @@ const sections = [
     title: 'Scope of Services',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Scope of Services</Text>
 
           <Text {...paraStyle}>
@@ -93,7 +93,7 @@ const sections = [
     title: 'Term and automatic renewal',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Term and automatic renewal</Text>
 
           <Text {...paraStyle}>
@@ -124,7 +124,7 @@ const sections = [
     title: 'Fees, payment and refund policy',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Fees, payment and refund policy</Text>
 
           <Text {...paraStyle}>
@@ -165,7 +165,7 @@ const sections = [
     title: 'Listing conduct, content rights, and compliance',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Listing conduct, content rights, and compliance</Text>
 
           <Text {...paraStyle}>
@@ -211,7 +211,7 @@ const sections = [
     title: 'Platform role and disclaimers',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Platform role and disclaimers</Text>
 
           <Text {...paraStyle}>
@@ -250,7 +250,7 @@ const sections = [
     title: 'Service level disclaimer',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Service level disclaimer</Text>
 
           <Text {...paraStyle}>
@@ -278,7 +278,7 @@ const sections = [
     title: 'Termination, cancellation, and effect',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Termination, cancellation, and effect</Text>
 
           <Text {...paraStyle}>
@@ -320,7 +320,7 @@ const sections = [
     title: 'Limitation of liability',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Limitation of liability</Text>
 
           <Text {...paraStyle}>
@@ -360,7 +360,7 @@ const sections = [
     title: 'Indemnification',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Indemnification</Text>
 
           <Text {...paraStyle}>
@@ -385,7 +385,7 @@ const sections = [
     title: 'Force majeure',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Force majeure</Text>
 
           <Text {...paraStyle}>
@@ -406,7 +406,7 @@ const sections = [
     title: 'Governing law and jurisdiction',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Governing Law and Jurisdiction</Text>
 
           <Text {...paraStyle}>
@@ -435,7 +435,7 @@ const sections = [
     title: 'Entire Agreement and non-reliance',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Entire Agreement and non-reliance</Text>
 
           <Text {...paraStyle}>
@@ -463,7 +463,7 @@ const sections = [
     title: 'Contact Information',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Contact Information</Text>
 
           <Text {...paraStyle}>

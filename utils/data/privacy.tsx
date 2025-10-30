@@ -27,7 +27,7 @@ const sections = [
     title: 'Introduction',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full'}}>
           <Text {...headerStyle}>Introduction</Text>
 
           <Text {...paraStyle}>
@@ -52,7 +52,7 @@ const sections = [
     title: 'Definitions',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Definitions</Text>
 
           <Text {...paraStyle}>
@@ -97,7 +97,7 @@ const sections = [
     title: 'Lawful Basis for Processing',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Lawful Basis for Processing</Text>
 
           <Text {...paraStyle}>
@@ -125,7 +125,7 @@ const sections = [
     title: 'Types of Data collected',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Types of data collected</Text>
 
           <Text {...paraStyle}>
@@ -180,7 +180,7 @@ const sections = [
     title: 'How we use personal data',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>How we use personal data</Text>
 
           <Text {...paraStyle}>
@@ -210,7 +210,7 @@ const sections = [
     title: 'Data Retention',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Data retention</Text>
 
           <Text {...paraStyle}>
@@ -240,7 +240,7 @@ const sections = [
     title: 'Sharing of personal data',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Sharing Of personal data</Text>
 
           <Text {...paraStyle}>
@@ -287,7 +287,7 @@ const sections = [
     title: 'International data transfers',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>International data transfer</Text>
 
           <Text {...paraStyle}>
@@ -312,7 +312,7 @@ const sections = [
     title: 'Your Rights',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Your Rights</Text>
 
           <Text {...paraStyle}>
@@ -346,7 +346,7 @@ const sections = [
     title: 'Security Measures',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Security Measures</Text>
 
           <Text {...paraStyle}>
@@ -371,7 +371,7 @@ const sections = [
     title: 'Use of cookies and tracking technologies',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Use of Cookies and Tracking Technologies</Text>
 
           <Text {...paraStyle}>
@@ -396,7 +396,7 @@ const sections = [
     title: "Children's Privacy",
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Children’s Privacy</Text>
 
           <Text {...paraStyle}>
@@ -417,7 +417,7 @@ const sections = [
     title: 'Changes to this policy',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Changes to this policy</Text>
 
           <Text {...paraStyle}>
@@ -437,7 +437,7 @@ const sections = [
     title: 'Contact Us',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Contact Us</Text>
 
           <Text {...paraStyle}>

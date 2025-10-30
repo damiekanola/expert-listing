@@ -18,7 +18,7 @@ const Page = () => {
         });
       },
       {
-        rootMargin: `-${88 + 88 + 52}px 0px -50% 0px`,
+        rootMargin: `-${88 + 88 + 52}px 0px -30% 0px`,
         threshold: 0.3,
       }
     );
@@ -97,7 +97,10 @@ const Page = () => {
               <Text
                 cursor={'pointer'}
                 key={section.id}
-                onClick={() => handleScrollTo(section.id)}
+                onClick={() => {
+                  handleScrollTo(section.id);
+                  console.log('clicked');
+                }}
                 px={{base: '0', md: '16px'}}
                 py="8px"
                 borderLeft={{base: 'none', md: '3px solid'}}
@@ -110,7 +113,7 @@ const Page = () => {
           </VStack>
         </Box>
 
-        <Box w={{base: 'full', md: 'calc(100% - 370px)'}} mt={{base: '36px', md: '0'}}>
+        <Box mb={'30px'} w={{base: 'full', md: 'calc(100% - 370px)'}} mt={{base: '36px', md: '0'}}>
           {sections.map(section => (
             <Box key={section.id} scrollMarginTop={scrollMT} id={section.id}>
               {section.comp}
