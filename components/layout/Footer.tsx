@@ -19,6 +19,8 @@ const FOOTER_LINKS = [
   [
     {title: 'Privacy Policy', href: '/legal/privacy'},
     {title: 'Terms & Conditions', href: '/legal/terms'},
+    {title: 'Subscription Agreement', href: '/legal/subscription'},
+    {title: 'Cookie Policy', href: '/legal/cookie'},
   ],
 ];
 

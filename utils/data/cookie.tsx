@@ -4,8 +4,8 @@ const headerStyle = {
   fontSize: '28px',
   fontWeight: 600,
   color: 'rgba(0, 0, 0, 0.92)',
+  lineHeight: '100%',
 };
-
 
 const paraStyle = {
   fontSize: '17px',

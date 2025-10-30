@@ -3,6 +3,7 @@ import {Box, ListItem, Text, UnorderedList, Link,} from '@chakra-ui/react';
 const headerStyle = {
   fontSize: '28px',
   fontWeight: 600,
+  lineHeight: '100%',
   color: 'rgba(0, 0, 0, 0.92)',
 };
 

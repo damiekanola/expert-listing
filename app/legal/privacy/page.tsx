@@ -86,7 +86,8 @@ const Page = () => {
           w={{base: 'full', md: '370px'}}
           position={{base: 'unset', md: 'sticky'}}
           top="calc(88px + 88px)"
-          borderBottom={{base: '1px solid #E4E4E7', md: 'none'}}
+          borderBottom={{ base: '1px solid #E4E4E7', md: 'none' }}
+           paddingBottom={{base: '20px', md: 'none'}}
         >
           <Text fontSize={'16px'} fontWeight={600} color={'#27272A'} py="10px">
             Table of Contents
