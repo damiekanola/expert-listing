@@ -1,8 +1,9 @@
-import {Box, ListItem, Text, UnorderedList} from '@chakra-ui/react';
+import {Box, ListItem, Text, UnorderedList, Link} from '@chakra-ui/react';
 
 const headerStyle = {
   fontSize: '28px',
   fontWeight: 600,
+  lineHeight: '100%',
   color: 'rgba(0, 0, 0, 0.92)',
 };
 
@@ -26,7 +27,7 @@ const sections = [
     title: 'Introduction',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Introduction</Text>
 
           <Text {...paraStyle}>
@@ -55,7 +56,7 @@ const sections = [
     title: 'Scope of Services',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Scope of Services</Text>
 
           <Text {...paraStyle}>
@@ -70,6 +71,11 @@ const sections = [
               <ListItem>Advanced messaging tools, chatbots, or integrations;</ListItem>
               <ListItem>Reporting dashboards and portfolio management utilities.</ListItem>
             </UnorderedList>
+            <Text mt={{base: '18px', md: '24px'}}>
+              The nature and configuration of services available to a Subscriber are based on the
+              selected subscription tier as paid for and described on the Expert Listing pricing
+              portal, and may vary from time to time.
+            </Text>
             <Text mt={{base: '18px', md: '24px'}}>
               Expert Listing shall be entitled to make product or feature modifications, additions,
               or removals in its sole discretion. Such changes shall not entitle Subscriber to any
@@ -87,7 +93,7 @@ const sections = [
     title: 'Term and automatic renewal',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Term and automatic renewal</Text>
 
           <Text {...paraStyle}>
@@ -118,7 +124,7 @@ const sections = [
     title: 'Fees, payment and refund policy',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Fees, payment and refund policy</Text>
 
           <Text {...paraStyle}>
@@ -159,7 +165,7 @@ const sections = [
     title: 'Listing conduct, content rights, and compliance',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Listing conduct, content rights, and compliance</Text>
 
           <Text {...paraStyle}>
@@ -183,10 +189,6 @@ const sections = [
               <ListItem>
                 Use automated bots or circumvent visibility rules or subscriptions.
               </ListItem>
-              <ListItem>
-                Send service updates, transaction alerts, and (where permitted) marketing
-                communications.
-              </ListItem>
             </UnorderedList>
 
             <Text mt={{base: '18px', md: '24px'}}>
@@ -195,10 +197,6 @@ const sections = [
             </Text>
             <UnorderedList pl="10px" {...boldStyle}>
               <ListItem>Violates applicable laws, regulations, or this Agreement;</ListItem>
-              <ListItem>
-                Solicit or process payments outside the Platform, unless unprecedented or in
-                situations of platform failure;
-              </ListItem>
               <ListItem>Undermines user experience or platform integrity;</ListItem>
               <ListItem>Involves fraud, harassment, impersonation, or brand abuse.</ListItem>
             </UnorderedList>
@@ -213,7 +211,7 @@ const sections = [
     title: 'Platform role and disclaimers',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Platform role and disclaimers</Text>
 
           <Text {...paraStyle}>
@@ -252,7 +250,7 @@ const sections = [
     title: 'Service level disclaimer',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Service level disclaimer</Text>
 
           <Text {...paraStyle}>
@@ -280,7 +278,7 @@ const sections = [
     title: 'Termination, cancellation, and effect',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Termination, cancellation, and effect</Text>
 
           <Text {...paraStyle}>
@@ -322,8 +320,8 @@ const sections = [
     title: 'Limitation of liability',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
-          <Text {...headerStyle}>Limitation of liability'</Text>
+        <Box w={{base: 'full', md: '85%'}}>
+          <Text {...headerStyle}>Limitation of liability</Text>
 
           <Text {...paraStyle}>
             <Text mt={'24px'}>
@@ -362,7 +360,7 @@ const sections = [
     title: 'Indemnification',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Indemnification</Text>
 
           <Text {...paraStyle}>
@@ -387,7 +385,7 @@ const sections = [
     title: 'Force majeure',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Force majeure</Text>
 
           <Text {...paraStyle}>
@@ -399,7 +397,7 @@ const sections = [
             </Text>
           </Text>
         </Box>
-        <Box mt={{base: '20px', md: '24px'}} />
+        <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
     ),
   },
@@ -408,7 +406,7 @@ const sections = [
     title: 'Governing law and jurisdiction',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Governing Law and Jurisdiction</Text>
 
           <Text {...paraStyle}>
@@ -437,8 +435,8 @@ const sections = [
     title: 'Entire Agreement and non-reliance',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
-          <Text {...headerStyle}>Changes to this policy</Text>
+        <Box w={{base: 'full', md: '85%'}}>
+          <Text {...headerStyle}>Entire Agreement and non-reliance</Text>
 
           <Text {...paraStyle}>
             <Text mt={'24px'}>
@@ -456,7 +454,7 @@ const sections = [
             </Text>
           </Text>
         </Box>
-        <Box mt={{base: '20px', md: '24px'}} />
+        <Box my="36px" borderTop={'1px solid #E4E4E7'} w="full" />
       </>
     ),
   },
@@ -465,7 +463,7 @@ const sections = [
     title: 'Contact Information',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Contact Information</Text>
 
           <Text {...paraStyle}>
@@ -474,7 +472,9 @@ const sections = [
               Listing Legal Team
             </Text>
             <Text>HSE C, Alternative Route, Off Chevron Drive, Lekki, Lagos State, Nigeria</Text>
-            <Text>Email: legal@expertliXXX</Text>
+            <Text>
+              Email: <Link href="mailto:hello@expertlisting.ng">hello@expertlisting.ng</Link> 
+            </Text>
           </Text>
         </Box>
         <Box mt={{base: '20px', md: '24px'}} />

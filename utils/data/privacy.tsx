@@ -1,8 +1,9 @@
-import {Box, ListItem, Text, UnorderedList} from '@chakra-ui/react';
+import {Box, ListItem, Text, UnorderedList, Link} from '@chakra-ui/react';
 
 const headerStyle = {
   fontSize: '28px',
   fontWeight: 600,
+  lineHeight: '100%',
   color: 'rgba(0, 0, 0, 0.92)',
 };
 
@@ -26,7 +27,7 @@ const sections = [
     title: 'Introduction',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full'}}>
           <Text {...headerStyle}>Introduction</Text>
 
           <Text {...paraStyle}>
@@ -51,7 +52,7 @@ const sections = [
     title: 'Definitions',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Definitions</Text>
 
           <Text {...paraStyle}>
@@ -96,7 +97,7 @@ const sections = [
     title: 'Lawful Basis for Processing',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Lawful Basis for Processing</Text>
 
           <Text {...paraStyle}>
@@ -124,7 +125,7 @@ const sections = [
     title: 'Types of Data collected',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Types of data collected</Text>
 
           <Text {...paraStyle}>
@@ -179,7 +180,7 @@ const sections = [
     title: 'How we use personal data',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>How we use personal data</Text>
 
           <Text {...paraStyle}>
@@ -209,7 +210,7 @@ const sections = [
     title: 'Data Retention',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Data retention</Text>
 
           <Text {...paraStyle}>
@@ -239,7 +240,7 @@ const sections = [
     title: 'Sharing of personal data',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Sharing Of personal data</Text>
 
           <Text {...paraStyle}>
@@ -248,14 +249,14 @@ const sections = [
               <ListItem>
                 <Text as="span" {...boldStyle}>
                   Service providers:
-                </Text>
+                </Text>{' '}
                 Hosting, analytics, payment processors, and KYC vendors under strict confidentiality
                 obligations;
               </ListItem>
               <ListItem>
                 <Text as="span" {...boldStyle}>
                   Other users:
-                </Text>
+                </Text>{' '}
                 When necessary for transactions (e.g., sharing contact info with a landlord or
                 artisan);
               </ListItem>
@@ -268,7 +269,7 @@ const sections = [
               <ListItem>
                 <Text as="span" {...boldStyle}>
                   Corporate affiliates or acquirers:
-                </Text>
+                </Text>{' '}
                 In the event of a reorganization, merger, or sale.
               </ListItem>
             </UnorderedList>
@@ -286,7 +287,7 @@ const sections = [
     title: 'International data transfers',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>International data transfer</Text>
 
           <Text {...paraStyle}>
@@ -311,12 +312,14 @@ const sections = [
     title: 'Your Rights',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Your Rights</Text>
 
           <Text {...paraStyle}>
-            <Text mt={'24px'}>Subject to applicable law, you have the following rights:</Text>
-            <UnorderedList pl="10px" mt={{base: '18px', md: '24px'}}>
+            <Text mt={'24px'} textTransform={'uppercase'}>
+              Subject to applicable law, you have the following rights:
+            </Text>
+            <UnorderedList textTransform={'uppercase'} pl="10px" mt={{base: '18px', md: '24px'}}>
               <ListItem>Right to access your personal data;</ListItem>
               <ListItem>Right to rectify inaccurate or incomplete data;</ListItem>
               <ListItem>
@@ -329,7 +332,7 @@ const sections = [
                 other relevant authority.
               </ListItem>
             </UnorderedList>
-            <Text mt={{base: '18px', md: '24px'}}>
+            <Text textTransform={'uppercase'} mt={{base: '18px', md: '24px'}}>
               Requests to exercise these rights may be made via our contact details below.
             </Text>
           </Text>
@@ -343,7 +346,7 @@ const sections = [
     title: 'Security Measures',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Security Measures</Text>
 
           <Text {...paraStyle}>
@@ -368,7 +371,7 @@ const sections = [
     title: 'Use of cookies and tracking technologies',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Use of Cookies and Tracking Technologies</Text>
 
           <Text {...paraStyle}>
@@ -393,7 +396,7 @@ const sections = [
     title: "Children's Privacy",
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Children’s Privacy</Text>
 
           <Text {...paraStyle}>
@@ -414,7 +417,7 @@ const sections = [
     title: 'Changes to this policy',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Changes to this policy</Text>
 
           <Text {...paraStyle}>
@@ -434,7 +437,7 @@ const sections = [
     title: 'Contact Us',
     comp: (
       <>
-        <Box w={{base: 'full', md: '675px'}}>
+        <Box w={{base: 'full', md: '85%'}}>
           <Text {...headerStyle}>Contact Us</Text>
 
           <Text {...paraStyle}>
@@ -445,7 +448,7 @@ const sections = [
             <Text mt="24px" {...boldStyle}>
               Data Protection Officer (DPO)
             </Text>
-            <Text mt={{base: '18px', md: '24px'}}>
+            <Text>
               Expert Listing Limited
               <br />
               HSE C, Alternative Route, Off Chevron Drive, Lekki, Lagos State, Nigeria.
@@ -454,7 +457,7 @@ const sections = [
               <Text as="span" {...boldStyle}>
                 Email:
               </Text>{' '}
-              privacy@expertlisting.com
+              <Link href="mailto:privacy@expertlisting.com">privacy@expertlisting.com</Link>
             </Text>
           </Text>
         </Box>

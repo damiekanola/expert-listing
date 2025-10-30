@@ -1,8 +1,9 @@
-import {Box, ListItem, Text, UnorderedList} from '@chakra-ui/react';
+import {Box, ListItem, Text, UnorderedList, Link,} from '@chakra-ui/react';
 
 const headerStyle = {
   fontSize: '28px',
   fontWeight: 600,
+  lineHeight: '100%',
   color: 'rgba(0, 0, 0, 0.92)',
 };
 
@@ -18,6 +19,11 @@ const paraStyle = {
   fontWeight: 400,
   lineHeight: '26px',
   color: ' rgba(0, 0, 0, 0.64)',
+};
+
+const linkStyle = {
+  textDecoration: 'underline',
+  color: '#4545FEA3',
 };
 
 const sections = [
@@ -232,8 +238,8 @@ const sections = [
               a material breach.
             </Text>
             <Text mt={{base: '18px', md: '24px'}}>
-              All fees are final and non-refundable, unless required by applicable law or explicitly
-              stated in writing by Expert Listing.
+              All fees are final and <b>non-refundable</b>, unless required by applicable law or
+              explicitly stated in writing by Expert Listing.
             </Text>
           </Text>
         </Box>
@@ -686,7 +692,13 @@ const sections = [
               <Text as="span" {...boldStyle}>
                 Email:
               </Text>{' '}
-              legal@expertlisXXXX
+              <Link href="mailto:hello@expertlisting.ng" {...linkStyle}>
+                hello@expertlisting.ng
+              </Link>
+              ,{' '}
+              <Link href="mailto:support@expertlisting.ng " {...linkStyle}>
+                support@expertlisting.ng 
+              </Link>
             </Text>
           </Text>
         </Box>

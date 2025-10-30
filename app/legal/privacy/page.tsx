@@ -18,7 +18,7 @@ const Page = () => {
         });
       },
       {
-        rootMargin: `-${88 + 88 + 52}px 0px -50% 0px`,
+        rootMargin: `-${88 + 88 + 52}px 0px -30% 0px`,
         threshold: 0.3,
       }
     );
@@ -56,7 +56,7 @@ const Page = () => {
           px={{base: '24px', md: '80px'}}
           bg="#fff"
           w="full"
-          border={{base: 'none', md: '1px solid #E4E4E7'}}
+          border={'1px solid #E4E4E7'}
         >
           <Text
             cursor={'pointer'}
@@ -83,10 +83,11 @@ const Page = () => {
         align={'flex-start'}
       >
         <Box
-          w={{base: 'full', md: '370px'}}
+          w={{base: 'full', md: '300px', lg: '370px'}}
           position={{base: 'unset', md: 'sticky'}}
           top="calc(88px + 88px)"
           borderBottom={{base: '1px solid #E4E4E7', md: 'none'}}
+          paddingBottom={{base: '20px', md: 'none'}}
         >
           <Text fontSize={'16px'} fontWeight={600} color={'#27272A'} py="10px">
             Table of Contents
@@ -109,7 +110,11 @@ const Page = () => {
           </VStack>
         </Box>
 
-        <Box w={{base: 'full', md: 'calc(100% - 370px)'}} mt={{base: '36px', md: '0'}}>
+        <Box
+         
+          w={{base: 'full', md: 'calc(100% - 300px)', lg: 'calc(100% - 370px)'}}
+          mt={{base: '36px', md: '0'}}
+        >
           {sections.map(section => (
             <Box key={section.id} scrollMarginTop={scrollMT} id={section.id}>
               {section.comp}

@@ -19,6 +19,8 @@ const FOOTER_LINKS = [
   [
     {title: 'Privacy Policy', href: '/legal/privacy'},
     {title: 'Terms & Conditions', href: '/legal/terms'},
+    {title: 'Subscription Agreement', href: '/legal/subscription'},
+    {title: 'Cookie Policy', href: '/legal/cookie'},
   ],
 ];
 
@@ -117,9 +119,23 @@ export const Footer = ({
                 _hover={{color: 'White'}}
               >
                 Privacy policy
+              </Text>
+              ,{' '}
+              <Text
+                as={Link}
+                href="/legal/subscription"
+                textDecoration="underline"
+                _hover={{color: 'White'}}
+              >
+                Subscription Agreement
               </Text>{' '}
               and{' '}
-              <Text as={Link} textDecoration="underline" href="/" _hover={{color: 'White'}}>
+              <Text
+                as={Link}
+                textDecoration="underline"
+                href="/legal/cookies"
+                _hover={{color: 'White'}}
+              >
                 Cookies.
               </Text>
             </Text>
